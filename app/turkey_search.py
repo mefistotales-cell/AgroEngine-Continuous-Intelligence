@@ -359,12 +359,13 @@ def api_payload(query, lang="tr", istemci=None, ara=None, ayar=None):
 
 
 def _birlestir(mevcut, ek, limit):
-    seen = {r["domain"] for r in mevcut}
+    seen = {aday_anahtari(r.get("url")) or ("domain:" + r["domain"]) for r in mevcut}
     out = list(mevcut)
     for r in ek:
-        if r["domain"] in seen:
+        key = aday_anahtari(r.get("url")) or ("domain:" + r["domain"])
+        if key in seen:
             continue
-        seen.add(r["domain"])
+        seen.add(key)
         out.append(r)
         if len(out) >= limit:
             break
@@ -387,8 +388,30 @@ def domain(url):
     return host.removeprefix("www.")
 
 
+DOI_HOSTS = {"doi.org", "dx.doi.org"}
+
+
+def doi_kimlik(url):
+    """doi.org / dx.doi.org adresinden DOI. Başka alan adında None."""
+    u = urllib.parse.urlsplit(url or "")
+    host = (u.hostname or "").lower().removeprefix("www.")
+    if host not in DOI_HOSTS:
+        return None
+    doi = urllib.parse.unquote(u.path or "").lstrip("/").rstrip("/").lower()
+    return doi or None
+
+
+def aday_anahtari(url):
+    """Tekilleme anahtarı: DOI adresinde DOI, diğerlerinde alan adı. Bütün doi.org tek site sayılmaz."""
+    doi = doi_kimlik(url)
+    if doi:
+        return "doi:" + doi
+    d = domain(url)
+    return ("domain:" + d) if d else None
+
+
 def candidates(payload, limit=PER_GAP, filters=None):
-    """Önce kara liste + konu ilgililiği elemesi, SONRA .tr önceliği; alan adı başına tek sonuç; yalnız http(s)."""
+    """Önce kara liste + konu ilgililiği elemesi, SONRA .tr önceliği; alan adı başına tek sonuç; DOI başına tek kayıt; yalnız http(s)."""
     f = load_filters() if filters is None else filters
     seen, rows = set(), []
     for r in payload.get("results", []):
@@ -396,13 +419,14 @@ def candidates(payload, limit=PER_GAP, filters=None):
         if not url.startswith(("https://", "http://")):
             continue
         d = domain(url)
-        if not d or d in seen:
+        key = aday_anahtari(url)
+        if not d or not key or key in seen:
             continue
         title = (r.get("title") or "")[:200]
         snippet = (r.get("content") or "")[:300]
         if is_blocked(url, f) or not is_relevant(url, title, snippet, f):
             continue
-        seen.add(d)
+        seen.add(key)
         rows.append({"url": url, "domain": d, "title": title,
                      "snippet": snippet, "engines": r.get("engines", [])[:5],
                      "turkish_domain": d.endswith(".tr")})

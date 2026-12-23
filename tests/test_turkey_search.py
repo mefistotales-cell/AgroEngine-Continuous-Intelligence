@@ -383,6 +383,52 @@ def test_api_fallback_error_does_not_drop_searx_results(tmp_path):
     assert report["api_yedek_hatalar"] and "Crossref zaman aşımı" in report["api_yedek_hatalar"][0]
 
 
+def test_api_doi_results_deduped_by_doi_not_domain():
+    """Farklı DOI'ler doi.org altında ayrı adaydır; aynı DOI (büyük harf / dx.doi.org) tek kayıt kalır."""
+    payload = {"results": [
+        {"url": "https://doi.org/10.1234/domates-aaa", "title": "Domates robotik hasat denemesi",
+         "content": "tarım teknolojisi", "engines": ["crossref"]},
+        {"url": "https://doi.org/10.1234/domates-bbb", "title": "Domates sulama ve verim",
+         "content": "tarım", "engines": ["crossref"]},
+        {"url": "https://doi.org/10.1234/DOMATES-AAA", "title": "Domates robotik hasat tekrar",
+         "content": "tarım", "engines": ["crossref"]},
+        {"url": "https://dx.doi.org/10.1234/domates-aaa", "title": "Domates robotik hasat dx",
+         "content": "tarım", "engines": ["europepmc"]},
+        {"url": "https://doi.org/10.1234/domates-ccc", "title": "Domates sera hastalık tarımı",
+         "content": "tarım", "engines": ["doaj"]},
+    ]}
+    rows = ts.candidates(payload, limit=5)
+    assert [ts.doi_kimlik(r["url"]) for r in rows] == [
+        "10.1234/domates-aaa", "10.1234/domates-bbb", "10.1234/domates-ccc"]
+    assert all(r["domain"] in {"doi.org", "dx.doi.org"} for r in rows)
+
+    birlesik = ts._birlestir(
+        [{"url": "https://doi.org/10.1234/domates-aaa", "domain": "doi.org"}],
+        [{"url": "https://doi.org/10.1234/domates-bbb", "domain": "doi.org"},
+         {"url": "https://dx.doi.org/10.1234/domates-aaa", "domain": "dx.doi.org"}],
+        5)
+    assert [ts.doi_kimlik(r["url"]) for r in birlesik] == ["10.1234/domates-aaa", "10.1234/domates-bbb"]
+
+
+def test_api_fallback_keeps_distinct_dois(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+
+    def api_ara(query, lang):
+        return {"results": [
+            {"url": "https://doi.org/10.5555/domates-bir", "title": "Domates robotik hasat bir",
+             "content": "tarım", "engines": ["crossref"]},
+            {"url": "https://doi.org/10.5555/domates-iki", "title": "Domates robotik hasat iki",
+             "content": "tarım", "engines": ["crossref"]},
+            {"url": "https://doi.org/10.5555/domates-bir", "title": "Domates robotik hasat bir tekrar",
+             "content": "tarım", "engines": ["crossref"]},
+        ]}, []
+
+    report = ts.run(tmp_path, fetcher=lambda url: {"results": []}, langs=[], api_ara=api_ara)
+    dois = [ts.doi_kimlik(r["url"]) for r in report["items"][0]["results"]]
+    assert dois == ["10.5555/domates-bir", "10.5555/domates-iki"]
+    assert report["candidates"] == 2 and report["publish_enabled"] is False
+
+
 def test_api_payload_uses_doi_when_landing_missing_and_skips_failed_provider():
     def ara(ad, sorgu, dil):
         if ad == "crossref":
