@@ -14,6 +14,7 @@ Akış (her çalışmada, bütçe içinde):
      Türkçe araştırma yazısını bu kayıttan yazı masası yazar (app/yazi_masasi.py).
 
 Kuyruk (app.analysis_queue): aynı özet için model ikinci kez çağrılmaz; hata/kota sonraki çalışmada yeniden denenir.
+Hazinesinde `yenilik|<araştırma>` kaydı duruyorsa aday yeniden işlenmez; içerik değişmediyse yeni sürüm yazılmaz.
 Yayın yoktur (publish_enabled=False). Sayı uydurulmaz.
 """
 from __future__ import annotations
@@ -131,6 +132,34 @@ def ozet_getir(doi: str, opener=None, timeout: int = 30) -> dict:
 
 def _doi(e) -> str:
     return str((e["payload"] or {}).get("doi") or "").lower().removeprefix("https://doi.org/")
+
+
+def yazilmis_arastirmalar(hazine_db) -> set[str]:
+    """Hazinesinde yenilik kaydı duran araştırma anahtarları. Kuyruk unutulsa da aynı kayıt yeniden yazılmaz."""
+    return {e["key"].removeprefix("yenilik|") for e in knowledge.latest(hazine_db, kinds=["technology"], include_withdrawn=True)
+            if str(e["key"]).startswith("yenilik|")}
+
+
+def _kanon_payload(payload) -> dict:
+    """Yazım farkı yeni sürüm sayılmaz: boş sorun None ile '' aynıdır."""
+    p = dict(payload or {})
+    if p.get("sorun") in (None, ""):
+        p["sorun"] = ""
+    return p
+
+
+def degismeyenleri_ayikla(hazine_db, kayitlar: list[dict]) -> list[dict]:
+    """Son sürümle aynı içerik yeniden yazılmaz; gerçek alan değişince yeni sürüm kalır."""
+    if not kayitlar:
+        return []
+    mevcut = {e["key"]: e for e in knowledge.latest(hazine_db, kinds=["technology"], include_withdrawn=True)}
+    out = []
+    for e in kayitlar:
+        eski = mevcut.get(e["key"])
+        if eski and _kanon_payload(eski.get("payload")) == _kanon_payload(e.get("payload")) and sorted(eski.get("sources") or []) == sorted(e.get("sources") or []):
+            continue
+        out.append(e)
+    return out
 
 
 def adaylar(hazine_db, islenmis: set[str], en_cok: int) -> list[dict]:
@@ -276,6 +305,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
     rota = ai_kopru.ac("yenilik_takibi", rota)
     kuyruk = Queue.load(kuyruk_db) if kuyruk_db else Queue()
     islenmis = {t["subject"] for t in kuyruk.tasks.values() if t.get("kind") == "yenilik" and t.get("status") in ("done", "needs_editor")}
+    islenmis |= yazilmis_arastirmalar(hazine_db)
     secilen = adaylar(hazine_db, islenmis, en_cok)
     hafiza = Hafiza.ac(hazine_db) if secilen else None  # bir kez kurulur (~1 sn), her adayda çağrılır
     basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0,
@@ -336,6 +366,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
                 rapor["iliski"][sonuc["iliski"]["durum"]] += 1
             else:
                 rapor["yenilik_degil"] += 1
+    kayitlar = degismeyenleri_ayikla(hazine_db, kayitlar)
     if kayitlar:
         knowledge.store(hazine_db, kayitlar, (gun or date.today()).isoformat())
     if kuyruk_db:
