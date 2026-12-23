@@ -89,7 +89,9 @@ URET = (
     "- nedenler: sonuç neden böyle çıkıyor, hangi koşulda değişiyor? İklim, üretim, teknik, teknoloji ve ekonomi yönünden uygun olanı seç.\n"
     "- oneriler: Türkiye'de kim ne yapmalı, nasıl uygulamalı, ne kazanır? En az iki öneri; gideri düşüren ve işi kolaylaştıran yolu öne al. "
     "Sayım faydasız ise uygulamayı önerme, yerine ne yapılacağını yaz.\n"
-    "- turkiye: Türkiye'de uygulanması hâlinde ne olması beklenir, hangi bölgelerin koşulu denendiği yerlere benziyor? Beklenti kipiyle yaz, kesin konuşma.\n"
+    "- turkiye: Türkiye'de uygulanması hâlinde ne olması beklenir, hangi bölgelerin koşulu denendiği yerlere benziyor? Üretim hangi toprakta, iklimde ve sulama düzeninde "
+    "artar, nerede değişmez ya da azalır, neye fayda sağlar? Türkiye'de yapılmış yayın yoksa bunu yazma; yayınlardaki koşulları Türkiye'deki benzer bölgelere taşı. "
+    "Yayınlar azalma göstermiyorsa azalma uydurma. Beklenti kipiyle yaz, kesin konuşma.\n"
     "- yenilik: önceki sonuç verilmişse ona göre ne değişti ya da ne eklendi; verilmemişse bu karşılaştırmanın gösterdiği yeni şey.\n"
     "- gelistirme: denenmişlerden daha iyisini tasarla. En az iki yayında işe yarayan ayrı yolları birleştir ya da başarısızlığın nedenini gideren yeni bir "
     "düzen kur; en çok iki fikir. fikir: ne yapılır; neden_daha_iyi: hangi eksiği kapatır; deneme: küçük alanda nasıl sınanır, ne ölçülür; arama: bu fikrin "
@@ -438,6 +440,11 @@ def _kalan(y: dict, hatali) -> bool:
     return any(_duz(c) in metin for c in hatali)
 
 
+# Türkiye bölümü önceki cümlesi silinmiş gibi başlıyor ya da yalnız yayın yokluğunu söylüyor (23 Aralık 2026: 25 sonucun 5'i).
+KOPUK = re.compile(r"\s*(?:ancak|fakat|ayrıca|bununla birlikte|böylece|bu (?:bölge|beklenti|koşul|sonuç|neden)\w*)\b", re.I)
+YAYIN_YOK = re.compile(r"Türkiye'(?:den|ye|de)[^.]*(?:yayın|veri|çalışma|araştırma)[^.]*(?:yok|bulunma|desteklenme)", re.I)
+
+
 def suzgec(y: dict, yayin_sayisi: int, kaynak_metin: str) -> list[str]:
     sorun, metin = [], _metinler(y)
     maddeler = [x for ad in ("nedenler", "oneriler", "gelistirme", "malzeme") for x in y[ad]]
@@ -447,6 +454,8 @@ def suzgec(y: dict, yayin_sayisi: int, kaynak_metin: str) -> list[str]:
         sorun.append("Her neden, öneri ve malzeme en az bir yayına dayanmalı")
     if not all(y[a] for a in ("sonuc", "turkiye", "yenilik", "nedenler")):
         sorun.append("Sonuç, neden, Türkiye ve yenilik alanları dolu olmalı; soru cümlesi yazma")
+    if KOPUK.match(y["turkiye"]) or YAYIN_YOK.search(y["turkiye"]):
+        sorun.append("turkiye alanı kendi başına okunmalı: beklenen sonuçla başla, uygun bölgeleri, üretimin nerede artıp nerede değişmeyeceğini yaz; yayın yokluğundan söz etme")
     if len(y["oneriler"]) < 2:
         sorun.append("En az iki öneri gerekli")
     if {"makale", "haber"} - {x["tur"] for x in y["malzeme"]}:
