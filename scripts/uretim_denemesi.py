@@ -26,6 +26,7 @@ def main(argv=None):
     p.add_argument("--motorlar", default="talep,havuz,cozum,yazi")
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=480)
+    p.add_argument("--isci", type=int, default=1)
     a = p.parse_args(argv)
     os.environ["MODEL_USAGE_DB"] = a.hazine
     from app import ai_kopru, arastirma_havuzu, cozum_uretici, model_router, talep_masasi, yazi_masasi
@@ -37,8 +38,8 @@ def main(argv=None):
     isler = {"talep": lambda: talep_masasi.calistir(out, a.hazine, out / "talep-durum.json", out / "havuz-durum.json", out / "gorevler.sqlite3", out / "talepler",
                                                     out / "sorunlar.json"),
              "havuz": lambda: arastirma_havuzu.calistir(out, a.hazine, a.hazine, out / "havuz-durum.json", en_cok_toplama=min(a.en_cok, 12), en_cok_konu=a.en_cok, butce_s=a.butce_sn),
-             "cozum": lambda: cozum_uretici.calistir(out, a.hazine, a.hazine, None, en_cok=a.en_cok, butce_s=a.butce_sn),
-             "yazi": lambda: yazi_masasi.calistir(out, a.hazine, a.hazine, en_cok=a.en_cok, butce_s=a.butce_sn)}
+             "cozum": lambda: cozum_uretici.calistir(out, a.hazine, a.hazine, None, en_cok=a.en_cok, butce_s=a.butce_sn, isci=a.isci),
+             "yazi": lambda: yazi_masasi.calistir(out, a.hazine, a.hazine, en_cok=a.en_cok, butce_s=a.butce_sn, isci=a.isci)}
     rapor = {}
     for ad in a.motorlar.split(","):
         basla = time.monotonic()
@@ -54,7 +55,7 @@ def main(argv=None):
         elif t["status"] != "done":
             print(f"\n--- geçmeyen: {k} ({t['error_kind']})\n{t['last_error']}", flush=True)
     for y in yazilar:
-        print(f"\n########## {y['gorev']} (tur {y['duzeltme_turu']}, çıkarılan cümle {len(y['cikarilan_cumleler'])})\n{y['baslik']}\n\n{y['govde']}\n"
+        print(f"\n########## {y['gorev']} (yinelenen {len(y.get('yinelenen_cumleler') or [])}, tur {y['duzeltme_turu']}, çıkarılan cümle {len(y['cikarilan_cumleler'])})\n{y['baslik']}\n\n{y['govde']}\n"
               f"\nÇıkarılan: {y['cikarilan_cumleler']}\nÜslup: {y['uslup_notu']}\nDenetim: {json.dumps(y['denetim'], ensure_ascii=False)}", flush=True)
     db = model_router._db()
     with closing(db):
