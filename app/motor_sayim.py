@@ -73,7 +73,7 @@ ADIM_MOTOR = {
     "cozum_uretici": ["arge_proje", "turkiye_uyarlama"],
     "yazi_masasi": ["turkiye_uyarlama"], "arastirma_havuzu": ["turkiye_uyarlama", "arge_proje"],
     "analysis_queue": ["gorev_yonetimi"],
-    "kesif_motoru": ["iklim", "arge_proje"],
+    "veri_tazele": ["iklim"], "kesif_motoru": ["iklim", "arge_proje"],
     "varsayim": ["iklim", "arge_proje"], "bulgu_dogrulama": ["bilgi_dogrulama", "iklim"], "ongoru_defteri": ["bilgi_dogrulama", "iklim"],
     "neden_motoru": ["bilgi_dogrulama", "arge_proje"], "resmi_kanit": ["bilgi_dogrulama", "arge_proje"],
     "hafiza_raporu": ["kalici_hafiza"],
@@ -100,7 +100,7 @@ ADIM_ADI = {
     "github_watch": "GitHub işleri bekçisi", "tuik_sdmx": "TÜİK verisi", "sorun_avcisi": "Çiftçi sorunu avcısı", "talep_masasi": "Talep masası", "kaynak_nobeti": "Kaynak nöbeti",
     "soru_taramasi": "Günlük soru taraması", "kunye_okuyucu": "Yayın özetlerinin okunması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası", "arastirma_havuzu": "Araştırma havuzu",
-    "analysis_queue": "Yapay zekâ iş kuyruğu", "tuik_tazele": "TÜİK il verisi indirme", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "bulgu_dogrulama": "Bulgu doğrulama", "ongoru_defteri": "Öngörü defteri", "hafiza_raporu": "Hafıza raporu",
+    "analysis_queue": "Yapay zekâ iş kuyruğu", "tuik_tazele": "TÜİK il verisi indirme", "veri_tazele": "İklim verisi tazeleme", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "bulgu_dogrulama": "Bulgu doğrulama", "ongoru_defteri": "Öngörü defteri", "hafiza_raporu": "Hafıza raporu",
     "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi", "bilgi_bekcisi": "Bilgi bekçisi",
 }
 

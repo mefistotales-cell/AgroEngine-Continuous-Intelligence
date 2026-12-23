@@ -134,16 +134,16 @@ def test_cozum_hedefi_gelen_ve_onayli_sorunu_sayar(tmp_path):
     for s in ("biber", "mazot"):
         k.done("cozum", s, "g1", _yazi(s))
     k.save()
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 0, "onayli": 0}
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 0, "onayli": 0}
     pb.besle(db)
     kimlik = next(c["id"] for c in panel_rbac.get_approval_queue(YONETICI) if c["title"] == "biber")
     panel_rbac.approve_content(YONETICI, kimlik, source_verification="dogrulandi")
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 2, "onayli": 1}
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 2, "onayli": 1}
     _eski_panel()
     with panel_rbac.rbac_db() as con:
         pb._hazirla(con)
         assert pb._eskileri_sil(con) == 2
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
 
 
 def test_acik_kayit_siniri_kalani_sirada_tutar(tmp_path):

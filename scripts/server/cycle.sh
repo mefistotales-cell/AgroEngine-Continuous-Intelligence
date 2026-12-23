@@ -26,6 +26,7 @@ mkdir -p "$OUT"
 cd "$APP"
 
 OZ_DURUM="$STATE/oz-onarim-durum.json"
+export VERI_TAZE="$STATE/veri-taze"  # depodaki veri dosyasının sunucuda tazelenen kopyası (app/veri_tazele.py)
 failed=()
 step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir
   local name=$1 neden rc bas=$SECONDS; shift
@@ -113,9 +114,11 @@ step research_scoring "$PY" -m app.research_scoring "$OUT"
 step research_memory "$PY" -m app.research_memory "$OUT"
 step match "$PY" -m app.comparison.match "$OUT" --archive "$OUT/research.duckdb"
 step events "$PY" -m app.comparison.events "$OUT" --queue "$OUT/research.duckdb"
-step faostat "$PY" -m app.comparison.faostat "$OUT" --years 2022,2023
+# 23 Aralık 2026: GitHub'dan taşınırken yıllar 2022-2023'e sabitlenmiş, resmî tablolar ve üretim dosyası düşmüştü. Artık bütün yıllar
+# okunur; FAO haftada bir sorulur, arada ve kaynak kapalıyken son iyi okuma kullanılır.
+step faostat "$PY" -m app.comparison.faostat "$OUT" --durum "$STATE/faostat-son.json"
 step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --registry "$OUT/gaps-registry.json" --status config/gap_status.json
-step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --output "$OUT"
+step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" config/official_tables.json "$OUT/faostat-production.json" --output "$OUT"
 # V10-C: SearXNG ile olası Türkiye karşılıkları (kurulduysa; kurulu değilse adım atlanır ve kaydedilir).
 if [ -f /etc/agroengine/searxng/settings.yml ]; then
   step turkey_search "$PY" -m app.turkey_search "$OUT" --archive "$OUT/research.duckdb"
@@ -203,9 +206,12 @@ step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY
   --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
+# Kapalı (--kapali; 23 Aralık 2026): eski karar notu biçimi 7 günde 18 cevabın hiçbirini geçirmedi. Ölçülmüş verim eksiklerinin
+# konuları config/sorunlar.json üzerinden çözüm üreticide yazılır. Açmak için ESKI_TASLAK=1.
+[ "${ESKI_TASLAK:-0}" = 1 ] && TASLAK_BAYRAK= || TASLAK_BAYRAK=--kapali
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
   MODEL_USAGE_DB="$OUT/research.duckdb" DRAFT_TIME_BUDGET_S="${DRAFT_TIME_BUDGET_S:-180}" \
-  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb"
+  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb" $TASLAK_BAYRAK
 # Yenilik takibi (21 Aralık 2026): hazinedeki araştırmaların özeti OpenAlex'ten alınır; yapay zekâ yenilik kaydı (fayda,
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
@@ -254,6 +260,8 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# Sıcaklık serisi haftada bir tazelenir; okunamazsa son iyi kopya kalır (23 Aralık 2026: seri Aralık 2025'te donmuştu).
+periyot veri_tazele 168 timeout 1500 "$PY" -m app.veri_tazele "$VERI_TAZE"
 # TÜİK il verisi (22 Aralık 2026; günde bir): keşif, varsayım, doğrulama ve öngörü motorları $STATE/tuik.duckdb okur. Dosyayı GitHub
 # hazineye yazar, sunucuya getiren adım yoktu; dört motor hiç çalışmadı ve kayda da düşmedi. İndirme başarısızsa eski dosya kalır.
 periyot tuik_tazele 24 timeout 600 "$PY" "$HAZINE_INDIR" --taban-url "$ARCHIVE_BASE_URL" --hedef "$STATE/tuik.duckdb" --ad tuik

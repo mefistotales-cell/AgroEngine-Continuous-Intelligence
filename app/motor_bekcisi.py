@@ -61,6 +61,9 @@ URETIM = {
 KISMI = {"agtech": ("agtech/discovery.json", "errors", "queries")}
 # Hafızaya düzenli yazması beklenen bilgi türleri ve en uzun sessizlik (gün). Listede olmayan tür kendi geçmişiyle ölçülür.
 BEKLENEN_GUN = {"development": 2, "research": 2, "technology": 3}
+# Yalnız değer değişince yeni satır yazan türler: tür → (ölçümü yenileyen adım, raporu, liste alanı). Adım çalışıyor ve rapor doluysa sessizlik
+# arıza değildir (23 Aralık 2026: 11 ölçülmüş eksik değişmediği için "yeni kurumsal eksik gelmiyor" alarmı verildi).
+DEGISINCE = {"institutional_gap": ("gaps", "gaps-report.json", "gaps")}
 TUR_ADI = {"development": "haber ve gelişme", "research": "araştırma", "technology": "yenilik",
            "source_reliability": "kaynak güvenilirliği", "institutional_gap": "kurumsal eksik",
            "recommendation_outcome": "öneri sonucu"}
@@ -242,14 +245,16 @@ def temizlik_durdu(b):
 
 
 def tekrar_is(b):
-    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor."""
+    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor. Yeni alan ekleyen sürüm (yazar, tam metin, bulgu)
+    tekrar değildir: 23 Aralık 2026'da 2.484 araştırma kaydı bu yüzden yanlış uyarı verdi, hiçbiri boşa yazılmamıştı."""
     if "knowledge_entries" not in b.tablolar:
         return []
     basla = (b.simdi - timedelta(days=TEKRAR_GUN - 1)).date()
     out = []
     for tur, n, iki, uc in b.db.execute(
             "SELECT kind, count(*), sum(CASE WHEN n >= 2 THEN 1 ELSE 0 END), sum(CASE WHEN n >= 3 THEN 1 ELSE 0 END) FROM "
-            "(SELECT kind, key, count(*) n FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? GROUP BY kind, key) "
+            "(SELECT kind, key, max(s) n FROM (SELECT kind, key, count(*) s FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? "
+            "GROUP BY kind, key, list_sort(json_keys(payload))) GROUP BY kind, key) "
             "GROUP BY kind ORDER BY kind", [basla, b.simdi.date()]).fetchall():
         # Yapay zekâ kaydı (yenilik) bir kez üretilir: iki sürüm bile aynı işin yeniden ödendiğini gösterir.
         if (tur == "technology" and iki >= 3) or (uc >= TEKRAR_EN_AZ and uc / n >= TEKRAR_ORAN):
@@ -296,12 +301,15 @@ def yapay_zeka(b):
 
 
 def adim_kirilgan(b):
-    """Denendiğinde sık düşen adım. Döngü 'ok' görünse de o motor çalışmıyordur."""
+    """Denendiğinde sık düşen adım. Döngü 'ok' görünse de o motor çalışmıyordur. Son denemeleri art arda başarılı olan adım düzelmiştir;
+    eski hataları sayılmaz (günde bir çalışan adımda bir akşamlık arıza bir hafta alarm verirdi)."""
     out = []
     for adim in b.adimlar:
         deneme = [d for v in list(b.gecmis.values())[:SON_KOSU] for d, a in v if a == adim and d != "skip"]
         hata = deneme.count("FAIL")
         art_arda = next((i for i, d in enumerate(deneme) if d != "FAIL"), len(deneme))
+        if "FAIL" not in deneme[:ART_ARDA]:
+            continue
         if art_arda >= ART_ARDA:
             out.append(bulgu("adim_kirilgan", adim, "P1", f"{b.ad(adim)} sürekli düşüyor.", f"son {art_arda} deneme de hatayla bitti",
                              "Çalışma günlüğündeki hata düzeltilmeli."))
@@ -374,6 +382,14 @@ def kismi_hata(b):
     return out
 
 
+def _degisince_yazilir(b, tur):
+    """Tür yalnız değişince yazılıyor ve ölçümü bu döngüde yenilendi mi?"""
+    if tur not in DEGISINCE:
+        return False
+    adim, dosya, alan = DEGISINCE[tur]
+    return b.bu_kosu.get(adim) == "ok" and bool(_say(_oku(b.out / dosya) or {}, alan))
+
+
 def uretim_durdu(b):
     """Hafızaya düzenli giren bilgi türü sustu mu?"""
     if "knowledge_entries" not in b.tablolar:
@@ -385,7 +401,7 @@ def uretim_durdu(b):
             "SELECT kind, max(d), count(*), max(b) FROM f GROUP BY kind ORDER BY kind", [b.simdi.date()]).fetchall():
         izin = BEKLENEN_GUN.get(tur) or (max(3, 3 * bosluk) if gun_sayisi >= 5 and bosluk else None)
         sessiz = (b.simdi.date() - son).days
-        if izin and sessiz > izin:
+        if izin and sessiz > izin and not _degisince_yazilir(b, tur):
             out.append(bulgu("uretim_durdu", tur, "P1" if tur in BEKLENEN_GUN else "P2",
                              f"Hafızaya yeni {TUR_ADI.get(tur, tur)} kaydı girmiyor.",
                              f"son kayıt {son:%d.%m.%Y}, {sessiz} gündür yeni kayıt yok (beklenen en çok {izin} gün)",
@@ -422,6 +438,17 @@ def susan_kaynak(b):
     return [bulgu("susan_kaynak", "kaynaklar", "P2", f"{len(s)} kaynak okunuyor ama bilgi vermiyor.",
                   ", ".join(f"{n}: {a}" for n, a in sorted(say.items())) + ". " + "; ".join(x["ad"] for x in s[:12]),
                   "Kaynağın akış adresi ya da biçimi değişmiş olabilir; izinli başka yolu aranmalı.")]
+
+
+def donmus_veri(b):
+    """Yenilenmesi gereken gün geçtiği hâlde yenilenmeyen veri (config/veri_takvimi.json). Okuma hatası olmasa da görünür."""
+    from app import veri_tazele
+    if "server_runs" not in b.tablolar:  # yalnız gerçek arşivde anlamlı
+        return []
+    return [bulgu("donmus_veri", x["id"], "P2", f"{x['ad']} yenilenmiyor.",
+                  (f"son veri {x['son'][8:]}.{x['son'][5:7]}.{x['son'][:4]}, {x['gun']} gün geçti" if x["son"] else "veri yok")
+                  + f", sınır {x['izin']} gün", x["yapilacak"])
+            for x in veri_tazele.gecikenler(b.simdi.date(), b.kosu_dizini.parent.parent)]
 
 
 def kuyruk(b):
@@ -465,7 +492,7 @@ def panel_onayi(b):
 
 
 KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
-            uretim_durdu, sessiz_kaynak, susan_kaynak, kuyruk, yavas_adim, panel_onayi)
+            uretim_durdu, sessiz_kaynak, susan_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
 # --- Çalıştırma --------------------------------------------------------------------------------------------------------
