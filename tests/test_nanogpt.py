@@ -1,0 +1,99 @@
+"""NanoGPT bağlantısı (DeepSeek V4 Pro, paket): yazar V4 Pro, denetçi DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
+import json
+from pathlib import Path
+
+import pytest
+
+from app import model_draft as md, model_router as r
+
+ENV = {"DEEPSEEK_API_KEY": "d", "NANOGPT_API_KEY": "gizli", "MODEL_ORDER": "deepseek,nanogpt"}
+
+
+def test_izinsiz_ve_anahtarsiz_cagrilmaz(monkeypatch):
+    monkeypatch.delenv("MODEL_KAPALI", raising=False)
+    assert r.order(ENV | {"PAID_PROVIDERS": "deepseek,nanogpt", "NANOGPT_API_KEY": ""}) == ["deepseek"]
+    assert r.order(ENV | {"PAID_PROVIDERS": "deepseek"}) == ["deepseek"]
+    assert r.order(ENV | {"PAID_PROVIDERS": "deepseek,nanogpt"}) == ["deepseek", "nanogpt"]
+    assert "nanogpt" not in r.DEFAULT_ORDER + r.AUTONOMOUS_ORDER + r.DENETCILER
+
+
+def _sunucu(monkeypatch, sira):
+    """Sunucudaki yazı adımının ortamı; cevap(ad) sağlayıcının davranışıdır."""
+    monkeypatch.delenv("MODEL_KAPALI", raising=False)
+    for ad, deger in (ENV | {"PAID_PROVIDERS": "deepseek,nanogpt", "MODEL_ORDER": sira}).items():
+        monkeypatch.setenv(ad, deger)
+    monkeypatch.setattr(r, "USAGE", [])
+
+
+def test_paket_modeli_yazar_deepseek_denetler(monkeypatch):
+    dongu = (Path(__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
+    assert 'YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"' in dongu
+    for adim in ("cozum_uretici", "yazi_masasi"):
+        assert f'step {adim} timeout 800 env MODEL_ORDER="$YAZI_SIRASI"' in dongu
+    _sunucu(monkeypatch, "nanogpt,deepseek")
+    giden = []
+    monkeypatch.setattr(r, "providers", lambda: {ad: lambda *a, ad=ad: giden.append(ad) or '{"x": 1}' for ad in r.KEYS})
+    r.route("{}", validate=lambda t: True)
+    assert r.last_provider() == "nanogpt"
+    assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden == ["nanogpt", "deepseek"]
+
+
+def test_paket_bitince_deepseek_surdurur(monkeypatch):
+    _sunucu(monkeypatch, "nanogpt,deepseek")
+    giden = []
+
+    def paket(*a):
+        giden.append("nanogpt")
+        raise RuntimeError("HTTP 402: insufficient balance")
+    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": paket, "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
+    for _ in range(2):
+        r.route("{}", validate=lambda t: True)
+        assert r.last_provider() == "deepseek"
+    assert giden == ["nanogpt", "deepseek", "deepseek"], "paketi biten sağlayıcı beklemeye alınır, her yazıda yeniden denenmez"
+    cevap, bagimsiz = r.denet(r.route, "{}", "s", lambda t: True, "deepseek")
+    assert cevap == '{"x": 1}' and bagimsiz is False, "paket susunca DeepSeek ikinci bakışla denetler ve bu yazılır"
+
+
+def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.setenv("NANOGPT_MODEL", "x/y")
+    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), RuntimeError("HTTP 429 Too many requests. Please slow down"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
+    monkeypatch.setattr(md.time, "sleep", uyku.append)
+
+    def post(*a, **k):
+        c = sira.pop(0)
+        if isinstance(c, Exception):
+            raise c
+        return c
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3, 6]
+    sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
+    with pytest.raises(RuntimeError, match="402"):
+        md.nanogpt({}, post=post)
+    sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
+    with pytest.raises(RuntimeError, match="kesildi"):
+        md.nanogpt({}, post=post)
+    assert uyku == [3, 6]
+
+
+def test_model_adi_yoksa_istek_gitmez(monkeypatch):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.delenv("NANOGPT_MODEL", raising=False)
+    with pytest.raises(RuntimeError, match="not configured"):
+        md.nanogpt({}, post=lambda *a, **k: pytest.fail("istek gitti"))
+
+
+def test_istek_ve_cevap(monkeypatch, capsys):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.setenv("NANOGPT_MODEL", "x/y")
+    giden = {}
+
+    def post(url, body, headers, timeout):
+        giden.update(url=url, body=body, headers=headers)
+        return {"choices": [{"message": {"content": '```json\n{"a": 1}\n```'}}]}
+    assert json.loads(md.nanogpt({"k": 1}, system="yönerge", post=post)) == {"a": 1}
+    assert giden["url"] == "https://nano-gpt.com/api/subscription/v1/chat/completions" and giden["body"]["model"] == "x/y"
+    assert giden["body"]["messages"][0]["content"] == "yönerge" and giden["headers"]["Authorization"] == "Bearer gizli"
+    assert "gizli" not in capsys.readouterr().out
+    for bozuk in ({}, {"choices": [{"message": {"content": "metin"}}]}):
+        with pytest.raises(RuntimeError):
+            md.nanogpt({}, post=lambda *a, **k: bozuk)

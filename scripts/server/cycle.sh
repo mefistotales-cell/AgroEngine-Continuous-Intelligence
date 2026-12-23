@@ -207,15 +207,17 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600
+# Yazar DeepSeek V4 Pro (NanoGPT paketi), denetçi DeepSeek (editör, 23 Aralık 2026). V4 Pro cevap vermezse DeepSeek yazar, V4 Pro denetler.
+YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
-step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
   --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
-step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
   --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"

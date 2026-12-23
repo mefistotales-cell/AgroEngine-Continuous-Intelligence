@@ -3,6 +3,7 @@
 - Claude yalnızca son denetçidir (yönetici rolü): günlük sınırı yoktur; --review-limit verilirse aşan çağrı ihlaldir.
 - DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi); günlük çağrı sınırı
   22 Aralık 2026'da kalktı. Harcamanın üst sınırı bakiye tabanıyla koddadır (app.model_draft.deepseek).
+- NanoGPT aylık paketle izinlidir (editör, 23 Aralık 2026); abonelik adresi bakiyeden düşmez, paket bitince DeepSeek sürdürür.
 - Diğer ücretlendirilebilir sağlayıcılara (Ollama bulut) --since sonrasında yapılan HER çağrı ihlaldir (çıkış 1).
 - OpenRouter'da ":free" ile bitmeyen model adı uyarıdır (otomatik seçim fiyatı 0 olan modeli seçer; adı yine de kontrol edilir).
 - Groq, Gemini ve SambaNova ücretsiz katmanda çağrılır; hesapta ödeme yöntemi tanımlı değilse harcama oluşamaz.
@@ -21,7 +22,7 @@ from app.model_router import BILLABLE  # noqa: E402
 
 REVIEWER = "claude"  # ücretli denetçi (22 Aralık 2026'dan beri kapalı; açılırsa ihlal sayılmaz)
 
-BUTCELI = {"deepseek"}  # editör izinli, ön ödemeli ücretli sağlayıcı; günlük çağrı sınırı yok (editör, 22 Aralık 2026)
+BUTCELI = {"deepseek", "nanogpt"}  # editör izinli, ücretli sağlayıcılar (DeepSeek ön ödemeli, NanoGPT paketli); günlük çağrı sınırı yok (editör, 22 Aralık 2026)
 
 
 def audit(rows, since, review_limit=None):

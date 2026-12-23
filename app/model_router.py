@@ -32,7 +32,7 @@ from app import model_draft as md
 DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
 # Otonom sunucu döngüsü sırası (editör kararı, 23 Aralık 2026): DeepSeek, ardından açılırsa ötekiler. Gemini hiçbir sırada yok.
 AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
-PAID = {"claude", "deepseek"}
+PAID = {"claude", "deepseek", "nanogpt"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
@@ -46,6 +46,7 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 DENETCILER = ("claude",)
 # Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
 # beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
+# NanoGPT açık (editör, 23 Aralık 2026): sunucuda yalnız yazı adımlarında, yazar olarak (scripts/server/ai_env.py, cycle.sh).
 KAPALI = "groq,openrouter,claude,gemini"
 
 
@@ -67,7 +68,7 @@ def zero_spend(env=None):
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",),
-        "deepseek": ("DEEPSEEK_API_KEY",)}
+        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",)}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -85,7 +86,7 @@ EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar bekleni
 
 def providers():
     return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
-            "deepseek": md.deepseek}
+            "deepseek": md.deepseek, "nanogpt": md.nanogpt}
 
 
 def autonomous_order(env=None):
