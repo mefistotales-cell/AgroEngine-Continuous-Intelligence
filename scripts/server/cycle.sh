@@ -220,6 +220,10 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 # 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
+# Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
+# hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
+step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \
+  --hazine "$OUT/research.duckdb" --durum "$STATE/hipotezler.sqlite3" --havuz "$STATE/arastirma-havuzu.json" --butce-sn 480
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
 step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \

@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 209 |
+| app modülü | 210 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
-| Sunucu döngüsünde doğrudan çağrılan | 64 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 163 |
+| Sunucu döngüsünde doğrudan çağrılan | 65 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 164 |
 | GitHub iş akışında yüklü | 121 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -27,7 +27,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 32 |
 | Ortak orchestrator | 34 |
-| Yapay zekâ analiz katmanı | 16 |
+| Yapay zekâ analiz katmanı | 17 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
 | Raporlama ve görselleştirme | 19 |
@@ -236,6 +236,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.draft` | aktif | sunucu GitHub betik | (adım dışı çağrı) | research.duckdb | ai_kopru, analysis_queue, comparison.decision, comparison.draft_issues, comparison.evidence_kinds … | — | DRAFT_TIME_BUDGET_S | 1 | Model yoksa kuyrukta bekler | ölçülmedi | V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı. |
 | `cozum_uretici` | yok | sunucu betik | (adım dışı çağrı) | sorunlar.json, targets.json | ai_kopru, analysis_queue, arastirma_kuyrugu, comparison.draft, duzeltme_istegi … | — | — | 0 | kayıtta yok | ölçülmedi | Çözüm üretici: çiftçi sorununun nedenlerini ve çözümlerini üretir, bilmediğini yeniden araştırtır. |
 | `duzeltme_istegi` | yok | sunucu betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Panelde "Düzeltme iste" denen otomatik yazı, editörün gerekçesiyle yeniden yazılır. |
+| `hipotez_motoru` | yok | sunucu | hipotez_motoru | — | ai_kopru, analysis_queue, arastirma_havuzu, cozum_kesfi, knowledge … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez motoru: sistemin ana işi. Yapay zekâ her şeyden yeniden yeniden hipotez kurar; motor boşluğu bulur ve  |
 | `makale` | yok | sunucu betik | — | — | ai_kopru, analysis_queue, comparison.draft, cozum_kesfi, model_router … | — | — | 0 | kayıtta yok | ölçülmedi | Yazı ustası: bulgulardan akıcı Türkçe anlatı (yazar → kod süzgeci → denetçi → düzeltme). |
 | `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 2 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
 | `model_router` | aktif | sunucu GitHub betik | — | — | consistency, model_draft | — | MODEL_BREAKER_H, MODEL_KAPALI, MODEL_RETRY_WAIT_S | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
@@ -312,7 +313,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 - Bilgi: review_queue: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 - Bilgi: hayvancilik: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 
-Çalıştığı hâlde motor kaydında olmayan 69 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kaynak_nobeti`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `olgunluk`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `veri_tazele`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
+Çalıştığı hâlde motor kaydında olmayan 70 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `hipotez_motoru`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kaynak_nobeti`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `olgunluk`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `veri_tazele`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
 
 ## Aynı işi yapan kod
 

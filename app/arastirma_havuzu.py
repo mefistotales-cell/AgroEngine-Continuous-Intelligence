@@ -337,7 +337,7 @@ def _okuma_coz(metin, yayinlar: list[dict], alinti_sart: bool = True):
     return out, sorun
 
 
-def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
+def oku(konu: dict, yayinlar: list[dict], rota, denetci=None, sistem: str = OKU) -> list[dict]:
     """İki bağımsız okuma. Her yayına `yon` (iki okuyucu aynı kararı verdiyse) ve `alinti` ekler; başka sağlayıcı yoksa RuntimeError."""
     out = []
     for bas in range(0, len(yayinlar), OBEK):
@@ -347,7 +347,7 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
         yuk = json.dumps(istek, ensure_ascii=False)
         gecerli = lambda t: _okuma_coz(t, obek) is not None
         for deneme in range(2):
-            ilk, sorun = _okuma_coz(rota(yuk, system=OKU, validate=gecerli), obek)
+            ilk, sorun = _okuma_coz(rota(yuk, system=sistem, validate=gecerli), obek)
             yazar = model_router.last_provider()
             ai_kopru.bildir(rota, not sorun, sorun)
             if not sorun:
@@ -359,7 +359,7 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
         # okuyucuya hiç ulaşmıyordu (22 Aralık 2026: gerçek yayınlarla ölçüm: 20 yayının 2-5'i kalıyor). Eksik cevap bir kez daha istenir.
         for deneme in range(2):
             try:
-                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli) if denetci else model_router.denet(ikinci, istek, OKU, gecerli, yazar)[0], obek,
+                diger, eksik = _okuma_coz(ikinci(istek, system=sistem, validate=gecerli) if denetci else model_router.denet(ikinci, istek, sistem, gecerli, yazar)[0], obek,
                                            alinti_sart=False)
             except RuntimeError as h:  # tek okuyucuyla sayım yapılmaz; nedeni raporda görünür
                 raise RuntimeError("bağımsız ikinci okuyucu cevap vermedi: " + _acik(h)) from None
