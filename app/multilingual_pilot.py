@@ -42,6 +42,7 @@ import urllib.error as _uerr
 import urllib.parse as _up
 import urllib.request as _ureq
 from app.dis_kaynak_erisim import AYRILAN_USD, openalex_ayrildi, openalex_kalan_yaz, openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar, sozluk
 
 AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 ARALIK = {"api.openalex.org": 0.2, "api.crossref.org": 1.0, "www.ebi.ac.uk": 2.0, "doaj.org": 1.0,
@@ -115,7 +116,14 @@ class Istemci:
         self.hiz_reddi, self.kesik = {}, {}  # host → üst üste kalıcı 429 sayısı; host → kesicinin açılacağı an
 
     def json(self, url):
-        return json.loads(self.ham(url))
+        """Cevap bir JSON sözlüğü değilse erişilememiş sayılır: çağıran, öbür kaynağa geçer (23 Aralık 2026 provası)."""
+        try:
+            veri = json.loads(self.ham(url))
+        except ValueError as e:
+            raise Erisilemedi("cevap okunamadı: JSON değil ya da yarım") from e
+        if not isinstance(veri, dict):
+            raise Erisilemedi(f"cevap beklenmeyen biçimde: {type(veri).__name__}")
+        return veri
 
     def ham(self, url):
         """Robots kapısı, aralık ve sınırlı yeniden deneme ile ham bayt. Yalnız https."""
@@ -164,7 +172,7 @@ def _ozet_openalex(inv):
     """OpenAlex abstract_inverted_index → metin."""
     if not inv:
         return ""
-    yer = sorted((p, w) for w, ps in inv.items() for p in ps)
+    yer = sorted((p, w) for w, ps in sozluk(inv).items() for p in ps or [])
     return " ".join(w for _, w in yer)
 
 
@@ -186,15 +194,15 @@ def openalex_ara(ist, sorgu, n=10, dil=None, yildan=2005):
          "select": "id,doi,title,language,publication_year,open_access,abstract_inverted_index,authorships,"
                    "primary_location,locations,best_oa_location"}, safe=":,|")
     out = []
-    for w in ist.json(url).get("results", []):
+    for w in kayitlar(ist.json(url), "results"):
         loc = w.get("primary_location") or {}
         oa = w.get("open_access") or {}
-        kop = [x.get("landing_page_url") or x.get("pdf_url") for x in w.get("locations") or [] if x.get("is_oa")]
+        kop = [x.get("landing_page_url") or x.get("pdf_url") for x in kayitlar(w, "locations") if x.get("is_oa")]
         out.append(_kayit("openalex", w.get("doi"), w.get("id"), w.get("title"), _ozet_openalex(w.get("abstract_inverted_index")),
                           w.get("publication_year"), w.get("language"), (loc.get("landing_page_url") or None),
                           oa.get("is_oa"), (w.get("best_oa_location") or {}).get("license"),
                           ((loc.get("source") or {}).get("display_name")),
-                          [c for a in w.get("authorships") or [] for c in a.get("countries") or []], [k for k in kop if k]))
+                          [c for a in kayitlar(w, "authorships") for c in a.get("countries") or []], [k for k in kop if k]))
     return out
 
 
@@ -203,12 +211,12 @@ def crossref_ara(ist, sorgu, n=10, dil=None, yildan=2005, suzgec=""):
         {"query.bibliographic": sorgu, "rows": n, "filter": f"from-pub-date:{yildan}-01-01{suzgec}",
          "select": "DOI,title,abstract,published,container-title,license"})
     out = []
-    for r in ist.json(url).get("message", {}).get("items", []):
+    for r in kayitlar(ist.json(url), "message", "items"):
         if not r.get("DOI") or not r.get("title"):
             continue
         ozet = re.sub(r"<[^>]+>", " ", r.get("abstract") or "")
         yil = ((r.get("published") or {}).get("date-parts") or [[None]])[0][0]
-        lis = (r.get("license") or [{}])[0].get("URL")
+        lis = next((x.get("URL") for x in kayitlar(r, "license")), None)
         out.append(_kayit("crossref", r["DOI"], None, r["title"][0], ozet, yil, None, None, None, lis,
                           (r.get("container-title") or [None])[0]))
     return out
@@ -219,7 +227,7 @@ def europepmc_ara(ist, sorgu, n=10, dil=None, yildan=2005, suzgec=""):
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + _up.urlencode(
         {"query": q, "resultType": "core", "format": "json", "pageSize": n})
     out = []
-    for x in ist.json(url).get("resultList", {}).get("result", []):
+    for x in kayitlar(ist.json(url), "resultList", "result"):
         out.append(_kayit("europepmc", x.get("doi"), "pmid:" + str(x.get("pmid") or x.get("id")), x.get("title"),
                           re.sub(r"<[^>]+>", " ", x.get("abstractText") or ""), int(x["pubYear"]) if str(x.get("pubYear", "")).isdigit() else None,
                           (x.get("language") or "")[:2] or None, None, x.get("isOpenAccess") == "Y", x.get("license"),
@@ -231,13 +239,13 @@ def europepmc_ara(ist, sorgu, n=10, dil=None, yildan=2005, suzgec=""):
 def doaj_ara(ist, sorgu, n=10, dil=None, yildan=2005):
     url = "https://doaj.org/api/search/articles/" + _up.quote(sorgu) + "?" + _up.urlencode({"pageSize": n})
     out = []
-    for r in ist.json(url).get("results", []):
+    for r in kayitlar(ist.json(url), "results"):
         b = r.get("bibjson") or {}
-        doi = next((i.get("id") for i in b.get("identifier") or [] if (i.get("type") or "").lower() == "doi"), None)
+        doi = next((i.get("id") for i in kayitlar(b, "identifier") if (i.get("type") or "").lower() == "doi"), None)
         yil = int(b["year"]) if str(b.get("year", "")).isdigit() else None
         if yil and yil < yildan:
             continue
-        link = next((x.get("url") for x in b.get("link") or [] if x.get("url")), None)
+        link = next((x.get("url") for x in kayitlar(b, "link") if x.get("url")), None)
         out.append(_kayit("doaj", doi, "doaj:" + str(r.get("id")), b.get("title"), b.get("abstract"), yil,
                           ((b.get("journal") or {}).get("language") or [None])[0], link, True, None,
                           (b.get("journal") or {}).get("title"), [(b.get("journal") or {}).get("country")],
@@ -249,7 +257,7 @@ def semanticscholar_ara(ist, sorgu, n=10, dil=None, yildan=2005):
     url = "https://api.semanticscholar.org/graph/v1/paper/search?" + _up.urlencode(
         {"query": sorgu, "limit": n, "year": f"{yildan}-", "fields": "title,abstract,year,externalIds,openAccessPdf,url,venue"})
     out = []
-    for w in ist.json(url).get("data", []):
+    for w in kayitlar(ist.json(url), "data"):
         pdf = (w.get("openAccessPdf") or {}).get("url")
         out.append(_kayit("semanticscholar", (w.get("externalIds") or {}).get("DOI"), "s2:" + str(w.get("paperId")),
                           w.get("title"), w.get("abstract"), w.get("year"), None, w.get("url"), bool(pdf), None,
@@ -271,14 +279,14 @@ def openalex_doi(ist, dois):
             {"filter": "doi:" + "|".join(dois[i:i + 50]), "per-page": 50,
              "select": "id,doi,title,language,publication_year,open_access,abstract_inverted_index,authorships,"
                        "primary_location,locations,best_oa_location,is_retracted"}, safe=":,|/")
-        for w in ist.json(url).get("results", []):
+        for w in kayitlar(ist.json(url), "results"):
             loc = w.get("primary_location") or {}
-            kop = [x.get("landing_page_url") or x.get("pdf_url") for x in w.get("locations") or [] if x.get("is_oa")]
+            kop = [x.get("landing_page_url") or x.get("pdf_url") for x in kayitlar(w, "locations") if x.get("is_oa")]
             k = _kayit("openalex", w.get("doi"), w.get("id"), w.get("title"), _ozet_openalex(w.get("abstract_inverted_index")),
                        w.get("publication_year"), w.get("language"), loc.get("landing_page_url"),
                        (w.get("open_access") or {}).get("is_oa"), (w.get("best_oa_location") or {}).get("license"),
                        (loc.get("source") or {}).get("display_name"),
-                       [c for a in w.get("authorships") or [] for c in a.get("countries") or []], [x for x in kop if x])
+                       [c for a in kayitlar(w, "authorships") for c in a.get("countries") or []], [x for x in kop if x])
             if k["doi"]:
                 out[k["doi"]] = {**k, "geri_cekildi": bool(w.get("is_retracted"))}
     return out

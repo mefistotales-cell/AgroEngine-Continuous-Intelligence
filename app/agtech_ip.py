@@ -10,6 +10,7 @@ from app.agtech_discovery import AGENT, fetch as default_fetch
 from app.agtech_evidence import evidence
 from app.agtech_records import UNKNOWN, load_config
 from app.comparison.gaps import valid_source
+from app.yanit import kayitlar
 
 FAMILY_FIELDS = ("patent_family", "study_group", "version_of", "doi", "canonical_url")
 
@@ -110,7 +111,7 @@ def zenodo_search(query, fetch=None, size=5):
     if payload is None:
         return _fail(reason)
     records = []
-    for hit in payload.get("hits", {}).get("hits") or []:
+    for hit in kayitlar(payload, "hits", "hits"):
         meta = hit.get("metadata") or {}
         doi = meta.get("doi") or ""
         link = "https://doi.org/" + doi if doi and not doi.startswith("http") else doi
@@ -138,7 +139,7 @@ def crossref_search(query, fetch=None, rows=5):
     if payload is None:
         return _fail(reason)
     records = []
-    for item in payload.get("message", {}).get("items") or []:
+    for item in kayitlar(payload, "message", "items"):
         doi = item.get("DOI") or ""
         link = item.get("URL") or ("https://doi.org/" + doi if doi else "")
         if not valid_source(link):

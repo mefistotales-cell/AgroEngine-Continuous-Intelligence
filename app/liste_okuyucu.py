@@ -20,6 +20,7 @@ import html
 from html.parser import HTMLParser
 import json
 from urllib.parse import urljoin, urlsplit
+from app.yanit import birlestir
 
 V2_KATMAN = "Veri toplama"
 MAKALE_SINIRI = 10
@@ -39,7 +40,7 @@ def baglantilar(govde, son_adres, desen, hosts):
     rx = re.compile(desen)
     out = []
     for h in _BAGLANTI.findall(govde):
-        u = urljoin(son_adres, html.unescape(h))
+        u = birlestir(son_adres, html.unescape(h))
         p = urlsplit(u)
         if p.scheme != "https" or p.hostname not in hosts or not rx.search(p.path):
             continue
@@ -184,7 +185,7 @@ def kart_tarihleri(govde, son_adres, desen, hosts, gun_once=True):
     rx = re.compile(desen)
 
     def coz(h):
-        u = urljoin(son_adres, h)
+        u = birlestir(son_adres, h)
         p = urlsplit(u)
         return u.split("?")[0].split("#")[0] if p.scheme == "https" and p.hostname in hosts and rx.search(p.path) else None
 

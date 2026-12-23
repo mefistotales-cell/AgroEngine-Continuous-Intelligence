@@ -337,3 +337,16 @@ def test_9_yedek_yargic_onaylar_ama_geri_cektiremez(h, monkeypatch):
     monkeypatch.setattr(model_router, "cooling", lambda ad: None)
     r = h.calis(T0 + timedelta(hours=3), rota=None)["yargic"]
     assert (r["sorulan"], r["geri_cekilen"]) == (1, 1) and set(h.canli()) == {"1"}
+
+
+def test_10_geri_cekilen_kaydin_canli_esi_yeniden_cekilir_baska_cumle_kalir(h):
+    """Aynı gün, aynı sürüm numarası: özet sırası canlı eşi seçse de kayıt geçerli kalmaz. Başka cümle ayrı bilgidir, dokunulmaz."""
+    cekik = {"geri_cekildi": True, "geri_cekme": {"neden": "bulgu kapısından geçmedi", "kanit": "yöntem"}}
+    h.yaz(*[x for no in range(8) for x in (_e(no, revision=1), _e(no, revision=1, **cekik))], _e(20, revision=1), _e(20, IYI + " Again.", revision=1, **cekik))
+    b = bb.Bekci(h.db, T0)
+    canli = sum(not e["payload"].get("geri_cekildi") for k, e in b.kayitlar.items() if not k.startswith(_e(20)["key"]))
+    assert canli and b.cekilen_es() == canli, "sıra bazı kayıtlarda canlı eşi seçiyor olmalı"
+    son = {e["key"]: e["payload"] for e in knowledge.latest(h.db, ["research"], include_withdrawn=True)}
+    kalan = [k for k, p in son.items() if not p.get("geri_cekildi")]
+    assert set(kalan) <= {_e(20)["key"]} and b.cekilen_es() == 0, "ikinci koşu yinelemez"
+    assert {p["geri_cekme"]["neden"] for p in son.values() if p.get("geri_cekildi")} == {"bulgu kapısından geçmedi"}

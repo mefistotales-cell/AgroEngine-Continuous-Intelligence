@@ -21,6 +21,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar
 
 V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,10 +89,10 @@ def dergi_olc(dergiler, getir=None):
     for ad in dergiler:
         try:
             veri = getir(OPENALEX + "?" + urllib.parse.urlencode({"search": ad, "per-page": 10}))
-            es = next((r for r in veri.get("results", []) if (r.get("display_name") or "").casefold() == ad.casefold()), None)
+            es = next((r for r in kayitlar(veri, "results") if (r.get("display_name") or "").casefold() == ad.casefold()), None)
             if not es:
                 out.append({"dergi": ad, "durum": "bulunamadi",
-                            "ilk_sonuclar": [r.get("display_name") for r in veri.get("results", [])[:3]]})
+                            "ilk_sonuclar": [r.get("display_name") for r in kayitlar(veri, "results")[:3]]})
                 continue
             out.append({"dergi": ad, "durum": "bulundu", "openalex": str(es.get("id", "")).rsplit("/", 1)[-1],
                         "issn_l": es.get("issn_l"), "issn": es.get("issn") or [],
