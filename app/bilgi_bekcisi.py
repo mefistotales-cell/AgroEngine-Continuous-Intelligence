@@ -7,8 +7,8 @@ Motor bekçisi (app/motor_bekcisi.py) motorları izler, bu modül bilgiyi. Her d
   3 okunmamış    : bulgusu okunmamış yayın üç gün üst üste artarsa bildirilir
   4 ikinci sayım : bilgi sayısı ayrı bir SQL ile sayılır, hafıza raporuyla (app/hafiza_raporu.py) karşılaştırılır
   5 geri dönüş   : yeni sürümde bulgusu kaybolan kayda eski bulgusu yeni sürüm olarak yazılır
-  6 yargıç       : günde en çok 20 bulgu iki ayrı yapay zekâ sağlayıcısına sorulur. İkisi de aynı soruya "hayır" derse geri çekilir,
-                   ayrışırlarsa editöre kalır. Bulgular onarlı gruplar hâlinde sorulur
+  6 yargıç       : günde en çok 20 bulgu iki kez sorulur: iki ayrı sağlayıcıya, tek sağlayıcı varsa ona ikinci kez, daha sıkı yönergeyle
+                   (kayda "ikinci bakış" yazılır). İkisi de aynı soruya "hayır" derse geri çekilir, ayrışırlarsa editöre kalır. Onarlı gruplar
   7 üretim kotası: dünkü yeni bilgi önceki yedi günün ortalamasının yarısından azsa günlük soru 280'den 560'a çıkar, düzelince iner
   8 onarım kaydı : her onarım `bilgi_onarim` tablosundadır; aynı onarım üç kez tutmazsa yinelenmez, "insan gerekli" olur
 
@@ -30,6 +30,7 @@ V2_KATMAN = "Veri temizleme ve doğrulama"
 MOTOR = "bilgi_bekcisi"
 EN_COK_PAY, EN_AZ_DURDURMA = 0.30, 20  # az kayıtta tek tük elenme kuralı durdurmaz
 ARTIS_GUN, TUTMADI, TUTMADI_GUN = 3, 3, 30
+IKINCI = " (ikinci bakış)"
 GUNLUK_YARGI, GRUP, YENI_GUN = 20, 10, 2
 DDL = (
     "CREATE TABLE IF NOT EXISTS bilgi_onarim (kimlik VARCHAR PRIMARY KEY, ts TIMESTAMP, kural VARCHAR, konu VARCHAR, ne VARCHAR, neden VARCHAR, sonuc VARCHAR)",
@@ -189,9 +190,9 @@ class Bekci:
             bugun = db.execute("SELECT count(*) FROM bilgi_yargi WHERE ts >= ?", [datetime(self.gun.year, self.gun.month, self.gun.day)]).fetchone()[0]
         r = {"bugun": bugun, "sorulan": 0, "geri_cekilen": 0, "ayrisan": 0}
         adaylar = self._yargi_adaylari(GUNLUK_YARGI - bugun) if bugun < GUNLUK_YARGI else []
-        # İkinci yargıç yoksa birincisi de çağrılmaz: 22-23 Aralık 2026'da Gemini ödeme beklemesindeyken her döngüde bir ücretli DeepSeek cevabı çöpe gitti.
-        if self.rota is None and len([n for n in model_router.order() if not model_router.cooling(n)]) < 2:
-            return {**r, "hata": "iki ayrı yapay zekâ sağlayıcısı yok; çağrı yapılmadı"}
+        acik = [n for n in model_router.order() if not model_router.cooling(n)] if self.rota is None else ["", ""]
+        if not acik:
+            return {**r, "hata": "kullanılabilir yapay zekâ sağlayıcısı yok; çağrı yapılmadı"}
         rota = ai_kopru.ac(MOTOR, self.rota)
         for i in range(0, len(adaylar), GRUP):
             grup = adaylar[i:i + GRUP]
@@ -200,7 +201,8 @@ class Bekci:
                 break
             try:
                 bir = self._sor(rota, grup)
-                iki = self._sor(rota, grup, haric=(bir[0],))
+                # Tek sağlayıcı varken ikinci sağlayıcı aranmaz: 22-23 Aralık 2026'da her döngüde bir ücretli DeepSeek cevabı bu yüzden çöpe gitti.
+                iki = self._sor(rota, grup, haric=(bir[0],)) if len(acik) > 1 else self._sor(rota, grup, tekrar=bir[0])
             except RuntimeError as h:
                 r["hata"] = str(h)[:200]
                 break
@@ -208,6 +210,8 @@ class Bekci:
                 r["hata"] = "iki cevap aynı sağlayıcıdan geldi"
                 break
             isler, satir = [], []
+            ret = ("iki bakışta da reddedildi", "yargıç, tek sağlayıcı (otomatik)") if iki[0].endswith(IKINCI) else (
+                "iki bağımsız yargıç da reddetti", "bağımsız yargıç (otomatik)")
             for no, e in enumerate(grup, 1):
                 a, b = bir[1][no], iki[1][no]
                 hayir = [ad for ad in ("bulgu", "tarim") if not a[ad] and not b[ad]]
@@ -216,7 +220,7 @@ class Bekci:
                 r["ayrisan"] += karar == "insan gerekli"
                 if hayir:  # aynı yayının aynı cümlesi başka anahtarda da duruyorsa o da çekilir
                     kanit = ("cümle bulgu değil" if "bulgu" in hayir else "konu tarım değil") + f" ({bir[0]}, {iki[0]}): {e['payload']['finding'][:160]}"
-                    isler += [self._cek(x, "iki bağımsız yargıç da reddetti", kanit, "bağımsız yargıç (otomatik)")
+                    isler += [self._cek(x, ret[0], kanit, ret[1])
                               for x in self.canli() if yargi_kimligi(x) == yargi_kimligi(e)]
             r["sorulan"] += len(grup)
             r["geri_cekilen"] += self.onar("yargic", isler)
@@ -224,8 +228,8 @@ class Bekci:
                 db.executemany("INSERT OR IGNORE INTO bilgi_yargi VALUES (?, ?, ?, ?, ?)", satir)
         return r
 
-    def _sor(self, rota, grup, haric=()):
-        """(sağlayıcı, {no: {"bulgu": bool, "tarim": bool}})"""
+    def _sor(self, rota, grup, haric=(), tekrar=""):
+        """(sağlayıcı, {no: {"bulgu": bool, "tarim": bool}}). tekrar: bu sağlayıcı aynı cümlelere ilk cevabını görmeden, daha sıkı yönergeyle bakar."""
         def oku(metin):
             try:
                 c = {x["no"]: {"bulgu": x["bulgu"], "tarim": x["tarim"]} for x in json.loads(metin)["cevaplar"]}
@@ -233,16 +237,17 @@ class Bekci:
                 return None
             return c if set(c) == set(range(1, len(grup) + 1)) and all(type(v) is bool for x in c.values() for v in x.values()) else None
         yuk = {"yayinlar": [{"no": n, "baslik": e["payload"]["title"][:300], "cumle": e["payload"]["finding"][:600]} for n, e in enumerate(grup, 1)]}
-        cevap = oku(rota(yuk, system=YONERGE, validate=lambda m: oku(m) is not None, **({"exclude": haric} if haric else {})))
+        cevap = oku(rota(yuk, system=YONERGE + (model_router.IKINCI_BAKIS if tekrar else ""), validate=lambda m: oku(m) is not None,
+                          **({"exclude": haric} if haric else {}), **({"_names": [tekrar]} if tekrar else {})))
         ai_kopru.bildir(rota, True)
-        return model_router.last_provider(), cevap
+        return model_router.last_provider() + (IKINCI if tekrar else ""), cevap
 
     def ayrisanlar(self) -> list[dict]:
         """Son 30 günde yargıçların ayrıştığı, hâlâ duran bulgular."""
         with self.db() as db:
             satir = db.execute("SELECT kimlik, anahtar FROM bilgi_yargi WHERE karar = 'insan gerekli' AND ts >= ? ORDER BY ts DESC, kimlik",
                                [self.simdi - timedelta(days=TUTMADI_GUN)]).fetchall()
-        return [{"kural": "yargic", "konu": k, "neden": f"iki yapay zekâ ayrıştı: {e['payload']['title'][:120]} — {e['payload']['finding'][:200]}"}
+        return [{"kural": "yargic", "konu": k, "neden": f"yargıcın iki cevabı ayrıştı: {e['payload']['title'][:120]} — {e['payload']['finding'][:200]}"}
                 for kimlik, k in satir if (e := self.kayitlar.get(k)) and not e["payload"].get("geri_cekildi") and yargi_kimligi(e) == kimlik]
 
     # --- 3, 4, 7: ölçüm ---
