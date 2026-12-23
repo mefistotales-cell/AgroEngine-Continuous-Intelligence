@@ -182,7 +182,7 @@ def test_api_acilinca_besleme_baslar(tmp_path, monkeypatch):
 def test_panel_onayi_sunucu_paketiyle_haftalik_hedefe_ulasir(tmp_path, monkeypatch):
     """23 Aralık 2026: panelde verilen onay hedef raporuna hiç yazılmıyordu. Panel → sunucu paketi → durum dosyası → hedef."""
     from datetime import date, timedelta
-    from fastapi.testclient import TestClient
+    from fastapi import HTTPException, Request
     from app import api, server_sync as ss, target_progress as tp
     db = _arsiv(tmp_path, 3)
     pb.besle(db)
@@ -190,13 +190,19 @@ def test_panel_onayi_sunucu_paketiyle_haftalik_hedefe_ulasir(tmp_path, monkeypat
     for k in kimlikler:
         panel_rbac.approve_content(YONETICI, k, source_verification="dogrulandi")
     panel_rbac.request_revision(YONETICI, kimlikler[0], "düzeltilmeli")  # son karar onay değil: sayılmaz
-    istemci = TestClient(api.app)
-    yanit = istemci.get("/onay-sayisi")
-    bugun = date.fromisoformat(next(iter(yanit.json()["gunler"])))
-    assert yanit.json() == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0}
-    assert all(istemci.get("/onay-sayisi", headers={b: "x"}).status_code == 404 for b in ("cf-ray", "cf-connecting-ip", "x-forwarded-for")), "tünelden okunamaz"
 
-    monkeypatch.setattr(ss, "panel_onay", lambda: yanit.json())
+    def istek(*basliklar):
+        return api.onay_sayisi(Request({"type": "http", "headers": [(b.encode(), b"x") for b in basliklar]}))
+    assert [r.endpoint for r in api.app.routes if r.path == "/onay-sayisi"] == [api.onay_sayisi]
+    yanit = istek("host")
+    bugun = date.fromisoformat(next(iter(yanit["gunler"])))
+    assert yanit == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0}
+    for baslik in ("cf-ray", "cf-connecting-ip", "x-forwarded-for"):
+        with pytest.raises(HTTPException) as h:
+            istek("host", baslik)
+        assert h.value.status_code == 404, "tünelden okunamaz"
+
+    monkeypatch.setattr(ss, "panel_onay", lambda: yanit)
     (tmp_path / "durum").mkdir()
     paket = ss.export(tmp_path / "durum", tmp_path / "paket.json", code_version="abc1234")
     ss.ingest(paket, tmp_path / "hazine.duckdb", tmp_path / "server-status.json")
