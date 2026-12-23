@@ -33,6 +33,14 @@ bağımsız bir tarım bilgi kurumu olacak.
   olmaz. Yüksek girdi fiyatı çözülecek bir sorundur.
 - "Dünyada böyle, Türkiye'de böyle değil" demek yetmez; neden böyle olduğu ve ne yapılacağı yazılır.
 
+## Ana iş: hipotez
+
+Editör yönü, 23 Aralık 2026: "Ana işimiz hipotez olmalı; her şeyden, eskiden yeniden, defalarca hipotez yaratmalıyız."
+
+Yapay zekâ hazinedeki eski ve yeni bulgulardan, sistemin sonuçlarından ve önceki hipotezlerden yeni hipotez kurar. Motor hipotezin hangi halkasının
+kanıtsız olduğunu bulur ve onu araştırır. Yayınlar sınar; sonuç yeni hipotezin malzemesidir (`app/hipotez_motoru.py`). Hipotez kanıt değildir: hazineye
+bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması araştırma havuzunda kendi yayınlarıyla yeniden sınanır.
+
 ## Çalışma döngüsü
 
 1. **Araştır:** motorlar `config/sorunlar.json` sorunlarını arar (`arastirma_kuyrugu`, `cozum_kesfi`).

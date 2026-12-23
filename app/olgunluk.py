@@ -7,6 +7,9 @@ Her döngüde dört eksik ölçülür. Tahmin yoktur; ölçülemeyen alan None k
   kalite     : son 7 günde yazılan yazıların kaçı kod denetiminde notsuz: çıkarılan cümle, üslup notu, editör notu yok. En sık notlar ve
                editörün paneldeki son kararları (onay, düzeltme, ret) ayrıca durur. Notsuz yazı onaylanmış yazı demek değildir.
   saha       : config/saha_denemeleri.json içindeki gerçek denemeler (app/saha_denemesi.py).
+  ogrenme    : sistemin kendi sonuçlarını birleştirerek kurduğu fikirlerin akıbeti: kurulan, yayınlarla sınanan, desteklenen, yazıya dönen
+               ve yeni bir fikre dayanak olan (halkanın kapandığı yer). Fikrin metni rapora girmez.
+  son_gun    : son 24 saatte denetim, veri tutarlılığı ve panel kuyruğu birlikte (app/gun_izleme.py).
   yayin      : onaylanan yazı ile bekleyen yazı. Sistem siteye yazmaz; yayımlanan sayısını bilmez.
 
 Yazının metni ve başlığı rapora girmez. Yapay zekâ ve ağ yok (panel sayısı aynı sunucudan sorulur), yayın yok (publish_enabled=false).
@@ -19,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
-from app import saha_denemesi, server_sync
+from app import gun_izleme, saha_denemesi, server_sync
 from app.consistency import open_archive_db
 from app.motor_sayim import ADIM_ADI, adim_satirlari
 
@@ -67,6 +70,22 @@ def kalite(sonuclar: list[dict]) -> dict:
             "sik_notlar": dict(sum(notlar, Counter()).most_common(8))}
 
 
+def ogrenme(konular: dict | None, sonuclar: dict[str, dict], yazilar: set[str]) -> dict | None:
+    """konular: araştırma havuzu (app/arastirma_havuzu.py); fikirden doğan konu `fikir` ve `dayanak` taşır. sonuclar: {konu: karşılaştırma sonucu}.
+    yazilar: denetimden geçmiş yazıların kuyruk konuları ("havuz|<konu>|<sıra>"). Havuz okunamadıysa None."""
+    if konular is None:
+        return None
+    fikirler = {k: v for k, v in konular.items() if v.get("fikir")}
+    sinanan = {k: (sonuclar[k].get("measures") or {}).get("karar") for k in fikirler if (sonuclar.get(k) or {}).get("idea")}
+    konu = lambda c: c.split("|")[1] if c.startswith("havuz|") and c.count("|") >= 2 else c
+    yazilan = {konu(y) for y in yazilar} & set(fikirler)
+    zincir = sum(any(konu(c) in fikirler for c in v.get("dayanak") or []) for v in fikirler.values())
+    desteklenen = sum(k == "tutarlı" for k in sinanan.values())
+    return {"fikir": len(fikirler), "aranan": sum(bool(v.get("toplandi")) for v in fikirler.values()), "yayini_yetmeyen": sum(v.get("durum") in ("az yayın", "bulunamadı") for v in fikirler.values()),
+            "sinanan": len(sinanan), "kararlar": dict(Counter(k or "belirsiz" for k in sinanan.values())), "desteklenen": desteklenen,
+            "desteklenen_yuzde": _oran(desteklenen, len(sinanan), EN_AZ_YAZI), "yaziya_donen": len(yazilan), "yeni_fikre_dayanak": zincir}
+
+
 def eksikler(r: dict) -> list[str]:
     """Editörün okuyacağı kısa cümleler: ürün demek için ne eksik."""
     k, y, s, p = r["kararlilik"]["hafta"], r["kalite"], r["saha"], r["yayin"]
@@ -89,10 +108,18 @@ def eksikler(r: dict) -> list[str]:
     return out
 
 
-def calistir(out, arsiv, kosu, kosular=None, simdi=None, panel=None) -> dict:
+def _havuz(yol) -> dict | None:
+    try:
+        d = json.loads(Path(yol).read_text(encoding="utf-8"))["konular"] if yol else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def calistir(out, arsiv, kosu, kosular=None, simdi=None, panel=None, havuz=None, gecmis_yolu=None) -> dict:
     kosu = Path(kosu)
     simdi = simdi or datetime.now(timezone.utc).replace(tzinfo=None)
-    gecmis, sonuclar = {}, []
+    gecmis, sonuclar, sentez, yazilar = {}, [], {}, set()
     with open_archive_db(str(arsiv), read_only=True) as db:
         tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
         if "server_runs" in tablolar:
@@ -101,12 +128,18 @@ def calistir(out, arsiv, kosu, kosular=None, simdi=None, panel=None) -> dict:
             sonuclar = [json.loads(s) for (s,) in db.execute(
                 "SELECT result FROM analysis_queue WHERE kind IN ('yazi', 'cozum') AND status='done' AND result IS NOT NULL "
                 "AND CAST(updated_at AS TIMESTAMP) >= ?", [simdi - timedelta(days=7)]).fetchall()]
+            yazilar = {k for (k,) in db.execute("SELECT subject FROM analysis_queue WHERE kind = 'yazi' AND status = 'done' AND (result->>'status') = 'editor_review'").fetchall()}
+        if "knowledge_entries" in tablolar:
+            sentez = {k: json.loads(p) for k, p in db.execute(
+                "SELECT key, payload FROM knowledge_entries WHERE kind = 'synthesis' ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST").fetchall()}
     for k in [kosu, *(Path(kosular).glob("*/") if kosular else [])]:  # GitHub'a henüz işlenmemiş koşular
         if k.name not in gecmis and (k / "steps.txt").is_file() and (k == kosu or (k / "pilot-output" / "motor-bekcisi.json").is_file()):
             gecmis[k.name] = [a for d, a in adim_satirlari((k / "steps.txt").read_text(encoding="utf-8")) if d == "FAIL"]
     panel = panel if panel is not None else server_sync.panel_onay()
     r = {"ts": kosu.name, "kararlilik": kararlilik(gecmis, simdi), "kalite": {**kalite(sonuclar), "editor": (panel or {}).get("kararlar")},
          "saha": saha_denemesi.ozet(), "yayin": {"onaylanan": sum(panel["gunler"].values()) if panel else None, "bekleyen": panel["bekleyen"] if panel else None},
+         "ogrenme": ogrenme(_havuz(havuz), sentez, yazilar),
+         "son_gun": gun_izleme.degerlendir(gun_izleme.guncelle(gecmis_yolu, kosu, kosular, panel["bekleyen"] if panel else None), datetime.strptime(kosu.name, "%Y%m%dT%H%M%SZ")),
          "publish_enabled": False}
     r["eksikler"] = eksikler(r)
     Path(out).mkdir(parents=True, exist_ok=True)
@@ -120,8 +153,11 @@ def main(argv=None):
     p.add_argument("--arsiv", required=True)
     p.add_argument("--kosu", required=True)
     p.add_argument("--kosular")
+    p.add_argument("--havuz", help="araştırma havuzunun durum dosyası")
+    p.add_argument("--gecmis", help="24 saatlik izlemenin kalıcı dosyası (app/gun_izleme.py)")
     a = p.parse_args(argv)
-    print("OLGUNLUK " + json.dumps(calistir(a.cikti, a.arsiv, a.kosu, a.kosular)["eksikler"], ensure_ascii=False))
+    r = calistir(a.cikti, a.arsiv, a.kosu, a.kosular, havuz=a.havuz, gecmis_yolu=a.gecmis)
+    print("OLGUNLUK " + json.dumps({a: r[a] for a in ("eksikler", "ogrenme", "son_gun")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

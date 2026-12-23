@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 209 |
+| app modülü | 211 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
-| Sunucu döngüsünde doğrudan çağrılan | 64 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 163 |
+| Sunucu döngüsünde doğrudan çağrılan | 65 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 165 |
 | GitHub iş akışında yüklü | 121 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -27,10 +27,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 32 |
 | Ortak orchestrator | 34 |
-| Yapay zekâ analiz katmanı | 16 |
+| Yapay zekâ analiz katmanı | 17 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
-| Raporlama ve görselleştirme | 19 |
+| Raporlama ve görselleştirme | 20 |
 | Saha doğrulaması ve geri bildirim | 3 |
 
 ## Modüller (katmana göre)
@@ -236,11 +236,12 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.draft` | aktif | sunucu GitHub betik | (adım dışı çağrı) | research.duckdb | ai_kopru, analysis_queue, comparison.decision, comparison.draft_issues, comparison.evidence_kinds … | — | DRAFT_TIME_BUDGET_S | 1 | Model yoksa kuyrukta bekler | ölçülmedi | V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı. |
 | `cozum_uretici` | yok | sunucu betik | (adım dışı çağrı) | sorunlar.json, targets.json | ai_kopru, analysis_queue, arastirma_kuyrugu, comparison.draft, duzeltme_istegi … | — | — | 0 | kayıtta yok | ölçülmedi | Çözüm üretici: çiftçi sorununun nedenlerini ve çözümlerini üretir, bilmediğini yeniden araştırtır. |
 | `duzeltme_istegi` | yok | sunucu betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Panelde "Düzeltme iste" denen otomatik yazı, editörün gerekçesiyle yeniden yazılır. |
+| `hipotez_motoru` | yok | sunucu | hipotez_motoru | — | ai_kopru, analysis_queue, arastirma_havuzu, cozum_kesfi, knowledge … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez motoru: sistemin ana işi. Yapay zekâ her şeyden yeniden yeniden hipotez kurar; motor boşluğu bulur ve  |
 | `makale` | yok | sunucu betik | — | — | ai_kopru, analysis_queue, comparison.draft, cozum_kesfi, model_router … | — | — | 0 | kayıtta yok | ölçülmedi | Yazı ustası: bulgulardan akıcı Türkçe anlatı (yazar → kod süzgeci → denetçi → düzeltme). |
 | `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 2 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
 | `model_router` | aktif | sunucu GitHub betik | — | — | consistency, model_draft | — | MODEL_BREAKER_H, MODEL_KAPALI, MODEL_RETRY_WAIT_S | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
 | `mza_reasoning` | yok | otomatik çalıştırıcı yok | — | — | model_router | — | — | 0 | kayıtta yok | ölçülmedi | Bounded, evidence-linked synthesis using the existing model router. |
-| `panel_besleme` | yok | otomatik çalıştırıcı yok | — | targets.json | arastirma_kuyrugu, consistency, hafiza_raporu, makale, panel_backend … | — | PANEL_OTOMATIK_BESLEME | 2 | kayıtta yok | ölçülmedi | Son halka: yapay zekânın yazdığı ve denetimden geçen yazılar panelin onay kuyruğuna kendiliğinden düşer. |
+| `panel_besleme` | yok | otomatik çalıştırıcı yok | — | targets.json | arastirma_kuyrugu, consistency, hafiza_raporu, makale, model_router … | — | PANEL_OTOMATIK_BESLEME | 2 | kayıtta yok | ölçülmedi | Son halka: yapay zekânın yazdığı ve denetimden geçen yazılar panelin onay kuyruğuna kendiliğinden düşer. |
 | `policy` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Evidence-first analysis scaffold; no external AI calls or publication. |
 | `sorun_avcisi` | yok | sunucu betik | (adım dışı çağrı) | — | ai_kopru, analysis_queue, arastirma_kuyrugu, consistency, cozum_kesfi | — | — | 0 | kayıtta yok | ölçülmedi | Sorun avcısı: Türkiye tarım ve hayvancılık haberlerinden yeni çiftçi sorunlarını bulur, araştırma listesine ek |
 | `talep_masasi` | yok | sunucu betik | (adım dışı çağrı) | alanlar.json, arastirma_havuzu.json | ai_kopru, alan_siniflama, analysis_queue, arastirma_havuzu, arastirma_kuyrugu … | — | — | 0 | kayıtta yok | ölçülmedi | Talep masası: yapay zekâ bütün tabloya bakar, neyin eksik olduğunu bulur ve motorlardan iş ister. |
@@ -278,10 +279,11 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.draft_issues` | yok | sunucu GitHub betik | — | — | comparison.evidence_kinds, comparison.weekly_gaps | — | GH_TOKEN, GITHUB_EVENT_NAME, GITHUB_REF | 0 | kayıtta yok | ölçülmedi | Editör onayı bekleyen taslakları GitHub issue'su olarak sunar; yayın yapmaz. |
 | `comparison.recommend` | aktif | sunucu GitHub betik | recommend | pilot_targets.json, scenario_assumptions.json, research.duckdb | comparison.decision, comparison.gaps, knowledge, policy | — | — | 0 | Kaynaklı varsayım yoksa senaryo 'belirlenmedi' | ölçülmedi | V9 PR D — Eksiklerden öneri kartları. Taslaktır; editör tamamlar ve onaylar. Yayın yoktur. |
 | `comparison.weekly_gaps` | yok | sunucu GitHub betik | — | — | comparison.gaps, review_queue | — | GH_TOKEN, GITHUB_EVENT_NAME, GITHUB_REF | 0 | kayıtta yok | ölçülmedi | V9 PR G — Haftalık "Türkiye eksikler raporu" issue'su. Yayın yoktur. |
+| `gun_izleme` | yok | sunucu | — | — | motor_sayim | — | — | 0 | kayıtta yok | ölçülmedi | Son 24 saatin birlikte izlenmesi: denetim, veri tutarlılığı ve panel kuyruğu aynı pencerede (editör isteği, 23 |
 | `hafiza_raporu` | yok | sunucu | (adım dışı çağrı) | — | consistency | — | — | 0 | kayıtta yok | ölçülmedi | Hafıza raporu: sistem gerçekten yeni bilgi üretiyor mu? (editör isteği, 22 Aralık 2026) |
 | `motor_sayim` | yok | sunucu | motor_sayim | — | stres_yurutucu | — | — | 0 | kayıtta yok | ölçülmedi | Döngü adımlarından 23 motorun sayımı. Ölçülmeyen çıktı `olculemedi` kalır. |
 | `mza_read_api` | yok | otomatik çalıştırıcı yok | — | — | consistency, engine_registry, knowledge | — | MZA_ARCHIVE_SNAPSHOT, MZA_READ_TOKEN | 0 | kayıtta yok | ölçülmedi | Independent hardened read-only API for MZA. |
-| `olgunluk` | yok | sunucu | olgunluk | saha_denemeleri.json | consistency, motor_sayim, saha_denemesi, server_sync | — | — | 0 | kayıtta yok | ölçülmedi | Olgunluk karnesi: çalışan prototip ürün olmaya ne kadar yakın? (editör isteği, 23 Aralık 2026) |
+| `olgunluk` | yok | sunucu | olgunluk | saha_denemeleri.json | consistency, gun_izleme, motor_sayim, saha_denemesi, server_sync | — | — | 0 | kayıtta yok | ölçülmedi | Olgunluk karnesi: çalışan prototip ürün olmaya ne kadar yakın? (editör isteği, 23 Aralık 2026) |
 | `panel_backend` | yok | otomatik çalıştırıcı yok | — | global_sources.json, research.duckdb | auto_inventory, consistency, engine_registry, knowledge, motor_sayim … | — | AGROENGINE_ARCHIVE_DIR, AGROENGINE_AUTO_INVENTORY, AGROENGINE_GLOBAL_SOURCES | 1 | kayıtta yok | ölçülmedi | Salt okunur AgroEngine panel arka ucu (Bölüm 2). |
 | `panel_cf_access` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | Cloudflare Access parolasız yönetici girişi (isteğe bağlı, PANEL_CF_ACCESS_ENABLED=1). |
 | `panel_rbac` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | AgroEngine Panel RBAC, 9 durumlu içerik iş akışı, onay kuyruğu ve değiştirilemez denetim kaydı. |
@@ -312,7 +314,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 - Bilgi: review_queue: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 - Bilgi: hayvancilik: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 
-Çalıştığı hâlde motor kaydında olmayan 69 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kaynak_nobeti`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `olgunluk`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `veri_tazele`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
+Çalıştığı hâlde motor kaydında olmayan 70 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `hipotez_motoru`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kaynak_nobeti`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `olgunluk`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `veri_tazele`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
 
 ## Aynı işi yapan kod
 
