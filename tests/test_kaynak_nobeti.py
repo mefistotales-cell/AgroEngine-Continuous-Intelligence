@@ -173,3 +173,47 @@ def test_okuma_turu_nobeti_yazar(tmp_path, monkeypatch):
     okunan.clear()
     r = si.run(tmp_path / "2", None, tmp_path / "n.json")
     assert [a for a, _ in okunan] == ["h"] and [x["item_count"] for x in r["sources"]] == [0, None], "günlük kaynak günde bir kez okunur"
+
+
+def _dusen(ad, hata="HTTP Error 403: Forbidden"):
+    return {"name": ad, "status": "failed", "error": hata, "items": []}
+
+
+def test_kapali_site_dinlendirilir_acilinca_olagan_duzene_doner():
+    d, s = kn.oku(None), {"name": "a"}
+    for _ in range(kn.DINLENME_HATA - 1):
+        kn.isle(d, [_dusen("a")], "2026-12-23")
+    assert kn.dinleniyor(d, s, "2026-12-23") is None, "bir günlük kesinti dinlendirme sayılmaz"
+    kn.isle(d, [_dusen("a")], "2026-12-23")
+    r = kn.dinleniyor(d, s, "2026-12-23")
+    assert (r["status"], r["error"], r["dinleniyor"], r["items"]) == ("failed", "HTTP Error 403: Forbidden", True, [])
+    assert kn.isle(d, [r], "2026-12-23")["dinlenen"] == 1 and d["kaynak"]["a"]["hata"] == kn.DINLENME_HATA, "dinlenme deneme sayılmaz"
+    assert kn.dinleniyor(d, s, "2026-12-24") is None, "ertesi gün bir kez denenir"
+    kn.isle(d, [_dusen("a")], "2026-12-30")
+    assert kn.dinleniyor(d, s, "2027-01-01") and kn.dinleniyor(d, s, "2027-01-02") is None, "yedi günden sonra üç günde bir"
+    assert kn.dinleniyor(d, {"name": "a", "api": "openalex_kurum"}, "2026-12-30") is None
+    kn.isle(d, [{"name": "a", "status": "ok", "items": [], "item_count": 1}], "2027-01-02")
+    assert kn.dinleniyor(d, s, "2027-01-02") is None and "hata" not in d["kaynak"]["a"]
+
+
+def test_okuma_turu_kapali_siteye_istek_gondermez_ama_okunamiyor_der(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.setattr(si, "registry", lambda: [{"name": "a", "homepage": "https://a.org/", "region": "ABD", "language": "en", "topics": []}])
+    istek = []
+
+    def oku(s, day):
+        istek.append(s["name"])
+        return _dusen("a")
+    monkeypatch.setattr(si, "read_source", oku)
+    for i in range(kn.DINLENME_HATA + 2):
+        r = si.run(tmp_path / str(i), None, tmp_path / "n.json")
+    assert len(istek) == kn.DINLENME_HATA and r["sources"][0]["status"] == "failed" and "403" in r["sources"][0]["error"]
+    assert r["nobet"]["dinlenen"] == 1 and (tmp_path / "haber-sayfalari.json").exists()
+
+
+def test_eski_ve_bozuk_haber_sayfasi_kaydi_atilir(tmp_path):
+    yol = tmp_path / "haber-sayfalari.json"
+    yol.write_text(json.dumps({"yeni": {"t": "2026-12-20", "b": ["Başlık"], "g": "2026-12-20"}, "eski": {"t": "x", "b": ["y"], "g": "2026-10-01"}, "bozuk": 3}))
+    assert list(kn.sayfalari_oku(yol, "2026-12-23")) == ["yeni"]
+    yol.write_text("{yarım")
+    assert kn.sayfalari_oku(yol, "2026-12-23") == {}
