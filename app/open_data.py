@@ -2,7 +2,8 @@
 
 - USDA FAS PSD (apps.fas.usda.gov/psdonline, giriş gerektirmez): psd_alldata_csv.zip içinden Türkiye (TU) satırları,
   seçili ürünlerin alan, üretim, verim ve arz-talep kalemleri. USDA kendi tahminini yapar (ataşe raporları):
-  TÜİK/FAO aktarımı değildir; çapraz doğrulamada bağımsız yayıncıdır.
+  TÜİK/FAO aktarımı değildir; çapraz doğrulamada bağımsız yayıncıdır. Kaynak okunamazsa aynı dosyanın diğer
+  resmî yolu, sonra GitHub günlük kopyası denenir.
 - Eurostat apro_cpsh1 (Avrupa Komisyonu, SDMX 2.1 API, giriş gerektirmez): Türkiye (geo=TR) bitkisel üretim;
   alan, üretim, verim (Türkiye verisi ulusal kaynaktan aktarılır: aktarım tutarlılığı).
 - FAOSTAT toplu dosya: yalnız HEAD/koşullu istek; değiştiyse kaydedilir (indirme source-intake'tedir).
@@ -55,6 +56,9 @@ from pathlib import Path
 
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 PSD_URL = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+# Aynı dosyanın büyük/küçük harf farkı: bazı ağlar bir yolu düşürüp ötekini verebiliyor (23 Aralık 2026).
+PSD_URL_YEDEK = "https://apps.fas.usda.gov/PSDOnline/Downloads/psd_alldata_csv.zip"
+PSD_ZAMAN_ASIMI = 45  # sunucu apps.fas.usda.gov'a ulaşamazsa 300 sn beklenmez, yedek yola geçilir
 PSD_COMMODITIES = {410000: "wheat", 430000: "barley", 440000: "maize", 2224000: "sunflower", 2631000: "cotton",
                    2222000: "soy", 422110: "rice"}  # kod sayı olarak karşılaştırılır (baştaki sıfır dosyada olmayabilir)
 TURKEY_NAMES = {"turkey", "türkiye", "turkiye"}
@@ -76,9 +80,11 @@ HOSTS["ticaret"] = list(ticaret_aynasi.SUNUCULAR)
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "mgm": "Meteoroloji Genel Müdürlüğü",
                 "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı",
                 "ticaret": ticaret_aynasi.KAYNAK}
-# Sunucudan okunamayan dosyanın yedeği: apps.fas.usda.gov sunucumuza cevap vermiyor (13-23 Aralık 2026, her denemede zaman aşımı), GitHub'a
-# veriyor. "Açık veri yedeği" iş akışı (acik-veri-yedek.yml) dosyayı günde bir kez kaynağından indirir ve hiç değiştirmeden bu Release ekine
-# koyar. Kayıt ve atıf her zaman asıl kaynağa aittir; özeti tutmayan ya da bayat kopya kullanılmaz.
+# Sunucudan okunamayan dosyanın yedeği: apps.fas.usda.gov sunucuya cevap vermiyor (13-23 Aralık 2026), GitHub'a
+# veriyor. "Açık veri yedeği" iş akışı (acik-veri-yedek.yml) dosyayı günde bir kez kaynağından indirir ve hiç
+# değiştirmeden bu Release ekine koyar. 23 Aralık 2026 arşivi: son başarılı okuma 13.12; sunucu denemeleri
+# `HTTPError: 404` (Release henüz yok, asıl hata gizlenmiş). Sıra: asıl adres → aynı dosyanın diğer resmî yolu →
+# GitHub Release kopyası. Kayıt ve atıf her zaman asıl kaynağa aittir; özeti tutmayan ya da bayat kopya kullanılmaz.
 YEDEK_TABAN = "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-acik/"
 YEDEK = {"psd": (PSD_URL, "psd_alldata_csv.zip")}
 YEDEK_GUN = 3
@@ -362,14 +368,33 @@ def _tekil(kayitlar):
     return out
 
 
-def _fetch(url, hosts, meta, head_only=False, opener=None):
+def _fetch(url, hosts, meta, head_only=False, opener=None, timeout=300, retries=2):
     from app import robots_gate, source_files
     from app.cost_discovery import _get_once
     if not robots_gate.allowed(url, AGENT, lambda u: _get_once(u, hosts, None if opener is None else (lambda x: opener(x, {})[2]))):
         raise PermissionError("robots.txt izin vermiyor")
     if head_only:
         return source_files.head(url, meta, opener=opener, agent=AGENT)
-    return source_files.fetch(url, meta, opener=opener, agent=AGENT, max_bytes=300_000_000, timeout=300)
+    return source_files.fetch(url, meta, opener=opener, agent=AGENT, max_bytes=300_000_000, timeout=timeout, retries=retries)
+
+
+def _hata_yaz(e):
+    return f"{type(e).__name__}: {getattr(e, 'code', '') or str(e)[:200]}"
+
+
+def _fetch_psd(meta, opener=None):
+    """USDA PSD: önce kayıtlı adres, olmazsa aynı dosyanın diğer resmî yolu. İkisi de robots ve TLS ile okunur.
+    Künye ve atıf her zaman kayıtlı asıl adrese aittir."""
+    hatalar = []
+    for url in (PSD_URL, PSD_URL_YEDEK):
+        try:
+            got = _fetch(url, HOSTS["psd"], meta, opener=opener, timeout=PSD_ZAMAN_ASIMI, retries=1)
+            if got.get("meta") is not None:
+                got["meta"]["url"] = PSD_URL
+            return got
+        except Exception as e:
+            hatalar.append(f"{url}: {_hata_yaz(e)}")
+    raise OSError("PSD kaynağı okunamadı: " + " | ".join(hatalar))
 
 
 def yedekle(kaynak, out, opener=None, now=None):
@@ -393,7 +418,12 @@ def _yedekten(kaynak, meta, now, opener=None):
     url, ad = YEDEK[kaynak]
 
     def oku(dosya, sinir):
-        return source_files.fetch(YEDEK_TABAN + dosya, None, opener=opener, agent=AGENT, max_bytes=sinir, timeout=120)["data"]
+        try:
+            return source_files.fetch(YEDEK_TABAN + dosya, None, opener=opener, agent=AGENT, max_bytes=sinir, timeout=120)["data"]
+        except Exception as e:
+            kod = getattr(e, "code", "")
+            raise FileNotFoundError(f"yedek kopya yok ({YEDEK_TABAN}{dosya}): {_hata_yaz(e)}"
+                                    + (f" HTTP {kod}" if kod else "")) from e
     kunye = json.loads(oku(f"{kaynak}-kunye.json", 100_000))
     okundu = datetime.fromisoformat(kunye["okundu"])
     if kunye.get("url") != url or now - okundu > timedelta(days=YEDEK_GUN):
@@ -431,12 +461,16 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["file_status"] = "listenin bir bölümü"
             raise _Bitti
         try:
-            got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
+            got = _fetch_psd(meta, opener) if source == "psd" else _fetch(
+                url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
         except Exception as e:
             if source not in YEDEK:
                 raise
-            got = _yedekten(source, meta, now, opener)
-            rep["note"] = f"kaynağın kendisi okunamadı ({type(e).__name__}); GitHub'daki günlük kopyadan okundu"
+            try:
+                got = _yedekten(source, meta, now, opener)
+                rep["note"] = f"kaynağın kendisi okunamadı ({_hata_yaz(e)}); GitHub'daki günlük kopyadan okundu"
+            except Exception as yedek_hata:
+                raise RuntimeError(f"{_hata_yaz(e)}; yedek {_hata_yaz(yedek_hata)}") from yedek_hata
         rep["file"] = got["meta"]
         rep["file_status"] = got["status"]
         if got["status"] != "değişmedi" and source != "fao":
