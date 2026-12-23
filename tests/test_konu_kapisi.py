@@ -97,3 +97,23 @@ def test_genel_kaynak_akista_suzulur():
     oge = lambda baslik: build_item(k, "2026-12-22", "https://www.thehindubusinessline.com/a", baslik, "Mon, 21 Dec 2026 10:00:00 +0530", "")
     assert k["filter"] == "agri_only" and oge("Gold rebounds from two-week low") is None
     assert oge("Cardamom auctions to resume from December 22")["title"].startswith("Cardamom")
+
+
+@pytest.mark.parametrize("baslik", [
+    "Diyarbakır’da pamuğun yüzde 50’si tarlada kaldı", "Türkiye’de üzüm bağda kaldı, Güney Kore’de bir salkımı 27 dolar!",
+    "Manisa Üzümünün Geleceği İçin Paydaşlar Bir Araya Geldi", "Pirinç fiyatları 18 yılın zirvesinde", "TÜRKİYE ARICILIKTA DÜNYA BİRİNCİLİĞİNİ HEDEFLİYOR",
+    "Hububat piyasasında dikkat çeken ayrışma!", "Et kesim fiyatları 2026", "Türkiye un ihracatı 873 milyon dolar", "Domatesin kilosu tarlada 5 lira",
+    "Mercimeğin fiyatı düştü", "Kabağın hasadı başladı", "Yaş çayda alım fiyatı açıklandı", "Çay üreticisi ödeme bekliyor", "Muz üretimi arttı",
+    "Güney Afrika limonda ihracat rekoru kırdı", "Mısırda hasat sürüyor", "Elma üreticisi depoda bekliyor", "Patateste rekolte düştü"])
+def test_genel_akista_ek_almis_urun_haberi_taninir(baslik):
+    """23 Aralık 2026: "domatesin", "pamuğun" ve yalın "üzüm", "çay" tanınmıyordu; genel haber sitelerinin ürün haberi eleniyordu."""
+    assert kk.tarim_basligi(baslik)
+
+
+@pytest.mark.parametrize("baslik", [
+    "Narin davasında yeni karar", "Elması çalan şüpheli yakalandı", "Çay Mahallesi'nde yangın", "Soyadı değişikliği başvurusu",
+    "Defne'de deprem konutları teslim edildi", "Mısır Cumhurbaşkanı Sisi Ankara'da", "Mısır'da seçim", "Aspirin kalp krizini önler mi",
+    "Muz kabuğuna basıp düştü", "Kenevir ele geçirildi", "Bahçeli'den açıklama", "Rodoviária do Rio prevê mais de 860 mil passageiros",
+    "Benzine zam geldi: Litresi 75 TL’yi aştı", "Biber gazı kullanıldı", "Kaplıca otelinde yılbaşı"])
+def test_genel_akista_urun_adina_benzeyen_haber_alinmaz(baslik):
+    assert not kk.tarim_basligi(baslik)
