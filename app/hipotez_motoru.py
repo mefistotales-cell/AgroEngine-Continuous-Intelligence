@@ -276,16 +276,16 @@ class Depo:
         Path(yol).parent.mkdir(parents=True, exist_ok=True)
         self.c = sqlite3.connect(yol, timeout=60)
         self.c.execute("CREATE TABLE IF NOT EXISTS hipotez (kimlik TEXT PRIMARY KEY, sira INTEGER, durum TEXT, kusak INTEGER, kuruldu TEXT, veri TEXT)")
-        self.c.execute("CREATE TABLE IF NOT EXISTS sayac (ad TEXT PRIMARY KEY, deger INTEGER)")
+        self.c.execute("CREATE TABLE IF NOT EXISTS hipotez_sayac (ad TEXT PRIMARY KEY, deger INTEGER)")
         self.yazili = {k: v for k, v in self.c.execute("SELECT kimlik, veri FROM hipotez ORDER BY sira")}
 
     def oku(self) -> dict:
-        tur = self.c.execute("SELECT deger FROM sayac WHERE ad = 'tur'").fetchone()
+        tur = self.c.execute("SELECT deger FROM hipotez_sayac WHERE ad = 'tur'").fetchone()
         return {"tur": tur[0] if tur else 0, "hipotezler": {k: json.loads(v) for k, v in self.yazili.items()}}
 
     def yaz(self, d: dict) -> None:
         with self.c:
-            self.c.execute("INSERT OR REPLACE INTO sayac VALUES ('tur', ?)", (d["tur"],))
+            self.c.execute("INSERT OR REPLACE INTO hipotez_sayac VALUES ('tur', ?)", (d["tur"],))
             for sira, (k, h) in enumerate(d["hipotezler"].items()):
                 veri = json.dumps(h, ensure_ascii=False)
                 if self.yazili.get(k) != veri:
