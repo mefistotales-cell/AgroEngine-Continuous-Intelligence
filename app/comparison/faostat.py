@@ -27,6 +27,8 @@ PP_BULK = "https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalize
 PP_RELEASE = ("https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/"
               "Prices_E_All_Data_.Normalized.zip")
 BULK_LIMIT = 400_000_000
+RELEASE_KUNYE = "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/faostat_manifest.json"
+ILK_YIL, TAZE_GUN = 2001, 7
 # Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri + büyük üreticiler.
 AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
 # FAOSTAT ürün kodu → (gösterge, eşleştirici ürün anahtarı)
@@ -252,13 +254,71 @@ def fetch_price_bulk(years, opener=urllib.request.urlopen):
     return fetch_price_zip(years, opener, source=PP_BULK)
 
 
-def run(output, years, opener=urllib.request.urlopen):
+def tum_yillar(bugun=None):
+    """2001'den bu yıla. Yıl sabit yazılmaz: yazıldığında yeni yayımlanan yıl hiç okunmuyordu (23 Aralık 2026'ya kadar 2024)."""
+    from datetime import date
+    return list(range(ILK_YIL, (bugun or date.today()).year + 1))
+
+
+def _saklanan(durum, years, simdi, gun):
+    """Sunucudaki son iyi okuma; `gun` günden eskiyse ya da başka yıllar içinse None. gun=None: ne kadar eski olursa olsun."""
+    from datetime import datetime, timedelta
+    try:
+        s = json.loads(Path(durum).read_text(encoding="utf-8"))
+        eski = simdi - datetime.fromisoformat(s["okundu"])
+        return s if gun is None or (s["yillar"] == list(years) and eski <= timedelta(days=gun)) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _release_bayat(opener, simdi):
+    """Release kopyası 45 günden eskiyse FAO'nun kendi dosyası önce denenir. Künye okunamazsa sıra değişmez (K-014)."""
+    from datetime import datetime, timedelta
+    try:
+        with opener(urllib.request.Request(RELEASE_KUNYE, headers={"User-Agent": "AgroEngineResearch"}), timeout=60) as r:
+            return simdi - datetime.fromisoformat(json.loads(r.read(1 << 20))["indirme_zamani"]) > timedelta(days=45)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def guncel(output, years, durum, opener=urllib.request.urlopen, simdi=None):
+    """Sunucu yolu: FAO haftada bir okunur, arada ve kaynak kapalıyken son iyi okuma kullanılır; veri her döngüde hazırdır."""
+    from datetime import datetime, timezone
+    simdi, years, p = simdi or datetime.now(timezone.utc), list(years), Path(output)
+    p.mkdir(parents=True, exist_ok=True)
+    saklanan = _saklanan(durum, years, simdi, TAZE_GUN)
+    if not saklanan:
+        rapor = run(output, years, opener, release_sonda=_release_bayat(opener, simdi))
+        if rapor["status"] == "ok" and rapor["producer_prices"]["status"] == "ok":
+            uretim = json.loads((p / "faostat-production.json").read_text(encoding="utf-8"))
+            son = max(int(o["period"]) for o in rapor["observations"])
+            gecici = Path(durum).with_suffix(".tmp")
+            gecici.write_text(json.dumps({"okundu": simdi.isoformat(), "yillar": years, "veri_sonu": f"{son}-12-31", "rapor": rapor,
+                                          "uretim": uretim}, ensure_ascii=False), encoding="utf-8")
+            gecici.replace(durum)
+            return rapor
+        saklanan = _saklanan(durum, years, simdi, None)
+        if not saklanan:
+            return rapor
+        saklanan["rapor"]["okunamadi"] = {"qcl": rapor["attempts"], "pp": rapor["producer_prices"]["attempts"]}
+    rapor = {**saklanan["rapor"], "saklanan_kopya": saklanan["okundu"]}
+    (p / "faostat-observations.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2))
+    (p / "faostat-production.json").write_text(json.dumps(saklanan["uretim"], ensure_ascii=False, indent=2))
+    print(json.dumps({"faostat": "saklanan", "okundu": saklanan["okundu"], "veri_sonu": saklanan["veri_sonu"],
+                      "okunamadi": rapor.get("okunamadi")}, ensure_ascii=False))
+    return rapor
+
+
+def run(output, years, opener=urllib.request.urlopen, release_sonda=False):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
+
+    def sirala(yollar):
+        return sorted(yollar, key=lambda y: y[0] == "release") if release_sonda else yollar
     attempts = []
     observations, status, method = [], "unavailable", None
     production = []
-    for name, getter in (("api", fetch), ("release", fetch_release), ("bulk", fetch_bulk)):
+    for name, getter in sirala((("api", fetch), ("release", fetch_release), ("bulk", fetch_bulk))):
         try:
             payload = getter(years, opener)
             observations = parse(payload, years)
@@ -275,7 +335,7 @@ def run(output, years, opener=urllib.request.urlopen):
     accessed = date.today().isoformat()
     prices, price_status, price_method, price_error = [], "unavailable", None, None
     price_attempts = []
-    for name, getter in (("api", fetch_prices), ("release", fetch_price_release), ("bulk", fetch_price_bulk)):
+    for name, getter in sirala((("api", fetch_prices), ("release", fetch_price_release), ("bulk", fetch_price_bulk))):
         try:
             got = parse_prices(getter(years, opener), years, accessed)
             st = "ok" if got else "empty"
@@ -307,6 +367,11 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("output", nargs="?", default="pilot-output")
-    parser.add_argument("--years", default="2022,2023")
+    parser.add_argument("--years", help="virgülle; verilmezse 2001'den bu yıla")
+    parser.add_argument("--durum", help="son iyi okumanın saklandığı dosya (sunucu)")
     args = parser.parse_args()
-    run(args.output, [int(y) for y in args.years.split(",")])
+    yillar = [int(y) for y in args.years.split(",")] if args.years else tum_yillar()
+    if args.durum:
+        guncel(args.output, yillar, args.durum)
+    else:
+        run(args.output, yillar)
