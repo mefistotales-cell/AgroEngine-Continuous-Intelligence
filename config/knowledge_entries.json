@@ -770,7 +770,7 @@
           "land fragmentation"
         ],
         "finding": "The results showed that (1) LF increased the input of production material and labour costs; (2) LF reduced farmers’ purchasing of mechanical services and the efficiency of ploughing; and (3) LF may increase technical efficiency (this result, however, was not sufficiently robust and had no effect on yield).",
-        "location": "-",
+        "location": "Çin",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2021,
         "gorev_id": "sor-bulunan-f496fdf4e0-202612",
@@ -795,7 +795,7 @@
           "land fragmentation"
         ],
         "finding": "Using the regression discontinuity method, we found that the anti-land fragmentation policy reduced the proportion of farmland used in farm production and environmental conservation by 2.4% and 2.6%, respectively.",
-        "location": "-",
+        "location": "Tayvan",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2021,
         "gorev_id": "sor-bulunan-f496fdf4e0-202612",
@@ -820,7 +820,7 @@
           "land consolidation"
         ],
         "finding": "Here we show, through a global synthesis of 148 cases across 28 countries, that land consolidation yields consistent economic gains as well as concerning ecological and social deficits.",
-        "location": "-",
+        "location": "28 ülke",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2026,
         "gorev_id": "sor-bulunan-f496fdf4e0-202612",
@@ -846,7 +846,7 @@
           "milk price"
         ],
         "finding": "Results show that MCCs operating under formal processor-linked channels offer predictable pricing and embedded services, which enhance farmer retention.",
-        "location": "-",
+        "location": "Zimbabve",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2025,
         "gorev_id": "sor-bulunan-cd37f720b5-202612",
@@ -872,7 +872,7 @@
           "milk price"
         ],
         "finding": "By conducting an asymmetric price transmission test, we find that cities with less competitive food retailing tend to exhibit asymmetric price transmission.",
-        "location": "-",
+        "location": "Amerika Birleşik Devletleri",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2019,
         "gorev_id": "sor-bulunan-cd37f720b5-202612",
@@ -898,7 +898,7 @@
           "milk price"
         ],
         "finding": "The study found that DCS members achieved a higher marketed surplus (around 80% of production) compared to non-members (around 73–74%).",
-        "location": "-",
+        "location": "Hindistan, Bihar",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2026,
         "gorev_id": "sor-bulunan-cd37f720b5-202612",
@@ -924,7 +924,7 @@
           "milk price"
         ],
         "finding": "We find evidence that removing barrels, in isolation, is likely to modestly increase the price level in the cheese survey and derived protein series relative to combined blocks and barrels.",
-        "location": "-",
+        "location": "Amerika Birleşik Devletleri",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2026,
         "gorev_id": "sor-bulunan-3db6fd8569-202612",
@@ -938,127 +938,127 @@
     },
     {
       "kind": "research",
-      "key": "sut-kooperatif-fiyat-2025b",
+      "key": "sut-pazarlik-iran-2018",
       "origin": "curated",
       "sources": [
-        "https://doi.org/10.1007/s11250-025-04591-5"
+        "https://doi.org/10.1017/aae.2018.26"
       ],
       "payload": {
-        "title": "Assessing the structure, conduct, and performance of dairy cooperatives: insights into smallholder market participation and productivity in emerging dairy systems",
+        "title": "INVESTIGATING BARGAINING POWER OF FARMERS AND PROCESSORS IN IRAN'S DAIRY MARKET",
         "subjects": [
           "dairy",
           "milk price"
         ],
-        "finding": "Results show that MCCs operating under formal processor-linked channels offer predictable pricing and embedded services, which enhance farmer retention.",
-        "location": "-",
-        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
-        "year": 2025,
-        "gorev_id": "sor-bulunan-3db6fd8569-202612",
-        "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
-        "title_verified": {
-          "method": "crossref",
-          "source": "https://doi.org/10.1007/s11250-025-04591-5",
-          "checked": "2026-12-23"
-        }
-      }
-    },
-    {
-      "kind": "research",
-      "key": "sut-fiyat-iletim-2019b",
-      "origin": "curated",
-      "sources": [
-        "https://doi.org/10.1002/agr.21606"
-      ],
-      "payload": {
-        "title": "Market power and farm‐retail price transmission: The case of US fluid milk markets",
-        "subjects": [
-          "dairy",
-          "milk price"
-        ],
-        "finding": "By conducting an asymmetric price transmission test, we find that cities with less competitive food retailing tend to exhibit asymmetric price transmission.",
-        "location": "-",
+        "finding": "Results imply a higher bargaining power of 0.69 for processors, compared with 0.31 for farmers. This asymmetry of bargaining power causes unequal allocation of gains in the milk market.",
+        "location": "İran",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
         "year": 2019,
         "gorev_id": "sor-bulunan-3db6fd8569-202612",
         "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
         "title_verified": {
           "method": "crossref",
-          "source": "https://doi.org/10.1002/agr.21606",
+          "source": "https://doi.org/10.1017/aae.2018.26",
           "checked": "2026-12-23"
         }
       }
     },
     {
       "kind": "research",
-      "key": "ciftci-kredi-tripura-2023",
+      "key": "sut-seffaf-fiyat-nz-2026",
       "origin": "curated",
       "sources": [
-        "https://doi.org/10.48165/ijee.2023.59207"
+        "https://doi.org/10.1108/par-05-2025-0098"
       ],
       "payload": {
-        "title": "Agricultural Credit Utilization and Repayment by Farm Households in Tripura",
+        "title": "Agricultural cooperatives and the holdup problem: the case of the New Zealand dairy industry",
         "subjects": [
-          "farm credit"
+          "dairy",
+          "milk price"
         ],
-        "finding": "The extent of repayment of loans by the medium farmers was higher than the small and marginal farmers.",
-        "location": "-",
+        "finding": "The results reveal that cooperatives lost approximately 8% of market share following these pricing transparency improvements in regions where IOFs were active.",
+        "location": "Yeni Zelanda",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
-        "year": 2023,
-        "gorev_id": "sor-bulunan-8c38699ea5-202612",
-        "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
+        "year": 2026,
+        "gorev_id": "sor-bulunan-3db6fd8569-202612",
+        "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
         "title_verified": {
           "method": "crossref",
-          "source": "https://doi.org/10.48165/ijee.2023.59207",
+          "source": "https://doi.org/10.1108/par-05-2025-0098",
           "checked": "2026-12-23"
         }
       }
     },
     {
       "kind": "research",
-      "key": "ciftci-kredi-tanzanya-2014",
+      "key": "ciftci-borc-affi-hindistan-2016",
       "origin": "curated",
       "sources": [
-        "https://doi.org/10.61538/ajer.v2i2.156"
+        "https://doi.org/10.1257/app.20130399"
       ],
       "payload": {
-        "title": "Determinants of Demand for and Repayment of Farm Credit in Economies with Market Coordination Failures: A Tanzanian context",
+        "title": "What Does Debt Relief Do for Development? Evidence from India's Bailout for Rural Households",
         "subjects": [
           "farm credit"
         ],
-        "finding": "It was also found out that the agrocredit repayment rate by borrower farmers in the study area increased with increase in implied cost of forms of coercion used to enforce repayment, quality of borrower farmerâ€™s characteristics, utility cost of borrowerâ€™s degree of guiltiness or shame, value of multilateral relationships with market actors and value/volume of borrowed agrocredit.",
-        "location": "-",
+        "finding": "I find that debt relief has a substantial impact on household balance sheets, but does not affect savings, consumption and investment, as predicted by theories of debt overhang or balance sheet distress. Instead, debt relief leads to greater reliance on informal credit, reduced investment, and lower agricultural productivity.",
+        "location": "Hindistan",
         "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
-        "year": 2014,
+        "year": 2016,
         "gorev_id": "sor-bulunan-8c38699ea5-202612",
         "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
         "title_verified": {
           "method": "crossref",
-          "source": "https://doi.org/10.61538/ajer.v2i2.156",
+          "source": "https://doi.org/10.1257/app.20130399",
           "checked": "2026-12-23"
         }
       }
     },
     {
       "kind": "research",
-      "key": "ciftci-kredi-gelir-2020",
+      "key": "ciftci-borc-bailout-hindistan-2018",
       "origin": "curated",
       "sources": [
-        "https://doi.org/10.1017/aae.2020.25"
+        "https://doi.org/10.1093/rfs/hhx073"
       ],
       "payload": {
-        "title": "Off-farm Income, Credit Constraints, and Farm Investment",
+        "title": "The Economic Effects of a Borrower Bailout: Evidence from an Emerging Market",
         "subjects": [
           "farm credit"
         ],
-        "finding": "Findings indicate that higher off-farm income leads to more borrowing, capital expenditures, capital input intensity, farm labor use, output, farm income, and productivity.",
-        "location": "-",
-        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
-        "year": 2020,
+        "finding": "We find that the bailout led to a significant reallocation of credit and greater defaults, but had no offsetting positive effect on productivity, wages, or consumption.",
+        "location": "Hindistan",
+        "design": "yayın özeti (Crossref doğrulandı)",
+        "year": 2018,
         "gorev_id": "sor-bulunan-8c38699ea5-202612",
         "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
         "title_verified": {
           "method": "crossref",
-          "source": "https://doi.org/10.1017/aae.2020.25",
+          "source": "https://doi.org/10.1093/rfs/hhx073",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "ciftci-kredi-yapilandirma-abd-2018",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1108/afr-08-2017-0072"
+      ],
+      "payload": {
+        "title": "Characteristics of borrowers likely to benefit from loan modifications",
+        "subjects": [
+          "farm credit"
+        ],
+        "finding": "Loans requiring more complex loan modifications and borrowers with previous loan restructuring, larger farms, little equity in loan collateral, little or no capital, and/or little to no liquidity are less likely to perform following loan restructuring, which could suggest a possible futility in providing concessions to these types of borrowers.",
+        "location": "Amerika Birleşik Devletleri",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2018,
+        "gorev_id": "sor-bulunan-8c38699ea5-202612",
+        "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1108/afr-08-2017-0072",
           "checked": "2026-12-23"
         }
       }
