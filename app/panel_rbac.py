@@ -1,7 +1,7 @@
 """AgroEngine Panel RBAC, 9 durumlu içerik iş akışı, onay kuyruğu ve değiştirilemez denetim kaydı.
 
 Mevcut X-Admin-Token mekanizmasını korurken Yönetici, Editör ve Onaylayıcı rolleri için
-sunucu taraflı oturum yönetimi, scrypt parola karması, görevler ayrılığı (separation of duties),
+sunucu taraflı oturum yönetimi, scrypt parola karması, role bağlı onay yetkisi,
 9 durumlu içerik durum makinesi, sürüm geçmişi ve SQLite tetikleyici korumalı denetim kaydı sağlar.
 """
 
@@ -827,7 +827,7 @@ def get_system_settings(actor: Actor) -> dict[str, Any]:
     defaults: dict[str, Any] = {
         "session_ttl_seconds": DEFAULT_SESSION_TTL_SECONDS,
         "require_source_verification_for_approval": False,
-        "separation_of_duties_enforced": True,
+        "separation_of_duties_enforced": False,
     }
     with rbac_db() as con:
         for r in con.execute("SELECT key, value_json FROM system_settings").fetchall():
@@ -880,7 +880,7 @@ def get_roles_matrix(actor: Actor) -> dict[str, Any]:
             for r in VALID_ROLES
         ],
         "invariants": [
-            "Editör kendi hazırladığı veya düzenlediği içeriği onaylayamaz.",
+            "Onay, düzeltme iadesi, ret ve yayımlama yetkisi kullanıcı adına değil role bağlıdır.",
             "Onaylanmış veya yayımlanmış içerik editör tarafından doğrudan değiştirilemez.",
             "Reddedilen içerik yayımlanamaz.",
             "Düzeltme iadesi ve ret işlemlerinde gerekçe zorunludur.",
@@ -1154,14 +1154,6 @@ def submit_for_approval(actor: Actor, content_id: str, note: str = "") -> dict[s
         return _content_to_dict(con, updated, include_history=True)
 
 
-def _enforce_separation_of_duties(actor: Actor, row: sqlite3.Row, action_label: str) -> None:
-    if actor.username in {row["created_by"], row["editor_username"]}:
-        raise RbacError(
-            403,
-            f"Görevler ayrılığı ihlali: kendi hazırladığınız veya düzenlediğiniz içeriği {action_label} yetkiniz yok",
-        )
-
-
 def approve_content(
     actor: Actor,
     content_id: str,
@@ -1173,7 +1165,6 @@ def approve_content(
         row = con.execute("SELECT * FROM contents WHERE id = ?", (content_id,)).fetchone()
         if not row:
             raise RbacError(404, "İçerik bulunamadı")
-        _enforce_separation_of_duties(actor, row, "onaylama")
         cur_status = row["status"]
         if cur_status != "onay_bekliyor":
             raise RbacError(409, f"Yalnızca 'Onay bekliyor' durumundaki içerik onaylanabilir (mevcut: {cur_status})")
@@ -1228,8 +1219,6 @@ def request_revision(actor: Actor, content_id: str, reason: str) -> dict[str, An
         )
         if cur_status not in allowed_from:
             raise RbacError(409, f"'{STATE_LABELS.get(cur_status, cur_status)}' durumundaki içerik düzeltmeye iade edilemez")
-        if actor.role == "onaylayici":
-            _enforce_separation_of_duties(actor, row, "düzeltmeye iade etme")
         now = _iso_utc()
         con.execute(
             """
@@ -1268,8 +1257,6 @@ def reject_content(actor: Actor, content_id: str, reason: str) -> dict[str, Any]
         cur_status = row["status"]
         if cur_status != "onay_bekliyor":
             raise RbacError(409, f"Yalnızca 'Onay bekliyor' durumundaki içerik reddedilebilir (mevcut: {cur_status})")
-        if actor.role == "onaylayici":
-            _enforce_separation_of_duties(actor, row, "reddetme")
         now = _iso_utc()
         con.execute(
             """
@@ -1306,8 +1293,6 @@ def publish_content(actor: Actor, content_id: str, note: str = "") -> dict[str, 
             raise RbacError(409, "Reddedilen içerik yayımlanamaz")
         if cur_status != "onaylandi":
             raise RbacError(409, f"Yalnızca onaylanmış içerikler yayımlanabilir (mevcut: {cur_status})")
-        if actor.role == "onaylayici":
-            _enforce_separation_of_duties(actor, row, "yayımlama")
         now = _iso_utc()
         con.execute(
             "UPDATE contents SET status = 'yayimlandi', last_reason = ?, updated_at = ? WHERE id = ?",

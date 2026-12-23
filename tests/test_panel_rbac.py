@@ -280,24 +280,91 @@ def test_03_editor_can_submit_for_approval_and_track_status(rbac_env):
     assert summary.json()["screens"]["dunyadan"]["counts"]["onay_bekliyor"] == 1
 
 
-# 4) Editör kendi içeriğini onaylayamıyor (görevler ayrılığı — yönetici kendi içeriği dahil)
-def test_04_separation_of_duties_cannot_approve_own_content(rbac_env):
+# 4) Onay yetkisi role bağlıdır: yetkili görev kendi içeriğini onaylar, editör reddedilir
+def test_04_role_based_approval_allows_own_content_for_authorized_roles(rbac_env):
     client = rbac_env["client"]
     ed_tok = rbac_env["login"]("editor1", "EditorPass!2026")["token"]
     admin_tok = rbac_env["login"]("yonetici1", "YoneticiPass!2026")["token"]
+    app_tok = rbac_env["login"]("onay1", "OnayPass!2026")["token"]
 
-    # Editör kendi içeriğini onaylayamamalı (403)
+    # Editör rolü onay yetkisi taşımaz; kendi içeriği de 403 kalır
     cid = client.post("/api/rbac/contents", headers=_auth_headers(ed_tok), json=_sample_content()).json()["id"]
     client.post(f"/api/rbac/contents/{cid}/submit", headers=_auth_headers(ed_tok), json={})
     ed_approve = client.post(f"/api/rbac/contents/{cid}/approve", headers=_auth_headers(ed_tok), json={})
     assert ed_approve.status_code == 403
+    assert client.post(
+        f"/api/rbac/contents/{cid}/request-revision",
+        headers=_auth_headers(ed_tok),
+        json={"reason": "kısalt"},
+    ).status_code == 403
+    assert client.post(
+        f"/api/rbac/contents/{cid}/reject",
+        headers=_auth_headers(ed_tok),
+        json={"reason": "uygun değil"},
+    ).status_code == 403
 
-    # Yönetici bile kendi hazırladığı içeriği kendi onaylayamamalı (403 — görevler ayrılığı)
+    # Yönetici kendi hazırladığı içeriği onaylayabilir; denetim kaydı işlemi yapanı yazar
     admin_cid = client.post("/api/rbac/contents", headers=_auth_headers(admin_tok), json=_sample_content()).json()["id"]
     client.post(f"/api/rbac/contents/{admin_cid}/submit", headers=_auth_headers(admin_tok), json={})
-    self_approve = client.post(f"/api/rbac/contents/{admin_cid}/approve", headers=_auth_headers(admin_tok), json={})
-    assert self_approve.status_code == 403
-    assert "Görevler ayrılığı" in self_approve.json()["detail"]
+    self_approve = client.post(
+        f"/api/rbac/contents/{admin_cid}/approve",
+        headers=_auth_headers(admin_tok),
+        json={"note": "kendi onayı", "source_verification": "dogrulandi"},
+    )
+    assert self_approve.status_code == 200, self_approve.text
+    assert self_approve.json()["status"] == "onaylandi"
+    audit = client.get("/api/rbac/audit", headers=_auth_headers(admin_tok)).json()["items"]
+    assert any(
+        a["action_type"] == "content_approve"
+        and a["content_id"] == admin_cid
+        and a["actor_username"] == "yonetici1"
+        and a["actor_role"] == "yonetici"
+        for a in audit
+    )
+
+    # Yönetici başkasının yazısını düzenledikten sonra da onaylayabilir
+    edited_cid = client.post("/api/rbac/contents", headers=_auth_headers(ed_tok), json=_sample_content()).json()["id"]
+    edited = client.put(
+        f"/api/rbac/contents/{edited_cid}",
+        headers=_auth_headers(admin_tok),
+        json={"summary": "Yönetici düzeltti", "note": "düzeltme"},
+    )
+    assert edited.status_code == 200, edited.text
+    assert client.post(f"/api/rbac/contents/{edited_cid}/submit", headers=_auth_headers(admin_tok), json={}).status_code == 200
+    edited_approve = client.post(
+        f"/api/rbac/contents/{edited_cid}/approve",
+        headers=_auth_headers(admin_tok),
+        json={"source_verification": "dogrulandi"},
+    )
+    assert edited_approve.status_code == 200, edited_approve.text
+    assert edited_approve.json()["status"] == "onaylandi"
+
+    # Onaylayıcı, yöneticinin hazırladığı bekleyen içeriği iade edebilir
+    pending_cid = client.post("/api/rbac/contents", headers=_auth_headers(admin_tok), json=_sample_content()).json()["id"]
+    client.post(f"/api/rbac/contents/{pending_cid}/submit", headers=_auth_headers(admin_tok), json={})
+    revision = client.post(
+        f"/api/rbac/contents/{pending_cid}/request-revision",
+        headers=_auth_headers(app_tok),
+        json={"reason": "kısalt"},
+    )
+    assert revision.status_code == 200, revision.text
+    assert revision.json()["status"] == "duzeltme_istendi"
+
+    # Yönetici kendi içeriğini reddedebilir
+    reject_cid = client.post("/api/rbac/contents", headers=_auth_headers(admin_tok), json=_sample_content()).json()["id"]
+    client.post(f"/api/rbac/contents/{reject_cid}/submit", headers=_auth_headers(admin_tok), json={})
+    rejected = client.post(
+        f"/api/rbac/contents/{reject_cid}/reject",
+        headers=_auth_headers(admin_tok),
+        json={"reason": "uygun değil"},
+    )
+    assert rejected.status_code == 200, rejected.text
+    assert rejected.json()["status"] == "reddedildi"
+
+    # Onay kuyruğu kural metni role bağlı yetkiyi anlatır
+    html = client.get("/").text
+    assert "Hiçbir kullanıcı kendi hazırladığı içeriği onaylayamaz." not in html
+    assert "göreve (role) bağlıdır" in html
 
 
 # 5) Onaylayıcı onaylayabiliyor (+ 13 zorunlu onay kuyruğu alanı doğrulaması + yayınlama + arşivleme)
@@ -717,12 +784,13 @@ def test_16_horizontal_draft_ownership_blocks_other_editor_allows_admin(rbac_env
     assert any("taslak sahibi: editor1" in a["reason"] for a in ok.json()["audit_trail"])
 
 
-# 17) Eski /drafts/{id}/transition uç noktasında görevler ayrılığı ve devre dışı bırakma (B2)
-def test_17_legacy_drafts_transition_enforces_separation_of_duties_and_disable_flag(rbac_env, tmp_path, monkeypatch):
+# 17) Eski /drafts/{id}/transition uç noktasında rol yetkisi ve devre dışı bırakma (B2)
+def test_17_legacy_drafts_transition_enforces_role_and_disable_flag(rbac_env, tmp_path, monkeypatch):
     client = rbac_env["client"]
     monkeypatch.setenv("WORKFLOW_DB", str(tmp_path / "legacy_workflow.sqlite3"))
     admin_tok = rbac_env["login"]("yonetici1", "YoneticiPass!2026")["token"]
     app_tok = rbac_env["login"]("onay1", "OnayPass!2026")["token"]
+    ed_tok = rbac_env["login"]("editor1", "EditorPass!2026")["token"]
 
     from app.core import CONFIG
 
@@ -742,7 +810,19 @@ def test_17_legacy_drafts_transition_enforces_separation_of_duties_and_disable_f
     rid = rec.json()["id"]
     assert client.post(f"/drafts/{rid}/transition", headers=_auth_headers(admin_tok), json={"action": "review"}).status_code == 200
 
-    # Yönetici kendi oluşturduğu kaydı eski uç noktadan da onaylayamamalı (403)
+    # Editör rolü eski uç noktada da onaylayamaz
+    editor_app = client.post(
+        f"/drafts/{rid}/transition",
+        headers=_auth_headers(ed_tok),
+        json={
+            "action": "approve",
+            "note": "editör onayı",
+            "evidence": ["https://www.fao.org/1", "https://www.tarimorman.gov.tr/2"],
+        },
+    )
+    assert editor_app.status_code == 403
+
+    # Yönetici kendi oluşturduğu kaydı eski uç noktadan onaylayabilir
     self_app = client.post(
         f"/drafts/{rid}/transition",
         headers=_auth_headers(admin_tok),
@@ -752,11 +832,26 @@ def test_17_legacy_drafts_transition_enforces_separation_of_duties_and_disable_f
             "evidence": ["https://www.fao.org/1", "https://www.tarimorman.gov.tr/2"],
         },
     )
-    assert self_app.status_code == 403
+    assert self_app.status_code == 200, self_app.text
 
-    # Ayrı onaylayıcı onaylayabilmeli
+    # Ayrı onaylayıcı da onay yetkisini kullanabilir; kayıt zaten onaylıysa iş akışı kuralı geçerlidir
+    other_rec = client.post(
+        "/drafts",
+        headers=_auth_headers(admin_tok),
+        json={
+            "title": "Eski Kuyruk Onaylayıcı",
+            "url": "https://www.fao.org/test-legacy-2",
+            "category": CONFIG["categories"][0],
+            "region": "Türkiye",
+            "published": "2026-12-20",
+            "summary": "Özet metin",
+        },
+    )
+    assert other_rec.status_code == 200, other_rec.text
+    other_id = other_rec.json()["id"]
+    assert client.post(f"/drafts/{other_id}/transition", headers=_auth_headers(admin_tok), json={"action": "review"}).status_code == 200
     other_app = client.post(
-        f"/drafts/{rid}/transition",
+        f"/drafts/{other_id}/transition",
         headers=_auth_headers(app_tok),
         json={
             "action": "approve",
@@ -764,11 +859,11 @@ def test_17_legacy_drafts_transition_enforces_separation_of_duties_and_disable_f
             "evidence": ["https://www.fao.org/1", "https://www.tarimorman.gov.tr/2"],
         },
     )
-    assert other_app.status_code == 200
+    assert other_app.status_code == 200, other_app.text
 
     # DISABLE_LEGACY_WORKFLOW=1 ile eski uç nokta güvenli biçimde kapatılabilmeli (410)
     monkeypatch.setenv("DISABLE_LEGACY_WORKFLOW", "1")
-    disabled = client.post(f"/drafts/{rid}/transition", headers=_auth_headers(app_tok), json={"action": "reject"})
+    disabled = client.post(f"/drafts/{other_id}/transition", headers=_auth_headers(app_tok), json={"action": "reject"})
     assert disabled.status_code == 410
 
 
