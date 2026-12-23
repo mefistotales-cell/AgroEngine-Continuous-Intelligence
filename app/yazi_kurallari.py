@@ -28,7 +28,8 @@ PARAGRAF_ONCULSUZ = re.compile(r"(?:yani|ardından|ayrıca|sonuçlar)(?!\w)")
 
 # Çözümleme notundaki alan adları yazıya etiket olarak geçmez: "Amaç: ... Adımlar: ... Ölçülecek göstergeler: ..."
 KALIP = re.compile(r"(?<!\w)(?:örnek proje|amaç|adımlar|uygulayıcılar|sorumlular|ölçülecek(?:ler| göstergeler)?|göstergeler)\s*:|"
-                   r"(?<!\w)bu yazı(?:da|mızda)(?!\w)|(?<!\w)bu yazı(?:nın)?(?!\w)[^.]*(?:anlat|ele al|incele|açıkla)|(?<!\w)yeni fikir olarak")
+                   r"(?<!\w)bu yazı(?:da|mızda)(?!\w)|(?<!\w)bu yazı(?:nın)?(?!\w)[^.]*(?:anlat|ele al|incele|açıkla)|(?<!\w)yeni fikir olarak|"
+                   r"(?<!\w)örnek (?:bir proje kapsam\w+|proje(?!\w))")  # "Örnek proje kapsamında ...": rapor dili (23 Aralık 2026, üç taslak)
 # Tek karşılığı olan çeviri sözcükleri doğrudan değişir; bağlama göre değişenleri yazar düzeltir (CEVIRI).
 SOZLUK = tuple((re.compile(d, re.I), y) for d, y in (
     (r"çekirdek pamuk", "kütlü pamuk"), (r"(?<!\w)lysin(?=[ei]?\w*)", "lizin"), (r"(?<!\w)supermarket", "süpermarket"),
@@ -61,7 +62,7 @@ YONERGE = (
     "- Türkiye'de tarımı yapılmayan bitkiyi (kahve, şeker kamışı, Gliricidia) ve Türkiye'nin üretim biçimine uymayan işi (biçerdöverle hasat edilen üründe el hasadı, küçük işletmede kendi yosununu üretmek) Türkiye için önerme.\n"
     "- İlaç, yem katkısı, biyolojik preparat ve kimyasalda çiftçiye doz ve ticari marka verme. Önerirken aynı yerde söyle: yalnız Türkiye'de ruhsatlı ürün, etiketine göre, ziraat mühendisi ya da veteriner hekim gözetiminde. "
     "Kostik ve üreyle yem işlemede yanık ve zehirlenme tehlikesini de yaz. Laboratuvar aşamasındaki yöntemi hazır ürün gibi sunma.\n"
-    "- \"İkinci halka, üçüncü çözüm\" diye sayıyorsan hiçbirini atlama ve her birini hemen ardından en az iki cümleyle açıkla. Örnek projeyi \"Amaç:, Adımlar:, Uygulayıcılar:\" etiketleriyle değil cümleyle anlat.\n"
+    "- \"İkinci halka, üçüncü çözüm\" diye sayıyorsan hiçbirini atlama ve her birini hemen ardından en az iki cümleyle açıkla. Başlangıç denemesini \"Örnek proje kapsamında\" kalıbıyla ya da \"Amaç:, Adımlar:, Uygulayıcılar:\" etiketleriyle değil, kim nerede ne yapar diye anlat.\n"
     "- Başlıkta ne söz veriyorsan yazıda onu anlat; yazıda geçmeyen oranı ve aracı başlığa koyma. Başlıkta yalnız ilk sözcük ve özel adlar büyük başlar.\n"
     "- Deneme sonucunu yarım bırakma: neyin neyle kıyaslandığını ve sonucun ne çıktığını söyle; aynı sonucu iki yerde farklı kıyasla verme.\n"
     "- Çeviri sözlüğü: seed cotton kütlü pamuk, treatment uygulama, pen bölme, breaker stage renk dönümü, lysine lizin, incidence görülme oranı, raised bed sırta ekim, crop evapotranspiration bitki su tüketimi.\n"

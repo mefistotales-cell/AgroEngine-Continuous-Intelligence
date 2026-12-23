@@ -67,7 +67,7 @@ PLANLAR = {
         "neden": "Sorunun nedenleri zincir hâlinde: hangi neden hangi sonucu doğuruyor",
         "cozum": "Çözümler, denendiği yerde ne değiştirdiği ve her birinin zincirin hangi halkasını kırdığı; bunların dünyada işe yaradığı yerde nasıl uygulandığı",
         "turkiye": "Çözümlerin Türkiye'de uygulanması hâlinde üreticide, tüketicide ve üretimde ne olacağı" + _TURKIYE,
-        "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar ve örnek proje: kim, nereden başlar, ne yapar, ne kazanır",
+        "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar ve küçük bir başlangıç denemesi: kim, nerede başlar, ne yapar, ne kazanır; \"örnek proje\" deme",
     },
 }
 EK_KURAL = {"kesif": (
@@ -521,7 +521,7 @@ def _eslesme_sorunlari(y, kaynaklar) -> list[str]:
     for metin, anilan in [(y["giris"], []), *((b["metin"], b["kaynak"]) for b in y["bolumler"]), (y["sonuc"], [])]:
         c = sentences(metin)
         out += [f"{h}: {atifsiz(x)[:160]}" for once, x in zip(["", *c], c) if (h := _eslesmeyen(x, once, y["baslik"], anilan, kaynaklar))]
-    return ["Sonuç kaynaktaki ürün ya da uygulamayla uyuşmuyor; ölçüldüğü ürünü ve uygulamayı doğru yaz ya da cümleyi çıkar: " + " | ".join(out[:4])] if out else []
+    return ["Sonuç kaynaktaki ürün, uygulama ya da yerle uyuşmuyor; ölçüldüğü ürünü, uygulamayı ve yeri doğru yaz (yer özette yoksa yazma) ya da cümleyi çıkar: " + " | ".join(out[:4])] if out else []
 
 
 def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
