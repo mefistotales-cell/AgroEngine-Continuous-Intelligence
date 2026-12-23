@@ -39,7 +39,7 @@ BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
-EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
+EN_COK_BOSLUK, AZ_BOSLUK, BOS_PARAGRAF = 0, 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
 AKIS = "Akış kopuk"  # son turda tamamlamaya bırakılır (bosluk); tamamlanamazsa yazı editöre gitmez (teslim)
 # Son turda yazıyı düşürmeyen kusurlar: editöre not olur.
 USLUP = (AKIS, '"-mıştır, -maktadır"', yazi_kurallari.KISA_TUR, yazi_kurallari.UYARI, yazi_kurallari.BASLIK_IDDIASI)
@@ -669,7 +669,7 @@ def _bos_paragraflar(y: dict) -> list[str]:
 
 
 def bosluk(y: dict, cikan: list[str]) -> list[str]:
-    """Onarımın bıraktığı boşluklar, yazara düzeltme olarak. Az cümle çıkmış, paragraflar dolu ve akış kopmamışsa boş."""
+    """Onarımın bıraktığı boşluklar, yazara düzeltme olarak. Cümle çıkmamış, paragraflar dolu ve akış kopmamışsa boş."""
     bos, kopuk = _bos_paragraflar(y), yazi_kurallari.kopukluk(y)
     if len(cikan) <= EN_COK_BOSLUK and not bos and not kopuk:
         return []
@@ -687,15 +687,23 @@ def _dolu_bolum(b: dict) -> dict:
     return {**b, "metin": "\n".join(dolu), "kaynak": atiflar("\n".join(dolu))}
 
 
+def _daha_dolu(yeni: dict, ilk: dict) -> bool:
+    """Tamamlanan yazı yalnız gerçekten iyileştiyse seçilir: akış kopukluğu azaldıysa ya da artmadan daha az cümle çıktı ve üslup notu çoğalmadıysa."""
+    delik = [len(bosluk(c["yazi"], [])) for c in (yeni, ilk)]
+    return delik[0] < delik[1] or (delik[0] == delik[1] and len(yeni["cikan"]) < len(ilk["cikan"]) and len(yeni["uslup"]) <= len(ilk["uslup"]))
+
+
 def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None) -> dict:
     """Yazı üretir (_yaz). Onarım yazıda boşluk bıraktıysa yazar bir kez tamamlar, süzgeç ve denetçi yeniden bakar. Tamamlanan hâli geçmezse
-    ilk hâli durur; yarım paragraf iki durumda da okura gitmez (22 Aralık 2026: 21 yazının altısında yediden çok cümle çıkmıştı)."""
+    ilk hâli durur; yarım paragraf iki durumda da okura gitmez (22 Aralık 2026: 21 yazının altısında yediden çok cümle çıkmıştı).
+    Tek cümle çıksa da tamamlanır (23 Aralık 2026: 65 yazının 36'sı editöre "çıkarılan cümle, geçişleri kontrol edin" notuyla gidiyordu)."""
     ilk = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, kalan, editor)
     eksik = bosluk(ilk["yazi"], ilk["cikan"])
     if eksik and not (bitis and time.monotonic() > bitis):
         try:
-            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")}, editor)
-            if len(bosluk(yeni["yazi"], yeni["cikan"])) < len(eksik) or len(yeni["cikan"]) < len(ilk["cikan"]):
+            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")}, editor,
+                        1 if len(eksik) == 1 and 0 < len(ilk["cikan"]) <= AZ_BOSLUK else EN_COK_TUR)
+            if _daha_dolu(yeni, ilk):
                 ilk = {**yeni, "tamamlandi": True}
         except RuntimeError:
             pass  # süre ya da sağlayıcı: denetimden geçmiş ilk hâli elde
@@ -729,10 +737,12 @@ def ruhsat_uyarisi(y: dict) -> dict:
     return {**y, "bolumler": [*once, {**son, "metin": f"{son['metin']} {yazi_suzgeci.RUHSAT_UYARISI}"}]}
 
 
-def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None) -> dict:
+def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None,
+         turlar: int = EN_COK_TUR) -> dict:
     """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
     bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla).
-    editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara); sayı iznine katılmaz."""
+    editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara); sayı iznine katılmaz.
+    turlar: en çok kaç yazma turu; az boşluğu dolduran tamamlama tek turdur."""
     not_metni = _sayi_metni(notlar)
     yuk = {"kaynaklar": yazar_kaynaklari(kaynaklar), "notlar": notlar, **(editor or {})}
     y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
@@ -747,15 +757,15 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
         """Onarılmış yazı, çıkarılan cümle azsa kabul edilir: iki cümleye kadar hemen, son turda yazının beşte birine kadar. Son turdan önce,
         çıkarma akışı koparıyorsa (kaybolan halka, öncülsüz cümle) yazı kabul edilmez, yazar düzeltir."""
         nonlocal y, cikan
-        if tur < EN_COK_TUR and set(yazi_kurallari.kopukluk(yeni)) - set(yazi_kurallari.kopukluk(y)):
+        if tur < turlar and set(yazi_kurallari.kopukluk(yeni)) - set(yazi_kurallari.kopukluk(y)):
             return False
-        sinir = max(AZ_CIKARMA, int(EN_COK_CIKARMA * len(sentences(govde(y))))) if tur == EN_COK_TUR else AZ_CIKARMA
-        if len(atilan) > sinir or suzgec(yeni, plan, kaynaklar, not_metni) and not _yalniz_uslup(suzgec(yeni, plan, kaynaklar, not_metni), tur):
+        sinir = max(AZ_CIKARMA, int(EN_COK_CIKARMA * len(sentences(govde(y))))) if tur == turlar else AZ_CIKARMA
+        if len(atilan) > sinir or suzgec(yeni, plan, kaynaklar, not_metni) and not _yalniz_uslup(suzgec(yeni, plan, kaynaklar, not_metni), tur == turlar):
             return False
         y, cikan = yeni, [*cikan, *atilan]
         return True
 
-    for tur in range(1, EN_COK_TUR + 1):
+    for tur in range(1, turlar + 1):
         if tur > 1 and bitis and time.monotonic() > bitis:
             raise YaziBekliyor("süre doldu; yazı sonraki döngüde sürer", simdiki(), "time")
         if y is None or sorunlar:  # süzgeçten geçmiş yazının yalnız denetimi kaldıysa yeniden yazılmaz
@@ -770,9 +780,9 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             y, yinelenen = tekrarsiz(y)
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
         uslup = []
-        if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni, tur == EN_COK_TUR), tur):
+        if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni, tur == turlar), tur):
             uslup, sorunlar = suzgec(y, plan, kaynaklar, not_metni), []
-        elif _yalniz_uslup(sorunlar, tur):
+        elif _yalniz_uslup(sorunlar, tur == turlar):
             uslup, sorunlar = sorunlar, []
         ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
@@ -792,8 +802,8 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
     raise YaziReddi(simdiki())
 
 
-def _yalniz_uslup(sorunlar: list[str], tur: int) -> bool:
-    return tur == EN_COK_TUR and bool(sorunlar) and all(s.startswith(USLUP) for s in sorunlar)
+def _yalniz_uslup(sorunlar: list[str], son: bool) -> bool:
+    return son and bool(sorunlar) and all(s.startswith(USLUP) for s in sorunlar)
 
 
 def kunye(k: dict) -> str:
