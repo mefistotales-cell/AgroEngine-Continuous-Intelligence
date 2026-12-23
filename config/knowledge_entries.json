@@ -756,6 +756,312 @@
         }
       },
       "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "land-frag-china-2021",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.3390/land10080792"
+      ],
+      "payload": {
+        "title": "Land Use Transitions and Farm Performance in China: A Perspective of Land Fragmentation",
+        "subjects": [
+          "land fragmentation"
+        ],
+        "finding": "The results showed that (1) LF increased the input of production material and labour costs; (2) LF reduced farmers’ purchasing of mechanical services and the efficiency of ploughing; and (3) LF may increase technical efficiency (this result, however, was not sufficiently robust and had no effect on yield).",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2021,
+        "gorev_id": "sor-bulunan-f496fdf4e0-202612",
+        "sorun": "Türkiye'de tarım arazileri neden parçalı ve küçük; bu yapı makineleşmeyi, sulamayı ve pazarlamayı nasıl engelliyor, arazi toplulaştırması neden yetersiz?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.3390/land10080792",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "land-frag-taiwan-2021",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.3390/land10020138"
+      ],
+      "payload": {
+        "title": "Are There Any Undesired Effects of Anti-Land Fragmentation Programs on Farm Production Practices and Farm Input Use?",
+        "subjects": [
+          "land fragmentation"
+        ],
+        "finding": "Using the regression discontinuity method, we found that the anti-land fragmentation policy reduced the proportion of farmland used in farm production and environmental conservation by 2.4% and 2.6%, respectively.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2021,
+        "gorev_id": "sor-bulunan-f496fdf4e0-202612",
+        "sorun": "Türkiye'de tarım arazileri neden parçalı ve küçük; bu yapı makineleşmeyi, sulamayı ve pazarlamayı nasıl engelliyor, arazi toplulaştırması neden yetersiz?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.3390/land10020138",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "land-consol-global-2026",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1016/j.ese.2026.100778"
+      ],
+      "payload": {
+        "title": "Global land consolidation deepens biodiversity and social deficits despite economic gains",
+        "subjects": [
+          "land consolidation"
+        ],
+        "finding": "Here we show, through a global synthesis of 148 cases across 28 countries, that land consolidation yields consistent economic gains as well as concerning ecological and social deficits.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2026,
+        "gorev_id": "sor-bulunan-f496fdf4e0-202612",
+        "sorun": "Türkiye'de tarım arazileri neden parçalı ve küçük; bu yapı makineleşmeyi, sulamayı ve pazarlamayı nasıl engelliyor, arazi toplulaştırması neden yetersiz?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1016/j.ese.2026.100778",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-kooperatif-fiyat-2025",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1007/s11250-025-04591-5"
+      ],
+      "payload": {
+        "title": "Assessing the structure, conduct, and performance of dairy cooperatives: insights into smallholder market participation and productivity in emerging dairy systems",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "Results show that MCCs operating under formal processor-linked channels offer predictable pricing and embedded services, which enhance farmer retention.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2025,
+        "gorev_id": "sor-bulunan-cd37f720b5-202612",
+        "sorun": "Neden süt alım fiyatı güncellenmesi ve maliyet şeffaflığı uzun sürüyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1007/s11250-025-04591-5",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-fiyat-iletim-2019",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1002/agr.21606"
+      ],
+      "payload": {
+        "title": "Market power and farm‐retail price transmission: The case of US fluid milk markets",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "By conducting an asymmetric price transmission test, we find that cities with less competitive food retailing tend to exhibit asymmetric price transmission.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2019,
+        "gorev_id": "sor-bulunan-cd37f720b5-202612",
+        "sorun": "Neden süt alım fiyatı güncellenmesi ve maliyet şeffaflığı uzun sürüyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1002/agr.21606",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-kooperatif-pazar-2026",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.33785/ijds.2026.v79i04.012"
+      ],
+      "payload": {
+        "title": "Impact of Dairy Cooperative Membership on Milk Marketing Behaviour in Bihar",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "The study found that DCS members achieved a higher marketed surplus (around 80% of production) compared to non-members (around 73–74%).",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2026,
+        "gorev_id": "sor-bulunan-cd37f720b5-202612",
+        "sorun": "Neden süt alım fiyatı güncellenmesi ve maliyet şeffaflığı uzun sürüyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.33785/ijds.2026.v79i04.012",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-fiyat-kesif-2026",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.3168/jdsc.2026-1063"
+      ],
+      "payload": {
+        "title": "Price discovery effects of Federal Milk Marketing Order modernization: Evidence from cheese survey and class I mover revisions",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "We find evidence that removing barrels, in isolation, is likely to modestly increase the price level in the cheese survey and derived protein series relative to combined blocks and barrels.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2026,
+        "gorev_id": "sor-bulunan-3db6fd8569-202612",
+        "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.3168/jdsc.2026-1063",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-kooperatif-fiyat-2025b",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1007/s11250-025-04591-5"
+      ],
+      "payload": {
+        "title": "Assessing the structure, conduct, and performance of dairy cooperatives: insights into smallholder market participation and productivity in emerging dairy systems",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "Results show that MCCs operating under formal processor-linked channels offer predictable pricing and embedded services, which enhance farmer retention.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2025,
+        "gorev_id": "sor-bulunan-3db6fd8569-202612",
+        "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1007/s11250-025-04591-5",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "sut-fiyat-iletim-2019b",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1002/agr.21606"
+      ],
+      "payload": {
+        "title": "Market power and farm‐retail price transmission: The case of US fluid milk markets",
+        "subjects": [
+          "dairy",
+          "milk price"
+        ],
+        "finding": "By conducting an asymmetric price transmission test, we find that cities with less competitive food retailing tend to exhibit asymmetric price transmission.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2019,
+        "gorev_id": "sor-bulunan-3db6fd8569-202612",
+        "sorun": "Süt alım fiyatı ve maliyetlerin açıklanması neden gecikiyor ve bu gecikme üreticinin pazarlık gücünü neden zayıflatıyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1002/agr.21606",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "ciftci-kredi-tripura-2023",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.48165/ijee.2023.59207"
+      ],
+      "payload": {
+        "title": "Agricultural Credit Utilization and Repayment by Farm Households in Tripura",
+        "subjects": [
+          "farm credit"
+        ],
+        "finding": "The extent of repayment of loans by the medium farmers was higher than the small and marginal farmers.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2023,
+        "gorev_id": "sor-bulunan-8c38699ea5-202612",
+        "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.48165/ijee.2023.59207",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "ciftci-kredi-tanzanya-2014",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.61538/ajer.v2i2.156"
+      ],
+      "payload": {
+        "title": "Determinants of Demand for and Repayment of Farm Credit in Economies with Market Coordination Failures: A Tanzanian context",
+        "subjects": [
+          "farm credit"
+        ],
+        "finding": "It was also found out that the agrocredit repayment rate by borrower farmers in the study area increased with increase in implied cost of forms of coercion used to enforce repayment, quality of borrower farmerâ€™s characteristics, utility cost of borrowerâ€™s degree of guiltiness or shame, value of multilateral relationships with market actors and value/volume of borrowed agrocredit.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2014,
+        "gorev_id": "sor-bulunan-8c38699ea5-202612",
+        "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.61538/ajer.v2i2.156",
+          "checked": "2026-12-23"
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "key": "ciftci-kredi-gelir-2020",
+      "origin": "curated",
+      "sources": [
+        "https://doi.org/10.1017/aae.2020.25"
+      ],
+      "payload": {
+        "title": "Off-farm Income, Credit Constraints, and Farm Investment",
+        "subjects": [
+          "farm credit"
+        ],
+        "finding": "Findings indicate that higher off-farm income leads to more borrowing, capital expenditures, capital input intensity, farm labor use, output, farm income, and productivity.",
+        "location": "-",
+        "design": "yayın özeti (Crossref/Europe PMC doğrulandı)",
+        "year": 2020,
+        "gorev_id": "sor-bulunan-8c38699ea5-202612",
+        "sorun": "Çiftçinin borç yükü neden sürdürülebilir hale gelmiyor ve erteleme talepleri neden kalıcı çözüm üretmiyor?",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://doi.org/10.1017/aae.2020.25",
+          "checked": "2026-12-23"
+        }
+      }
     }
   ]
 }

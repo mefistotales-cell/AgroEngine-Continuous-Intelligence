@@ -132,6 +132,20 @@ def test_yerel_bulgu_yoksa_genel_neden_bir_kez_aranir(monkeypatch):
     assert aranan == [q["arama"], q["yedek"], q["arama"]]
 
 
+def test_openalex_hakki_dolunca_crossref_ve_europepmc_aranir(monkeypatch):
+    q = {"arama": "wheat yield gap", "tur": "neden", "urun": "wheat", "capa": "wheat"}
+
+    def oa(*a, **k):
+        raise mp.Erisilemedi("OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi")
+    monkeypatch.setattr(mp, "openalex_ara", oa)
+    monkeypatch.setattr(mp, "europepmc_ara", lambda *a, **k: [])
+    monkeypatch.setattr(mp, "crossref_ara", lambda *a, **k: [
+        {"doi": "10.1/w", "kimlik": "doi:10.1/w", "url": None, "baslik": "Wheat yield gap", "ozet": "Yield gap closed by 20%.",
+         "yil": 2020, "ulkeler": []}])
+    rows = st.ara(object(), q, __import__("app.cozum_kesfi", fromlist=["terimler"]).terimler())
+    assert [r["doi"] for r in rows] == ["10.1/w"]
+
+
 def test_il_urun_sinyalleri():
     from scripts import il_urun_konulari as iu
     seri = lambda f: {y: (f(y), 1000, 1000) for y in range(2013, 2026)}

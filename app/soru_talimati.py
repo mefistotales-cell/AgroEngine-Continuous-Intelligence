@@ -149,11 +149,26 @@ def durum(elenen) -> str:
 
 
 def ara(ist, q, t, yildan=2005) -> list[dict]:
-    """Bir sorunun OpenAlex sonuçları, sonuç cümleleriyle. Erişilemezse multilingual_pilot.Erisilemedi."""
+    """Bir sorunun yayınları, sonuç cümleleriyle. OpenAlex günlük hakkı dolunca Europe PMC ve Crossref aranır.
+
+    Erişilemezse multilingual_pilot.Erisilemedi. Ön baskı alınmaz."""
     from app import arastirma_dersleri as dersler, cozum_kesfi, multilingual_pilot as mp
+    try:
+        kayitlar = mp.openalex_ara(ist, q["arama"], n=10, yildan=yildan)
+    except mp.Erisilemedi as ilk:
+        kayitlar, cevap = [], False
+        for ara_, suzgec in ((mp.europepmc_ara, ' NOT SRC:PPR NOT PUB_TYPE:"Retracted Publication"'),
+                             (mp.crossref_ara, ",type:journal-article")):
+            try:
+                kayitlar += ara_(ist, q["arama"], n=10, yildan=yildan, suzgec=suzgec)
+                cevap = True
+            except (mp.Erisilemedi, ValueError, KeyError, TypeError):
+                continue
+        if not cevap:
+            raise ilk
     return [{"anahtar": k["doi"] or k["kimlik"], **{a: k[a] for a in ("doi", "url", "baslik", "ozet", "yil", "ulkeler")},
              "cozumler": cozum_kesfi.cozum_cumleleri(k["ozet"], t)}
-            for k in mp.openalex_ara(ist, q["arama"], n=10, yildan=yildan)
+            for k in kayitlar
             if k["baslik"] and not dersler.dislama_eslesmesi(f"{k['baslik']} {k['ozet'] or ''}")]
 
 
