@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,urllib.error,urllib.parse,urllib.request
+import json,os,re,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -494,18 +494,26 @@ def deepseek(payload,system=None,get=None,post=None):
     return _json_object(text,"deepseek",model)
 
 NANOGPT_URL="https://nano-gpt.com/api/v1"
+NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın eşzamanlı istek sınırı dolduysa ("Too many concurrent requests") yeniden denemeden önce
 
 def nanogpt(payload,system=None,post=None):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
-    satar, varsayılan seçilmez. Kapalı durur (app/model_router.py KAPALI); metinler aracıdan geçer."""
+    satar, varsayılan seçilmez; sunucuda GPT-6 Luna (scripts/server/ai_env.py). Metinler aracıdan geçer."""
     key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
     if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
     _announce("nanogpt",model)
-    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
+    body={"model":model,"max_tokens":16000,"temperature":0.3,"response_format":{"type":"json_object"},
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
-    data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+    for bekle in (*NANOGPT_BEKLEME,None):
+        try:
+            data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+            break
+        except RuntimeError as h:
+            if bekle is None or "concurrent requests" not in str(h):raise
+            time.sleep(bekle)
     try:
         text=data["choices"][0]["message"]["content"] or ""
+        if data["choices"][0].get("finish_reason")=="length":raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("NanoGPT yanıtında metin yok") from None
     return _json_object(text,"nanogpt",model)
