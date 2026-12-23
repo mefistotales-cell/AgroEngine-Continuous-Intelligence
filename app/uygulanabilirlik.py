@@ -181,6 +181,11 @@ def _yagis() -> dict:
         return {int(r["plaka"]): float(r["normal_mm_tarim"]) for r in csv.DictReader(f) if r["ay"] == "0" and r["normal_mm_tarim"]}
 
 
+def urun_adlari() -> list[str]:
+    """Türkiye'de il üretimi bilinen ürünlerin Türkçe adları."""
+    return [u[0] for u in _urun_listesi()]
+
+
 def urunler(metin: str) -> list[str]:
     """Metinde adı geçen, Türkiye'de il üretimi bilinen ürünler (Türkçe ya da İngilizce adıyla), geçiş sırasıyla."""
     m = cozum_kesfi._kucuk(metin)

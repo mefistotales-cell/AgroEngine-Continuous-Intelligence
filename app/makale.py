@@ -27,7 +27,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
-from app import ai_kopru, model_router, yazi_kurallari
+from app import ai_kopru, kaynak_eslesme, model_router, yazi_kurallari
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -103,6 +103,8 @@ SISTEM = (
     "anahtar kelime listesini taşıma. Her bölümün ilk cümlesi önceki bölümün son düşüncesinden doğar.\n"
     "DOĞRULUK\n"
     "- Araştırmayla ilgili her bilgi ve her sayı kaynaklarda geçmeli. Kaynakta olmayan sayı, ülke, ürün, kurum kararı ve fiyat yazma.\n"
+    "- Her sonucu ölçüldüğü ürün ve uygulamayla yaz: başka üründe, başka hastalıkta ya da denemenin öteki kolunda (tam sulama, salma sulama gibi) çıkan sayıyı yazının konusuna "
+    "mal etme; ürünü cümlenin içinde söyle. Kaynak \"fark bulunmadı\" diyorsa etki varmış gibi yazma, bir üründe ya da bir yerde çıkanı genelleme.\n"
     "- Kaynak bir ilişki bildiriyorsa neden-sonuç diye yazma. Laboratuvar ya da sera sonucunu tarla sonucu gibi yazma. Abartma.\n"
     "- Kaynak cümlesini çevirip aktarma, kendi cümlenle anlat. notlar içinde \"öneri\" diye işaretlenen madde araştırma sonucu değildir; "
     "yalnız olasılık kipiyle ve araştırmaya mal etmeden yaz.\n"
@@ -151,7 +153,7 @@ DENETIM = (
     "statement about the research, a number, a place or a crop that the excerpts contradict or do not contain; (2) a result attributed to the wrong "
     "study; (3) a correlation written as a cause, or a laboratory or greenhouse result written as a field result; (4) a definite statement "
     "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports; (5) an invented person, visit, meeting or conversation told as if it happened; "
-    "(6) a sentence that only repeats, in other words or from another source, an idea an earlier sentence already gave and adds no new number, condition, place or crop: list the later sentence; " + yazi_kurallari.DENETIM_EKI + "Conditional or expected results for "
+    "(6) a sentence that only repeats, in other words or from another source, an idea an earlier sentence already gave and adds no new number, condition, place or crop: list the later sentence; " + yazi_kurallari.DENETIM_EKI + yazi_kurallari.ESLESME_DENETIMI + "Conditional or expected results for "
     "Turkey ('uygulanması hâlinde', 'uygulanırsa', 'beklenir', 'öngörülür', -abilir/-ebilir), how they would develop over the years as the method spreads, and "
     "general explanations of how a method works, scene-setting and everyday farming knowledge are the author's assessment: they are allowed, do not report them. Do not ask for evidence, risks, limitations, "
     "missing information or more detail. "
@@ -395,12 +397,17 @@ def _cikar(y: dict, islem) -> tuple[dict, list[str]]:
 def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "", son: bool = False) -> tuple[dict, list[str]]:
     """Kusuru cümlede duran yazıyı kod onarır: kaynaksız sayı, soru, kaynak yokluğu, kesin hüküm ve yineleme taşıyan cümle çıkar; sayısı
     tek bir kaynakta geçen cümleye o kaynağın numarası eklenir (denetçi eşleşmeyi ayrıca denetler). Hiçbir cümle eklenmez ya da değişmez.
-    son: son düzeltme turu; yazarın düzeltmediği "bu derleme ... inceledi" cümlesi ve kısaltmalı cümle de çıkar (önceki turlarda yazar kendisi düzeltir)."""
+    son: son düzeltme turu; yazarın düzeltmediği "bu derleme ... inceledi" cümlesi, kısaltmalı cümle ve sonucu başka ürüne ya da uygulamaya
+    yazan cümle de çıkar (önceki turlarda yazar kendisi düzeltir)."""
     metinler = {k["no"]: _kaynak_metni(k) for k in kaynaklar}
     izinli, onceki = " ".join([*metinler.values(), notlar]), []
     anilan = {b["tur"]: " ".join([*(metinler.get(n, "") for n in b["kaynak"]), notlar]) for b in y["bolumler"]}
+    bolum_no, komsu = {b["tur"]: b["kaynak"] for b in y["bolumler"]}, [""]
 
     def islem(alan, c):
+        once, komsu[0] = komsu[0], c
+        if son and _eslesmeyen(c, once, y["baslik"], bolum_no.get(alan, []), kaynaklar):
+            return ""
         c = "" if son and yazi_kurallari.onerilemez(atifsiz(c), alan) else _cumle_onar(c, plan, izinli, onceki, son)
         if c and alan in anilan and (baska := kaynaksiz_sayilar([atifsiz(c)], anilan[alan])):
             nerede = [n for n, m in metinler.items() if not kaynaksiz_sayilar(baska, m)]
@@ -499,9 +506,27 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     return sorun
 
 
+def _eslesmeyen(cumle: str, onceki: str, baslik: str, anilan: list[int], kaynaklar: list[dict]) -> str:
+    """Cümledeki sayı kaynakta başka ürünün ya da öteki uygulamanın sonucuysa nedeni (app/kaynak_eslesme.py). Türkiye verisinde de geçen
+    sayı araştırma sonucu sayılmaz. Cümlede numara yoksa bölümün, orada da yoksa bütün araştırmaların metnine bakılır."""
+    duz, no = atifsiz(cumle), atiflar(cumle) or anilan
+    veri = [k for k in kaynaklar if k["tur"].startswith(("Türkiye", ANA_VERI))]
+    if any(not kaynaksiz_sayilar([duz], _kaynak_metni(k)) for k in veri):
+        return ""
+    return kaynak_eslesme.kusur(duz, [k for k in kaynaklar if k not in veri and (not no or k["no"] in no)], baslik, atifsiz(onceki))
+
+
+def _eslesme_sorunlari(y, kaynaklar) -> list[str]:
+    out = []
+    for metin, anilan in [(y["giris"], []), *((b["metin"], b["kaynak"]) for b in y["bolumler"]), (y["sonuc"], [])]:
+        c = sentences(metin)
+        out += [f"{h}: {atifsiz(x)[:160]}" for once, x in zip(["", *c], c) if (h := _eslesmeyen(x, once, y["baslik"], anilan, kaynaklar))]
+    return ["Sonuç kaynaktaki ürün ya da uygulamayla uyuşmuyor; ölçüldüğü ürünü ve uygulamayı doğru yaz ya da cümleyi çıkar: " + " | ".join(out[:4])] if out else []
+
+
 def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
     """Her sayı kaynağa bağlıdır: bölümdeki sayı bölümün andığı kaynakta, giriş ve kapanıştaki sayı kaynakların birinde geçer."""
-    metinler, sorun = {k["no"]: _kaynak_metni(k) for k in kaynaklar}, []
+    metinler, sorun = {k["no"]: _kaynak_metni(k) for k in kaynaklar}, _eslesme_sorunlari(y, kaynaklar)
     hepsi = " ".join([*metinler.values(), notlar])
     if set(atiflar(govde(y))) - set(metinler):
         sorun.append(f"Verilmeyen kaynak numarası kullanılmış; kaynaklar 1-{len(metinler)} arasında")

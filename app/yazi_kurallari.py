@@ -71,6 +71,14 @@ DENETIM_EKI = (
     "(8) a figure from another country written as if it described Turkey, or an old figure written as today's situation; (9) a claim in the title that the draft never tells. "
     "Advice to use only licensed products, to follow the label, to consult an agronomist or veterinarian and to take protective measures is allowed, do not report it. "
 )
+# 23 Aralık 2026: dokuz taslağın yayın özetleriyle elle karşılaştırılmasında sayılar doğru, sahipleri yanlıştı (docstring: app/kaynak_eslesme.py).
+ESLESME_DENETIMI = (
+    "MATCHING: for every sentence that reports a result, find the excerpt sentence it comes from and compare them on six points: crop or animal, disease or pest, "
+    "treatment (which arm of the trial), what it was compared with, direction of the effect, place. Report a sentence when a point differs: the figure of the full irrigation arm written as "
+    "deficit irrigation, a result on one disease used as proof for another disease, a study from an irrigated or rice area used as an example of dry farming, an effect of one practice credited to "
+    "another practice of the same study. Report a sentence that claims an effect where the excerpt says there was no effect or no significant difference, and a sentence that calls a method the best, "
+    "the most effective or generally valid when no excerpt says so. If the draft states the difference openly (\"buğdayda ölçüldü\") it is correct, do not report it. "
+)
 
 
 def cevir(metin: str) -> str:
