@@ -95,7 +95,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `tls` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | TLS bağlamı: sistem kökleri + eksik zincir gönderen resmî siteler için ara sertifika paketi (certs/intermediat |
 | `tuik_sdmx` | yok | sunucu GitHub betik | tuik_sdmx | tuik_sdmx.json, research.duckdb, tuik.duckdb | consistency, tls | giris.tuik.gov.tr, nsiws.tuik.gov.tr | — | 5 | kayıtta yok | ölçülmedi | TÜİK resmî SDMX servisi toplayıcısı (sunucuda; kullanıcının kendi API anahtarıyla, salt okur). |
 | `tum_kaynaklar` | yok | otomatik çalıştırıcı yok | — | — | alt_sistem_onarim, category_map, knowledge | — | — | 0 | kayıtta yok | ölçülmedi | Birleşik tüm tarım kaynakları tarama, sıkı veri sınırı ve öğrenme hattı köprüsü. |
-| `veri_tazele` | yok | sunucu betik | (adım dışı çağrı) | veri_takvimi.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Donmayan veri: depoyla gelen veri dosyalarını sunucuda tazeler, geciken veriyi bekçiye bildirir. |
+| `veri_tazele` | yok | sunucu betik | (adım dışı çağrı) | veri_takvimi.json | yanit | — | — | 0 | kayıtta yok | ölçülmedi | Donmayan veri: depoyla gelen veri dosyalarını sunucuda tazeler, geciken veriyi bekçiye bildirir. |
 | `web_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | www.fao.org, www.nass.usda.gov, www.worldbank.org | — | 1 | kayıtta yok | ölçülmedi | Bounded read-only inspection of explicitly approved public institutional pages. |
 | `yanit` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Dış kaynaktan gelen cevabı güvenle okur (23 Aralık 2026, yerel prova bulgusu). |
 
