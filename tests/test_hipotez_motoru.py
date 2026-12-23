@@ -255,3 +255,37 @@ def test_denemeye_deger_yayinlarin_destekledigi_ama_uygulamasi_denenmemis_hipote
     halka = lambda *s: {"durum": hm.BOSLUK, "uygulama_arama": "a", "halkalar": [{"sonuc": x} for x in s]}
     assert hm.deger(halka(hm.DESTEK, hm.YAYIN_YOK), {}) == hm.HALKASI_ACIK
     assert hm.deger(halka(hm.YAYIN_YOK, hm.YAYIN_YOK), {}) is None
+
+
+def test_okuyucuya_ozetin_iddiaya_yakin_cumleleri_gider():
+    """Hazineye giren "yem tüketimi düştü" cümlesi değil, iddianın ölçüldüğü cümle okunur; iddiayı tek cümlede anmayan yayın okunmaz."""
+    ilgili = "Heat affects dairy farms. Dry matter intake was reduced by 1 kg. Rectal temperature was lower in slick hair cows than in wild type cows."
+    d = {"10.1/a": ("Slick hair cows", ilgili), "10.1/b": ("Milk market", "Milk prices rose by 5%. Cows were counted. Temperature was not studied.")}
+    a = hm.adaylar(d, "slick hair cows rectal temperature")
+    assert [y["doi"] for y in a] == ["10.1/a"] and any("Rectal temperature was lower" in c for c in a[0]["cumleler"])
+    assert json.dumps(a), "aday listesi durum dosyasına yazılır"
+
+
+def test_yayinlar_iddiayi_olcmuyorsa_arama_degisir_olcen_yayin_kaybolmaz(kos):
+    ilk = {"n": 0}
+
+    def yon(iddia):
+        ilk["n"] += 1
+        return "belirsiz" if len(kos.aranan) <= 2 else "olumlu"
+    z = Zeka([_hipotez()], yon=yon)
+    r = kos.calis(z)
+    assert r["sinanan"] == [] and r["yeniden_aranacak"] == 1 and kos.hepsi()[0]["durum"] == hm.ACIK, "tek aramayla 'kanıt yok' denmez"
+    assert all(x["olcmeyen"] and x["sonuc"] is None for x in kos.hepsi()[0]["halkalar"])
+    for _ in range(3):
+        r = kos.calis(z)
+    h = kos.hepsi()[0]
+    assert h["durum"] in hm.BITEN and all(len(x["aramalar"]) == 2 and "adaylar" not in x for x in h["halkalar"])
+
+
+def test_eski_duzenle_kanitsiz_kalan_hipotez_bir_kez_daha_aranir():
+    h = {"durum": hm.BOSLUK, "halkalar": [{"sonuc": hm.DESTEK, "aranan": 1}, {"sonuc": hm.YAYIN_YOK, "aranan": 1, "bulunan": ["10.1/a"]}]}
+    curuk = {"durum": hm.CURUTULDU, "halkalar": []}
+    d = {"a": h, "b": curuk}
+    assert hm.tazele(d) == 1 and h["durum"] == hm.ACIK and curuk["durum"] == hm.CURUTULDU
+    assert h["halkalar"][0]["sonuc"] == hm.DESTEK and h["halkalar"][1] == {"sonuc": None, "aranan": 0}
+    assert hm.tazele(d) == 0
