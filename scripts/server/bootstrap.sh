@@ -343,6 +343,35 @@ SEARX_URL="http://127.0.0.1:8888"
 
 searx_stop() { docker compose -f "$SEARX_COMPOSE" down || true; }
 
+searx_baslat() {
+  # --force-recreate: ayar bağlanan klasörde durur; yalnız dosya değişince compose kapsayıcıyı yenilemez, eski ayar bellekte kalırdı.
+  docker compose -f "$SEARX_COMPOSE" up -d --force-recreate --remove-orphans
+}
+
+searx_dene() {
+  # Deneme araması sonuç veriyorsa 0.
+  local out n
+  for _ in $(seq 1 30); do
+    if out=$(curl -fsS --max-time 20 "$SEARX_URL/search?q=wheat+yield&format=json" 2>/dev/null); then
+      n=$(printf '%s' "$out" | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("results", [])))' 2>/dev/null || echo 0)
+      if [ "${n:-0}" -gt 0 ]; then echo "deneme araması: $n sonuç"; return 0; fi
+    fi
+    sleep 4
+  done
+  return 1
+}
+
+searx_geri_al() {
+  # Yeni ayarla çalışmayan servis kapalı kalmaz: önceki ayar çalışıyorsa ona dönülür.
+  [ -f "$SEARX_DIR/settings.yml.onceki" ] || return 1
+  echo "Önceki ayara dönülüyor." >&2
+  cp -p "$SEARX_DIR/settings.yml.onceki" "$SEARX_DIR/settings.yml"
+  searx_baslat || return 1
+  sleep 3
+  if searx_exposed; then return 1; fi
+  searx_dene
+}
+
 searx_exposed() {
   # 8888 yalnızca 127.0.0.1'de dinlenmeli; başka adreste dinleniyorsa açık sayılır.
   ss -tlnH 'sport = :8888' | awk '{print $4}' | grep -vqE '^127\.0\.0\.1:8888$'
@@ -361,13 +390,15 @@ services() {
   [ -n "$secret" ] || secret=$(openssl rand -hex 32)
   sed "s/__AGROENGINE_SECRET__/$secret/" /opt/agroengine/app/deploy/searxng/settings.yml > "$SEARX_DIR/settings.yml.new"
   if grep -q "__AGROENGINE_SECRET__" "$SEARX_DIR/settings.yml.new"; then echo "HATA: gizli anahtar yazılamadı" >&2; exit 1; fi
+  rm -f "$SEARX_DIR/settings.yml.onceki"
+  if [ -f "$SEARX_DIR/settings.yml" ]; then cp -p "$SEARX_DIR/settings.yml" "$SEARX_DIR/settings.yml.onceki"; fi
   mv "$SEARX_DIR/settings.yml.new" "$SEARX_DIR/settings.yml"
   chmod 644 "$SEARX_DIR/settings.yml"
 
   say "SearXNG kapsayıcısı (yalnızca 127.0.0.1:8888)"
   docker compose -f "$SEARX_COMPOSE" config --quiet
   docker compose -f "$SEARX_COMPOSE" pull --quiet
-  docker compose -f "$SEARX_COMPOSE" up -d --remove-orphans
+  searx_baslat
   docker image inspect --format 'imaj: {{index .RepoDigests 0}}' "$(docker inspect --format '{{.Image}}' agroengine-searxng)"
 
   say "Doğrulama: dışarıya açık port yok"
@@ -379,18 +410,15 @@ services() {
   ss -tlnH 'sport = :8888'
 
   say "Doğrulama: deneme araması (JSON)"
-  ok=""
-  for _ in $(seq 1 30); do
-    if out=$(curl -fsS --max-time 20 "$SEARX_URL/search?q=wheat+yield&format=json" 2>/dev/null); then
-      n=$(printf '%s' "$out" | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("results", [])))' 2>/dev/null || echo 0)
-      if [ "${n:-0}" -gt 0 ]; then ok=1; echo "deneme araması: $n sonuç"; break; fi
-    fi
-    sleep 4
-  done
-  if [ -z "$ok" ]; then
+  if ! searx_dene; then
     echo "HATA: SearXNG deneme araması sonuç vermedi; günlük:" >&2
     docker logs --tail 40 agroengine-searxng >&2 || true
-    searx_stop; exit 1
+    if searx_geri_al; then
+      echo "HATA: yeni ayar çalışmadı; önceki ayarla çalışmayı sürdürüyor." >&2
+    else
+      searx_stop
+    fi
+    exit 1
   fi
 
   say "Scrapy (sunucu sanal ortamı)"
