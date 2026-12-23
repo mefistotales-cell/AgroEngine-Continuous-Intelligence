@@ -202,9 +202,12 @@ step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY
   --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
+# Kapalı (--kapali; 23 Aralık 2026): eski karar notu biçimi 7 günde 18 cevabın hiçbirini geçirmedi. Ölçülmüş verim eksiklerinin
+# konuları config/sorunlar.json üzerinden çözüm üreticide yazılır. Açmak için ESKI_TASLAK=1.
+[ "${ESKI_TASLAK:-0}" = 1 ] && TASLAK_BAYRAK= || TASLAK_BAYRAK=--kapali
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
   MODEL_USAGE_DB="$OUT/research.duckdb" DRAFT_TIME_BUDGET_S="${DRAFT_TIME_BUDGET_S:-180}" \
-  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb"
+  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb" $TASLAK_BAYRAK
 # Yenilik takibi (21 Aralık 2026): hazinedeki araştırmaların özeti OpenAlex'ten alınır; yapay zekâ yenilik kaydı (fayda,
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
