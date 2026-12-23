@@ -477,15 +477,20 @@ def test_password_login_and_role_separation_still_work(env, keys):
     assert ok.status_code == 200 and ok.json()["user"]["auth_type"] == "cf_access"
 
 
-def test_separation_of_duties_kept_for_access_admin(env, keys):
+def test_access_admin_can_approve_own_content_by_role(env, keys):
     client = env["client"]
     h = {**_jwt_header(keys["main"].token(env["dir"], _claims())), "Origin": "http://127.0.0.1:8000"}
     c = client.post("/api/rbac/contents", headers=h, json_body={"title": "Yönetici taslağı", "screen": "climate", "summary": "x"})
     assert c.status_code == 200, c.text
     cid = c.json().get("id") or c.json().get("content", {}).get("id")
     assert client.post(f"/api/rbac/contents/{cid}/submit", headers=h, json_body={}).status_code == 200
-    approve = client.post(f"/api/rbac/contents/{cid}/approve", headers=h, json_body={"note": "ok"})
-    assert approve.status_code in {403, 409}, approve.text
+    approve = client.post(
+        f"/api/rbac/contents/{cid}/approve",
+        headers=h,
+        json_body={"note": "ok", "source_verification": "dogrulandi"},
+    )
+    assert approve.status_code == 200, approve.text
+    assert approve.json()["status"] == "onaylandi"
 
 
 def test_dashboard_hides_password_form_for_cf_access(env):

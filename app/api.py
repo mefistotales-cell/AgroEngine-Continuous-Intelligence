@@ -586,8 +586,6 @@ def change(id: str, item: dict, actor: Actor = Depends(auth)):
     if row:
         rec = json.loads(row[0])
         creator = str(rec.get("created_by") or "").strip().lower()
-        if action in {"approve", "reject"} and creator and creator == actor.username:
-            raise HTTPException(403, "Görevler ayrılığı ihlali: kendi oluşturduğunuz kaydı onaylayamaz veya reddedemezsiniz")
         if action in {"review", "revise"} and actor.role == "editor" and creator and creator != actor.username:
             raise HTTPException(403, "Editör yalnızca kendi oluşturduğu taslak üzerinde işlem yapabilir")
     try:
