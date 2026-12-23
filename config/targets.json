@@ -1,5 +1,5 @@
 {
-  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz. 22 Aralık 2026 editör kararı: asıl hedef çözülen çiftçi sorunudur (solved_problems, 31 sorun); 7 Ocak 2027'nin 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı Türkiye kaydıyla (a1_consistent_records) ölçülür. İki bağımsız kaynaklı ve editör onaylı sayı (verified_records) ayrı satırda kalır, bununla toplanmaz.",
+  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz. 22 Aralık 2026 editör kararı: asıl hedef çözülen çiftçi sorunudur (solved_problems; 22 Aralık'ta 31 sorun, 23 Aralık'ta listeye 11 sorun eklendi, 42); 7 Ocak 2027'nin 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı Türkiye kaydıyla (a1_consistent_records) ölçülür. İki bağımsız kaynaklı ve editör onaylı sayı (verified_records) ayrı satırda kalır, bununla toplanmaz.",
   "start": "2026-12-07",
   "milestones": [
     {
@@ -30,10 +30,10 @@
   "metrics": [
     {
       "id": "solved_problems",
-      "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan)",
+      "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (42 sorundan)",
       "kind": "count",
       "targets": {
-        "2027-01-07": 31
+        "2027-01-07": 42
       },
       "note": "Editör kararı 22 Aralık 2026 (docs/AMAC.md). Payda config/sorunlar.json. Sayılan yazı yayına hazır taslaktır; editör onayı panelde ayrıca gösterilir."
     },

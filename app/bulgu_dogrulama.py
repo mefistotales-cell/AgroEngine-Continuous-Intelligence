@@ -32,7 +32,7 @@ import json
 from pathlib import Path
 import random
 
-from app import kesif_motoru as km, knowledge
+from app import kesif_motoru as km, knowledge, veri_tazele
 
 V2_KATMAN = "Uzman araştırma motorları"
 SURUM = "1"
@@ -48,7 +48,7 @@ DOSYA = {"yağış": ("chirps_il_aylik.csv.gz", "chirps_manifest.json"), "sıcak
 def era5_oku(dizin=km.IKLIM) -> dict:
     """{(ölçü, il, yıl, ay): değer}; ilin tarım alanı ortalaması. Keşif motorunun kullanmadığı veri."""
     out = {}
-    with gzip.open(Path(dizin) / "era5land_il_aylik.csv.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(veri_tazele.dosya(dizin, "era5land_il_aylik.csv.gz"), "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["agirlik"] == "tarim":
                 for olcu, alan in (("yağış", "yagis_toplam_mm"), ("sıcaklık", "t2m_ort_c")):
@@ -149,7 +149,7 @@ def tuik_tutarliligi(tuik_db, dosya=MEDAS, urunler=km.URUNLER) -> dict:
 def dosya_tutuyor(olcu, dizin=km.IKLIM) -> bool:
     """İklim dosyası kaynak kaydındaki özetle (özet yazılmamışsa satır sayısıyla) aynı mı?"""
     ad, kayit = DOSYA[olcu]
-    ham, bilgi = (Path(dizin) / ad).read_bytes(), json.loads((Path(dizin) / kayit).read_text(encoding="utf-8"))
+    ham, bilgi = veri_tazele.dosya(dizin, ad).read_bytes(), json.loads(veri_tazele.dosya(dizin, kayit).read_text(encoding="utf-8"))
     ozet = (bilgi.get("ciktilar") or {}).get(ad)
     ozet = ozet.get("sha256") if isinstance(ozet, dict) else ozet
     return hashlib.sha256(ham).hexdigest() == ozet if ozet else gzip.decompress(ham).count(b"\n") - 1 == bilgi.get("satir")

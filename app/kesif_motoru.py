@@ -30,7 +30,7 @@ from pathlib import Path
 import random
 import re
 
-from app import arastirma_kuyrugu, knowledge
+from app import arastirma_kuyrugu, knowledge, veri_tazele
 from app.consistency import open_archive_db
 
 V2_KATMAN = "Uzman araştırma motorları"
@@ -57,15 +57,15 @@ INGILIZCE = {"yağış": "rainfall", "sıcaklık": "temperature", "önceki güz"
 
 def iklim_oku(dizin=IKLIM) -> dict:
     """{(ölçü, il, yıl, ay): değer}. Yağış ilin tarım alanı ortalamasıdır; sıcaklık ildeki noktaların ortalamasıdır."""
-    with gzip.open(Path(dizin) / "agera5_il_yillik.csv.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(veri_tazele.dosya(dizin, "agera5_il_yillik.csv.gz"), "rt", encoding="utf-8") as f:
         plaka = {int(r["plaka"]): r["il"] for r in csv.DictReader(f)}
     out, nokta = {}, defaultdict(list)
-    with gzip.open(Path(dizin) / "chirps_il_aylik.csv.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(veri_tazele.dosya(dizin, "chirps_il_aylik.csv.gz"), "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             v = r["yagis_mm_tarim"] or r["yagis_mm_alan"]
             if v:
                 out["yağış", plaka[int(r["plaka"])], int(r["yil"]), int(r["ay"])] = float(v)
-    with gzip.open(Path(dizin) / "nasa_power_nokta_aylik.csv.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(veri_tazele.dosya(dizin, "nasa_power_nokta_aylik.csv.gz"), "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["t2m_ort"]:
                 nokta[r["il"], int(r["yil"]), int(r["ay"])].append(float(r["t2m_ort"]))
@@ -320,8 +320,9 @@ def veri_ozeti(seri, iklim) -> str:
     h = hashlib.sha256(SURUM.encode())
     for k in sorted(seri):
         h.update(repr((k, sorted(seri[k].items()))).encode())
+    son = max((y for s in seri.values() for y in s), default=0)
     for k in sorted(iklim):
-        if k[2] >= ILK_YIL - 1:
+        if ILK_YIL - 1 <= k[2] <= son:  # verimi henüz açıklanmamış yılın iklimi bulguyu değiştirmez; her hafta yeniden hesaplatmasın
             h.update(repr((k, iklim[k])).encode())
     return h.hexdigest()[:16]
 

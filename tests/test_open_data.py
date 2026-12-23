@@ -273,11 +273,13 @@ def test_kuresel_acik_veri_sunucuda_araligina_gore_okunur(tmp_path, monkeypatch)
         cagri.append(k)
         return {"source": k, "status": "failed" if k == "eurostat" else "ok", "records": [1], "note": ""}
     monkeypatch.setattr(od, "collect", collect)
-    monkeypatch.setattr(od, "persist", lambda rep, archive: {"new": 1, "total": 1})
+    yazilan = []
+    monkeypatch.setattr(od, "persist", lambda rep, archive: yazilan.append((rep["source"], rep["status"])) or {"new": 1, "total": 1})
     t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0)
     assert cagri == ["psd", "fao", "eurostat", "ticaret"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
     assert not (tmp_path / "acik-veri-eurostat-son.json").exists()  # başarısız: sonraki döngü yeniden dener
+    assert ("eurostat", "failed") in yazilan  # okunamayan kaynak da iz bırakır
     cagri.clear()
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0 + timedelta(hours=25))
     assert cagri == ["psd", "eurostat", "ticaret"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir
@@ -300,3 +302,72 @@ def test_ticaret_payi_arsivdeki_okuma_sayisindan_ilerler(tmp_path, monkeypatch):
             assert od.persist(rep, db)["new"] == 1 and "429" in rep["note"]
     assert durum == ["ok", "erişilemedi", "ok", "ok"]
     assert gorulen[1] == gorulen[2] and len({k for k, _ in gorulen}) == 3 and {y for _, y in gorulen} == {(2024, 2025)}
+
+
+def _yedekli(kunye, zip_=None):
+    """USDA cevap vermiyor; GitHub'daki kopya duruyor."""
+    istek = []
+
+    def opener(url, headers):
+        istek.append(url)
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        return 200, {}, json.dumps(kunye).encode() if url.endswith("-kunye.json") else (zip_ or psd_zip())
+    opener.istek = istek
+    return opener
+
+
+def test_kaynak_cevap_vermezse_github_kopyasi_okunur(tmp_path, monkeypatch):
+    """13-23 Aralık 2026: USDA sunucuya cevap vermedi, adım "ok" göründü. Artık günlük kopya okunur; kayıt asıl kaynağa aittir."""
+    robots_gate.clear()
+    now = datetime(2026, 12, 23, 9, tzinfo=timezone.utc)
+    kunye = od.yedekle("psd", tmp_path / "y", opener=server(psd_zip()), now=now - timedelta(hours=5))
+    assert kunye["kayit"] == 3 and (tmp_path / "y" / "psd_alldata_csv.zip").read_bytes() == psd_zip()
+    robots_gate.clear()
+    db = tmp_path / "a.duckdb"
+    rep = od.collect("psd", db, opener=_yedekli(kunye), now=now)
+    assert rep["status"] == "ok" and rep["file_status"] == "yeni" and len(rep["records"]) == 3 and "GitHub" in rep["note"]
+    assert {r["source_url"] for r in rep["records"]} == {od.PSD_URL} and rep["file"]["url"] == od.PSD_URL
+    od.persist(rep, db)
+    robots_gate.clear()
+    ikinci = _yedekli(kunye)
+    rep = od.collect("psd", db, opener=ikinci, now=now + timedelta(hours=25))
+    assert rep["status"] == "ok" and rep["file_status"] == "değişmedi" and not rep["records"]
+    assert not any(u.endswith(".zip") for u in ikinci.istek if "github" in u)  # değişmeyen dosya indirilmez
+    robots_gate.clear()
+
+
+@pytest.mark.parametrize("bozuk, neden", [({"okundu": "2026-12-18T09:00+00:00"}, "18.12.2026"), ({"sha256": "0" * 64}, "özeti"),
+                                          ({"url": "https://ornek.org/x.zip"}, "ornek.org")])
+def test_bayat_ya_da_ozeti_tutmayan_kopya_kullanilmaz(tmp_path, bozuk, neden):
+    robots_gate.clear()
+    now = datetime(2026, 12, 23, 9, tzinfo=timezone.utc)
+    kunye = {**od.yedekle("psd", tmp_path, opener=server(psd_zip()), now=now), **bozuk}
+    robots_gate.clear()
+    rep = od.collect("psd", opener=_yedekli(kunye), now=now)
+    robots_gate.clear()
+    assert rep["status"] == "erişilemedi" and neden in rep["note"] and not rep["records"]
+
+
+def test_okunamayan_kaynak_iz_birakir(tmp_path, monkeypatch):
+    """Hiç okunamayan kaynak da source_yield'a nedeniyle girer: motor bekçisi sessiz kaynağı böyle görür."""
+    def dusuk(k, archive, out, opener=None, now=None):
+        return {"source": k, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "erişilemedi", "file": None, "records": [], "note": "TimeoutError: timed out"}
+    monkeypatch.setattr(od, "collect", dusuk)
+    db = tmp_path / "a.duckdb"
+    od.kuresel(db, None, tmp_path, now=datetime(2026, 12, 23, tzinfo=timezone.utc))
+    with od.open_archive_db(str(db), read_only=True) as c:
+        satir = c.execute("SELECT source, status, note FROM source_yield ORDER BY source").fetchall()
+    assert [r[0] for r in satir] == ["eurostat", "fao", "psd", "ticaret"] and {r[1:] for r in satir} == {("erişilemedi", "TimeoutError: timed out")}
+    assert not list(tmp_path.glob("acik-veri-*-son.json"))
+
+
+def test_yedek_is_akisi_yalniz_mainden_yazar():
+    import yaml
+    from pathlib import Path
+    metin = (Path(__file__).resolve().parents[1] / ".github/workflows/acik-veri-yedek.yml").read_text(encoding="utf-8")
+    adimlar = yaml.safe_load(metin)["jobs"]["yedek"]["steps"]
+    koy = next(a for a in adimlar if "gh release" in a.get("run", ""))
+    assert "refs/heads/main" in koy["if"] and "pull_request" in koy["if"] and "--latest=false" in koy["run"]
+    assert "git push" not in metin and "secrets." not in metin and all(len(a["uses"].split("@")[1].split()[0]) == 40 for a in adimlar if "uses" in a)
+    assert all(ad in koy["run"] for _, ad in od.YEDEK.values()) and od.YEDEK_TABAN.endswith("/veri-acik/")

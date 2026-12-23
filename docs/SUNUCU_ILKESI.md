@@ -39,12 +39,14 @@ Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik 
 |---|---|---|
 | `source-intake.yml` (kaynak okuma) | `step source_intake` | Sunucuda; GitHub artık yalnız işler ve yayınlar |
 | `open-data.yml` (USDA PSD, FAOSTAT, Eurostat) | `step acik_veri` (`app.open_data kuresel`) | **Yeni.** Sunucuda; günlük / haftalık / aylık |
+| `acik-veri-yedek.yml` (USDA PSD dosyasının günlük kopyası) | `step acik_veri` kaynağın kendisini okuyamazsa kopyayı okur | GitHub'da: `apps.fas.usda.gov` sunucuya cevap vermiyor (23 Aralık 2026) |
 | `agtech-research.yml` | `periyot agtech 24` | **Yeni.** Sunucuda, günde bir; çıktı `$OUT/agtech` |
 | `source-discovery.yml` | `periyot kaynak_arama 168` | **Yeni.** Sunucuda, haftada bir; çıktı `$OUT/kaynak-arama` |
 | — (V7 §26) | `step derin_arastirma` | **Yeni.** Sunucuda, günde bir |
 | MGM, AB piyasası, TÜİK SDMX, hedef tazeleme, küresel keşif | `step uyari/piyasa/tuik_sdmx/...` | Zaten sunucuda |
 | `server-sync.yml`, `health-check.yml`, `backup.yml`, `test.yml`, `main-guard.yml`, `*-smoke.yml`, `pilot-report.yml` | — | GitHub'da kalır: yayın, denetim, yedek |
 | `iklim-arsiv-topla.yml`, `chirps-il.yml`, `agera5-*.yml`, `era5-land-*.yml`, `nasa-power-*.yml`, `faostat-toplu.yml`, `tuik-sdmx-*.yml` (toplu arşivler) | — | GitHub'da kalır. Büyük netCDF ve toplu indirmeler 4 GB RAM sunucuda ölçülmeden taşınmaz; ERA5/AgERA5 için CDS anahtarının sunucuda olması gerekir |
+| NASA POWER ve FAOSTAT tazelemesi (23 Aralık 2026) | `veri_tazele` (haftada bir), `faostat` | Sunucu kendisi okur; kaynak cevap vermezse Release kopyası, o da olmazsa eldeki son iyi kopya kullanılır. Geciken veriyi motor bekçisi bildirir (`config/veri_takvimi.json`). |
 | `pdf-tables.yml` (PyTorch'lu tablo çıkarma) | — | GitHub'da kalır. CPU torch kurulumu sunucu belleğini zorlar; ölçüm gerekli |
 | `medas-monthly.yml`, `agrovoc.yml` | — | Ayda bir, küçük. Dondurma sonrası sunucuya alınabilir |
 

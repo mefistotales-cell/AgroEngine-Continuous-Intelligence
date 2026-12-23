@@ -78,6 +78,32 @@ def test_denetimden_gecmeyen_yazi_editore_gitmez(tmp_path):
     assert _gorev(db)["status"] == "pending" and "Kesinlik abartılı" in _gorev(db)["last_error"]
 
 
+def test_beklenmedik_hata_yalniz_o_yaziyi_durdurur(tmp_path):
+    """23 Aralık 2026: tek yazıdaki dosya hatası bütün adımı düşürmüş, o döngüde hiç yazı çıkmamıştı."""
+    db, sira = _hazine(tmp_path, 2), [KeyError("beklenmedik")]
+    for _ in range(2):
+        yt.calistir(None, db, db, rota=_sirali(CIKTI, CIKTI), opener=_opener())
+    asil = makale.yaz
+
+    def yaz(*a, **k):
+        if sira:
+            raise sira.pop()
+        return asil(*a, **k)
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(makale, "yaz", yaz)
+        m.setattr(ym, "_ayni_yazi", lambda *a: False)
+        r, _ = _calis(db, denetci=lambda *a, **k: json.dumps(UYGUN))
+        assert (r["aday"], r["yazi"], r["hata"]) == (2, 1, 1), r
+        assert sorted(t["status"] for t in Queue.load(db).tasks.values() if t["kind"] == "yazi") == ["done", "pending"]
+    (tmp_path / "b").mkdir()
+    db = _hazir(tmp_path / "b")
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(makale, "yaz", lambda *a, **k: {}["yok"])
+        with pytest.raises(KeyError):  # hiç yazı çıkmadıysa adım başarısız görünür
+            _calis(db)
+    assert "KeyError" in _gorev(db)["last_error"], "hata görevde kayıtlıdır"
+
+
 def test_denetim_kesintisinde_yazi_bekler_saglayici_yoksa_gorev_acilmaz(tmp_path):
     def hata(*a, **k):
         raise RuntimeError("HTTP 429")

@@ -152,6 +152,19 @@ def test_ayni_yenilik_ikinci_kez_uretilirse_gorulur(s):
     assert x["oncelik"] == "P1" and "3 kaydın 3 tanesi" in x["kanit"]
 
 
+def test_yeni_alan_ekleyen_surum_tekrar_sayilmaz(s):
+    """23 Aralık 2026: künyeye sırayla yazar, tam metin ve bulgu eklenmesi 2.484 kayıtta 'boşa tekrar' diye bildirildi."""
+    def yaz(ek):
+        knowledge.store(s.arsiv, [knowledge.entry("research", f"doi:10.1/{i}", {"title": f"Başlık {i}", "finding": "f", "subjects": ["x"], "location": "TR", "design": "deneme", **ek}, [f"https://doi.org/10.1/{i}"], "test")
+                                  for i in range(mb.TEKRAR_EN_AZ)], T0.date().isoformat())
+    for ek in ({}, {"authors": ["A"]}, {"authors": ["A"], "fulltext": {"is_oa": True}}):
+        yaz(ek)
+    assert s.calis(mb.tekrar_is)[0] == {}
+    for metin in ("g", "h"):
+        yaz({"finding": metin})
+    assert "M-tekrar_is-research" in s.calis(mb.tekrar_is)[0], "aynı alanları değiştirip duran motor yine görünür"
+
+
 def test_gunluk_yapay_zeka_siniri_asilirsa_gorulur(s, monkeypatch):
     monkeypatch.setattr(model_router, "limits", lambda *a, **k: {"deepseek": 2})
     s.yaz("CREATE TABLE model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, error VARCHAR)",
@@ -189,6 +202,13 @@ def test_kirilgan_ve_surekli_dusen_adim(s):
     assert b["M-adim_kirilgan-agtech"]["ne"].startswith("Tarım teknolojisi taraması")
 
 
+def test_duzelen_adim_eski_hatasiyla_suclanmaz(s):
+    """Tarım teknolojisi taraması 21 Aralık akşamı dört kez düştü, ertesi gün düzeldi; alarm sürüyordu."""
+    s.adimlar("ok agtech", "FAIL science")
+    s.gecmis({24: ["ok agtech", "ok science"], 40: ["ok agtech", "ok science"], **{h: ["FAIL agtech", "FAIL science"] for h in (52, 53, 54, 55)}})
+    assert set(s.calis(mb.adim_kirilgan)[0]) == {"M-adim_kirilgan-science"}
+
+
 def test_uyuyan_adim_yeni_adimi_suclamaz(s):
     s.gecmis({100: ["ok agtech", "ok science"], 90: ["skip agtech (yeni)", "ok science"], 2: ["skip agtech (devre)", "ok science", "ok kesif_motoru"]})
     b = s.calis(mb.adim_uykuda)[0]
@@ -213,6 +233,17 @@ def test_susan_bilgi_turu(s):
     knowledge.store(s.arsiv, [knowledge.entry("research", "r1", {"title": "t", "subjects": ["x"], "finding": "f", "location": "-", "design": "d"},
                                               ["https://doi.org/10.1/a"], "science")], (T0.date() - timedelta(days=6)).isoformat())
     assert "6 gündür yeni kayıt yok" in s.calis(mb.uretim_durdu)[0]["M-uretim_durdu-research"]["kanit"]
+
+
+def test_degismeyen_olcum_durmus_uretim_degildir(s):
+    kayit = lambda no: knowledge.entry("institutional_gap", f"g{no}", {"title": "Bitkisel verim", "type": "indicator_behind", "subjects": ["wheat"]}, ["https://ornek.org/a"])
+    for i in range(6):
+        knowledge.store(s.arsiv, [kayit(i)], (T0.date() - timedelta(days=16 - i)).isoformat())
+    s.adimlar("ok gaps")
+    s.cikti("gaps-report.json", {"gaps": [{"id": "g1"}]})
+    assert "M-uretim_durdu-institutional_gap" not in s.calis(mb.uretim_durdu)[0]
+    s.cikti("gaps-report.json", {"gaps": []})  # ölçüm boş dönüyorsa arızadır
+    assert "M-uretim_durdu-institutional_gap" in s.calis(mb.uretim_durdu)[0]
 
 
 def test_sessiz_kaynak(s):
