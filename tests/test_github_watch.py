@@ -188,3 +188,38 @@ def test_9_december_1241_watchdog_check_is_stale_with_new_limits():
     assert r["workflows"]["Health check"]["age_h"] == 2.5
     assert r["status"] == "gecikme"
     assert {"Server sync", "Health check"} <= set(r["stale"])
+
+
+def _kosu(**ek):
+    return [{"event": "workflow_dispatch", "head_branch": "main", "status": "completed", "conclusion": "success", **ek}]
+
+
+def test_dongu_sonunda_aktarim_gecikme_beklenmeden_baslar_bekci_ikinci_kez_baslatmaz(tmp_path):
+    durum, gonderilen = tmp_path / "k.json", []
+
+    def opener(url, body):
+        gonderilen.append(url)
+        return 204
+    r = gw.paket_gonder(durum, token="t", now=NOW, opener=opener, kosu_getir=lambda ad: _kosu())
+    assert r["kicked"] == ["Server sync"] and len(gonderilen) == 1 and "server-sync.yml" in gonderilen[0]
+    bekci = {"status": "gecikme", "stale": ["Server sync"]}
+    assert gw.kick(bekci, durum, token="t", now=NOW.replace(hour=5), opener=opener, kosu_getir=lambda ad: _kosu()) == []
+    assert len(gonderilen) == 1
+    # Sonraki döngü iki saatten önce bitse de kendi paketini gönderir.
+    assert gw.paket_gonder(durum, token="t", now=NOW.replace(hour=5), opener=opener, kosu_getir=lambda ad: _kosu())["kicked"] == ["Server sync"]
+
+
+def test_dongu_sonu_suren_kosuyu_devre_kesiciyi_ve_anahtarsizligi_gozetir(tmp_path):
+    def patlar(url, body):
+        raise AssertionError("başlatılmamalıydı")
+    suren = gw.paket_gonder(tmp_path / "a.json", token="t", now=NOW, opener=patlar, kosu_getir=lambda ad: _kosu(status="in_progress", conclusion=None))
+    assert suren["kicked"] == [] and suren["oz_onarim"]["Server sync"]["eylem"] == "bekle"
+    dusen = gw.paket_gonder(tmp_path / "b.json", token="t", now=NOW, opener=patlar, kosu_getir=lambda ad: _kosu(conclusion="failure") * 3)
+    assert dusen["kicked"] == [] and dusen["oz_onarim"]["Server sync"]["eylem"] == "devre_kesik"
+    assert gw.paket_gonder(tmp_path / "c.json", token="", now=NOW, opener=patlar)["kick"].startswith("anahtar yok")
+
+
+def test_dongu_aktarimi_paket_yazildiktan_sonra_baslatir():
+    from pathlib import Path
+    betik = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    assert betik.index("app.server_sync export") < betik.index("app.github_watch \"$OUT\" --paket") < betik.rindex("exit 0")
