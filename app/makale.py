@@ -135,6 +135,8 @@ SISTEM = (
     "- Yazının hiçbir yerinde kaynak, kanıt, veri ya da araştırma yokluğundan, belirsizlikten, ek araştırma ihtiyacından, özetten ve yazının nasıl "
     "hazırlandığından söz etme. Bilmediğin noktayı yazma, atla.\n"
     + yazi_kurallari.YONERGE +
+    "editor_istegi verilmişse editör, editorun_okudugu_yazi metnini okumuş ve bunu istemiştir. Yazıyı isteğin her maddesini karşılayacak biçimde yeniden yaz, istenmeyen yerlerin düşüncesini koru. "
+    "Sayı ve bilgi yine yalnız numaralı kaynaklardan gelir; o metinde olup kaynakta olmayanı taşıma. İstekten yazıda söz etme.\n"
     "duzeltmeler verilmişse onceki_yazi metnini bunların hepsine göre düzelt, sorunsuz bölümleri koru.\n"
     "BÖLÜM TÜRLERİ (hepsi zorunlu, bu sırayla)\n%s\n"
     "Bölüm başına bir ile üç paragraf, yazının tamamı 3.500 ile 7.000 karakter olsun. Bağlantılı araştırmalardan konuyla gerçekten ilgisi "
@@ -631,14 +633,14 @@ def _dolu_bolum(b: dict) -> dict:
     return {**b, "metin": "\n".join(dolu), "kaynak": atiflar("\n".join(dolu))}
 
 
-def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
+def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None) -> dict:
     """Yazı üretir (_yaz). Onarım yazıda boşluk bıraktıysa yazar bir kez tamamlar, süzgeç ve denetçi yeniden bakar. Tamamlanan hâli geçmezse
     ilk hâli durur; yarım paragraf iki durumda da okura gitmez (22 Aralık 2026: 21 yazının altısında yediden çok cümle çıkmıştı)."""
-    ilk = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, kalan)
+    ilk = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, kalan, editor)
     eksik = bosluk(ilk["yazi"], ilk["cikan"])
     if eksik and not (bitis and time.monotonic() > bitis):
         try:
-            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")})
+            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")}, editor)
             if len(bosluk(yeni["yazi"], yeni["cikan"])) < len(eksik) or len(yeni["cikan"]) < len(ilk["cikan"]):
                 ilk = {**yeni, "tamamlandi": True}
         except RuntimeError:
@@ -648,11 +650,12 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
     return {**ilk, "yazi": {**ilk["yazi"], "bolumler": [_dolu_bolum(b) for b in ilk["yazi"]["bolumler"]]}}
 
 
-def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
+def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None) -> dict:
     """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
-    bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla)."""
+    bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla).
+    editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara); sayı iznine katılmaz."""
     not_metni = _sayi_metni(notlar)
-    yuk = {"kaynaklar": [{a: v for a, v in k.items() if a != "kaynak" and v} for k in kaynaklar], "notlar": notlar}
+    yuk = {"kaynaklar": [{a: v for a, v in k.items() if a != "kaynak" and v} for k in kaynaklar], "notlar": notlar, **(editor or {})}
     y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
 
     cikan: list[str] = list(kalan.get("cikan") or []) if kalan else []

@@ -82,6 +82,8 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     celiski = iliski.get("durum") == "celisiyor"
     notlar = [f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}."] if celiski else []
     notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
+    if sonuc.get("temel_girdi"):
+        notlar.insert(0, "Düzeltme isteğiniz üzerine yeniden yazıldı.")
     if sonuc.get("cikarilan_cumleler"):
         notlar.append(f"Denetimden geçmediği için çıkarılan cümle: {len(sonuc['cikarilan_cumleler'])}; geçişleri okurken kontrol edin.")
     notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []] + [f"{x.rstrip('.')}." for x in sonuc.get("editor_notlari") or []]
@@ -94,7 +96,7 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
                    category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=_akici(sonuc["govde"]),
                    tr_cukurova_eval=str(sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
-                   source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"])
+                   source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"], duzeltme=bool(sonuc.get("temel_girdi")))
 
 
 def adaylar(arsiv) -> list[dict]:
@@ -154,6 +156,14 @@ def _basliklari_sil(con) -> int:
     return n
 
 
+def _oncekini_arsivle(con, konu: str, simdi: str) -> None:
+    """Düzeltme istenen eski sürüm, yenisi kuyruğa girince arşive kalkar; metni ve geçmişi durur. Elle düzeltilmekte olana dokunulmaz."""
+    for r in con.execute("SELECT c.id FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id WHERE b.konu = ? AND c.status = 'duzeltme_istendi'", [konu]).fetchall():
+        neden = "Düzeltme isteği üzerine yazılan yeni sürüm onay kuyruğuna girdi"
+        con.execute("UPDATE contents SET status = 'arsivlendi', last_reason = ?, updated_at = ? WHERE id = ?", (neden, simdi, r["id"]))
+        panel_rbac._record_audit(con, actor=BOT, action_type="content_archive", content_id=r["id"], previous_state="duzeltme_istendi", new_state="arsivlendi", reason=neden)
+
+
 def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
     """Yeni kayıtları onay kuyruğuna ekler. Tekrar çalıştırmak güvenlidir."""
     arsiv = arsiv or panel_backend._research_db_path()
@@ -188,6 +198,8 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
                                      new_state="onay_bekliyor", reason=f"Otomatik besleme: {c['konu']}"[:500])
             con.execute("INSERT INTO otomatik_besleme (icerik_id, konu, tur, eklendi, bicim) VALUES (?, ?, ?, ?, ?)",
                         (c["id"], c["konu"], c["tur"], simdi, c["bicim"]))
+            if c["duzeltme"]:
+                _oncekini_arsivle(con, c["konu"], simdi)
             acik.append(c["konu"])
             rapor["eklenen"] += 1
     return rapor
@@ -217,6 +229,18 @@ def onay_sayisi() -> dict:
                              "WHERE sira = 1 AND tur = 'content_approve' GROUP BY 1 ORDER BY 1").fetchall()
         bekleyen = con.execute("SELECT count(*) FROM contents WHERE status = 'onay_bekliyor'").fetchone()[0]
     return {"gunler": {g: n for g, n in gunler}, "bekleyen": bekleyen}
+
+
+def duzeltme_istekleri() -> list[dict]:
+    """Editörün düzeltme istediği ve henüz elle düzeltilmemiş otomatik yazılar; konu başına en son istek. Döngü okur (app/duzeltme_istegi.py)."""
+    with panel_rbac.rbac_db() as con:
+        _hazirla(con)
+        satirlar = con.execute("SELECT b.konu, c.id, c.summary, a.reason, max(a.rowid) AS sira FROM otomatik_besleme b "
+                               "JOIN contents c ON c.id = b.icerik_id JOIN audit_log a ON a.content_id = c.id "
+                               "WHERE c.status = 'duzeltme_istendi' AND a.action_type = 'content_request_revision' "
+                               "GROUP BY c.id ORDER BY sira").fetchall()
+    return list({r["konu"]: {"konu": r["konu"], "kimlik": f"{r['id']}-{r['sira']}", "gerekce": r["reason"],
+                             "metin": r["summary"].partition("\n\nKaynaklar\n")[0]} for r in satirlar}.values())
 
 
 @lru_cache(maxsize=1)

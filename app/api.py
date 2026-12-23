@@ -237,12 +237,23 @@ def health():
     }
 
 
+def _yalniz_sunucu(request: Request) -> None:
+    if any(b.startswith("cf-") or b == "x-forwarded-for" for b in request.headers):
+        raise HTTPException(status_code=404)
+
+
 @app.get("/onay-sayisi")
 def onay_sayisi(request: Request):
     """Yalnız sunucunun kendi döngüsü içindir (app/server_sync.py): gün başına onay sayısı. Tünelden gelen istek 404 alır."""
-    if any(b.startswith("cf-") or b == "x-forwarded-for" for b in request.headers):
-        raise HTTPException(status_code=404)
+    _yalniz_sunucu(request)
     return panel_besleme.onay_sayisi()
+
+
+@app.get("/duzeltme-istekleri")
+def duzeltme_istekleri(request: Request):
+    """Yalnız sunucunun kendi döngüsü içindir (app/duzeltme_istegi.py): editörün düzeltme istediği yazılar. Tünelden gelen istek 404 alır."""
+    _yalniz_sunucu(request)
+    return panel_besleme.duzeltme_istekleri()
 
 
 # --- Kimlik Doğrulama & Oturum Yönetimi ---
