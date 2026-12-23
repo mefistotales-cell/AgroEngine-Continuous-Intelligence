@@ -1142,6 +1142,72 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "19d71ce3698dd5ba",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration - IITA — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://iita.org/news-item/iita-catas-advance-discussions-on-joint-banana-and-cassava-research-collaboration/",
+        "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration"
+      ],
+      "evidence_publishers": [
+        "cgiar.org",
+        "iita.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://iita.org/news-item/iita-catas-advance-discussions-on-joint-banana-and-cassava-research-collaboration/",
+      "development_title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration - IITA",
+      "development_region": "Afrika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "IITA, CATAS advance discussions on joint banana and cassava research collaboration - IITA",
+        "IITA, CATAS advance discussions on joint banana and cassava research collaboration"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/186.pdf",
+          "domain": "dhgm.meb.gov.tr",
+          "title": "National Education - Destek Hizmetleri Genel Müdürlüğü",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d22/c081/tbmm22081083.pdf",
+          "domain": "www5.tbmm.gov.tr",
+          "title": "T. B. M. M. TUTANAK DERGİSİ",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://maktabkhooneh.org/mag/wp-content/uploads/2020/10/Turkish-vocabulary-for-English-speakers-9000-words-1.pdf",
+          "domain": "maktabkhooneh.org",
+          "title": "Turkish Vocabulary for English speakers 9000 words",
+          "turkish_domain": false,
+          "last_seen": "20261223T134115Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "2069e77928d4ad04",
       "type": "practice_absent",
       "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
@@ -4601,7 +4667,31 @@
           "openalex": "https://openalex.org/W2763568045"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
+          "domain": "sozluk.gov.tr",
+          "title": "TDK - Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/11004/Yerli-Sigir-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Yerli Sığır Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/egitim/sigir-yavrusuna-ne-denir-ve-ne-ad-verilir-sigir-yavrusu-nedir-42080763",
+          "domain": "hurriyet.com.tr",
+          "title": "Sığır Yavrusuna Ne Denir Ve Ne Ad Verilir? Sığır Yavrusu Nedir",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "817c883d799aeb4e",
@@ -13424,6 +13514,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "39abe53b4ef83c3f",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10% — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/",
+      "development_title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%",
+      "development_region": "Dünya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/3698712",
+          "domain": "dergipark.org.tr",
+          "title": "Sözleşmeli patates yetiştiriciliği sisteminin üreticiler açısından ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        },
+        {
+          "url": "https://www.atakey.com.tr/uretim/",
+          "domain": "atakey.com.tr",
+          "title": "Üretim - Atakey",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "3bd3c1099033f258",
       "agrovoc": [
         "c_14477"
@@ -16370,25 +16523,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://avesis.comu.edu.tr/proje/4b8cf427-9b0d-4b65-92ef-610cfcf7295f/celtik-yetistiricilerinin-iklim-degisikligi-ile-mucadele-yontemlerini-benimseme-durumu-cevresel-etkinlik-ve-olasi-karbon-vergisi-uygulamasinin-celtik-yetistiren-isletmelere-etkisi",
-          "domain": "avesis.comu.edu.tr",
-          "title": "Çeltik Yetiştiricilerinin İklim Değişikliği ile Mücadele Yöntemlerini ...",
-          "turkish_domain": true,
-          "last_seen": "20261223T080728Z"
-        },
-        {
           "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
           "domain": "dergipark.org.tr",
           "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
           "turkish_domain": true,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         },
         {
           "url": "https://tazehayat.com.tr/celtik-yetistiriciligi/",
           "domain": "tazehayat.com.tr",
           "title": "Çeltik Yetiştiriciliği: Ekim, Sulama ve Hasat Rehberi - Taze Hayat",
           "turkish_domain": true,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
+        },
+        {
+          "url": "https://www.harmantime.com.tr/celtigin-babasi-halil-surek-turkiyede-celtik-uretimi-artiyor/",
+          "domain": "harmantime.com.tr",
+          "title": "'Çeltiğin Babası' Halil Sürek: “Türkiye'de çeltik üretimi artıyor”",
+          "turkish_domain": true,
+          "last_seen": "20261223T093420Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17231,7 +17384,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.cropscience.bayer.com.tr/turkiye/urunlerimiz/urun-ayrintisi.html/fungicides/lusen_sc_500.html",
+          "domain": "cropscience.bayer.com.tr",
+          "title": "LUSEN® SC 500 - Fungisit Bayer Crop Science Türkiye",
+          "turkish_domain": true,
+          "last_seen": "20261223T110452Z"
+        },
+        {
+          "url": "https://www.syngenta.com.tr/radius-lansman%C4%B1",
+          "domain": "syngenta.com.tr",
+          "title": "Bitki Koruma Uzmanı Syngenta'dan Hububat Yaprak Leke ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T110452Z"
+        },
+        {
+          "url": "https://www.turkiyeherboloji.org.tr/dosya/VI.Bitki_Koruma_Kongresi_(KONYA_2016).pdf",
+          "domain": "turkiyeherboloji.org.tr",
+          "title": "Abstract Book Bildiri Özetleri - Türkiye Herboloji Derneği",
+          "turkish_domain": true,
+          "last_seen": "20261223T110452Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "633d24381eb5fea8",
@@ -19846,6 +20023,62 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "79e87c6cfcdc80f9",
+      "agrovoc": [
+        "c_3652"
+      ],
+      "type": "practice_absent",
+      "title": "Production and value of honey, 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "honey"
+      ],
+      "evidence": [
+        "https://www.statcan.gc.ca/daily-quotidien/261211/dq261211e-eng.htm"
+      ],
+      "evidence_publishers": [
+        "gc.ca"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.statcan.gc.ca/daily-quotidien/261211/dq261211e-eng.htm",
+      "development_title": "Production and value of honey, 2026",
+      "development_region": "Kanada",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Production and value of honey, 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.segmen.com.tr/bal",
+          "domain": "segmen.com.tr",
+          "title": "Bal | %100 Doğal Çiçek Balı ve Çam Balı Fiyatları | Seğmen",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www.egricayir.com/tr/",
+          "domain": "egricayir.com",
+          "title": "Organik Bal ve Arı Ürünleri | Eğriçayır",
+          "turkish_domain": false,
+          "last_seen": "20261223T134115Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "7a3f654c69be9c2e",
       "agrovoc": [
         "c_1926"
@@ -20311,7 +20544,31 @@
           "openalex": "https://openalex.org/W7250251136"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/253443",
+          "domain": "dergipark.org.tr",
+          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261223T161843Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261223T161843Z"
+        },
+        {
+          "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
+          "domain": "tyhm.cu.edu.tr",
+          "title": "Yerfıstığı Yetiştiriciliği",
+          "turkish_domain": true,
+          "last_seen": "20261223T161843Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "81d960feedb3c0a4",
@@ -20786,6 +21043,62 @@
           "title": "Patates - Wikifarmer",
           "turkish_domain": false,
           "last_seen": "20261223T025143Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "89dd8211aa09b939",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Canadian potato production, 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.statcan.gc.ca/daily-quotidien/261204/dq261204c-eng.htm"
+      ],
+      "evidence_publishers": [
+        "gc.ca"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.statcan.gc.ca/daily-quotidien/261204/dq261204c-eng.htm",
+      "development_title": "Canadian potato production, 2026",
+      "development_region": "Kanada",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Canadian potato production, 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T134115Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -23001,6 +23314,45 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "a2ff2761e8559394",
+      "agrovoc": [
+        "c_9022"
+      ],
+      "type": "practice_absent",
+      "title": "Forecasting a record avocado harvest in Spain and Portugal — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "avocado"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9905400/forecasting-a-record-avocado-harvest-in-spain-and-portugal/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9905400/forecasting-a-record-avocado-harvest-in-spain-and-portugal/",
+      "development_title": "Forecasting a record avocado harvest in Spain and Portugal",
+      "development_region": "Dünya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "Forecasting a record avocado harvest in Spain and Portugal"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
+    },
+    {
       "id": "a44cfc232cb3c4a0",
       "agrovoc": [
         "c_1391"
@@ -23921,7 +24273,31 @@
           "openalex": "https://openalex.org/W3034416790"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
+          "domain": "sozluk.gov.tr",
+          "title": "TDK - Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/11004/Yerli-Sigir-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Yerli Sığır Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/egitim/sigir-yavrusuna-ne-denir-ve-ne-ad-verilir-sigir-yavrusu-nedir-42080763",
+          "domain": "hurriyet.com.tr",
+          "title": "Sığır Yavrusuna Ne Denir Ve Ne Ad Verilir? Sığır Yavrusu Nedir",
+          "turkish_domain": true,
+          "last_seen": "20261223T134115Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b5c74183be6cfd67",
@@ -27177,18 +27553,21 @@
         "potato"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s13399-023-03782-0",
+        "https://doi.org/10.1016/j.wasman.2023.07.032",
         "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato"
       ],
       "evidence_publishers": [
+        "doi.org",
         "potatopro.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -27201,7 +27580,69 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T121348Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T121348Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s13399-023-03782-0",
+          "url": "https://doi.org/10.1007/s13399-023-03782-0",
+          "title": "Towards maximum value creation from potato protein liquor: volatile fatty acids production from fungal cultivation effluent",
+          "year": 2023,
+          "venue": "Biomass Conversion and Biorefinery",
+          "authors": [
+            "Sapmaz, Tugba",
+            "Uwineza, Clarisse",
+            "Mahboubi, Amir",
+            "De Wever, Heleen",
+            "Koseoglu-Imer, Derya Y.",
+            "Taherzadeh, Mohammad J."
+          ],
+          "cited_by": 6,
+          "term_overlap": 3,
+          "open_access": "https://link.springer.com/content/pdf/10.1007/s13399-023-03782-0.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4316127574"
+        },
+        {
+          "doi": "10.1016/j.wasman.2023.07.032",
+          "url": "https://doi.org/10.1016/j.wasman.2023.07.032",
+          "title": "Membrane bioreactor assisted volatile fatty acids production from agro-industrial residues for ruminant feed application",
+          "year": 2023,
+          "venue": "Waste Management",
+          "authors": [
+            "Parchami, Milad",
+            "Uwineza, Clarisse",
+            "Ibeabuchi, Onyinyechi H.",
+            "Rustas, Bengt-Ove",
+            "Taherzadeh, Mohammad J.",
+            "Mahboubi, Amir"
+          ],
+          "cited_by": 28,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1016/j.wasman.2023.07.032",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4385603499"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "ca2f7eb6e112b7bd",
@@ -28492,14 +28933,14 @@
           "domain": "anadolusaglik.org",
           "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
           "turkish_domain": false,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         },
         {
           "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
           "domain": "etietieti.com",
           "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
           "turkish_domain": false,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -28602,6 +29043,55 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "dcec6d8cd0c7fa29",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "UK project targets robotic harvesting of on-the-vine tomatoes — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://www.hortidaily.com/article/9904128/uk-project-targets-robotic-harvesting-of-on-the-vine-tomatoes/"
+      ],
+      "evidence_publishers": [
+        "hortidaily.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9904128/uk-project-targets-robotic-harvesting-of-on-the-vine-tomatoes/",
+      "development_title": "UK project targets robotic harvesting of on-the-vine tomatoes",
+      "development_region": "Dünya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "UK project targets robotic harvesting of on-the-vine tomatoes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://afyondomates.com/",
+          "domain": "afyondomates.com",
+          "title": "Afyon Domates",
+          "turkish_domain": false,
+          "last_seen": "20261223T150200Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "dd05fed8f2f4351a",
@@ -28774,21 +29264,21 @@
           "domain": "zeytin.org.tr",
           "title": "zeytin.org.tr – zeytinist",
           "turkish_domain": true,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         },
         {
           "url": "https://www.cnnturk.com/saglik/zeytinin-faydalari-ve-zararlari-nelerdir-ne-ise-yarar-zeytin-nasil-tuketilmeli-1765836",
           "domain": "cnnturk.com",
           "title": "Zeytinin faydaları ve zararları nelerdir? Ne işe yarar? Zeytin nasıl ...",
           "turkish_domain": false,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         },
         {
           "url": "https://www.hataydanal.com/blog/evde-zeytin-yapimi",
           "domain": "hataydanal.com",
           "title": "Püf Noktalarıyla Evde Siyah Zeytin Yapımı - Hataydan Al",
           "turkish_domain": false,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -30188,19 +30678,19 @@
           "domain": "segmen.com.tr",
           "title": "Bal | %100 Doğal Çiçek Balı ve Çam Balı Fiyatları | Seğmen",
           "turkish_domain": true,
-          "last_seen": "20261223T080728Z"
-        },
-        {
-          "url": "https://www.balcigokmen.com/bal",
-          "domain": "balcigokmen.com",
-          "title": "Bal Fiyatları ve Bal Çeşitleri - Balcı Gökmen",
-          "turkish_domain": false,
-          "last_seen": "20261223T080728Z"
+          "last_seen": "20261223T093420Z"
         },
         {
           "url": "https://www.egricayir.com/tr/",
           "domain": "egricayir.com",
           "title": "Organik Bal ve Arı Ürünleri | Eğriçayır",
+          "turkish_domain": false,
+          "last_seen": "20261223T093420Z"
+        },
+        {
+          "url": "https://www.balcigokmen.com/bal",
+          "domain": "balcigokmen.com",
+          "title": "Bal Fiyatları ve Bal Çeşitleri - Balcı Gökmen",
           "turkish_domain": false,
           "last_seen": "20261223T080728Z"
         }
@@ -30632,7 +31122,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 340,
+    "practice_absent": 346,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
