@@ -57,7 +57,7 @@ def test_luna_bakiyesi_bitince_deepseek_surdurur(monkeypatch):
 def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch):
     monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
     monkeypatch.setenv("NANOGPT_MODEL", "x/y")
-    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
+    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), RuntimeError("HTTP 429 Too many requests. Please slow down"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
     monkeypatch.setattr(md.time, "sleep", uyku.append)
 
     def post(*a, **k):
@@ -65,14 +65,14 @@ def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch
         if isinstance(c, Exception):
             raise c
         return c
-    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3]
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3, 6]
     sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
     with pytest.raises(RuntimeError, match="402"):
         md.nanogpt({}, post=post)
     sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
     with pytest.raises(RuntimeError, match="kesildi"):
         md.nanogpt({}, post=post)
-    assert uyku == [3]
+    assert uyku == [3, 6]
 
 
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):

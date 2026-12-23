@@ -494,7 +494,7 @@ def deepseek(payload,system=None,get=None,post=None):
     return _json_object(text,"deepseek",model)
 
 NANOGPT_URL="https://nano-gpt.com/api/v1"
-NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın eşzamanlı istek sınırı dolduysa ("Too many concurrent requests") yeniden denemeden önce
+NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
 
 def nanogpt(payload,system=None,post=None):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
@@ -509,7 +509,7 @@ def nanogpt(payload,system=None,post=None):
             data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
             break
         except RuntimeError as h:
-            if bekle is None or "concurrent requests" not in str(h):raise
+            if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
             time.sleep(bekle)
     try:
         text=data["choices"][0]["message"]["content"] or ""
