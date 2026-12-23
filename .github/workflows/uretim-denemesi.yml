@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       motorlar:
-        description: talep, havuz, cozum, yazi (virgülle)
+        description: talep, havuz, cozum, yazi (virgülle); denetçi ölçümü için kiyas ya da son_denetci
         default: talep,havuz,cozum,yazi
       en_cok:
         description: Motor başına en çok iş
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deneme:
-    if: inputs.motorlar != 'yerel'
+    if: inputs.motorlar != 'son_denetci'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -58,21 +58,17 @@ jobs:
           retention-days: 14
           path: deneme/cikti
 
-  yerel:
-    # Yerel (anahtarsız, ücretsiz) modellerin denetim ve yazı ölçümü; sır verilmez, hiçbir yere yazmaz.
-    if: inputs.motorlar == 'yerel'
+  son_denetci:
+    # Sunucudaki son denetim düzeninin ölçümü: yerel model (kurulum betiğiyle kurulur) okur, DeepSeek itirazı teyit eder. Hiçbir yere yazmaz.
+    if: inputs.motorlar == 'son_denetci'
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        kume: ['--yaz', '--zor', '']
-        model:
-          - {ad: qwen3.5-9b, yol: unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
-          - {ad: gemma4-12b, yol: google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
-          - {ad: gpt-oss-20b, yol: unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_K_M.gguf, ek: '{"chat_template_kwargs":{"reasoning_effort":"low"}}'}
-          - {ad: gemma4-26b-moe, yol: unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
-          - {ad: qwen3.6-35b-moe, yol: unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
+        kume: [kolay, zor, uzun]
+    env:
+      YEREL_MODEL_KLASOR: ${{ github.workspace }}/yerel-model
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -81,28 +77,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt
-      - name: Model ve çalıştırıcı
-        env:
-          GH_TOKEN: ${{ github.token }}
-          YOL: ${{ matrix.model.yol }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/m" "$RUNNER_TEMP/ls"
-          gh api 'repos/ggml-org/llama.cpp/releases?per_page=8' --jq '.[].assets[]|select(.name|test("(ubuntu|linux)";"i") and test("(x64|x86_64|amd64)";"i") and (test("vulkan|cuda|cudart|rocm|hip|sycl|openvino|kompute|arm|s390";"i")|not))|[.name,.browser_download_url]|@tsv' > liste.txt
-          head -5 liste.txt; [ -s liste.txt ] || gh api 'repos/ggml-org/llama.cpp/releases?per_page=2' --jq '.[].assets[].name'
-          U=$(head -1 liste.txt | cut -f2); curl -sSfL --retry 5 -o "$RUNNER_TEMP/ls.pkt" "$U"
-          case "$U" in *.zip) unzip -q "$RUNNER_TEMP/ls.pkt" -d "$RUNNER_TEMP/ls";; *) tar -xf "$RUNNER_TEMP/ls.pkt" -C "$RUNNER_TEMP/ls";; esac
-          find "$RUNNER_TEMP/ls" -name llama-server
-          curl -sSfL --retry 5 -o "$RUNNER_TEMP/m/model.gguf" "https://huggingface.co/$YOL"
-          df -h / | tail -1; free -g | sed -n 2p; nproc
+      - name: Yerel model
+        run: bash scripts/server/yerel_model_kur.sh "$YEREL_MODEL_KLASOR"
       - name: Ölçüm
         env:
-          AD: ${{ matrix.model.ad }}
-          EK: ${{ matrix.model.ek }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
+          PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
           KUME: ${{ matrix.kume }}
-        run: |
-          B=$(find "$RUNNER_TEMP/ls" -name llama-server -type f | head -1)
-          LD_LIBRARY_PATH=$(dirname "$B") "$B" -m "$RUNNER_TEMP/m/model.gguf" -c 8192 -np 1 -t 4 --jinja --host 127.0.0.1 --port 8099 > sunucu.log 2>&1 &
-          for i in $(seq 150); do curl -sf 127.0.0.1:8099/health >/dev/null && break; sleep 2; done
-          curl -sf 127.0.0.1:8099/health || { tail -40 sunucu.log; exit 1; }
-          python scripts/denetci_kiyas.py --adres http://127.0.0.1:8099 --ad "$AD" --dusunme "$EK" $KUME
-          grep -E "eval time" sunucu.log | tail -4; free -m | sed -n 2p
+        run: python scripts/denetci_kiyas.py --zincir --kume "$KUME"

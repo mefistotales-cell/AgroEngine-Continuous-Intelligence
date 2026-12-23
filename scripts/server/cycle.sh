@@ -218,6 +218,11 @@ step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
 step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
   --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500
+# Son denetçi (23 Aralık 2026, editör kararı: "Gemma'yı denetçi yap"): bu döngüde yazılan yazıları sunucudaki yerel model (Gemma) bağımsız
+# okur, itirazını DeepSeek kaynağa bakarak teyit eder (app/son_denetci.py). Model yalnız bu adım boyunca açıktır; kurulu değilse
+# (scripts/server/yerel_model_kur.sh) adım hemen biter. Yayın yok.
+step son_denetci timeout 3600 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.son_denetci "$OUT" --queue "$OUT/research.duckdb" --butce-sn 2400
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.

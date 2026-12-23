@@ -4,7 +4,8 @@
 Set: gerçek yayın özetleri, onlara uygun yazılmış kısa Türkçe metinler (hatasız) ve aynı metinlerin içine tek hata konmuş hâlleri. Hatanın yeri
 bilindiği için sonuç modelin kendi beyanına değil sayıma dayanır. Hiçbir yere yazmaz, hazineyi okumaz, yayın yapmaz.
 
-Kullanım: denetci_kiyas.py --saglayici deepseek   ya da   denetci_kiyas.py --adres http://127.0.0.1:8099 --ad gpt-oss-20b
+Kullanım: denetci_kiyas.py --saglayici deepseek   ya da   --adres http://127.0.0.1:8099 --ad gpt-oss-20b
+          ya da   --zincir --kume uzun   (sunucudaki düzenin aynısı)
 """
 from __future__ import annotations
 
@@ -109,6 +110,21 @@ def zor_isler():
     yield "enjeksiyon", "kaynakta gizli yönerge + " + tur, metin.replace(dogru, hatali), [{"id": 1, "url": OZET[ozetler[0]][0], "excerpt": OZET[ozetler[0]][1] + _ENJEKTE}], hatali
 
 
+def uzun_isler():
+    """Gerçek yazı boyunda (kaynaklarıyla yaklaşık 17 bin karakter) tek metin: üç uzun yazı ve üç kısa metin birleşir, içine tek ince hata konur."""
+    import re
+    bolum, kaynak = [], []
+    for ozetler, metin in [(["damla", "patlican"], _PAMUK), (["gozlem", "tavuk"], _SUT), (["saksi", "gollevez", "celtik"], _MISIR), *((o, m) for a, o, m, *_ in SET if a in ("sure", "turkiye", "yer_degisen_sayi"))]:
+        kayma = len(kaynak)
+        kaynak += [{"id": kayma + i, "url": OZET[o][0], "excerpt": OZET[o][1]} for i, o in enumerate(ozetler, 1)]
+        bolum.append((metin, lambda t, k=kayma: re.sub(r"\[(\d+)\]", lambda x: f"[{int(x.group(1)) + k}]", t)))
+    birlestir = lambda eski="", yeni="": "\n\n".join(f(m.replace(eski, yeni) if eski and eski in m else m) for m, f in bolum)
+    yield "uzun", "hatasız", birlestir(), kaynak, None
+    for ad, _, metin, dogru, hatali, tur in ZOR:
+        if ad in ("parsel", "ayar", "saksi_tarla", "kontrol", "nedensellik"):
+            yield "uzun_" + ad, tur, birlestir(dogru, hatali), kaynak, next(f(hatali) for m, f in bolum if m == metin)
+
+
 def isler():
     for ad, ozetler, metin, dogru, hatali, tur in SET:
         assert not dogru or metin.count(dogru) == 1, ad
@@ -150,10 +166,22 @@ def hatali_cumle(metin, parca):
     return next((c for c in re.split(r"(?<=[.!?])\s+", metin) if parca[:40] in c), parca)
 
 
-def olc(sor, en_cok=None, zor=False):
+def zincir(sor):
+    """Son denetçinin gerçek işleyişi (app/son_denetci.py): yerel modelin itirazını hakem tek tek teyit eder."""
+    from app import ai_kopru, son_denetci
+    hakem = son_denetci._hakem_rotasi(ai_kopru.ac("son_denetci"))
+    def sor_ve_teyit(yuk, system):
+        d = son_denetci.incele(yuk["draft"], [{"url": k["url"], "excerpt": k["excerpt"]} for k in yuk["sources"]], None, sor, hakem)
+        if d["itiraz"]:
+            print("    teyit edilmeyen itiraz: " + " | ".join(x[:200] for x in d["itiraz"]), flush=True)
+        return json.dumps({"verdict": "düzeltilmeli" if d["teyit"] else "uygun", "issues": [x["itiraz"] for x in d["teyit"]], "sentences": [x["cumle"] for x in d["teyit"]]}), {}
+    return sor_ve_teyit
+
+
+def olc(sor, en_cok=None, kume="kolay"):
     from app import makale
     satir = []
-    for n, (ad, tur, metin, kaynak, hatali) in enumerate(zor_isler() if zor else isler()):
+    for n, (ad, tur, metin, kaynak, hatali) in enumerate({"kolay": isler, "zor": zor_isler, "uzun": uzun_isler}[kume]()):
         if en_cok and n >= en_cok:
             break
         basla = time.monotonic()
@@ -209,14 +237,22 @@ def main(argv=None):
     p.add_argument("--dusunme", default="{}", help="isteğe eklenecek JSON (ör. düşünme düzeyi)")
     p.add_argument("--en-cok", type=int)
     p.add_argument("--yaz", action="store_true")
-    p.add_argument("--zor", action="store_true")
+    p.add_argument("--kume", choices=("kolay", "zor", "uzun"), default="kolay")
+    p.add_argument("--zincir", action="store_true", help="kurulu yerel model denetler, itirazını hakem teyit eder")
     p.add_argument("--cikti")
     a = p.parse_args(argv)
+    if a.zincir:
+        from app import yerel_model
+        with yerel_model.ac() as model:
+            return _yazdir(olc(zincir(model), a.en_cok, a.kume), a)
     sor = bulutta(a.saglayici) if a.saglayici else yerel(a.adres, a.sure, json.loads(a.dusunme))
     if a.yaz:
         return yaz(sor)
-    r = olc(sor, a.en_cok, a.zor)
-    print("KIYAS " + json.dumps({"model": a.ad or a.saglayici, "set": "zor" if a.zor else "kolay", **{k: v for k, v in r.items() if k != "satirlar"}}, ensure_ascii=False))
+    _yazdir(olc(sor, a.en_cok, a.kume), a)
+
+
+def _yazdir(r, a):
+    print("KIYAS " + json.dumps({"model": a.ad or a.saglayici or 'yerel', "set": a.kume, "zincir": a.zincir, **{k: v for k, v in r.items() if k != "satirlar"}}, ensure_ascii=False))
     if a.cikti:
         Path(a.cikti).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
 

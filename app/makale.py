@@ -28,7 +28,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
-from app import ai_kopru, model_router
+from app import ai_kopru, model_router, yerel_model
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -42,6 +42,7 @@ TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sa
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
 USLUP = ("Rapor dili var", "Açılmamış kısaltma var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
+SON_DENETIM, BEKLEME_SAAT = "son_denetim_girdisi", 24  # yerel modelin okuyacağı çalışma kopyası ve en uzun bekleme (app/son_denetci.py)
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
@@ -340,7 +341,7 @@ def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "") -> tuple[d
     return _cikar(y, islem)
 
 
-def _cumle_at(y: dict, cumleler: list[str]) -> tuple[dict, list[str]]:
+def cumle_at(y: dict, cumleler: list[str]) -> tuple[dict, list[str]]:
     """Denetçinin birebir gösterdiği hatalı cümleleri çıkarır."""
     duz = lambda c: re.sub(r"\W+", " ", _kucuk(atifsiz(c))).strip()
     hatali = {duz(c) for c in cumleler if len(duz(c)) > 20}
@@ -462,7 +463,7 @@ def _kanit(y, kaynaklar, bolumler=None) -> dict:
     return {"sources": [{"url": k["kaynak"], "excerpt": f"[{k['no']}] {m}"} for k, m in parca]}
 
 
-def _denetim_parcalari(y, kaynaklar) -> list[tuple[str, dict]]:
+def denetim_parcalari(y, kaynaklar) -> list[tuple[str, dict]]:
     """Denetçiye giden (metin, alıntılar) parçaları. Yazı bütün hâlde sığıyorsa tek parça. Sığmıyorsa komşu bölümler, yalnız kendi
     kaynaklarıyla birlikte gider. 22 Aralık 2026: sığmayan istekte yazının kendisi ilk 1.500 karaktere kesiliyor, denetçi okumadığı yazıya
     karar veriyordu ("kaynakça eksik")."""
@@ -487,7 +488,7 @@ def _denetim_parcalari(y, kaynaklar) -> list[tuple[str, dict]]:
 def _denetle(y, kaynaklar, notlar, denetci, yazar, rota) -> dict:
     """Bağımsız denetim; parçalı yazıda bütün parçaların ortak kararı."""
     out = {}
-    for metin, kanit in _denetim_parcalari(y, kaynaklar):
+    for metin, kanit in denetim_parcalari(y, kaynaklar):
         d = independent_review({"draft": metin}, {"facts": notlar}, kanit, reviewer=denetci, writer=yazar, system=DENETIM,
                                en_cok_kaynak=20, rota=rota, cikti=DENETIM_CIKTI)
         if d["verdict"] == "yapılamadı":
@@ -498,11 +499,11 @@ def _denetle(y, kaynaklar, notlar, denetci, yazar, rota) -> dict:
     return {k: v for k, v in out.items() if v or k != "cumleler"}
 
 
-def _sayi_metni(notlar) -> str:
+def sayi_metni(notlar) -> str:
     """Notların sayı denetimine giren metni; kaynak numaraları (dayanak) sayı iddiası değildir."""
     if isinstance(notlar, dict):
-        return " ".join(_sayi_metni(v) for k, v in notlar.items() if k != "dayanak")
-    return " ".join(map(_sayi_metni, notlar)) if isinstance(notlar, list) else str(notlar or "")
+        return " ".join(sayi_metni(v) for k, v in notlar.items() if k != "dayanak")
+    return " ".join(map(sayi_metni, notlar)) if isinstance(notlar, list) else str(notlar or "")
 
 
 class YaziReddi(ValueError):
@@ -579,7 +580,7 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
 def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
     """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
     bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla)."""
-    not_metni = _sayi_metni(notlar)
+    not_metni = sayi_metni(notlar)
     yuk = {"kaynaklar": [{a: v for a, v in k.items() if a != "kaynak" and v} for k in kaynaklar], "notlar": notlar}
     y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
 
@@ -623,7 +624,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             gosterilen = denetim.pop("cumleler", [])
             if denetim["verdict"] == "düzeltilmeli" and gosterilen:
                 # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
-                yeni, atilan = _cumle_at(y, gosterilen)
+                yeni, atilan = cumle_at(y, gosterilen)
                 if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
                     denetim = {**denetim, "verdict": "uygun", "issues": [], "giderilen": denetim["issues"]}
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
@@ -643,10 +644,9 @@ def kunye(k: dict) -> str:
     return ", ".join(parca) + f". {k['kaynak']}"
 
 
-def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
-    """Kuyruk sonucu: panelin okuduğu alanlar. Metinde numara yoktur; kaynaklar en sonda, aynı adres bir kez. Hangi bölümün hangi
-    kaynağa dayandığı `bolum_kaynaklari` alanında editör için durur."""
-    y = cikti["yazi"]
+def metin_alanlari(y: dict, kaynaklar: list[dict]) -> dict:
+    """Yazının panelde görünen metni. Metinde numara yoktur; kaynaklar en sonda, aynı adres bir kez. Hangi bölümün hangi kaynağa
+    dayandığı `bolum_kaynaklari` alanında editör için durur."""
     anilan = set(atiflar(govde(y)))
     kullanilan = {}
     for k in kaynaklar:
@@ -654,8 +654,16 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
             kullanilan.setdefault(k["kaynak"], k)
     sira = {url: i for i, url in enumerate(kullanilan, 1)}
     adres = {k["no"]: k["kaynak"] for k in kaynaklar}
-    return {"status": "editor_review", "bicim": BICIM, "baslik": y["baslik"],
+    return {"baslik": y["baslik"],
             "govde": atifsiz(govde(y)) + "\n\nKaynaklar\n" + "\n".join(f"{i}. {kunye(k)}" for i, k in enumerate(kullanilan.values(), 1)),
             "kaynaklar": list(kullanilan),
-            "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
-            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}
+            "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]]}
+
+
+def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], son_denetim: dict | None = None, **ek) -> dict:
+    """Kuyruk sonucu: panelin okuduğu alanlar. son_denetim: yerel model kuruluysa yazının yanına konan çalışma kopyasının planı, notları
+    ve yazar yeniden yazacaksa gereken ek alanları; son denetim bitince silinir (app/son_denetci.py)."""
+    kopya = {SON_DENETIM: {"yazi": cikti["yazi"], "kaynaklar": kaynaklar, **son_denetim}} if son_denetim and yerel_model.kurulu() else {}
+    return {"status": "editor_review", "bicim": BICIM, **metin_alanlari(cikti["yazi"], kaynaklar),
+            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [], "tamamlandi": bool(cikti.get("tamamlandi")),
+            "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek, **kopya}

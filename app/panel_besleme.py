@@ -14,7 +14,7 @@ düzelttiği yazıya ve elle eklenen kayda ilişilmez; silinen metnin kopyası `
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
 import json
@@ -57,6 +57,18 @@ def _denetim_notu(denetim) -> str:
     return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
 
 
+def _son_denetim_notu(d) -> list[str]:
+    """Yerel modelin son okuması (app/son_denetci.py). Teyit edilmeyen itiraz da yazılır: hakem yanılmış olabilir."""
+    if not d:
+        return []
+    if d.get("karar") == "yapılmadı":
+        return ["Yerel modelin son denetimi yapılamadı."]
+    out = [f"Yerel modelin son denetimi: {d['karar']}."]
+    if d.get("itiraz"):
+        out.append("Yerel modelin kaynakta karşılığı görülmeyen itirazları, bir de siz bakın: " + "; ".join(str(x) for x in d["itiraz"][:5]) + ".")
+    return out
+
+
 def _icerik(tur, konu, surum, **alanlar) -> dict:
     kimlik = "oto_" + hashlib.sha256(f"{tur}|{konu}|{surum}".encode()).hexdigest()[:20]
     return {"id": kimlik, "tur": tur, "konu": f"{tur}|{konu}", **alanlar}
@@ -75,7 +87,7 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     iliski = sonuc.get("iliski") or {}
     celiski = iliski.get("durum") == "celisiyor"
     notlar = [f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}."] if celiski else []
-    notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
+    notlar += [_denetim_notu(sonuc.get("denetim")), *_son_denetim_notu(sonuc.get("son_denetim")), makale.OZET_NOTU]
     if sonuc.get("cikarilan_cumleler"):
         notlar.append(f"Denetimden geçmediği için çıkarılan cümle: {len(sonuc['cikarilan_cumleler'])}; geçişleri okurken kontrol edin.")
     notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []]
@@ -91,6 +103,11 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
                    source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"])
 
 
+def _son_denetim_bekliyor(sonuc: dict, tarih) -> bool:
+    """Yerel model yazıyı henüz okumadı. Panele giren yazı değişmediği için kısa süre beklenir; süre dolunca yazı bekletilmez."""
+    return makale.SON_DENETIM in sonuc and datetime.now(timezone.utc).replace(tzinfo=None) - tarih <= timedelta(hours=makale.BEKLEME_SAAT)
+
+
 def adaylar(arsiv) -> list[dict]:
     """Anlık görüntüdeki onaya hazır kayıtlar, en yenisi önce. Arşiv yalnız okunur."""
     cikti = []
@@ -103,7 +120,7 @@ def adaylar(arsiv) -> list[dict]:
                     "SELECT kind, subject, input_key, result, updated_at FROM analysis_queue "
                     "WHERE kind IN ('yazi', 'cozum') AND status='done'").fetchall():
                 sonuc = _json(sonuc)
-                if isinstance(sonuc, dict):
+                if isinstance(sonuc, dict) and not _son_denetim_bekliyor(sonuc, tarih):
                     cikti.append(yazi_icerigi(konu, girdi, sonuc, str(tarih), tur))
     return sorted((c for c in cikti if c), key=lambda c: (c["ingested_at"], c["id"]), reverse=True)
 
