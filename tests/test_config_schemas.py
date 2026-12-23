@@ -29,6 +29,7 @@ CONFIGS.append("alanlar")
 CONFIGS.append("konu_sinavi")
 CONFIGS.append("veri_takvimi")
 CONFIGS.append("saha_denemeleri")
+CONFIGS.append("turkey_search_engines")
 
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_matches_schema(name):

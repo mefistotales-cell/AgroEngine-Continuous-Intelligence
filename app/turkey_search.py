@@ -23,10 +23,14 @@ PER_GAP = 5
 NOTE = "Olası Türkiye karşılıkları (SearXNG, Türkçe arama). Eşleşme kanıtı değildir; editör inceler."
 # Arama motoru başına bağımsız ölçüm ve otomatik alternatif (V3 §4 arama eksikleri, 11 Aralık 2026).
 # SearXNG yanıtındaki `unresponsive_engines` ve sonuçların `engines` alanı motor başına sayılır. Sorgu sonuçsuz kalırsa
-# bir kez yedek motorlarla (o sorguda cevap vermeyenler ve devre kesici açık olanlar hariç) yeniden aranır. Liste yalnız
-# SearXNG'nin anahtarsız genel motorlarıdır; SearXNG'de kapalı olan motor yok sayılır.
-FALLBACK_ENGINES = ("duckduckgo", "brave", "startpage", "qwant", "mojeek", "wikipedia", "bing")
+# bir kez yedek motorlarla (o sorguda cevap vermeyenler ve devre kesici açık olanlar hariç) yeniden aranır.
+# 23 Aralık 2026: sunucu ölçümü Brave (too many requests), DuckDuckGo (CAPTCHA) ve Qwant (access denied) için
+# 0 sonuç verdi. Bu motorlara istek gönderilmez; CAPTCHA/engel aşılmaz. İzinli SearXNG motorları bing ve google cse.
+# Sonuç aday eşiğinin altındaysa anahtarsız akademik API'ler (Crossref, Europe PMC, DOAJ, OpenAlex) yedeklenir.
+ENGINES_FILE = Path(__file__).resolve().parents[1] / "config" / "turkey_search_engines.json"
+FALLBACK_ENGINES = ("bing", "google cse")  # yapılandırma yoksa güvenli varsayılan; engelli motor yok
 ENGINE_NAME = re.compile(r"[a-z0-9][a-z0-9 ._-]{0,39}")
+_ENGINES_CACHE = {}
 # Çok dilli dünya araması (11 Aralık 2026): aynı eksik için Türkiye dışı kanıt adayları. Ürün adı AGROVOC'tan (FAO,
 # CC BY 4.0) o dilin tercih edilen adıdır; teknik terim gelişme başlığındaki İngilizce terim ve kısaltmalardır (çeviri
 # yapılmaz, uydurulmaz). Terim yoksa aranmaz. Her döngüde İngilizce + sırayla bir dil (sunucu yükü).
@@ -57,6 +61,37 @@ _TR_CHAR = r"a-zçğıöşü0-9"
 
 def _norm_tr(text):
     return (text or "").replace("İ", "i").replace("I", "ı").lower()
+
+
+def load_engines(path=ENGINES_FILE):
+    """İzinli SearXNG motorları, engelli motorlar ve API yedek listesi (config/turkey_search_engines.json)."""
+    key = str(Path(path).resolve())
+    if key in _ENGINES_CACHE:
+        return _ENGINES_CACHE[key]
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raw = {}
+    blocked = tuple(e for e in (raw.get("engelli_motorlar") or []) if _engine(e))
+    allowed = tuple(e for e in (raw.get("izinli_searxng_motorlari") or FALLBACK_ENGINES)
+                    if _engine(e) and e not in blocked)
+    if not allowed:
+        allowed = tuple(e for e in FALLBACK_ENGINES if e not in blocked)
+    apis = tuple(a for a in (raw.get("api_yedek") or []) if a in ("crossref", "europepmc", "doaj", "openalex"))
+    try:
+        esik = int(raw.get("api_yedek_aday_esigi") or PER_GAP)
+    except (TypeError, ValueError):
+        esik = PER_GAP
+    compiled = {"blocked": blocked, "allowed": allowed, "apis": apis, "esik": max(1, min(esik, 10))}
+    _ENGINES_CACHE[key] = compiled
+    return compiled
+
+
+def izinli_motorlar(breaker_state=None, now=None, down=None, ayar=None):
+    """İstek gönderilecek motorlar: izinli listeden engelli, cevapsız ve devresi açık olanlar çıkarılır."""
+    ayar = load_engines() if ayar is None else ayar
+    skip = set(ayar["blocked"]) | set(down or ()) | _tripped_engines(breaker_state, now=now)
+    return [e for e in ayar["allowed"] if e not in skip]
 
 
 def load_filters(path=FILTERS_FILE):
@@ -270,20 +305,72 @@ def _tripped_engines(breaker_state, now=None):
 
 
 def search_measured(query, stats, fetcher=None, base=SEARX, lang="tr", breaker_state=None, now=None):
-    """Ölçümlü arama: ortak devre kesici (app/oz_onarim.py) açık olan motorlar atlanır; sonuçsuz kalırsa yedek denenir."""
-    tripped = _tripped_engines(breaker_state, now=now)
-    initial_engines = [e for e in FALLBACK_ENGINES if e not in tripped] if tripped else None
-    payload = search(query, fetcher, base, engines=initial_engines, lang=lang)
+    """Ölçümlü arama: yalnız izinli motorlar sorulur; engelli motora istek gitmez; sonuçsuzsa kalan izinli motor denenir."""
+    ilk = izinli_motorlar(breaker_state, now=now)
+    if not ilk:
+        return {"results": [], "unresponsive_engines": []}, "ilk (izinli motor kalmadı)"
+    payload = search(query, fetcher, base, engines=ilk, lang=lang)
     down = tally(payload, stats, breaker_state=breaker_state, now=now)
     if (payload or {}).get("results"):
         return payload, "ilk"
-    tripped = _tripped_engines(breaker_state, now=now)
-    yedek = [e for e in FALLBACK_ENGINES if e not in down and e not in tripped]
+    yedek = izinli_motorlar(breaker_state, now=now, down=down)
     if not yedek:
         return payload, "ilk (yedek motor kalmadı)"
     payload2 = search(query, fetcher, base, engines=yedek, lang=lang)
     tally(payload2, stats, breaker_state=breaker_state, now=now)
     return payload2, "yedek: " + ",".join(yedek)
+
+
+def _api_url(kayit):
+    url = (kayit or {}).get("url") or ""
+    if url.startswith(("https://", "http://")):
+        return url
+    doi = (kayit or {}).get("doi")
+    return f"https://doi.org/{doi}" if doi else ""
+
+
+def api_payload(query, lang="tr", istemci=None, ara=None, ayar=None):
+    """Anahtarsız akademik API'lerden SearXNG benzeri sonuç üretir. robots/429 aşılmaz; kaynak uydurulmaz."""
+    ayar = load_engines() if ayar is None else ayar
+    if ara is None:
+        from app import multilingual_pilot as mp
+        istemci = istemci or mp.Istemci()
+
+        def ara(ad, sorgu, dil):
+            fn = mp.SAGLAYICILAR[ad]
+            # Dil süzgeci yok: Türkçe sorgu İngilizce künye de getirebilir; uydurma çeviri yok.
+            return fn(istemci, sorgu, n=PER_GAP, dil=None)
+    results, hatalar = [], []
+    for ad in ayar["apis"]:
+        try:
+            kayitlar = ara(ad, query, lang) or []
+        except Exception as e:
+            hatalar.append(f"{ad}: {type(e).__name__}: {str(e)[:120]}")
+            continue
+        for k in kayitlar:
+            url = _api_url(k)
+            if not url:
+                continue
+            results.append({"url": url, "title": (k.get("baslik") or "")[:200],
+                            "content": (k.get("ozet") or "")[:300], "engines": [ad]})
+        if results:
+            break
+    return {"results": results, "unresponsive_engines": []}, hatalar
+
+
+def _birlestir(mevcut, ek, limit):
+    seen = {r["domain"] for r in mevcut}
+    out = list(mevcut)
+    for r in ek:
+        if r["domain"] in seen:
+            continue
+        seen.add(r["domain"])
+        out.append(r)
+        if len(out) >= limit:
+            break
+    if out and "turkish_domain" in out[0]:
+        out.sort(key=lambda r: not r.get("turkish_domain"))
+    return out[:limit]
 
 
 def engine_summary(stats, queries):
@@ -329,13 +416,22 @@ def select(gaps, limit=MAX_GAPS):
     return open_gaps[:limit]
 
 
-def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
+def run(output, fetcher=None, base=SEARX, archive=None, langs=None, api_ara=None):
     p = Path(output)
     langs = langs_for() if langs is None else langs
     labels, world, world_error = _labels(), [], None
     gaps = json.loads((p / "gaps-report.json").read_text())["gaps"]
     items, status, error, stats, queries, breaker_state = [], "ok", None, {}, 0, {}
     recent = recently_searched(archive)  # önceki aramalar hazinede: tekrar aranmaz
+    ayar = load_engines()
+    api_hatalar, api_yedek_sayisi = [], 0
+    # Testler fetcher verir; canlı API yalnız gerçek çalışmada (fetcher yok) ya da api_ara verilince çağrılır.
+    if api_ara is None and fetcher is None:
+        from app import multilingual_pilot as mp
+        istemci = mp.Istemci()
+
+        def api_ara(query, lang):
+            return api_payload(query, lang, istemci=istemci, ayar=ayar)
     for g in select([g for g in gaps if g["id"] not in recent]):
         query = query_for(g)
         try:
@@ -345,6 +441,17 @@ def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
         except Exception as e:  # SearXNG kapalı ya da yanıt bozuk: sonuçsuzluk "karşılık yok" sayılmaz
             status, error = "unavailable", f"{type(e).__name__}: {str(e)[:200]}"
             break
+        if api_ara and len(rows) < ayar["esik"]:
+            try:
+                ek, hatalar = api_ara(query, "tr")
+            except Exception as e:
+                ek, hatalar = {"results": []}, [f"api: {type(e).__name__}: {str(e)[:120]}"]
+            api_hatalar.extend(hatalar)
+            ek_rows = candidates(ek)
+            if ek_rows:
+                rows = _birlestir(rows, ek_rows, PER_GAP)
+                path = path + " + api"
+                api_yedek_sayisi += 1
         items.append({"gap_id": g["id"], "title": g.get("development_title") or g["title"], "query": query,
                       "path": path, "results": rows})
         for lang in langs:
@@ -357,7 +464,19 @@ def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
             except Exception as e:  # dünya araması düşerse Türkiye araması etkilenmez; hata kaydedilir
                 world_error = f"{type(e).__name__}: {str(e)[:200]}"
                 break
-            world.append({"gap_id": g["id"], "lang": lang, "query": wq, "path": wpath, "results": world_candidates(wp)})
+            wrows = world_candidates(wp)
+            if api_ara and len(wrows) < ayar["esik"]:
+                try:
+                    ek, hatalar = api_ara(wq, lang)
+                except Exception as e:
+                    ek, hatalar = {"results": []}, [f"api: {type(e).__name__}: {str(e)[:120]}"]
+                api_hatalar.extend(hatalar)
+                ek_rows = world_candidates(ek)
+                if ek_rows:
+                    wrows = _birlestir(wrows, ek_rows, PER_GAP)
+                    wpath = wpath + " + api"
+                    api_yedek_sayisi += 1
+            world.append({"gap_id": g["id"], "lang": lang, "query": wq, "path": wpath, "results": wrows})
     from app import oz_onarim
     devre_kesici = {e: oz_onarim.motor_devre_karari(breaker_state, e) for e in sorted(breaker_state)
                     if oz_onarim.motor_devre_karari(breaker_state, e)["eylem"] == "devre_kesik"}
@@ -365,6 +484,8 @@ def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
               "engines": engine_summary(stats, queries),
               "devre_kesici": devre_kesici,
               "fallback_used": sum(i["path"].startswith("yedek") for i in items + world),
+              "izinli_motorlar": list(ayar["allowed"]), "engelli_motorlar": list(ayar["blocked"]),
+              "api_yedek_used": api_yedek_sayisi, "api_yedek_hatalar": api_hatalar[:8],
               "world": world, "world_langs": langs, "world_error": world_error, "world_note": WORLD_NOTE,
               "world_candidates": sum(len(w["results"]) for w in world),
               "with_candidates": sum(bool(i["results"]) for i in items),

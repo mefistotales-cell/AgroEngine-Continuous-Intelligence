@@ -90,6 +90,11 @@ def test_searxng_local_only_and_verified():
     assert "mem_limit" in compose and "no-new-privileges:true" in compose and "cap_drop" in compose
     settings = (ROOT / "deploy/searxng/settings.yml").read_text(encoding="utf-8")
     assert "__AGROENGINE_SECRET__" in settings and "json" in settings and "limiter: false" in settings
+    # disabled yetmez: istemci engines= ile kapalı motoru yine çalıştırır. remove yüklemez.
+    assert "remove:" in settings
+    for motor in ("brave", "duckduckgo", "qwant"):
+        assert f"- {motor}" in settings
+    assert "name: bing" in settings and "disabled: false" in settings
     services = SCRIPT[SCRIPT.index("services() {"):SCRIPT.index("status() {")]
     # Sıra: açık port denetimi ve deneme araması; başarısızlıkta kapsayıcı durdurulur.
     assert services.index("up -d") < services.index("searx_exposed") < services.index("format=json")

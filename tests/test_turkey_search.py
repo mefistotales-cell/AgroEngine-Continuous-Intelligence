@@ -97,20 +97,43 @@ def test_engines_measured_independently_and_fallback_skips_unresponsive():
 
     def fetcher(url):
         istekler.append(url)
-        if "engines=" not in url:  # ilk istek: google ve bing cevap vermedi, sonuç yok
-            return {"results": [], "unresponsive_engines": [["google", "CAPTCHA"], ["bing", "timeout"], ["<kötü>", "x"]]}
-        return {"results": [{"url": "https://dergipark.org.tr/a", "title": "t", "engines": ["duckduckgo", "brave"]},
-                            {"url": "https://tarimorman.gov.tr/b", "title": "u", "engines": ["duckduckgo"]}]}
+        if len(istekler) == 1:  # ilk istek: google cse cevap vermedi, bing zaman aşımı, sonuç yok
+            return {"results": [], "unresponsive_engines": [["google cse", "CAPTCHA"], ["bing", "timeout"], ["<kötü>", "x"]]}
+        return {"results": [{"url": "https://dergipark.org.tr/a", "title": "Domates tarım", "content": "hasat",
+                             "engines": ["bing", "google cse"]},
+                            {"url": "https://tarimorman.gov.tr/b", "title": "Domates hasadı", "content": "tarım",
+                             "engines": ["bing"]}]}
     stats = {}
     payload, path = ts.search_measured("domates robot hasat Türkiye", stats, fetcher=fetcher, base="http://127.0.0.1:8888")
+    # İki izinli motor da cevapsızsa yedek motor kalmaz; ikinci istek boşa gitmez.
+    assert len(istekler) == 1 and path == "ilk (yedek motor kalmadı)" and not payload["results"]
+    assert "engines=" in istekler[0]
+    ilk = istekler[0].split("engines=")[1]
+    assert "bing" in ilk and "google" in ilk
+    assert "brave" not in ilk and "duckduckgo" not in ilk and "qwant" not in ilk
+    assert set(stats) == {"google cse", "bing"}  # geçersiz motor adı alınmaz
+    assert stats["google cse"]["cevapsiz"] == 1 and stats["google cse"]["nedenler"] == {"CAPTCHA": 1}
+    ozet = ts.engine_summary(stats, 1)
+    assert ozet["bing"]["basari_orani"] == 0.0 and ozet["google cse"]["basari_orani"] == 0.0
+
+    # Yalnız bing düşerse yedek google cse olur; engelli motor yine istenmez.
+    istekler.clear()
+
+    def fetcher_kismi(url):
+        istekler.append(url)
+        if len(istekler) == 1:
+            return {"results": [], "unresponsive_engines": [["bing", "timeout"]]}
+        return {"results": [{"url": "https://www.tarimorman.gov.tr/b", "title": "Domates hasadı", "content": "tarım",
+                             "engines": ["google cse"]}]}
+    stats = {}
+    payload, path = ts.search_measured("domates robot hasat Türkiye", stats, fetcher=fetcher_kismi,
+                                       base="http://127.0.0.1:8888")
     assert len(istekler) == 2 and path.startswith("yedek") and payload["results"]
     yedek = istekler[1].split("engines=")[1]
-    assert "google" not in yedek and "bing" not in yedek and "duckduckgo" in yedek
-    assert set(stats) == {"google", "bing", "duckduckgo", "brave"}  # geçersiz motor adı alınmaz
-    assert stats["google"]["cevapsiz"] == 1 and stats["google"]["nedenler"] == {"CAPTCHA": 1}
-    assert stats["duckduckgo"] == {"sonuc": 2, "sorgu_yaniti": 1, "cevapsiz": 0, "nedenler": {}}
-    ozet = ts.engine_summary(stats, 1)
-    assert ozet["duckduckgo"]["basari_orani"] == 1.0 and ozet["google"]["basari_orani"] == 0.0
+    assert "bing" not in yedek and "google" in yedek
+    assert "duckduckgo" not in yedek and "brave" not in yedek and "qwant" not in yedek
+    assert stats["google cse"] == {"sonuc": 1, "sorgu_yaniti": 1, "cevapsiz": 0, "nedenler": {}}
+    assert ts.engine_summary(stats, 1)["google cse"]["basari_orani"] == 1.0
 
 
 def test_no_fallback_when_first_search_has_results():
@@ -122,6 +145,8 @@ def test_no_fallback_when_first_search_has_results():
     stats = {}
     _, path = ts.search_measured("q", stats, fetcher=fetcher, base="http://127.0.0.1:8888")
     assert path == "ilk" and len(istekler) == 1 and stats["google"]["sorgu_yaniti"] == 1
+    assert "engines=" in istekler[0]
+    assert "brave" not in istekler[0] and "duckduckgo" not in istekler[0] and "qwant" not in istekler[0]
 
 
 def test_run_report_carries_engine_stats(tmp_path):
@@ -265,29 +290,111 @@ def test_engine_circuit_breaker_trips_via_oz_onarim_and_skips_in_cooldown():
         istekler.append(url)
         if len(istekler) == 1:
             return {"results": [], "unresponsive_engines": [
-                ["duckduckgo", "CAPTCHA"],
                 ["bing", "access denied"],
-                ["qwant", "429 Too Many Requests"],
+                ["google cse", "429 Too Many Requests"],
             ]}
-        return {"results": [{"url": "https://www.tarimorman.gov.tr/x", "title": "Domates hasadı", "engines": ["brave"]}]}
+        return {"results": [{"url": "https://www.tarimorman.gov.tr/x", "title": "Domates hasadı",
+                             "content": "tarım", "engines": ["google cse"]}]}
 
     stats, breaker = {}, {}
     payload, path = ts.search_measured("domates hasat Türkiye", stats, fetcher=fetcher,
                                        base="http://127.0.0.1:8888", breaker_state=breaker, now=1000.0)
-    assert path.startswith("yedek") and payload["results"]
-    yedek_url = istekler[1]
-    assert "duckduckgo" not in yedek_url and "bing" not in yedek_url and "qwant" not in yedek_url and "brave" in yedek_url
+    # İkisi de engel verdi: yedek izinli motor kalmadı, ikinci SearXNG isteği yok.
+    assert path == "ilk (yedek motor kalmadı)" and not payload["results"]
+    assert len(istekler) == 1
+    assert "brave" not in istekler[0] and "duckduckgo" not in istekler[0] and "qwant" not in istekler[0]
 
-    # Soğuma penceresi içinde ikinci sorguda devresi açık motorlar baştan atlanır
-    ts.search_measured("buğday sulama Türkiye", stats, fetcher=fetcher,
-                       base="http://127.0.0.1:8888", breaker_state=breaker, now=1100.0)
-    assert "engines=" in istekler[2]
-    assert "duckduckgo" not in istekler[2] and "bing" not in istekler[2] and "qwant" not in istekler[2]
+    # Soğuma penceresi içinde ikinci sorguda devresi açık motorlar baştan atlanır; izinli motor kalmazsa istek yok.
+    payload2, path2 = ts.search_measured("buğday sulama Türkiye", stats, fetcher=fetcher,
+                                         base="http://127.0.0.1:8888", breaker_state=breaker, now=1100.0)
+    assert path2 == "ilk (izinli motor kalmadı)" and not payload2["results"]
+    assert len(istekler) == 1
 
-    # Soğuma süresi (900 sn) dolunca motorlar yeniden denenebilir
+    # Soğuma süresi (900 sn) dolunca izinli motorlar yeniden denenir; engelli motor yine istenmez.
     ts.search_measured("mısır tohum Türkiye", stats, fetcher=fetcher,
                        base="http://127.0.0.1:8888", breaker_state=breaker, now=2000.0)
-    assert "engines=" not in istekler[3]
+    assert len(istekler) >= 2 and "engines=" in istekler[1]
+    assert "bing" in istekler[1] and "google" in istekler[1]
+    assert "brave" not in istekler[1] and "duckduckgo" not in istekler[1] and "qwant" not in istekler[1]
+
+
+def test_blocked_engines_never_requested_even_if_listed(monkeypatch):
+    """Yapılandırmada yanlışlıkla izinli yazılsa bile engelli motora istek gitmez."""
+    monkeypatch.setattr(ts, "load_engines", lambda path=None: {
+        "blocked": ("brave", "duckduckgo", "qwant"),
+        "allowed": ("bing", "google cse", "brave", "duckduckgo", "qwant"),
+        "apis": ("crossref",),
+        "esik": 5,
+    })
+    assert ts.izinli_motorlar() == ["bing", "google cse"]
+    istekler = []
+    ts.search_measured("domates Türkiye", {}, fetcher=lambda url: istekler.append(url) or PAYLOAD,
+                       base="http://127.0.0.1:8888")
+    assert istekler and all(m not in istekler[0] for m in ("brave", "duckduckgo", "qwant"))
+
+
+def test_api_fallback_fills_when_searx_candidates_are_few(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+    gorulen = []
+
+    def api_ara(query, lang):
+        gorulen.append((query, lang))
+        return {"results": [
+            {"url": "https://doi.org/10.1234/domates-robot", "title": "Domates robotik hasat denemesi",
+             "content": "tarım teknolojisi Türkiye sera", "engines": ["crossref"]},
+            {"url": "https://dergipark.org.tr/tr/pub/domates-hasat", "title": "Domates hasat robotu",
+             "content": "tarım", "engines": ["crossref"]},
+        ]}, []
+
+    report = ts.run(tmp_path, fetcher=lambda url: PAYLOAD, base="http://127.0.0.1:8888", langs=[], api_ara=api_ara)
+    assert report["status"] == "ok" and report["publish_enabled"] is False
+    assert gorulen and gorulen[0][1] == "tr"
+    domains = [r["domain"] for r in report["items"][0]["results"]]
+    assert "tarimorman.gov.tr" in domains and "dergipark.org.tr" in domains
+    assert report["items"][0]["path"].endswith("+ api") and report["api_yedek_used"] == 1
+    assert "brave" not in json.dumps(report["izinli_motorlar"])
+    assert set(report["engelli_motorlar"]) == {"brave", "duckduckgo", "qwant"}
+
+
+def test_api_fallback_not_used_when_searx_fills_quota(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+    dolu = {"results": [
+        {"url": "https://www.tarimorman.gov.tr/domates", "title": "Domates hasat", "content": "tarım", "engines": ["bing"]},
+        {"url": "https://www.tigem.gov.tr/domates", "title": "Domates tohum", "content": "tarım", "engines": ["bing"]},
+        {"url": "https://www.dsi.gov.tr/domates", "title": "Domates sulama", "content": "tarım", "engines": ["bing"]},
+        {"url": "https://www.tmo.gov.tr/domates", "title": "Domates üretim", "content": "tarım", "engines": ["bing"]},
+        {"url": "https://dergipark.org.tr/domates", "title": "Domates verimi", "content": "tarım", "engines": ["bing"]},
+    ]}
+    cagrildi = []
+    report = ts.run(tmp_path, fetcher=lambda url: dolu, langs=[],
+                    api_ara=lambda q, lang: cagrildi.append(q) or ({"results": []}, []))
+    assert report["candidates"] == 5 and report["api_yedek_used"] == 0 and cagrildi == []
+
+
+def test_api_fallback_error_does_not_drop_searx_results(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+
+    def api_ara(query, lang):
+        raise OSError("Crossref zaman aşımı")
+
+    report = ts.run(tmp_path, fetcher=lambda url: PAYLOAD, langs=[], api_ara=api_ara)
+    assert report["status"] == "ok" and report["items"][0]["results"]
+    assert report["api_yedek_used"] == 0
+    assert report["api_yedek_hatalar"] and "Crossref zaman aşımı" in report["api_yedek_hatalar"][0]
+
+
+def test_api_payload_uses_doi_when_landing_missing_and_skips_failed_provider():
+    def ara(ad, sorgu, dil):
+        if ad == "crossref":
+            raise RuntimeError("HTTP 429")
+        if ad == "europepmc":
+            return [{"baslik": "Tomato harvest robot", "ozet": "greenhouse agriculture", "doi": "10.1000/xyz", "url": None}]
+        raise AssertionError("sonraki sağlayıcı, sonuç varken çağrılmamalı")
+
+    payload, hatalar = ts.api_payload("tomato harvest", ara=ara)
+    assert payload["results"][0]["url"] == "https://doi.org/10.1000/xyz"
+    assert payload["results"][0]["engines"] == ["europepmc"]
+    assert hatalar and hatalar[0].startswith("crossref:")
 
 
 def test_searxng_compose_image_is_pinned_with_version_and_sha256():
