@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ülke adları: ISO kodu, tam Türkçe ad ve yayınlarda geçen öteki yazılışlar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kaynak", "ulkeler"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "kaynak": {"type": "string", "minLength": 10},
+    "ulkeler": {
+      "type": "array", "minItems": 190,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kod", "ad", "diger"],
+        "properties": {
+          "kod": {"type": "string", "pattern": "^[A-Z]{2}$"},
+          "ad": {"type": "string", "minLength": 3},
+          "diger": {"type": "array", "items": {"type": "string", "minLength": 2}, "uniqueItems": true}
+        }
+      }
+    }
+  }
+}

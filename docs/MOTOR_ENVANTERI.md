@@ -8,11 +8,11 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 212 |
+| app modülü | 213 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 65 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 166 |
-| GitHub iş akışında yüklü | 121 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 167 |
+| GitHub iş akışında yüklü | 122 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
 | Kayıt ile kod çelişkisi | 0 |
@@ -27,7 +27,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 32 |
 | Ortak orchestrator | 34 |
-| Yapay zekâ analiz katmanı | 18 |
+| Yapay zekâ analiz katmanı | 19 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
 | Raporlama ve görselleştirme | 20 |
@@ -246,8 +246,9 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `policy` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Evidence-first analysis scaffold; no external AI calls or publication. |
 | `sorun_avcisi` | yok | sunucu betik | (adım dışı çağrı) | — | ai_kopru, analysis_queue, arastirma_kuyrugu, consistency, cozum_kesfi | — | — | 0 | kayıtta yok | ölçülmedi | Sorun avcısı: Türkiye tarım ve hayvancılık haberlerinden yeni çiftçi sorunlarını bulur, araştırma listesine ek |
 | `talep_masasi` | yok | sunucu betik | (adım dışı çağrı) | alanlar.json, arastirma_havuzu.json | ai_kopru, alan_siniflama, analysis_queue, arastirma_havuzu, arastirma_kuyrugu … | — | — | 0 | kayıtta yok | ölçülmedi | Talep masası: yapay zekâ bütün tabloya bakar, neyin eksik olduğunu bulur ve motorlardan iş ister. |
-| `yazi_kurallari` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi | — | — | 0 | kayıtta yok | ölçülmedi | Yazı kuralları: editörün 44 yazılık incelemesinde yinelenen kusurlar, kod denetimi olarak. |
+| `yazi_kurallari` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, yazi_suzgeci | — | — | 0 | kayıtta yok | ölçülmedi | Yazı kuralları: editörün 44 yazılık incelemesinde yinelenen kusurlar, kod denetimi olarak. |
 | `yazi_masasi` | yok | sunucu betik | (adım dışı çağrı) | — | ai_kopru, analysis_queue, cozum_kesfi, duzeltme_istegi, hafiza … | doi.org | — | 1 | kayıtta yok | ölçülmedi | Yazı masası: hazinedeki araştırmalardan yayımlanabilir, bilimsel Türkçe makale. |
+| `yazi_suzgeci` | yok | sunucu GitHub betik | — | ulkeler.json, yazi_suzgeci.json | comparison.draft, cozum_kesfi, uygulanabilirlik | — | — | 0 | kayıtta yok | ölçülmedi | Yazı süzgeci: panel kuyruğundaki son yazılarda yinelenen yapısal hatalar, kod denetimi olarak (editör, 23 Aral |
 | `yenilik_takibi` | yok | sunucu betik | (adım dışı çağrı) | — | agtech_records, ai_kopru, analysis_queue, comparison.draft, hafiza … | api.openalex.org, doi.org | — | 1 | kayıtta yok | ölçülmedi | Yenilik takibi: bilgi hazinesindeki araştırmalardan yenilik (teknoloji/uygulama) kaydı. |
 
 ### Türkiye uyarlama katmanı
@@ -294,7 +295,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `site_memory` | yok | sunucu GitHub betik | — | — | category_map | www.cukurovadefteri.com | — | 0 | kayıtta yok | ölçülmedi | Read-only site inventory and conservative duplicate/series suggestions. |
 | `source_inventory` | yok | sunucu | — | global_sources.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Kaynak sınıflandırma envanteri (salt okunur). |
 | `visual_intelligence` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Editorial visual plans and deterministic calculations; no downloading or publishing. |
-| `yayin_koprusu` | yok | otomatik çalıştırıcı yok | — | — | comparison.draft, panel_rbac | api.github.com | — | 0 | kayıtta yok | ölçülmedi | Yayın köprüsü: panelde onaylanan yazıyı site deposuna TASLAK istek olarak gönderir (editör kararı, 23 Aralık 2 |
+| `yayin_koprusu` | yok | otomatik çalıştırıcı yok | — | — | comparison.draft, panel_rbac, yazi_suzgeci | api.github.com | — | 0 | kayıtta yok | ölçülmedi | Yayın köprüsü: panelde onaylanan yazıyı site deposuna TASLAK istek olarak gönderir (editör kararı, 23 Aralık 2 |
 
 ### Saha doğrulaması ve geri bildirim
 

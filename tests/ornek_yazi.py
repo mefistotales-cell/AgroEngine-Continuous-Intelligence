@@ -1,4 +1,4 @@
-"""Testlerin ortak yazısı: kod süzgecinden geçen, sayısız, her konuya uyan anlatı (model çıktısı yerine)."""
+"""Testlerin ortak yazısı: kod süzgecinden geçen, tek sayısı ortak kaynaklarda geçen (yüzde 38), her konuya uyan anlatı (model çıktısı yerine)."""
 from __future__ import annotations
 
 from app.makale import PLANLAR
@@ -8,11 +8,11 @@ COK_UYDURMA = "Gelir yüzde 77 arttı. Masraf yüzde 78 geriledi. Kuyuların yü
 UYGUN = {"verdict": "uygun", "issues": []}
 _METIN = {
     "bulgular": "Yıllar yan yana konunca bir düzen belirdi: baharı serin geçen yıllarda başak doldu, sıcak geçen yıllarda cılız kaldı {n}. Fark kıyıda "
-                "silik, iç ovalarda belirgindi. Birkaç ilde ise ilişki tersine döndü {n}. O illerin ortak yanı erken ekimdi.",
+                "silik, iç ovalarda belirgindi. İllerin yüzde 38 kadarında ise ilişki tersine döndü {n}. O illerin ortak yanı erken ekimdi.",
     "neden": "Düğüm toprağın üstünde atılıyor. Arkla gelen su tarlaya yayılır, güneş bir bölümünü daha köke varmadan alıp götürür {n}. Geri kalanın bir "
              "kısmı da köklerin yetişemediği derinliğe iner. Çiftçi bitkisini susuz görünce vanayı biraz daha açar; pompa daha uzun çalışır, kuyu "
              "biraz daha çekilir.",
-    "cozum": "Zinciri kıran şey, suyu yaymak yerine kökün dibine damlatmak oldu. Borulu parsellerde tüketim azaldı, hasat ise yerinde kaldı {n}. "
+    "cozum": "Zinciri kıran şey, suyu yaymak yerine kökün dibine damlatmak oldu. Borulu parsellerde tüketim yüzde 38 azaldı, hasat ise yerinde kaldı {n}. "
              "Kazanç en çok yazın kavurucu haftalarında açıldı. Yağışlı bölgede aynı düzen daha az iş gördü; çünkü orada kurtarılacak kayıp zaten "
              "küçüktü {n}. Yöntem, suyun kıymetli olduğu yerde parlıyor.",
     "turkiye": "Aynı düzen Türkiye'de suyu kısıtlı ovalarda uygulanırsa ürün korunurken sulama suyunun azalması beklenir. Pompa daha az çalışacağı için "

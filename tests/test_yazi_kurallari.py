@@ -9,7 +9,7 @@ from app import makale as m
 from app import yazi_kurallari as k
 from tests.ornek_yazi import UYGUN, yazi
 
-KAYNAK = [{"no": 1, "tur": "ana araştırma", "baslik": "Drip irrigation in cotton", "yil": 2026, "metin": "Water use fell.", "kaynak": "https://doi.org/10.1/a"}]
+KAYNAK = [{"no": 1, "tur": "ana araştırma", "baslik": "Drip irrigation in cotton", "yil": 2026, "metin": "Water use fell by 38 percent.", "kaynak": "https://doi.org/10.1/a"}]
 
 
 def _sorun(y, son=False):
@@ -111,7 +111,7 @@ def test_basliktaki_oran_yazida_gecmeli():
 def test_uyarisiz_madde_son_turda_editore_not_olur_doz_cikar():
     """Yazar üç turda düzeltmezse: doz cümlesi çıkar, eksik uyarı yazıyı düşürmez ama panelde editöre söylenir."""
     y = _ekli("uygulama", "Tohum imidacloprid ile kaplanabilir. Yeme 0,2 mg/kg krom propiyonat katılabilir.")
-    kaynak = [{**KAYNAK[0], "metin": "Water use fell. 0.2 mg/kg"}]
+    kaynak = [{**KAYNAK[0], "metin": "Water use fell by 38 percent. 0.2 mg/kg"}]
     s = m.yaz("arastirma", kaynak, {}, lambda *a, **b: json.dumps(y), denetci=lambda *a, **b: json.dumps(UYGUN))
     assert s["tur"] == m.EN_COK_TUR and s["cikan"] == ["Yeme 0,2 mg/kg krom propiyonat katılabilir."] and s["uslup"][0].startswith(k.UYARI)
     kayit = m.sonuc_kaydi(s, kaynak)

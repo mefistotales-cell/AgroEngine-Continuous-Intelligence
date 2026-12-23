@@ -24,7 +24,7 @@ import re
 import urllib.error
 import urllib.request
 
-from app import panel_rbac
+from app import panel_rbac, yazi_suzgeci
 from app.comparison.draft import sentences
 
 V2_KATMAN = "Raporlama ve görselleştirme"
@@ -60,7 +60,7 @@ def yazi_kaydi(icerik: dict, tarih: str) -> dict:
             break
         ozet = f"{ozet} {c}".strip()
     slug = re.sub(r"[^a-z0-9]+", "-", baslik.translate(_HARF).lower()).strip("-")[:70].strip("-")
-    return {"id": f"{tarih}-{slug}", "tur": "arastirma", "tarih": tarih, "yer": "Türkiye", "etiket": "Araştırma", "kategori": "arastirma",
+    return {"id": f"{tarih}-{slug}", "tur": "arastirma", "tarih": tarih, "yer": yazi_suzgeci.ulke_adi(icerik.get("country")) or yazi_suzgeci.ULUSLARARASI, "etiket": "Araştırma", "kategori": "arastirma",
             "baslik": baslik, "ozet": ozet, "govde": paragraf, "kaynaklar": kaynaklar}
 
 
@@ -70,7 +70,7 @@ def onaylananlar() -> tuple[list[dict], set[str]]:
         if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'otomatik_besleme'").fetchone():
             return [], set()
         satir = con.execute(
-            "SELECT c.id, c.title, c.summary, c.status, (SELECT max(a.created_at) FROM audit_log a WHERE a.content_id = c.id "
+            "SELECT c.id, c.title, c.country, c.summary, c.status, (SELECT max(a.created_at) FROM audit_log a WHERE a.content_id = c.id "
             "AND a.action_type = 'content_approve') AS onay FROM contents c JOIN otomatik_besleme b ON b.icerik_id = c.id "
             "WHERE c.status IN ('onaylandi', 'yayimlandi') ORDER BY onay, c.id").fetchall()
     satir = [dict(s) for s in satir]
@@ -123,7 +123,8 @@ def gonder(gh, icerik: dict, onceki: dict | None) -> dict:
     kimlik = icerik["id"]
     tarih = (onceki or {}).get("tarih") or (datetime.now(timezone.utc) + timedelta(hours=3)).date().isoformat()
     kayit = yazi_kaydi(icerik, tarih)
-    ozet = hashlib.sha256(json.dumps(kayit, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    # Özet "yer" alanına bakmaz: alanın değişmesi, editörün sitede elle düzelttiği açık taslakları yeniden yazdırmasın (23 Aralık 2026).
+    ozet = hashlib.sha256(json.dumps({**kayit, "yer": "Türkiye"}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
     dal, dosya = f"agroengine/{kimlik}", f"taslaklar/{kimlik.replace('_', '-')}.json"
     istekler = gh("GET", f"/pulls?state=all&head={SAHIP}:{dal}") or []
     if istekler:

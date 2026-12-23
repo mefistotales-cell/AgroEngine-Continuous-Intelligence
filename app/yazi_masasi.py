@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, duzeltme_istegi, kesif_motoru, knowledge, makale, uygulanabilirlik
+from app import ai_kopru, duzeltme_istegi, kesif_motoru, knowledge, makale, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.cozum_kesfi import _kucuk
 from app.hafiza import Hafiza
@@ -72,7 +72,7 @@ def _arastirma_konulari(kayitlar: list[dict]) -> list[dict]:
                   "nasil_uygulanir": p.get("nasil_uygulanir"), "ciftci_sorunu": p.get("sorun")}
         out.append({"anahtar": e["key"], "puan": puan, "tarih": str(e["recorded"]), "doi": [d for d in [doi.get(p.get("kaynak_arastirma"))] if d],
                     "notlar": {k: v for k, v in notlar.items() if v}, "arama": str(p.get("arama") or ""),
-                    "urun_metni": " ".join(str(r.get(a) or "") for a in ("species", "name", "use_area")),
+                    "urun_metni": " ".join(str(r.get(a) or "") for a in ("species", "name", "use_area")), "ad": str(r.get("name") or ""),
                     "ulke": r.get("country") if r.get("country") != "bilinmiyor" else "", "iliski": p.get("onceki_ile_iliski") or {}})
     return out
 
@@ -122,7 +122,7 @@ def _kesif_konusu(ana: dict, bagli: list[dict]) -> dict:
         return {"tur": tur, "baslik": f"{b['urun']} verimi ve {b['mevsim']} {b['olcu']} ilişkisi, AgroEngine çözümlemesi ({yillar[0]}-{yillar[1]} TÜİK il verimi)",
                 "yil": yillar[1], "metin": kesif_motoru.anlat(b, yillar), "kaynak": kesif_motoru.KAYNAKLAR["tuik"]}
     kaynaklar = [kaynak(ana, "ana araştırma"), *(kaynak(e, "bağlantılı araştırma") for e in bagli),
-                 {"tur": makale.ANA_VERI, "baslik": kesif_motoru.VERI_ADI[olcu], "metin": f"Çözümlemede kullanılan {olcu} kayıtları", "kaynak": kesif_motoru.KAYNAKLAR[olcu]}]
+                 {"tur": makale.ANA_VERI, "baslik": kesif_motoru.VERI_ADI[olcu], "yil": "-".join(map(str, p["years"])), "metin": f"Çözümlemede kullanılan {olcu} kayıtları", "kaynak": kesif_motoru.KAYNAKLAR[olcu]}]
     # Neden önerisi yapay zekânındır; yazara "öneri" etiketiyle gider: olasılık kipiyle yazılır, bulguya mal edilmez.
     neden = {"olasi_neden": "öneri: " + p["proposed_reason"]} if p.get("proposed_reason") else {}
     return {"anahtar": ana["key"], "plan": "kesif", "puan": KESIF_PUANI, "tarih": str(ana["recorded"]), "doi": [], "ana": kaynaklar,
@@ -144,7 +144,7 @@ def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
             doi += [d for d in etki if d not in doi]  # malzemenin dayandığı yayınlar önce, aynı konunun ötekileri sonra
             ana = [{"tur": "bağlantılı araştırma" if n else "ana araştırma", "baslik": y["title"], "yil": y.get("year"), "ulkeler": y.get("location") or "",
                     "metin": " ".join(y.get("sentences") or [y["finding"]]), "kaynak": "https://doi.org/" + d}
-                   for n, (d, y) in enumerate([(d, yayin[d]) for d in doi if d in yayin][:HAVUZ_YAYINI])]
+                   for n, (d, y) in enumerate([(d, yayin[d]) for d in doi if d in yayin and yayin[d].get("year")][:HAVUZ_YAYINI])]
             if len(ana) < 2:
                 continue
             notlar = {"baslik_onerisi": m["baslik"], "sayim": p["finding"], "sonuc": p["result"], "nedenler": [x["metin"] for x in p["reasons"]],
@@ -154,7 +154,7 @@ def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
             if p.get("idea"):  # iki ayrı sonucun birleşmesinden doğan düşünce; dayanağı yayınlardır, sistemin yazıları değil
                 notlar["birlesen_sonuclar"] = {"dayanak": "öneri", "fikir": p["idea"]["fikir"], "ne_oldu": p.get("novelty") or ""}
             out.append({"anahtar": f"havuz|{e['key']}|{i}", "puan": p["measures"]["yayin"], "tarih": str(e["recorded"]), "doi": [], "ana": ana, "notlar": notlar,
-                        "arama": p.get("query") or "", "urun_metni": p["title"], "ulke": "Türkiye", "iliski": {}})
+                        "arama": p.get("query") or "", "urun_metni": p["title"], "ulke": "", "iliski": {}})
     return out
 
 
@@ -173,8 +173,33 @@ def _ayni_yazi(konu: dict, yazilanlar: dict[str, set[str]]) -> bool:
     return konu.get("plan") != "kesif" and bool(ana) and any(a != konu["anahtar"] and len(ana & k) >= AYNI_YAZI * len(ana) for a, k in yazilanlar.items())
 
 
+def _bitmis_yazilar(kuyruk: Queue) -> dict[str, tuple[str, list]]:
+    """Editöre giden yazı ve çözüm yazıları: görev → (başlık, kaynaklar)."""
+    return {f"{t['kind']}|{t['subject']}": (str(r.get("baslik") or ""), r.get("kaynaklar") or []) for t in kuyruk.tasks.values()
+            if t["kind"] in (TUR, "cozum") and (r := t.get("result") or {}).get("status") == "editor_review"}
+
+
+def _cakisan(konu: dict, baslik: str, adresler, bitmis: dict) -> str | None:
+    """Aynı konuda en az iki ortak yayını olan bitmiş yazı. Konunun kendi yazısı yenilenebilir; veri çözümlemesi (kesif) sayılmaz."""
+    if konu.get("plan") == "kesif":
+        return None
+    return yazi_suzgeci.cakisan(baslik, adresler, [(a, b, k) for a, (b, k) in bitmis.items() if a != f"{TUR}|{konu['anahtar']}"])
+
+
+def _anlatilan(konu: dict, bitmis: dict) -> set[str]:
+    """Aynı ürünü anlatan ya da ana yayını paylaşan bitmiş yazıların yayınları: yeni yazıya bağlantılı araştırma olarak yeniden alınmaz."""
+    ana, urun = yazi_suzgeci.doiler(_ana_adresler(konu)), yazi_suzgeci.konu_urunleri(konu["urun_metni"])
+    return {d for a, (b, k) in bitmis.items() if a != f"{TUR}|{konu['anahtar']}"
+            for u in [yazi_suzgeci.doiler(k)] if u & ana or urun & yazi_suzgeci.konu_urunleri(b) for d in u} - ana
+
+
+def _uymayan(konu: dict) -> bool:
+    """Konusu Türkiye'de bulunmayan bir canlı olan araştırma yazı olmaz (Bactrocera minax, moringa, manyok...)."""
+    return konu.get("plan") != "kesif" and bool(yazi_suzgeci.uymayan_konu(konu.get("ad") or konu["urun_metni"], [k["baslik"] for k in konu.get("ana") or []]))
+
+
 def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
-    """Konunun kendi yayınları, özetiyle. Özet yoksa ValueError (yapay zekâ çağrılmaz)."""
+    """Konunun kendi yayınları, özetiyle. Özeti, yılı ya da ölçülmüş sayısı yoksa ValueError (yapay zekâ çağrılmaz)."""
     out = list(konu.get("ana") or [])
     for doi in konu["doi"]:
         ozet = ozet_getir(doi, opener=opener)
@@ -182,6 +207,14 @@ def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
             out.append(uygulanabilirlik.ana_arastirma(ozet, "https://doi.org/" + doi.removeprefix("https://doi.org/")))
     if not out:
         raise ValueError("makale özeti yok ya da çok kısa")
+    if konu.get("plan") != "kesif":
+        out = yazi_suzgeci.tekil_yayinlar(out)
+        if not out:
+            raise ValueError("ana yayının yılı bilinmiyor")
+        if ad := yazi_suzgeci.uymayan_konu("", [k["baslik"] for k in out]):
+            raise ValueError("Türkiye tarımına uymuyor: " + ", ".join(ad))
+        if not any(yazi_suzgeci.sayi_var(k["metin"]) for k in out):
+            raise ValueError("ana yayınlarda ölçülmüş sayı yok")
     return out
 
 
@@ -191,7 +224,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     istekler = istekler or {}
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
-    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "duzeltme_istegi": 0, "publish_enabled": False}
+    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "uymayan": 0, "duzeltme_istegi": 0, "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar) + _taslak_konulari(kuyruk, incelenen) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
@@ -201,7 +234,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
                   if t["kind"] == TUR and (t.get("result") or {}).get("status") == "editor_review"}
-    suren, dur = {}, False
+    suren, dur, bitmis = {}, False, _bitmis_yazilar(kuyruk)
 
     def adaylar():
         """Sıradaki yazılar, kaynağıyla. Süre, adet ve aynı yazı denetimi iş alınırken yapılır."""
@@ -216,7 +249,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             k["istek"], k["ek"] = duzeltme_istegi.yazara(istek), {"temel_girdi": temel} if istek else {}
             if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
                 continue
-            if not istek and _ayni_yazi(k, yazilanlar):
+            if _uymayan(k):
+                rapor["uymayan"] += 1
+                continue
+            if not istek and (_ayni_yazi(k, yazilanlar) or _cakisan(k, k["urun_metni"], _ana_adresler(k), bitmis)):
                 rapor["ayni_yazi"] += 1
                 continue
             if (dur or kuyruk.blocked(TUR, k["anahtar"], girdi) or kuyruk.cooling(TUR, k["anahtar"], girdi) is not None or _ayni_yazi(k, suren)
@@ -236,7 +272,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                     continue
                 hafiza = hafiza or Hafiza.ac(hazine_db)
                 kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci,
-                                                   k.get("sart"), hazine_db)
+                                                   k.get("sart"), hazine_db, haric=_anlatilan(k, bitmis))
             suren[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
             yield k, girdi, kaynaklar, kalan
 
@@ -264,8 +300,15 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network", partial=k["ek"] or None)
             rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
-            kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı",
-                                                                    ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "", yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"]))
+            sonuc = makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"], yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"])
+            if not k["istek"] and (ayni := _cakisan(k, sonuc["baslik"], sonuc["kaynaklar"], bitmis)):
+                # Aynı anda yazılan iki yazı aynı yayınlara dayanmış: ikincisi editöre gitmez, yeniden de yazılmaz.
+                kuyruk.done(TUR, k["anahtar"], girdi, {**sonuc, "status": "tekrar", "ayni_yazi": ayni})
+                rapor["ayni_yazi"] += 1
+                kuyruk.save()
+                continue
+            kuyruk.done(TUR, k["anahtar"], girdi, sonuc)
+            bitmis[f"{TUR}|{k['anahtar']}"] = (sonuc["baslik"], sonuc["kaynaklar"])
             rapor["duzeltme_istegi"] += bool(k["ek"])
             yazilanlar[k["anahtar"]] = adresler
             rapor["yazi"] += 1

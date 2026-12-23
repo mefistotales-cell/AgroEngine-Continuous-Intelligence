@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, knowledge, makale, uygulanabilirlik
+from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, knowledge, makale, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.comparison.draft import foreign_script
 from app.hafiza import Hafiza
@@ -165,7 +165,7 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
         kaynaklar = [k for k in kaynaklar if not ARAMA_ADRESI.fullmatch(k)]  # sayım kaydının arama adresi okura kaynak diye gösterilmez
         if len(out) < EN_COK_BULGU and kaynaklar and kaynaklar[0] not in gorulen:
             gorulen.add(kaynaklar[0])
-            out.append({"tur": "araştırma bulgusu", "baslik": baslik or "Araştırma", "yil": yil, "metin": metin, "kaynak": kaynaklar[0]})
+            out.extend(yazi_suzgeci.tekil_yayinlar([{"tur": "araştırma bulgusu", "baslik": baslik or "Araştırma", "yil": yil, "metin": metin, "kaynak": kaynaklar[0]}], out))
 
     ek = [e for e in dogrudan if "-e" in e["payload"]["gorev_id"][-10:]]
     for e in ek[:6] + dogrudan:  # sistemin kendi sorduğu soruların cevabı kesin girer
@@ -220,7 +220,7 @@ def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, 
 
 def sonuc_kaydi(sorun, cikti, ay) -> dict:
     y = cikti["cozumleme"]
-    return makale.sonuc_kaydi(cikti, cikti["kaynaklar"], kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, ulke="Türkiye", yil=ay[:4],
+    return makale.sonuc_kaydi(cikti, cikti["kaynaklar"], kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, yil=ay[:4],
                               cozumler=[x["ad"] for x in y["cozumler"]], oneriler=[x["ad"] for k in LISTELER for x in y[k] if not x.get("kaynak")],
                               bilinmeyenler=y["bilinmeyenler"])
 

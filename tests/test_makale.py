@@ -142,7 +142,7 @@ def test_kesif_yazisinda_iliski_neden_gibi_yazilmaz(cumle, beklenen):
 
 
 def test_yapay_zeka_konulu_arastirma_yazilabilir():
-    kaynak = [{**KAYNAK[0], "metin": "A deep learning model detected leaf disease."}, KAYNAK[1]]
+    kaynak = [{**KAYNAK[0], "metin": "A deep learning model detected 38 percent more leaf disease."}, KAYNAK[1]]
     assert _sorun(yazi(ek="Yapay zekâ modeli yaprak hastalığını fotoğraftan tanıdı."), kaynak) == ""
 
 
@@ -354,7 +354,7 @@ def test_cikan_cumleye_baglanan_cumle_de_cikar():
 
 # --- Boşluk: onarım yazıda delik bırakırsa yazar tamamlar --------------------------------------------------------------------
 
-YARIM = "Üçüncü çözüm sürü yönetimidir."
+YARIM = "Bir de sürü yönetimi vardır."
 
 
 def _yarim():

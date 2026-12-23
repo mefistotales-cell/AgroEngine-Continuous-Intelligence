@@ -50,7 +50,7 @@ def test_yazilar_onay_bekler_ve_bir_kez_girer(tmp_path):
     assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Bölümlerin kaynak numaraları: Ara başlık 1" in ilk["source_verification_note"]
     assert "özetleri okundu" not in ilk["summary"], "çalışma notu yazıya girmez"
     assert kuyruk["Damla sulama 1"]["source_verification"] == "uyari"
-    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
+    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "tekrar": 0, "basliksiz": 0, "publish_enabled": False}
 
 
 def _eski_panel():
@@ -144,6 +144,28 @@ def test_cozum_hedefi_gelen_ve_onayli_sorunu_sayar(tmp_path):
         pb._hazirla(con)
         assert pb._eskileri_sil(con) == 2
     assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
+
+
+def test_onayli_yaziyla_iki_ortak_yayini_olan_yazi_girmez_reddedilince_girer(tmp_path, monkeypatch):
+    """PR #210'daki mısır damla sulama yazısının tekrarı gibi: aynı konu, en az iki ortak yayın."""
+    def aday(n, baslik, *doi, **ek):
+        ozet = "Metin.\n\nKaynaklar\n" + "\n".join(f"{i}. Yayın, 2024. https://doi.org/10.1234/{d}" for i, d in enumerate(doi, 1))
+        return {**{a: "" for a in pb.ALANLAR}, "id": f"oto_{n}", "title": baslik, "summary": ozet, "ingested_at": "2026-12-23", "source_verification": "bekliyor",
+                "screen": "research", "konu": f"yazi|{n}", "tur": "yazi", "bicim": makale.BICIM, "duzeltme": False, **ek}
+    arsiv = tmp_path / "a.duckdb"
+    arsiv.write_text("")
+    liste = [aday(1, "Mısırda damla sulama", "a", "b", "c")]
+    monkeypatch.setattr(pb, "adaylar", lambda _: liste)
+    assert pb.besle(arsiv)["eklenen"] == 1
+    liste += [aday(2, "Mısırda suyu köke vermek", "b", "c", "d"), aday(3, "Mısırda azot", "c", "e"), aday(4, "Pamukta azot", "a", "b")]
+    r = pb.besle(arsiv)
+    assert (r["eklenen"], r["tekrar"]) == (2, 1), "tek ortak yayın ve ayrı ürün engel değildir"
+    with panel_rbac.rbac_db() as con:
+        con.execute("UPDATE contents SET status = 'onaylandi' WHERE id = 'oto_1'")
+    assert pb.besle(arsiv)["tekrar"] == 1
+    with panel_rbac.rbac_db() as con:
+        con.execute("UPDATE contents SET status = 'reddedildi' WHERE id = 'oto_1'")
+    assert pb.besle(arsiv)["eklenen"] == 1, "engelleyen yazı reddedilince sıradaki girer"
 
 
 def test_acik_kayit_siniri_kalani_sirada_tutar(tmp_path):
