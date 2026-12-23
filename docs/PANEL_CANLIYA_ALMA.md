@@ -77,7 +77,7 @@ Kabul: ikinci kez çalıştırılan komut reddeder. Yönetici kendini düşürem
 - **Köken:** `httpHostHeader` ayarlanmaz; CSRF denetimi `PANEL_PUBLIC_ORIGIN` ile yapılır (0.5).
 
 Kabul: Access dışından istek panel koduna ulaşmaz (Access 302/403). Access içinden giriş, onaya gönderme,
-görevler ayrılığı ve çıkış uçtan uca çalışır. Yanlış parola denemeleri yalnız o istemciyi kilitler.
+role bağlı onay yetkisi ve çıkış uçtan uca çalışır. Yanlış parola denemeleri yalnız o istemciyi kilitler.
 
 ## Aşama 4: Açılış ve geri dönüş
 
