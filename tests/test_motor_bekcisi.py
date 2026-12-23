@@ -365,3 +365,43 @@ def test_ust_uste_kismi_hata_bildirilir(s):
     # Son çalışma hatasızsa kapanır
     s.cikti("agtech/discovery.json", {"queries": 20, "errors": [], "records": [{}]})
     assert not s.calis(mb.kismi_hata)[0]
+
+
+def test_dusen_adim_hatasiyla_raporlanir_ikinci_denemede_gecen_ayri_yazilir(s):
+    """Hata nedeni sunucuya bağlanmadan görülür; gizli bilgi rapora girmez."""
+    s.adimlar("FAIL yazi_masasi", "ok sorun_avcisi", "FAIL agtech", "ok motor_bekcisi")
+    anahtar = "sk-" + "a1B2" * 10
+    (s.kosu / "hatalar.txt").write_text(
+        f"yazi_masasi\t1\t1\tValueError: ilk\nyazi_masasi\t2\t1\tduckdb.ConnectionException: https://ornek.org/v1?key={anahtar} kisi@ornek.org 10.1.2.3 {anahtar}\n"
+        "sorun_avcisi\t1\t1\tTimeoutError: yanıt yok\nsorun_avcisi\t2\t0\t\nagtech\t1\t124\t\nbozuk satır\n", encoding="utf-8")
+    b, r = s.calis(mb.adim_dustu)
+    assert set(b) == {"M-adim_dustu-yazi_masasi", "M-adim_dustu-agtech"}
+    kanit = b["M-adim_dustu-yazi_masasi"]["kanit"]
+    assert kanit.startswith("2 deneme, son hata: duckdb.ConnectionException: https://ornek.org") and "süre sınırı" in b["M-adim_dustu-agtech"]["kanit"]
+    metin = json.dumps(r, ensure_ascii=False)
+    assert not any(x in metin for x in (anahtar, "kisi@", "10.1.2.3", "?key")), metin
+    assert r["ikinci_denemede_duzelen"] == {"sorun_avcisi": "TimeoutError: yanıt yok"}
+
+
+@pytest.mark.parametrize("komut, durum, deneme", [
+    ("exit 1", "FAIL", [("1", "1"), ("2", "1")]),
+    ('[ -f "$RUN/gecti" ] || { touch "$RUN/gecti"; echo "ValueError: geçici"; exit 3; }', "ok", [("1", "3"), ("2", "0")]),
+    ("exit 124", "FAIL", [("1", "124")]),
+    ("exit 0", "ok", []),
+])
+def test_dongu_dusen_adimi_bir_kez_daha_dener(tmp_path, komut, durum, deneme):
+    import subprocess
+    govde = DONGU[DONGU.index("hata_yaz() {"):DONGU.index("\n# periyot ")]
+    betik = f"""set -uo pipefail
+export RUN={str(tmp_path)!r}; OZ_DURUM=/yok; ADIM_BEKLE=0; failed=()
+echo "KeyError: önceki adımın hatası" >"$RUN/log.txt"
+{govde}
+step deneme bash -c '{komut}'
+echo "${{#failed[@]}}"
+"""
+    p = subprocess.run(["bash", "-c", betik], capture_output=True, text=True, check=True)
+    assert (tmp_path / "steps.txt").read_text(encoding="utf-8") == f"{durum} deneme\n" and p.stdout.strip() == str(int(durum == "FAIL")), p.stderr
+    yol = tmp_path / "hatalar.txt"
+    satirlar = [x.split("\t") for x in yol.read_text(encoding="utf-8").splitlines()] if yol.exists() else []
+    assert [(x[1], x[2]) for x in satirlar] == deneme
+    assert not any("KeyError" in x[3] for x in satirlar), "başka adımın hatası bu adıma yazılmaz"

@@ -126,6 +126,7 @@ class Baglam:
         self.tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
         self.gecmis = self._gecmis(kosular)
         self.bu_kosu = dict((ad, durum) for durum, ad in self.gecmis.get(self.kosu, []))
+        self.hatalar = self._hatalar()
         self.olcum = self._olc()
         self.olcumler = self._olcum_gecmisi()
         self.hafiza = None
@@ -144,6 +145,18 @@ class Baglam:
             if re.fullmatch(r"\d{8}T\d{6}Z", k.name) and (k / "steps.txt").is_file():
                 out[k.name] = adim_satirlari((k / "steps.txt").read_text(encoding="utf-8"))
         return dict(sorted(((k, v) for k, v in out.items() if k <= self.kosu), reverse=True))
+
+    def _hatalar(self):
+        """{adım: {"deneme", "kod", "hata"}}: bu döngüde düşen adımın son denemesi (cycle.sh hata_yaz). İkinci denemede geçen adımda
+        kod 0'dır, hata ilk denemeninkidir."""
+        yol, out = self.kosu_dizini / "hatalar.txt", {}
+        for satir in yol.read_text(encoding="utf-8", errors="replace").splitlines() if yol.is_file() else []:
+            ad, deneme, kod, hata = (satir.split("\t", 3) + ["", "", ""])[:4]
+            if not (deneme.isdigit() and kod.lstrip("-").isdigit()):
+                continue
+            hata = temiz_hata(hata) or ("süre sınırına takıldı" if kod == "124" else f"çıkış kodu {kod}" if kod != "0" else "")
+            out[ad] = {"deneme": int(deneme), "kod": int(kod), "hata": hata or out.get(ad, {}).get("hata", "")}
+        return out
 
     def _olc(self):
         """Bu döngünün ölçümü: motor başına girdi/çıktı, büyüyen tabloların satır sayısı, ağır adımların süresi."""
@@ -184,6 +197,15 @@ class Baglam:
             onceki = [(k, json.loads(o)) for k, o in self.db.execute(
                 "SELECT kosu, olcum FROM motor_olcum WHERE kosu < ? ORDER BY kosu DESC LIMIT 400", [self.kosu]).fetchall()]
         return [(self.kosu, self.olcum)] + onceki
+
+
+def temiz_hata(metin):
+    """Hata satırı herkese açık durum dosyasına gider: adresin yolu, e-posta, IP ve anahtara benzeyen uzun diziler çıkarılır."""
+    from app.server_sync import _public_error
+    metin = re.sub(r"(https?://[^/\s?#'\"]+)[^\s'\"]*", r"\1", metin)
+    metin = re.sub(r"[\w.+-]+@[\w.-]+", "***", metin)
+    metin = re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|[A-Za-z0-9_\-]{28,}", "***", metin)
+    return _public_error(metin)
 
 
 def bulgu(kural, konu, oncelik, ne, kanit, yapilacak, onarildi=False):
@@ -298,6 +320,12 @@ def yapay_zeka(b):
                              + (f"; en sık neden: {m['sik_hata'][0]}" if m["sik_hata"] else ""),
                              "Motorun günlük payı kendiliğinden yarıya indi ve sık hata yönergeye eklendi; düzelmezse yönerge incelenmeli."))
     return out
+
+
+def adim_dustu(b):
+    """Bu döngüde düşen ve ikinci denemede de geçmeyen adım, hatasıyla. Sürekli düşen adımı `adim_kirilgan` ayrıca söyler."""
+    return [bulgu("adim_dustu", ad, "P2", f"{b.ad(ad)} bu döngüde düştü.", f"{h['deneme']} deneme, son hata: {h['hata']}", "Hata düzeltilmeli.")
+            for ad, h in b.hatalar.items() if h["kod"] and b.bu_kosu.get(ad) == "FAIL"]
 
 
 def adim_kirilgan(b):
@@ -491,7 +519,7 @@ def panel_onayi(b):
                   "Panelin çalıştığı ve güncel sürümde olduğu denetlenmeli.")]
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_dustu, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
             uretim_durdu, sessiz_kaynak, susan_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
@@ -544,7 +572,7 @@ def calistir(out, arsiv, kosu, onceki=None, kosular=None, dongu=DONGU, simdi=Non
         ozet = _isle(db, bulgular, b.kosu, b.olcum, b.simdi)
         rapor = {"ts": b.simdi.strftime("%Y%m%dT%H%M%SZ"), "kosu": b.kosu, "denetlenen_kural": len(kurallar), "denetlenen_adim": len(b.adimlar),
                  "bulgular": bulgular, "duzelen": ozet["duzelen"], "olcum": b.olcum, "yapay_zeka": ai_kopru.ozet(db, b.simdi),
-                 "publish_enabled": False}
+                 "ikinci_denemede_duzelen": {ad: h["hata"] for ad, h in b.hatalar.items() if not h["kod"]}, "publish_enabled": False}
         db.execute(RAPOR_DDL)
         db.execute("DELETE FROM bekci_raporu")  # yalnız son rapor; geçmiş defect_log içindedir
         db.execute("INSERT INTO bekci_raporu VALUES (?, ?)", [b.kosu, json.dumps(rapor, ensure_ascii=False)])
