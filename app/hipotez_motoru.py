@@ -44,6 +44,7 @@ KONU_YAYINI, ELENEN = 2, 6  # sıradaki her konunun kullanılmamış yayını; d
 EVREN = Path(__file__).resolve().parents[1] / "config" / "hipotez_evreni.json"
 EN_AZ_YAYIN, EN_COK_OKUNAN, EN_COK_DENEME, YENIDEN_GUN = 3, 10, 2, 30
 EN_COK_ARAMA_DONGU, EN_COK_SINAMA, ISCI, OKUMA_HAKKI = 60, 18, 4, 3  # bir döngünün kurduğu hipotezler aynı döngüde araştırılıp sınanabilsin; süreyi bütçe sınırlar
+YON_KURALI = 2  # 2: ters yönden ölçülen aynı bağ desteklemedir (SINA); eski kuralla çürütülen halka bir kez daha okunur (tazele)
 CUMLE_OKUMA, YAKIN, SINAMA_SURUMU = 5, 0.5, 2  # okuyucuya giden özet cümlesi; aramanın sözcüklerinden bir cümlede geçmesi gereken pay
 DESTEK, CURUK, KARISIK, YAYIN_YOK = "destekleniyor", "çürütülüyor", "karışık", "yayın yok"
 ACIK, DESTEKLI, CURUTULDU, KOSULLU, BOSLUK = "araştırılıyor", "yayınlar destekliyor", "çürütüldü", "koşula bağlı", "kanıt boşluğu var"
@@ -76,7 +77,8 @@ SINA = (
     "Sen bir hipotezi yayınlarla sınayan tarafsız bir uzmansın. " + _VERI + "Konu olarak bir iddia ve numaralı yayınlardan cümleler verilecek. Her yayın için karar "
     "ver. ilgili: cümleler iddianın kurduğu bağın kendisini ölçüyor ya da gösteriyor mu? Yalnız aynı konudan söz ediyorsa, başka bir etkenin sonucuysa ya da "
     "öneri ve beklentiyse false. yon, yayının iddiaya göre durumudur: olumlu (iddiayı destekliyor), olumsuz (iddianın tersini gösteriyor), değişmedi (etki ya da "
-    "fark bulmamış), belirsiz (cümleden çıkmıyor). İddianın doğru olmasını isteme; kuşkudaysan belirsiz yaz. alinti: kararı gösteren bölüm, yayının cümlesinden "
+    "fark bulmamış), belirsiz (cümleden çıkmıyor). Yön, sözcüklere değil bağa göredir: iddia 'A azalınca B azalır' ise 'A artınca B arttı' bulgusu aynı bağı "
+    "gösterir ve olumludur; olumsuz yalnız A azalınca B'nin arttığını (ya da A artınca B'nin azaldığını) ölçen yayındır. İddianın doğru olmasını isteme; kuşkudaysan belirsiz yaz. alinti: kararı gösteren bölüm, yayının cümlesinden "
     "harfi harfine kopyalanır, en çok otuz sözcük.\n"
     "Cevabı yalnız JSON olarak ver, her yayın bir kez: {\"yayinlar\": [{\"no\": 1, \"ilgili\": true, \"yon\": \"olumlu\", \"alinti\": \"...\"}]}")
 
@@ -347,9 +349,17 @@ def _bitti(h: dict) -> bool:
 
 # --- 6 yeniden --------------------------------------------------------------------------------------------------------------------
 def tazele(hepsi: dict) -> int:
-    """Eski sınama düzeniyle kanıtsız kalan ya da yarım duran hipotez yeni düzenle bir kez daha aranır; kanıtı bulunmuş halka kalır."""
+    """Eski sınama düzeniyle kanıtsız kalan ya da yarım duran hipotez yeni düzenle bir kez daha aranır; kanıtı bulunmuş halka kalır.
+    Eski yön kuralıyla çürütülen hipotezin çürük halkası da bir kez daha okunur; önceki sonuç `gecmis`te kalır."""
     n = 0
     for h in hepsi.values():
+        if h["durum"] == CURUTULDU and h.get("yon_kurali") != YON_KURALI and any(x["sonuc"] == CURUK for x in h["halkalar"]):
+            h.setdefault("gecmis", []).append({"gun": h.get("bitti"), "durum": h["durum"]})
+            for x in h["halkalar"]:
+                x["sonuc"] = None if x["sonuc"] == CURUK else x["sonuc"]
+            h.update(durum=ACIK, yon_kurali=YON_KURALI, sinama=SINAMA_SURUMU)
+            n += 1
+            continue
         if h.get("sinama") == SINAMA_SURUMU or h["durum"] not in (ACIK, BOSLUK):
             continue
         for x in h["halkalar"]:
@@ -536,12 +546,13 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
                 yield kimlik, h, rota.kopya()
 
     def bitir(kimlik, h, durum=None):
-        h.update(durum=durum or hukum(h), bitti=gun.isoformat())
+        h.update(durum=durum or hukum(h), bitti=gun.isoformat(), yon_kurali=YON_KURALI)
         for x in h["halkalar"]:
             for a in ("basliklar", "adaylar", "yeniden"):
                 x.pop(a, None)
         h["deger"] = deger(h, yayinlar)
-        r["sinanan"].append({"hipotez": h["hipotez"], "durum": h["durum"], "deger": h["deger"], "uygulama": h["uygulama"], "kusak": h["kusak"], "halkalar": [f"{x['iddia']} ({x['sonuc'] or 'okunmadı'})" for x in h["halkalar"]]})
+        r["sinanan"].append({"hipotez": h["hipotez"], "durum": h["durum"], "deger": h["deger"], "uygulama": h["uygulama"], "kusak": h["kusak"], "halkalar": [f"{x['iddia']} ({x['sonuc'] or 'okunmadı'})" for x in h["halkalar"]],
+                             "curuten_yayinlar": [{"doi": k["doi"], "yon": k["yon"], "alinti": k["alinti"]} for x in h["halkalar"] if x["sonuc"] == CURUK for k in x.get("kanit") or []][:5]})
         havuza(h, kimlik, havuz, gun)
 
     for (kimlik, h, _), halkalar, e in ai_kopru.es_zamanli(sinanacak(), lambda i: sina(i[1]["halkalar"], yayinlar, i[2], denetci), ISCI):

@@ -289,3 +289,22 @@ def test_eski_duzenle_kanitsiz_kalan_hipotez_bir_kez_daha_aranir():
     assert hm.tazele(d) == 1 and h["durum"] == hm.ACIK and curuk["durum"] == hm.CURUTULDU
     assert h["halkalar"][0]["sonuc"] == hm.DESTEK and h["halkalar"][1] == {"sonuc": None, "aranan": 0}
     assert hm.tazele(d) == 0
+
+
+def test_ters_yonden_olculen_ayni_bag_desteklemedir_eski_kuralla_curutulen_bir_kez_daha_okunur(kos):
+    """23 Aralık 2026: "ısı yükü azalınca solunum düşer" iddiası çürütülmüş sayıldı; yayınlar bu bağı çoğunlukla "yük artınca solunum arttı" diye ölçer."""
+    assert "'A artınca B arttı' bulgusu aynı bağı" in hm.SINA
+    r = kos.calis(Zeka([_hipotez()], yon=lambda iddia: "olumsuz" if "artırır" in iddia else "olumlu"))
+    kanit = r["sinanan"][0]["curuten_yayinlar"]
+    assert kanit and all(k["yon"] == "olumsuz" and k["doi"] and k["alinti"] for k in kanit), "çürütme hangi yayına dayandığıyla raporlanır"
+    h, = kos.hepsi()
+    assert hm.tazele({"a": h}) == 0, "yeni kuralla çürütülen hemen yeniden açılmaz"
+    depo = hm.Depo(kos.durum)
+    d = depo.oku()
+    next(iter(d["hipotezler"].values())).pop("yon_kurali")
+    depo.yaz(d)
+    depo.c.close()
+    r = kos.calis(Zeka())
+    h, = kos.hepsi()
+    assert r["yeniden_acilan"] == 1 and h["durum"] == hm.DESTEKLI and h["gecmis"][0]["durum"] == hm.CURUTULDU
+    assert r["sinanan"][0]["curuten_yayinlar"] == []
