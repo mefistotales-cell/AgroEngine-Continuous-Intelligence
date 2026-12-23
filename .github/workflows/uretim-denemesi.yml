@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: uretim-denemesi
+  group: uretim-denemesi-${{ inputs.motorlar }}
   cancel-in-progress: false
 jobs:
   deneme:
@@ -153,13 +153,13 @@ jobs:
 
   nanogpt_denetim:
     # Hata yakalama sınavı: yeri bilinen hatalı metinler (scripts/denetci_kiyas.py). Hiçbir yere yazmaz.
-    if: inputs.motorlar == 'nanogpt'
+    if: inputs.motorlar == 'nanogpt' || inputs.motorlar == 'nanogpt_denetim'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        model: [openai/gpt-6-luna, openai/gpt-5.4-nano, openai/gpt-oss-120b, anthropic/claude-haiku-5.5, z-ai/glm-5.3-flash]
+        model: [z-ai/glm-5.3, deepseek/deepseek-v4-pro-0813]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
