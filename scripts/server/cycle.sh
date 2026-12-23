@@ -216,8 +216,8 @@ step kunye_okuyucu timeout 600 "$PY" -m app.kunye_okuyucu "$OUT" --hazine "$OUT/
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
-# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, bağımsız yargıç (günde en çok
-# 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
+# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, yapay zekâsız kaynak karşılaştırması
+# (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
