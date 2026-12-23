@@ -84,7 +84,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `liste_okuyucu` | yok | sunucu GitHub betik | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | Liste sayfası okuyucusu (hedef 150/168): akışı ve haber site haritası olmayan yayıncılar için. |
 | `mgm_istasyon` | yok | otomatik çalıştırıcı yok | — | iklim_ham_veri.json | — | — | — | 0 | kayıtta yok | ölçülmedi | MGM istasyon listesi ve günlük dosya yükleyici. Veri bu depoda yok. |
 | `official_tables` | yok | sunucu GitHub betik | — | official_tables.json, research.duckdb, tuik.duckdb | consistency, pdf_tables, robots_gate, tls, tuik_sdmx | biruni.tuik.gov.tr, veriportali.tuik.gov.tr | GH_TOKEN, GITHUB_REPOSITORY | 2 | kayıtta yok | ölçülmedi | Resmî istatistik tablolarının (TÜİK veri portalı Excel dosyaları) içe aktarımı: değişiklik kontrollü, kaynaklı |
-| `open_data` | yok | sunucu GitHub | acik_veri, piyasa, uyari | kuresel_1000.json | consistency, cost_discovery, kaynak_kesfi, pdf_tables, robots_gate … | api.tech.ec.europa.eu, apps.fas.usda.gov, bulks-faostat.fao.org … | GH_TOKEN, GITHUB_REPOSITORY | 3 | kayıtta yok | ölçülmedi | Açık resmî toplu kaynaklar (salt okur): USDA PSD, Eurostat apro_cpsh1 (geo=TR), FAOSTAT toplu dosya denetimi. |
+| `open_data` | yok | sunucu GitHub | acik_veri, piyasa, uyari | kuresel_1000.json | consistency, cost_discovery, kaynak_kesfi, pdf_tables, robots_gate … | api.tech.ec.europa.eu, apps.fas.usda.gov, bulks-faostat.fao.org … | GH_TOKEN, GITHUB_REPOSITORY | 4 | kayıtta yok | ölçülmedi | Açık resmî toplu kaynaklar (salt okur): USDA PSD, Eurostat apro_cpsh1 (geo=TR), FAOSTAT toplu dosya denetimi. |
 | `pdf_tables` | aktif | sunucu GitHub betik | — | indicator_observations.json, pdf_sources.json | comparison.indicators, consistency, source_files | api.github.com | GH_TOKEN, GITHUB_EVENT_NAME, GITHUB_REF | 3 | Okunamayan rapor denetim issue'sunda; diğer raporlar sürer | ölçülmedi | Resmi PDF raporlarından tablo çıkarımı (Docling; yapay zekâ modeli çağırmaz, yayın yok). |
 | `robots_gate` | yok | sunucu GitHub betik | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | Tek robots.txt kapısı (RFC 9309). Bütün toplayıcılar buradan geçer; dağınık robots kodu yoktur. |
 | `soru_talimati` | yok | sunucu GitHub betik | (adım dışı çağrı) | sebep_sonuc.json, soru_talimati.json, research.duckdb | arastirma_dersleri, bulgu_kapisi, cozum_kesfi, knowledge, konu_kapisi … | doi.org | SORU_KOTASI | 0 | kayıtta yok | ölçülmedi | 5.000 soruluk araştırma talimatı (editör isteği, 22 Aralık 2026): geniş soru listesi, toplu arama ve hazineye  |
@@ -353,7 +353,7 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.
 
-MODULES.md'de adı hiç geçmeyen 13 app modülü: `document_pages`, `document_search`, `duzeltme_istegi`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
+MODULES.md'de adı hiç geçmeyen 12 app modülü: `document_pages`, `document_search`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
 
 Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen 5 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `era5_land_saatlik`, `iklim_chirps`, `server_sync tablo aktarımı`.
 
