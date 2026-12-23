@@ -1,4 +1,4 @@
-"""NanoGPT bağlantısı (GPT-6 Luna): yazar Luna, denetçi DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
+"""NanoGPT bağlantısı (DeepSeek V4 Pro, paket): yazar V4 Pro, denetçi DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
 import json
 from pathlib import Path
 
@@ -25,7 +25,7 @@ def _sunucu(monkeypatch, sira):
     monkeypatch.setattr(r, "USAGE", [])
 
 
-def test_luna_yazar_deepseek_denetler(monkeypatch):
+def test_paket_modeli_yazar_deepseek_denetler(monkeypatch):
     dongu = (Path(__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
     assert 'YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"' in dongu
     for adim in ("cozum_uretici", "yazi_masasi"):
@@ -38,26 +38,26 @@ def test_luna_yazar_deepseek_denetler(monkeypatch):
     assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden == ["nanogpt", "deepseek"]
 
 
-def test_luna_bakiyesi_bitince_deepseek_surdurur(monkeypatch):
+def test_paket_bitince_deepseek_surdurur(monkeypatch):
     _sunucu(monkeypatch, "nanogpt,deepseek")
     giden = []
 
-    def luna(*a):
+    def paket(*a):
         giden.append("nanogpt")
         raise RuntimeError("HTTP 402: insufficient balance")
-    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": luna, "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
+    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": paket, "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
     for _ in range(2):
         r.route("{}", validate=lambda t: True)
         assert r.last_provider() == "deepseek"
-    assert giden == ["nanogpt", "deepseek", "deepseek"], "bakiyesi biten sağlayıcı beklemeye alınır, her yazıda yeniden denenmez"
+    assert giden == ["nanogpt", "deepseek", "deepseek"], "paketi biten sağlayıcı beklemeye alınır, her yazıda yeniden denenmez"
     cevap, bagimsiz = r.denet(r.route, "{}", "s", lambda t: True, "deepseek")
-    assert cevap == '{"x": 1}' and bagimsiz is False, "Luna susunca DeepSeek ikinci bakışla denetler ve bu yazılır"
+    assert cevap == '{"x": 1}' and bagimsiz is False, "paket susunca DeepSeek ikinci bakışla denetler ve bu yazılır"
 
 
 def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch):
     monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
     monkeypatch.setenv("NANOGPT_MODEL", "x/y")
-    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
+    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), RuntimeError("HTTP 429 Too many requests. Please slow down"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
     monkeypatch.setattr(md.time, "sleep", uyku.append)
 
     def post(*a, **k):
@@ -65,14 +65,14 @@ def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch
         if isinstance(c, Exception):
             raise c
         return c
-    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3]
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3, 6]
     sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
     with pytest.raises(RuntimeError, match="402"):
         md.nanogpt({}, post=post)
     sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
     with pytest.raises(RuntimeError, match="kesildi"):
         md.nanogpt({}, post=post)
-    assert uyku == [3]
+    assert uyku == [3, 6]
 
 
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):
@@ -91,7 +91,7 @@ def test_istek_ve_cevap(monkeypatch, capsys):
         giden.update(url=url, body=body, headers=headers)
         return {"choices": [{"message": {"content": '```json\n{"a": 1}\n```'}}]}
     assert json.loads(md.nanogpt({"k": 1}, system="yönerge", post=post)) == {"a": 1}
-    assert giden["url"] == "https://nano-gpt.com/api/v1/chat/completions" and giden["body"]["model"] == "x/y"
+    assert giden["url"] == "https://nano-gpt.com/api/subscription/v1/chat/completions" and giden["body"]["model"] == "x/y"
     assert giden["body"]["messages"][0]["content"] == "yönerge" and giden["headers"]["Authorization"] == "Bearer gizli"
     assert "gizli" not in capsys.readouterr().out
     for bozuk in ({}, {"choices": [{"message": {"content": "metin"}}]}):

@@ -46,7 +46,7 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 DENETCILER = ("claude",)
 # Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
 # beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
-# NanoGPT açık (editör, 23 Aralık 2026: "luna olsun"): sunucuda yazı adımlarında ilk, ötekilerde yedek (scripts/server/ai_env.py, cycle.sh).
+# NanoGPT açık (editör, 23 Aralık 2026): sunucuda yalnız yazı adımlarında, yazar olarak (scripts/server/ai_env.py, cycle.sh).
 KAPALI = "groq,openrouter,claude,gemini"
 
 
