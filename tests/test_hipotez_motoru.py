@@ -12,6 +12,7 @@ from app.analysis_queue import NOT_CONFIGURED
 
 GUN = date(2026, 12, 23)
 KOK = Path(__file__).resolve().parents[1]
+SIRADAKI = hm.siradaki
 CUMLE = "Straw mulch significantly increased soil moisture by 18% compared with bare soil."
 
 
@@ -57,6 +58,7 @@ class Zeka:
 @pytest.fixture
 def kos(tmp_path, monkeypatch):
     monkeypatch.setattr(hm, "TUR_SAYISI", 1)
+    monkeypatch.setattr(hm, "siradaki", lambda tur: [])  # halka testlerine konu araması karışmaz; konu testi gerçeğini geri koyar
     db = tmp_path / "h.duckdb"
     knowledge.store(db, [_bulgu(1, "Mulch in wheat", "Mulching increased yield by 9%."), _bulgu(2, "Frost in cherry", "Frost reduced fruit set by 40%.")], "2026-11-01")
     kos.aranan = []
@@ -160,12 +162,13 @@ def test_kapi_uydurma_dayanagi_ve_sinanamaz_hipotezi_eler(degis, neden):
 def test_malzeme_her_turda_degisir_eski_ve_yeni_birlikte_gelir():
     yayin = lambda i, gun: {"doi": f"{gun}{i}", "baslik": "b", "cumleler": ["c"], "gun": gun, "olcum": True}
     d = {y["doi"]: y for y in [yayin(i, "2026-12-20") for i in range(100)] + [yayin(i, "2026-10-01") for i in range(400)]}
-    turlar = [{m["kimlik"] for m in hm.malzeme(d, [], {}, t, GUN)} for t in range(60)]
-    assert turlar[1] == {m["kimlik"] for m in hm.malzeme(d, [], {}, 1, GUN)} != turlar[2]
+    bulgu = lambda *a: {m["kimlik"] for m in hm.malzeme(*a) if m["no"][0] == "B"}
+    turlar = [bulgu(d, [], {}, t, GUN) for t in range(1, 61)]
+    assert turlar[0] == bulgu(d, [], {}, 1, GUN) != turlar[1]
     assert all(sum(k.startswith("2026-12") for k in t) == hm.YENI and len(t) == hm.YENI + hm.ESKI for t in turlar)
     assert len(set().union(*turlar)) > 0.9 * len(d), "sıra döndükçe hazinenin tamamından geçilir"
     yalniz_yeni = {k: y for k, y in d.items() if k.startswith("2026-12")}
-    assert len(hm.malzeme(yalniz_yeni, [], {}, 1, GUN)) == hm.YENI + hm.ESKI, "eski kayıt yoksa yeri yeniye kalır"
+    assert len(bulgu(yalniz_yeni, [], {}, 1, GUN)) == hm.YENI + hm.ESKI, "eski kayıt yoksa yeri yeniye kalır"
 
 
 @pytest.mark.parametrize("yonler,sonuc", [("+++", hm.DESTEK), ("+++-", hm.DESTEK), ("---", hm.CURUK), ("++--", hm.KARISIK), ("++?", hm.YAYIN_YOK), ("000", hm.CURUK)])
@@ -187,3 +190,68 @@ def test_yarida_kesilen_adimda_yazilmis_hipotez_kalir(tmp_path):
 def test_dongude_havuzdan_once_calisir():
     dongu = (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8")
     assert dongu.index("-m app.hipotez_motoru") < dongu.index("-m app.arastirma_havuzu")
+
+
+def test_butun_urun_hayvan_teknoloji_ve_iklim_olaylarina_sirayla_ugranir():
+    e = hm.evren()
+    assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim"))
+    pay = {k: sum(x[0] == k for x in hm.siradaki(1)) for k in e}
+    for kol, liste in e.items():
+        tur = -(-len(liste) // pay[kol])
+        assert tur <= 70, "bütün liste birkaç günde biter"
+        gelen = [x[1] for t in range(1, tur + 1) for x in hm.siradaki(t) if x[0] == kol][:len(liste)]
+        assert sorted(gelen) == sorted(tr for tr, _ in liste), "her konu bir kez gelir, hiçbiri atlanmaz"
+
+
+def test_siradaki_konunun_kullanilmamis_yayini_gelir_yayini_olmayan_da_konudur():
+    kol, tr, en = hm.siradaki(1)[0]
+    y = lambda i: {"doi": f"10.5/{i}", "baslik": f"Yield of {en} under mulch", "cumleler": ["Yield increased."], "gun": "2026-10-01", "olcum": True}
+    d = {k["doi"]: k for k in [y(i) for i in range(60)]}
+    m = hm.malzeme(d, [], {}, 1, GUN, bitmis={f"10.5/{i}" for i in range(58)})
+    b = {x["kimlik"] for x in m if x["no"][0] == "B"}
+    g = [x["kimlik"] for x in m if x["no"][0] == "G"]
+    assert g and not b & set(g)
+    bos = sorted({"10.5/58", "10.5/59"} - b)
+    assert g[:len(bos)] == bos, "önce kullanılmamış yayın"
+    k = [x for x in m if x["no"][0] == "K"]
+    assert [x["kimlik"] for x in k][0] == f"konu:{kol}:{tr}" and len(k) == len(hm.siradaki(1))
+    assert any("yayını yok" in x["metin"] for x in k)
+
+
+@pytest.mark.parametrize("en,metin,var", [("pea", "Yield of pea crops", True), ("pea", "Peanut and peach yield", False), ("oat", "Oats were sown", True), ("hop", "Workshop", False),
+                                          ("soil moisture sensor", "Sensors measured the moisture of soils", True), ("spring frost", "Spring barley", False)])
+def test_konu_adi_yayinda_aranir(en, metin, var):
+    assert hm.geciyor(en, {"baslik": metin, "cumleler": []}) is var
+
+
+def test_yayini_olmayan_konu_kendiliginden_aranir(kos, monkeypatch):
+    monkeypatch.setattr(hm, "siradaki", SIRADAKI)
+    r = kos.calis(Zeka([]))
+    konular = hm.siradaki(1)
+    assert [x.split(":")[0] for x in r["konu_aranan"]] == [tr for _, tr, _ in konular] and {en for *_, en in konular} <= set(kos.aranan)
+    assert r["yeni_yayin"] > 0 and hm.Depo(kos.durum).oku()["tur"] == 1
+
+
+def test_denetimden_gecemeyen_yazinin_konusu_malzeme_olur_iddiasi_olmaz(tmp_path):
+    q = hm.Queue.load(tmp_path / "k.duckdb")
+    q.fail("yazi", "a", "g", "x", error_kind="quality", partial={"kalan": {"yazi": {"baslik": "Kirazda dona karşı örtü", "govde": "Verim %90 artar."}, "duzeltmeler": ["Kaynaklarda geçmeyen sayı"]}})
+    q.fail("yazi", "b", "g", "ağ yok", error_kind="network", partial={"kalan": {"yazi": {"baslik": "Ağ hatası"}}})
+    e = hm.elenenler(q)
+    assert len(e) == 1 and "Kirazda dona karşı örtü" in e[0]["metin"] and "geçmeyen sayı" in e[0]["metin"] and "90" not in e[0]["metin"]
+    m = hm.malzeme({}, [], {}, 1, GUN, e)
+    assert [x["no"] for x in m] == ["E1"]
+    m += [{"no": "K1", "kimlik": "konu:urun:kiraz", "metin": ""}, {"no": "B1", "kimlik": "10.1/1", "metin": ""}]
+    assert hm.suz(_hipotez(dayanak=["E1", "K1"]), m, {}) == (None, "konu ve elenen yazı tek başına dayanak olmaz")
+    assert hm.suz(_hipotez(dayanak=["K1", "B1"]), m, {})[0]["dayanak"] == ["konu:urun:kiraz", "10.1/1"]
+
+
+def test_denemeye_deger_yayinlarin_destekledigi_ama_uygulamasi_denenmemis_hipotezdir(kos):
+    r = kos.calis(Zeka([_hipotez()]))
+    assert r["sinanan"][0]["deger"] == hm.DENEMEYE_DEGER and r["toplam"]["denemeye_deger"] == 1
+    assert r["toplam"]["kapsam"]["urun"] == [0, len(hm.evren()["urun"])]
+    h = kos.hepsi()[0]
+    bilinen = {str(i): {"doi": str(i), "baslik": "Cherry orchard mulch frost trial", "kok": hm.cozum_kesfi._kokler(["cherry orchard mulch frost"])} for i in range(3)}
+    assert hm.deger(h, bilinen) is None, "uygulaması zaten denenmiş"
+    halka = lambda *s: {"durum": hm.BOSLUK, "uygulama_arama": "a", "halkalar": [{"sonuc": x} for x in s]}
+    assert hm.deger(halka(hm.DESTEK, hm.YAYIN_YOK), {}) == hm.HALKASI_ACIK
+    assert hm.deger(halka(hm.YAYIN_YOK, hm.YAYIN_YOK), {}) is None
