@@ -284,3 +284,24 @@ step tob_erisim touch {str(marker)!r}
     assert marker.exists(), "Soğuma bittikten sonra adım yeniden çalışmadı!"
     steps_out2 = (run_dir / "steps.txt").read_text(encoding="utf-8")
     assert "ok tob_erisim" in steps_out2
+
+
+def test_eski_taslak_motoru_kapaliyken_yapay_zeka_cagrilmaz_bekleyen_kapanir(tmp_path, monkeypatch):
+    """23 Aralık 2026: 7 günde 18 cevabın hiçbiri geçmedi; konular çözüm üreticiye taşındı. Biten taslaklara dokunulmaz."""
+    from app.analysis_queue import Queue
+    from app.comparison import draft
+    monkeypatch.setattr(draft, "run", lambda *a, **k: pytest.fail("yapay zekâ yolu çalıştı"))
+    db = tmp_path / "research.duckdb"
+    q = Queue.load(db)
+    q.done("draft", "biten", "k1", {"text": "taslak"})
+    q.fail("draft", "bekleyen", "k2", "denetimden geçmedi")
+    q.save()
+    r = draft.main([str(tmp_path), "--queue", str(db), "--kapali"])
+    assert r["items"] == [] and r["kapanan"] == 1 and r["publish_enabled"] is False
+    assert json.loads((tmp_path / "drafts-report.json").read_text(encoding="utf-8"))["durum"].startswith("kapalı")
+    assert r["queue"].get("done") == 1
+
+
+def test_dongude_eski_taslak_varsayilan_kapali():
+    dongu = CYCLE.read_text(encoding="utf-8")
+    assert 'TASLAK_BAYRAK=--kapali' in dongu and '--queue "$OUT/research.duckdb" $TASLAK_BAYRAK' in dongu

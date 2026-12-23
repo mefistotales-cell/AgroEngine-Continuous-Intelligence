@@ -463,6 +463,171 @@
         "uygun kasa ve paketleme",
         "işleme tesisi"
       ]
+    },
+    {
+      "id": "bugday-verim-acigi",
+      "sorun": "Buğday tarlası komşu illerde bile neden bu kadar farklı ürün veriyor?",
+      "konu": "verim_acigi",
+      "urun": "wheat",
+      "neden_sorulari": [
+        "Çeşit, ekim zamanı ve gübre ne kadar etkili?",
+        "Kıraç tarlada suyu ne tüketiyor?"
+      ],
+      "cozum_yonleri": [
+        "yöreye uygun sertifikalı tohum",
+        "zamanında ekim",
+        "dengeli gübreleme"
+      ]
+    },
+    {
+      "id": "arpa-verim-acigi",
+      "sorun": "Arpa neden yıldan yıla bu kadar oynuyor, kötü yılda neden çöküyor?",
+      "konu": "verim_acigi",
+      "urun": "barley",
+      "neden_sorulari": [
+        "Kurak yılda verimi ne düşürüyor?",
+        "Toprak işleme suyu nasıl etkiliyor?"
+      ],
+      "cozum_yonleri": [
+        "kurağa dayanıklı çeşit",
+        "azaltılmış toprak işleme",
+        "nadas ve baklagil nöbeti"
+      ]
+    },
+    {
+      "id": "aycicegi-verim-acigi",
+      "sorun": "Ayçiçeği neden tarlanın verebileceğinden az ürün veriyor?",
+      "konu": "verim_acigi",
+      "urun": "sunflower",
+      "neden_sorulari": [
+        "Çiçeklenmede su eksikliği ne kadar pay alıyor?",
+        "Orobanş ve hastalık ne kadar götürüyor?"
+      ],
+      "cozum_yonleri": [
+        "dayanıklı çeşit",
+        "kritik dönemde tamamlayıcı sulama",
+        "uzun ekim nöbeti"
+      ]
+    },
+    {
+      "id": "narenciye-verim-acigi",
+      "sorun": "Narenciye bahçesi yaşlandıkça neden az ve küçük meyve veriyor?",
+      "konu": "verim_acigi",
+      "urun": "citrus",
+      "neden_sorulari": [
+        "Anaç, budama ve besleme ne kadar etkili?",
+        "Tuzlu su ağacı nasıl etkiliyor?"
+      ],
+      "cozum_yonleri": [
+        "bahçe yenileme",
+        "uygun anaç",
+        "yaprak ve toprak analizine göre besleme"
+      ]
+    },
+    {
+      "id": "domates-verim-acigi",
+      "sorun": "Açık tarlada domates neden seradakinin çok gerisinde kalıyor?",
+      "konu": "verim_acigi",
+      "urun": "tomato",
+      "neden_sorulari": [
+        "Sıcakta meyve tutumu neden düşüyor?",
+        "Sulama aralığı ne kadar etkili?"
+      ],
+      "cozum_yonleri": [
+        "sıcağa dayanıklı çeşit",
+        "damla sulama ve malç",
+        "gölgeleme"
+      ]
+    },
+    {
+      "id": "makine-pahali-bos-duruyor",
+      "sorun": "Tarım makinesi neden pahalı alınıp yılın çoğunda boş duruyor?",
+      "konu": "teknoloji",
+      "urun": null,
+      "neden_sorulari": [
+        "Küçük arazi makineyi neden taşıyamıyor?",
+        "Yanlış ayar ve eski makine ne kadar kayba yol açıyor?"
+      ],
+      "cozum_yonleri": [
+        "ortak makine kullanımı",
+        "kiralama ve müteahhitlik",
+        "makine ayarı ve bakım eğitimi"
+      ]
+    },
+    {
+      "id": "damla-sulama-tikaniyor",
+      "sorun": "Damla sulama kurulan tarlada neden beklenen su tasarrufu olmuyor?",
+      "konu": "su",
+      "urun": null,
+      "neden_sorulari": [
+        "Tıkanma ve basınç farkı nereden geliyor?",
+        "Üretici ne kadar su vereceğini neden bilmiyor?"
+      ],
+      "cozum_yonleri": [
+        "filtre ve yıkama düzeni",
+        "projeli kurulum ve basınç denetimi",
+        "toprak nemine göre sulama"
+      ]
+    },
+    {
+      "id": "sera-isitma-pahali",
+      "sorun": "Sera kışın neden pahalıya ısınıyor, ısı nereden kaçıyor?",
+      "konu": "teknoloji",
+      "urun": "vegetable",
+      "neden_sorulari": [
+        "Örtü ve sızdırmazlık ne kadar ısı kaybettiriyor?",
+        "Nem ve hastalık havalandırmaya nasıl bağlı?"
+      ],
+      "cozum_yonleri": [
+        "ısı perdesi",
+        "jeotermal ve atık ısı",
+        "otomatik havalandırma"
+      ]
+    },
+    {
+      "id": "soguk-hava-deposu-kayip",
+      "sorun": "Soğuk hava deposuna giren meyve neden yine de bozuluyor?",
+      "konu": "kayip",
+      "urun": "apple",
+      "neden_sorulari": [
+        "Ön soğutma neden yapılmıyor?",
+        "Sıcaklık ve nem depoda neden oynuyor?"
+      ],
+      "cozum_yonleri": [
+        "hasattan hemen sonra ön soğutma",
+        "kontrollü atmosfer",
+        "enerji verimli yalıtım"
+      ]
+    },
+    {
+      "id": "sagim-tesisati-sut-kaybi",
+      "sorun": "Sağım tesisatı sütü ve meme sağlığını neden bozuyor?",
+      "konu": "teknoloji",
+      "urun": "dairy",
+      "neden_sorulari": [
+        "Vakum ayarı ve lastikler neden bakımsız kalıyor?",
+        "Soğutma tankı neden yetmiyor?"
+      ],
+      "cozum_yonleri": [
+        "düzenli sağım makinesi testi",
+        "hızlı süt soğutma",
+        "yıkama düzeni"
+      ]
+    },
+    {
+      "id": "kuraklik-uyarisi-tarlaya-inmiyor",
+      "sorun": "Kuraklık uyarısı neden çiftçinin ekim kararına yetişmiyor?",
+      "konu": "iklim",
+      "urun": null,
+      "neden_sorulari": [
+        "Uyarı neden il düzeyinde kalıyor?",
+        "Üretici uyarıya göre neyi değiştirebilir?"
+      ],
+      "cozum_yonleri": [
+        "ekim öncesi kuraklık izleme",
+        "erkenci çeşit",
+        "suya göre ürün deseni"
+      ]
     }
   ]
 }

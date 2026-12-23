@@ -127,7 +127,7 @@ def test_factory_three_numbers_and_weekly_drafts(tmp_path):
     assert targets["a1_province_coverage_pct"]["target"] == 100 and targets["a1_product_coverage_pct"]["target"] == 100
     assert "a1_province_threshold_count" not in targets and "a1_product_threshold_count" not in targets
     assert targets["a1_consistent_records"]["target"] == 5000  # editör kararı, 22 Aralık 2026
-    assert targets["solved_problems"]["target"] == 31 and targets["solved_problems"]["value"] is None  # sunucu özeti yok: ölçülmüyor
+    assert targets["solved_problems"]["target"] == 42 and targets["solved_problems"]["value"] is None  # sunucu özeti yok: ölçülmüyor
     assert targets["b_approved_drafts_week"]["status"] == "geride"  # 1 < 10
 
 
