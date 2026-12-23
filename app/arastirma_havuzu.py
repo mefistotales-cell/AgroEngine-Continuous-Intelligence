@@ -229,8 +229,9 @@ def _ara(ist, arama: str) -> tuple[list[dict], str]:
     return [a for a in out if not GERI_CEKILDI.match(a["baslik"])], "+".join(cevap)
 
 
-def topla(kimlik: str, konu: dict, ist, terim, dizin: Counter | None = None) -> tuple[list[dict], list[str]]:
-    """Konunun yayınları → hazine kayıtları ve gelen ilk başlıklar (arama değiştirilirken yapay zekâ görür)."""
+def topla(kimlik: str, konu: dict, ist, terim, dizin: Counter | None = None, ozetler: dict | None = None) -> tuple[list[dict], list[str]]:
+    """Konunun yayınları → hazine kayıtları ve gelen ilk başlıklar (arama değiştirilirken yapay zekâ görür).
+    ozetler: verilirse aramayla ilgili her yayının bütün özetiyle dolar ({doi: (başlık, özet)}); hazineye girmeyenler de vardır."""
     arama = konu["aramalar"][-1]
     kok, out, basliklar = cozum_kesfi._kokler([arama]), {}, []
     yayinlar, nereden = _ara(ist, arama)
@@ -242,6 +243,8 @@ def topla(kimlik: str, konu: dict, ist, terim, dizin: Counter | None = None) -> 
         if (len(out) >= EN_COK_YAYIN or not a["doi"] or not a["ozet"] or a["doi"] in out or arastirma_dersleri.dislama_eslesmesi(metin)
                 or len(kok & cozum_kesfi._kokler([metin])) < ORAN * len(kok)):
             continue
+        if ozetler is not None and konu_kapisi.tarimsal(a["baslik"], a["ozet"], a.get("dergi") or ""):
+            ozetler[a["doi"].lower()] = (a["baslik"], a["ozet"])
         cumle = [c for c in cozum_kesfi.cozum_cumleleri(a["ozet"], terim, CUMLE)
                  if c["tur"] != "oneri" and (SONUC.search(c["cumle"]) or not YONTEM.search(c["cumle"])) and bulgu_kapisi.tur(c["cumle"], c["tur"])]
         kaynak = f"https://doi.org/{a['doi']}"
