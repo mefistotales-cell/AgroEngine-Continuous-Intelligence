@@ -54,6 +54,27 @@ def test_luna_bakiyesi_bitince_deepseek_surdurur(monkeypatch):
     assert cevap == '{"x": 1}' and bagimsiz is False, "Luna susunca DeepSeek ikinci bakışla denetler ve bu yazılır"
 
 
+def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.setenv("NANOGPT_MODEL", "x/y")
+    uyku, sira = [], [RuntimeError("HTTP 429 Too many concurrent requests. Please wait"), {"choices": [{"message": {"content": '{"a": 1}'}}]}]
+    monkeypatch.setattr(md.time, "sleep", uyku.append)
+
+    def post(*a, **k):
+        c = sira.pop(0)
+        if isinstance(c, Exception):
+            raise c
+        return c
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 1} and uyku == [3]
+    sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
+    with pytest.raises(RuntimeError, match="402"):
+        md.nanogpt({}, post=post)
+    sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
+    with pytest.raises(RuntimeError, match="kesildi"):
+        md.nanogpt({}, post=post)
+    assert uyku == [3]
+
+
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):
     monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
     monkeypatch.delenv("NANOGPT_MODEL", raising=False)
