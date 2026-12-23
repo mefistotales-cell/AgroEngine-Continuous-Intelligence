@@ -1,15 +1,15 @@
 {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "status_counts": {
-    "aday": 30270,
-    "künye": 9163,
+    "aday": 30365,
+    "künye": 9563,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 22965,
-      "künye": 9163,
+      "aday": 23049,
+      "künye": 9563,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2038
+      "aday": 2049
     }
   },
   "metrics": {
-    "scientific_publications": 738,
-    "technology_records": 135,
-    "scientific_publications_eksik_kunye": 8471,
+    "scientific_publications": 758,
+    "technology_records": 192,
+    "scientific_publications_eksik_kunye": 8850,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 8471,
-        "yıl": 24
+        "atıf": 8850,
+        "yıl": 39
       },
       "technology": {}
     },
@@ -158,7 +158,7 @@
     "feasibility_studies": 1,
     "active_sources": 251,
     "cycle_success_rate": 94.5,
-    "_cycles": 109,
+    "_cycles": 110,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,9 +166,9 @@
     "duplicate_rate": 0.17,
     "duplicate_rate_eski_yontem": 0.18,
     "duplicate_detail": {
-      "satır": 604835,
-      "tekil": 603805,
-      "mükerrer": 1030,
+      "satır": 605319,
+      "tekil": 604287,
+      "mükerrer": 1032,
       "çelişkili_anahtar": 210,
       "çelişkiler": [
         {
@@ -414,9 +414,9 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 32073,
-          "tekil": 31976,
-          "mükerrer": 97,
+          "satır": 32557,
+          "tekil": 32458,
+          "mükerrer": 99,
           "çelişkili anahtar": 0,
           "oran": 0.3
         },
@@ -630,17 +630,17 @@
       "usda.gov": 5.0
     },
     "b_approved_drafts_week": 2,
-    "solved_problems": 5
+    "solved_problems": 10
   },
   "targets": [
     {
       "id": "solved_problems",
       "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan)",
-      "value": 5,
+      "value": 10,
       "target": 31,
       "due": "2027-01-07",
-      "expected_by_now": 15,
-      "percent_of_target": 16.1,
+      "expected_by_now": 16,
+      "percent_of_target": 32.3,
       "status": "geride"
     },
     {
@@ -649,7 +649,7 @@
       "value": 305119,
       "target": 5000,
       "due": "2027-01-07",
-      "expected_by_now": 2419,
+      "expected_by_now": 2581,
       "percent_of_target": 6102.4,
       "status": "yolunda"
     },
@@ -659,7 +659,7 @@
       "value": 66,
       "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 145,
+      "expected_by_now": 155,
       "percent_of_target": 22.0,
       "status": "geride"
     },
@@ -701,7 +701,7 @@
       "value": 83,
       "target": 25000,
       "due": "2027-03-07",
-      "expected_by_now": 4167,
+      "expected_by_now": 4444,
       "percent_of_target": 0.3,
       "status": "geride"
     },
@@ -711,28 +711,28 @@
       "value": 251,
       "target": 150,
       "due": "2027-01-07",
-      "expected_by_now": 73,
+      "expected_by_now": 77,
       "percent_of_target": 167.3,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 738,
+      "value": 758,
       "target": 1000,
       "due": "2027-03-07",
-      "expected_by_now": 167,
-      "percent_of_target": 73.8,
+      "expected_by_now": 178,
+      "percent_of_target": 75.8,
       "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 135,
+      "value": 192,
       "target": 250,
       "due": "2027-03-07",
-      "expected_by_now": 42,
-      "percent_of_target": 54.0,
+      "expected_by_now": 44,
+      "percent_of_target": 76.8,
       "status": "yolunda"
     },
     {
@@ -741,7 +741,7 @@
       "value": 19335,
       "target": 500,
       "due": "2027-03-07",
-      "expected_by_now": 83,
+      "expected_by_now": 89,
       "percent_of_target": 3867.0,
       "status": "yolunda"
     },
@@ -751,7 +751,7 @@
       "value": 341,
       "target": 100,
       "due": "2027-03-07",
-      "expected_by_now": 17,
+      "expected_by_now": 18,
       "percent_of_target": 341.0,
       "status": "yolunda"
     },
@@ -771,7 +771,7 @@
       "value": 1,
       "target": 81,
       "due": "2027-12-07",
-      "expected_by_now": 3,
+      "expected_by_now": 4,
       "percent_of_target": 1.2,
       "status": "geride"
     },
@@ -838,9 +838,9 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 544,
-    "technology_records": 115,
-    "active_sources": 83,
+    "scientific_publications": 510,
+    "technology_records": 172,
+    "active_sources": 74,
     "cost_products": 0
   },
   "not_measured": [
@@ -856,7 +856,7 @@
     }
   ],
   "approval_pace": {
-    "bugün": "2026-12-22",
+    "bugün": "2026-12-23",
     "son 7 günde editör onayı (700 tanımı, tekil)": 0,
     "toplam (700 tanımı, tekil, tüm zamanlar)": 15,
     "ayrı satırlar (tüm zamanlar)": {
@@ -864,14 +864,14 @@
       "#170 editör kararları (A1 incelemesi; sayılmaz)": 15
     },
     "veri başlangıcı": "2026-12-06",
-    "verinin kapsadığı gün": 17,
+    "verinin kapsadığı gün": 18,
     "bugün editör onaylı (status_counts)": 15,
     "hedef": 700,
     "hedef tarihi": "2027-01-07",
-    "kalan gün": 16,
-    "gereken haftalık hız": 299.7,
+    "kalan gün": 15,
+    "gereken haftalık hız": 319.7,
     "ölçülen haftalık hız (son 7 gün)": 0,
-    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 299.7; 700 hedefi bu hızla tutmaz"
+    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 319.7; 700 hedefi bu hızla tutmaz"
   },
   "rule": "Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.",
   "publish_enabled": false
