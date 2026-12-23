@@ -22290,5 +22290,815 @@
     "feed_url": null,
     "enabled": false,
     "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: site otomatik isteğe HTTP 403 veriyor (bot koruması); engel aşılmaz. Veri OECD veri portalından indirilebilir olabilir; lisans ve indirme yolu doğrulanmalı. 10 yıllık tüketim ve üretim projeksiyonu. Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "Tarım Makinaları ve Teknolojileri Dergisi (TURKAGER)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210179583",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2717-8420",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4210179583 (Turkish Journal of Agricultural Engineering Research), ISSN-L 2717-8420, canlı sorguyla doğrulandı; tarım makinesi, tarla ve hasat ekipmanı; son 365 günde 11 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Irrigation Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S84263908",
+    "topics": [
+      "technology",
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0342-7188",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S84263908 (Irrigation Science), ISSN-L 0342-7188, canlı sorguyla doğrulandı; sulama; son 365 günde 139 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Irrigation and Drainage",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S22216944",
+    "topics": [
+      "technology",
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1531-0361",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S22216944 (Irrigation and Drainage), ISSN-L 1531-0361, canlı sorguyla doğrulandı; sulama, drenaj ve tesisat; son 365 günde 189 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "CIGR Journal",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S7407065432",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1682-1130",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S7407065432 (Agricultural Engineering International: CIGR Journal), ISSN-L 1682-1130, canlı sorguyla doğrulandı; tarım mühendisliği ve makine; son 365 günde 86 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "INMATEH Agricultural Engineering",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764873327",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2068-4215",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2764873327 (INMATEH Agricultural Engineering), ISSN-L 2068-4215, canlı sorguyla doğrulandı; tarım makinesi; son 365 günde 359 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Research in Agricultural Engineering",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764939050",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1212-9151",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2764939050 (Research in Agricultural Engineering), ISSN-L 1212-9151, canlı sorguyla doğrulandı; tarım makinesi ve tesisat; son 365 günde 25 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Engenharia Agrícola",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S170413080",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0100-6916",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S170413080 (Engenharia Agrícola), ISSN-L 0100-6916, canlı sorguyla doğrulandı; tarım mühendisliği; son 365 günde 42 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of the ASABE",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210186671",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2769-3287",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4210186671 (Journal of the ASABE), ISSN-L 2769-3287, canlı sorguyla doğrulandı; tarım ve biyosistem mühendisliği; son 365 günde 74 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Applied Engineering in Agriculture",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S199825796",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0883-8542",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S199825796 (Applied Engineering in Agriculture), ISSN-L 0883-8542, canlı sorguyla doğrulandı; uygulamalı makine, sulama, hayvan barınağı; son 365 günde 59 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Biosystems Engineering",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210231410",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1738-1266",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4210231410 (Journal of Biosystems Engineering), ISSN-L 1738-1266, canlı sorguyla doğrulandı; tarım makinesi ve otomasyon; son 365 günde 52 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Information Processing in Agriculture",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2898269329",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2214-3173",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2898269329 (Information Processing in Agriculture), ISSN-L 2214-3173, canlı sorguyla doğrulandı; tarımda bilişim ve algılama; son 365 günde 121 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Artificial Intelligence in Agriculture",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210228435",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2589-7217",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4210228435 (Artificial Intelligence in Agriculture), ISSN-L 2589-7217, canlı sorguyla doğrulandı; tarımda yapay zekâ; son 365 günde 138 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Agricultural Machinery (İran)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306515301",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2228-6829",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4306515301 (Māshīn/hā-yi kishāvarzī/Māshīn/hā-yi kishāvarzī), ISSN-L 2228-6829, canlı sorguyla doğrulandı; tarım makinesi; son 365 günde 74 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "International Journal of Refrigeration",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S186745480",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0140-7007",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S186745480 (International Journal of Refrigeration), ISSN-L 0140-7007, canlı sorguyla doğrulandı; soğutma ve soğuk zincir; son 365 günde 402 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Climate Services",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2898315726",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2405-8807",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2898315726 (Climate Services), ISSN-L 2405-8807, canlı sorguyla doğrulandı; iklim bilgisinin çiftçiye ulaşması; son 365 günde 142 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Climate Risk Management",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764943563",
+    "topics": [
+      "production",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2212-0963",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2764943563 (Climate Risk Management), ISSN-L 2212-0963, canlı sorguyla doğrulandı; iklim riski ve uyum; son 365 günde 149 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Weather and Climate Extremes",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764450071",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2212-0947",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2764450071 (Weather and Climate Extremes), ISSN-L 2212-0947, canlı sorguyla doğrulandı; kuraklık, don ve sıcak dalgası; son 365 günde 147 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "International Journal of Biometeorology",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S84867234",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0020-7128",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S84867234 (International Journal of Biometeorology), ISSN-L 0020-7128, canlı sorguyla doğrulandı; havanın bitki ve hayvana etkisi; son 365 günde 338 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Theoretical and Applied Climatology",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S202078656",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0066-6424",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S202078656 (Theoretical and Applied Climatology), ISSN-L 0066-6424, canlı sorguyla doğrulandı; iklim ve verim; son 365 günde 869 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Natural Hazards and Earth System Sciences",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S70708404",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1561-8633",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S70708404 (Natural hazards and earth system sciences), ISSN-L 1561-8633, canlı sorguyla doğrulandı; kuraklık, sel ve dolu; son 365 günde 309 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Hydrology and Earth System Sciences",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S93121129",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1027-5606",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S93121129 (Hydrology and earth system sciences), ISSN-L 1027-5606, canlı sorguyla doğrulandı; su, toprak nemi ve kuraklık; son 365 günde 357 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Climate",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2736420981",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2225-1154",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S2736420981 (Climate), ISSN-L 2225-1154, canlı sorguyla doğrulandı; iklim; son 365 günde 288 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Agrometeorology",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S78954095",
+    "topics": [
+      "crops",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0972-1665",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S78954095 (Journal of Agrometeorology), ISSN-L 0972-1665, canlı sorguyla doğrulandı; tarımsal meteoroloji; son 365 günde 51 makale. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Időjárás",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S14538635",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0324-6329",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S14538635 (Időjárás), ISSN-L 0324-6329, canlı sorguyla doğrulandı; meteoroloji; son 365 günde 20 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Frontiers in Climate",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210213052",
+    "topics": [
+      "production",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2624-9553",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "filter": "agri_only",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kaynak kaydı S4210213052 (Frontiers in Climate), ISSN-L 2624-9553, canlı sorguyla doğrulandı; iklim uyumu; son 365 günde 348 makale. Dergi geniş konuludur, yalnız başlığı tarımla ilgili makale alınır. Haftalık okunur; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "IWMI yayınları",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210122296",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210122296",
+    "discovery_method": "api",
+    "okuma_gunu": "pazar",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210122296 (International Water Management Institute), canlı sorguyla doğrulandı; kurumun haber akışı sunucuya kapalı (HTTP 403 ya da zaman aşımı); engel aşılmaz, yayınları açık katalogdan okunur; son 365 günde 10 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CIP yayınları",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1318233029",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1318233029",
+    "discovery_method": "api",
+    "okuma_gunu": "persembe",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I1318233029 (International Potato Center), canlı sorguyla doğrulandı; kurumun haber akışı sunucuya kapalı (HTTP 403 ya da zaman aşımı); engel aşılmaz, yayınları açık katalogdan okunur; son 365 günde 66 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "IFPRI yayınları",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I150314799",
+    "topics": [
+      "policy",
+      "economics",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I150314799",
+    "discovery_method": "api",
+    "okuma_gunu": "cuma",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I150314799 (International Food Policy Research Institute), canlı sorguyla doğrulandı; kurumun haber akışı sunucuya kapalı (HTTP 403 ya da zaman aşımı); engel aşılmaz, yayınları açık katalogdan okunur; son 365 günde 121 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "IZS Venezie yayınları",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210139787",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210139787",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210139787 (Istituto Zooprofilattico Sperimentale delle Venezie), canlı sorguyla doğrulandı; kurumun haber akışı sunucuya kapalı (HTTP 403 ya da zaman aşımı); engel aşılmaz, yayınları açık katalogdan okunur; son 365 günde 79 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Citrus Research International yayınları",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210134144",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210134144",
+    "discovery_method": "api",
+    "okuma_gunu": "pazar",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210134144 (Citrus Research International), canlı sorguyla doğrulandı; narenciye araştırması; Güney Afrika Narenciye Yetiştiricileri Birliği akışı okunamıyor; son 365 günde 30 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "ICBA yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210160132",
+    "topics": [
+      "crops",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210160132",
+    "discovery_method": "api",
+    "okuma_gunu": "persembe",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210160132 (International Center for Biosaline Agriculture), canlı sorguyla doğrulandı; kurumun haber akışı okunuyor ama kayıt vermiyor; yayınları açık katalogdan okunur; son 365 günde 20 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "WorldFish yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I75881417",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I75881417",
+    "discovery_method": "api",
+    "okuma_gunu": "cuma",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I75881417 (WorldFish), canlı sorguyla doğrulandı; kurumun haber akışı okunuyor ama kayıt vermiyor; yayınları açık katalogdan okunur; son 365 günde 104 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "WorldVeg yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I13005920",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I13005920",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I13005920 (World Vegetable Center), canlı sorguyla doğrulandı; kurumun haber akışı okunuyor ama kayıt vermiyor; yayınları açık katalogdan okunur; son 365 günde 105 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "JIRCAS yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210089209",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210089209",
+    "discovery_method": "api",
+    "okuma_gunu": "pazar",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210089209 (Japan International Research Center for Agricultural Sciences), canlı sorguyla doğrulandı; kurumun haber akışı okunuyor ama kayıt vermiyor; yayınları açık katalogdan okunur; son 365 günde 149 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "NDDB yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I57904185",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I57904185",
+    "discovery_method": "api",
+    "okuma_gunu": "persembe",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I57904185 (National Dairy Development Board), canlı sorguyla doğrulandı; kurumun haber akışı okunuyor ama kayıt vermiyor; yayınları açık katalogdan okunur; son 365 günde 23 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "PIK yayınları",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I60200437",
+    "topics": [
+      "production",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I60200437",
+    "discovery_method": "api",
+    "okuma_gunu": "cuma",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I60200437 (Potsdam Institute for Climate Impact Research), canlı sorguyla doğrulandı; iklim etkisi ve gıda üretimi; son 365 günde 109 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CMCC yayınları",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210111827",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210111827",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210111827 (CMCC Foundation - Euro-Mediterranean Center on Climate Change), canlı sorguyla doğrulandı; Akdeniz iklimi ve tarım; son 365 günde 69 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "ICAR-CIAE yayınları",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I138367206",
+    "topics": [
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I138367206",
+    "discovery_method": "api",
+    "okuma_gunu": "pazar",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I138367206 (Central Institute of Agricultural Engineering), canlı sorguyla doğrulandı; tarım makinesi ve tesisat; son 365 günde 96 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CIHEAM Bari yayınları",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210122493",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210122493",
+    "discovery_method": "api",
+    "okuma_gunu": "persembe",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4210122493 (Istituto Agronomico Mediterraneo di Bari), canlı sorguyla doğrulandı; Akdeniz'de sulama ve su yönetimi; son 365 günde 32 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CIHEAM Chania yayınları",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1283664872",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1283664872",
+    "discovery_method": "api",
+    "okuma_gunu": "cuma",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I1283664872 (Mediterranean Agronomic Institute of Chania), canlı sorguyla doğrulandı; Akdeniz tarımı; son 365 günde 19 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Daugherty Water for Food yayınları",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405269978",
+    "topics": [
+      "technology",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405269978",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Makine, tesisat, teknoloji ve iklim kaynak eki (23 Aralık 2026): OpenAlex kurum kaydı I4405269978 (Daugherty Water for Food Global Institute at the University of Nebraska), canlı sorguyla doğrulandı; sulama ve su verimliliği; son 365 günde 14 tarım makalesi. Haftalık okunur; künyedir, bulgu değildir."
   }
 ]
