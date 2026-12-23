@@ -23,6 +23,9 @@
   üye ülkeler, son 35 gün. Fiyat, birim, ürün, pazar ve teslim aşaması portalın YAZDIĞI GİBİ kaydedilir (para birimi
   çevrilmez, vadeli işlem fiyatı değildir). Küresel 1000 haftalık programı: cuma, haftada bir.
 
+- Dış ticaret aynası (app/ticaret_aynasi.py; BM Comtrade ve Eurostat Comext, giriş gerektirmez): Türkiye'nin bildirdiği
+  ihracat ile alıcıların bildirdiği ithalat, miktar olarak; bütün ürünlerin son altı yılı bir haftada döner. Çapraz doğrulamada iki ayrı köken.
+
 Borsa ve hal fiyatı bu depoda toplanmaz (editör kararı, 22 Aralık 2026): Çukurova Defteri deposundadır.
 
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
@@ -36,6 +39,7 @@ Kullanım (open-data.yml):
   python -m app.open_data report --archive A --out DIR [--apply]
   python -m app.open_data uyari --archive A --out DIR   (sunucu döngüsü, her döngü; değişmeyen bülten atlanır)
 """
+from app import ticaret_aynasi
 from app.consistency import open_archive_db
 import argparse
 import csv
@@ -43,6 +47,7 @@ import io
 import json
 import os
 import re
+import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -66,8 +71,10 @@ AB_URUNLER = ("cereal", "dairy", "beef", "pigmeat", "poultry", "oilseeds", "rice
 AB_ULKELER = "IT,ES,FR,GR,PT,CY,BG,RO,HU,PL,DE,NL"  # Akdeniz, Türkiye'ye komşu ve büyük üreticiler
 AB_GUN = 35
 HOSTS["ab_piyasa"] = ["api.tech.ec.europa.eu"]
+HOSTS["ticaret"] = list(ticaret_aynasi.SUNUCULAR)
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "mgm": "Meteoroloji Genel Müdürlüğü",
-                "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı"}
+                "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı",
+                "ticaret": ticaret_aynasi.KAYNAK}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -321,6 +328,23 @@ def _collect_ab(archive, opener, accessed, now):
     return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
 
 
+def _okuma_sayisi(kaynak, archive):
+    if not archive or not Path(archive).is_file():
+        return 0
+    with open_archive_db(str(archive), read_only=True) as db:
+        if "source_yield" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return 0
+        return db.execute("SELECT count(*) FROM source_yield WHERE source = ? AND status = 'ok'", [kaynak]).fetchone()[0]
+
+
+def _collect_ticaret(archive, opener, accessed, now, bekle=time.sleep):
+    konular, yillar = ticaret_aynasi.sira(_okuma_sayisi("ticaret", archive), now.year)
+    kayit, hata = ticaret_aynasi.topla(lambda u: _fetch(u, HOSTS["ticaret"], None, opener=opener)["data"], konular, yillar, accessed, bekle)
+    if not kayit:
+        raise OSError("dış ticaret okunamadı: " + "; ".join(hata))
+    return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
+
+
 def _tekil(kayitlar):
     gor, out = set(), []
     for r in kayitlar:
@@ -350,13 +374,17 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI,
-           "ab_piyasa": AB_API}[source]
+           "ab_piyasa": AB_API, "ticaret": ticaret_aynasi.COMTRADE}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
         if source == "ab_piyasa":
             rep["records"], rep["files"], rep["note"] = _collect_ab(archive, opener, accessed, now)
             rep["file_status"] = f"{AB_GUN} gün"
+            raise _Bitti
+        if source == "ticaret":
+            rep["records"], rep["files"], rep["note"] = _collect_ticaret(archive, opener, accessed, now)
+            rep["file_status"] = "listenin bir bölümü"
             raise _Bitti
         got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
         rep["file"] = got["meta"]
@@ -406,9 +434,9 @@ def persist(rep, archive):
 
 
 # Sunucu ilkesi (13 Aralık 2026): GitHub'ın open-data iş akışındaki uluslararası açık veriler sunucuda da okunur.
-# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık); dosya değişmediyse
+# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret 6 saatte bir listenin bir bölümü); dosya değişmediyse
 # (ETag / Last-Modified) ayrıştırılmaz. Yeni satırlar sunucu paketiyle GitHub'a gelir, yayın GitHub'dan.
-KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28}
+KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28, "ticaret": 6}
 
 
 def _damga_yas_saat(dosya, now):
@@ -523,7 +551,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "mgm", "mgm_zirai", "ab_piyasa"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "mgm", "mgm_zirai", "ab_piyasa", "ticaret"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
@@ -537,7 +565,7 @@ def main(argv=None):
     pz.add_argument("--archive", required=True)
     pz.add_argument("--out", default="open-data")
     pz.add_argument("--son", help="son okuma damgası; yalnız cuma, haftada bir")
-    k = sub.add_parser("kuresel", help="sunucu: USDA PSD, FAOSTAT, Eurostat (aralıklı, damgalı)")
+    k = sub.add_parser("kuresel", help="sunucu: USDA PSD, FAOSTAT, Eurostat, dış ticaret (aralıklı, damgalı)")
     k.add_argument("--archive", required=True)
     k.add_argument("--out", default="open-data")
     k.add_argument("--son-dizin", help="kaynak başına son okuma damgalarının klasörü")

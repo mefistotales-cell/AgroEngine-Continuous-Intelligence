@@ -100,7 +100,8 @@ def test_dosya_numarali_ve_ag_hatasina_dayanikli(monkeypatch, tmp_path):
     ("Every 1% increase in rust severity reduced seed yield by 8.4%.", "Yield loss of lentil", None),
     ("Fertilizer increased maize yield by 30% compared with the unfertilized control.", "", None),
     ("The treatment increased cotton seed oil yield by 12%.", "", None),
-    ("Compost increased the radish yield by 10%.", "Composting olive mill waste", None),
+    ("Compost increased the radish yield by 10%.", "Composting olive mill waste", ("turp", 10, 10)),
+    ("Compost increased the cassava yield by 10%.", "Composting olive mill waste", None),
     ("The variety raised wheat and barley yield by 10%.", "", None),
     ("Mulching increased tomato yield by 64%.", "", None),
     ("Verim yüzde 12 arttı.", "Pamukta damla sulama", None),
@@ -121,3 +122,32 @@ def test_turkiye_senaryosunu_kod_hesaplar():
     assert f"toplam üretim artışı {u.buyukluk(h['toplam'] * .01)}, dörtte birine yayılması hâlinde {u.buyukluk(h['toplam'] * .025)} olur" in s["metin"]
     assert u.turkiye_senaryosu(k, "buğday") is None, "konunun dışındaki ürün için senaryo kurulmaz"
     assert u.turkiye_senaryosu([{**k[0], "tur": "Türkiye üretimi"}], "pamuk") is None
+
+
+def test_urunun_genel_adi_butun_cesitlerini_toplar_ve_uzun_ad_onceliklidir():
+    h = u._harita(str(u.MEDAS))
+    assert h["buğday"]["toplam"] > h["makarnalık buğday"]["toplam"] > 0, "durum buğdayı buğday toplamının içindedir"
+    assert u.urunler("lemon balm oil") == ["melisa"] and u.urunler("sour cherry") == ["vişne"] and u.urunler("yields rose to 5%") == []
+    assert u.urunler("lemon balm and lemon") == ["melisa", "limon"]
+
+
+def test_bagimsiz_ikinci_kaynak_ve_dis_ticaret(tmp_path):
+    """TÜİK tek başına kalmaz: iki kaynak ayrışıyorsa aralık, uyuşuyorsa uyuştuğu yazılır; aktarma sayı ikinci kaynak sayılmaz."""
+    yil, tuik = u._harita(str(u.MEDAS))["buğday"]["yil"], u._harita(str(u.MEDAS))["buğday"]["toplam"]
+    db, t = tmp_path / "a.duckdb", u.ticaret_aynasi
+    psd = [("USDA PSD", k, "Türkiye", f"{yil}/{yil - 1999}", "Production", str(v), "(1000 MT)", g) for k, v, g in
+           (("wheat", 1, "1"), ("wheat", tuik / 1000 * .9, "2"), ("maize", u._harita(str(u.MEDAS))["mısır"]["toplam"] / 1000, "1"), ("orange", 1300, "1"))]
+    tic = [(t.KAYNAK, "tomato", b, "2025", o, v, "ton", "1") for b, o, v in
+           ((t.BOLGE_DUNYA, t.TR_BILDIRIM, "402000"), (t.BOLGE_ORTAK, t.TR_BILDIRIM, "232000"), (t.BOLGE_ORTAK, t.ALICI_BILDIRIM, "150000"))]
+    with u.open_archive_db(str(db)) as c:
+        c.execute("CREATE TABLE open_data_records (source VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, measure VARCHAR, value VARCHAR, unit VARCHAR, first_seen VARCHAR, series VARCHAR)")
+        c.executemany("INSERT INTO open_data_records VALUES (?,?,?,?,?,?,?,?,?)", [(*s, s[1] + s[2] + s[4]) for s in psd + tic])
+    ikinci = u.bagimsiz(db)
+    bugday = u.turkiye_haritasi("wheat", ikinci=ikinci)
+    assert [k["tur"] for k in bugday] == ["Türkiye üretimi", "Türkiye üretimi, ikinci kaynak", "Türkiye iklimi"]
+    assert "yüzde 10 fark var" in bugday[1]["metin"] and "arasında verilebilir" in bugday[1]["metin"] and bugday[1]["kaynak"] == u.USDA
+    assert "uyuşuyor" in u.turkiye_haritasi("maize", ikinci=ikinci)[1]["metin"]
+    domates = u.turkiye_haritasi("tomato", ikinci=ikinci)[1]
+    assert domates["tur"] == "Türkiye dış ticareti" and "402 bin ton domates ihraç" in domates["metin"] and "arada yüzde 35 fark var" in domates["metin"]
+    assert len(u.turkiye_haritasi("orange", ikinci=ikinci)) == 2, "USDA portakalda TÜİK sayısını aktarır"
+    assert u.bagimsiz(tmp_path / "yok.duckdb") is None and u.bagimsiz(None) is None

@@ -8,11 +8,11 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 201 |
+| app modülü | 202 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 61 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 156 |
-| GitHub iş akışında yüklü | 119 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 157 |
+| GitHub iş akışında yüklü | 120 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 22 |
 | Birebir aynı gövdeli işlev grubu | 4 |
 | Kayıt ile kod çelişkisi | 0 |
@@ -22,7 +22,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Katman | Modül |
 |---|---|
 | Kaynak keşfi | 22 |
-| Veri toplama | 26 |
+| Veri toplama | 27 |
 | Veri temizleme ve doğrulama | 24 |
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 31 |
@@ -90,6 +90,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `soru_talimati` | yok | sunucu GitHub betik | (adım dışı çağrı) | sebep_sonuc.json, soru_talimati.json, research.duckdb | arastirma_dersleri, bulgu_kapisi, cozum_kesfi, knowledge, konu_kapisi … | doi.org | SORU_KOTASI | 0 | kayıtta yok | ölçülmedi | 5.000 soruluk araştırma talimatı (editör isteği, 22 Aralık 2026): geniş soru listesi, toplu arama ve hazineye  |
 | `source_files` | yok | sunucu GitHub betik | — | — | consistency, tls | — | — | 0 | kayıtta yok | ölçülmedi | Resmî veri dosyaları için değişiklik kontrollü indirme ve yerel arşiv (salt okur kaynaklardan). |
 | `source_intake` | aktif | sunucu GitHub betik | source_intake | — | api_kanallari, category_map, dis_kaynak_erisim, erisim_onarim, konu_kapisi … | raw.githubusercontent.com, www.fao.org, www.nass.usda.gov … | GITHUB_ACTIONS | 4 | Başarısız kaynak atlanır; devre kesici run_ledger'da | 52 sn (GitHub, source-intake 48707878959 adımı) | Bounded RSS/Atom discovery for registered public publishers. |
+| `ticaret_aynasi` | yok | sunucu GitHub betik | — | — | — | comtradeapi.un.org, ec.europa.eu | — | 2 | kayıtta yok | ölçülmedi | Dış ticaret aynası: Türkiye'nin bildirdiği ihracat ile alıcının gümrüğünde kaydedilen ithalat (miktar, ton). |
 | `tls` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | TLS bağlamı: sistem kökleri + eksik zincir gönderen resmî siteler için ara sertifika paketi (certs/intermediat |
 | `tuik_sdmx` | yok | sunucu GitHub betik | tuik_sdmx | tuik_sdmx.json, research.duckdb, tuik.duckdb | consistency, tls | giris.tuik.gov.tr, nsiws.tuik.gov.tr | — | 5 | kayıtta yok | ölçülmedi | TÜİK resmî SDMX servisi toplayıcısı (sunucuda; kullanıcının kendi API anahtarıyla, salt okur). |
 | `tum_kaynaklar` | yok | otomatik çalıştırıcı yok | — | — | alt_sistem_onarim, category_map, knowledge | — | — | 0 | kayıtta yok | ölçülmedi | Birleşik tüm tarım kaynakları tarama, sıkı veri sınırı ve öğrenme hattı köprüsü. |
@@ -112,7 +113,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.match` | aktif | sunucu GitHub betik | match | agrovoc_concepts.json | category_map, consistency, site_memory | — | — | 0 | AGROVOC dosyası yoksa elle yazılmış adlar | 545 sn ortak adımın parçası (GitHub 'Dünya–Türkiye eşleştirme ve eksik tespiti'; match, events, faostat, gaps, indicators, science, recommend, knowledge birlikte) | Conservative topic + product matching over supplied evidence; no absence claims. |
 | `consistency` | yok | sunucu GitHub betik | — | consistency_checks.json, official_tables.json, consistency.duckdb, research.duckdb | official_tables, pdf_tables | — | GITHUB_REPOSITORY, GITHUB_TOKEN | 16 | kayıtta yok | 22,1 sn, en yüksek bellek 1.364 MB (`consistency.run`, data e60dbeb kopyası, 305.119 eşleşme) | Doğrulama fabrikası A1: "kaynakla eşleşti ve tutarlı" (editör kararı, 8 Aralık 2026). |
 | `corroboration` | aktif | sunucu GitHub | corroboration | — | site_memory | — | — | 0 | Yok; boş liste | ölçülmedi | Find possible cross-publisher corroboration, never assert independent verification. |
-| `cross_verify` | yok | sunucu GitHub betik | — | cross_verify.json, source_provenance.json, research.duckdb, tuik.duckdb | consistency, official_tables | — | — | 1 | kayıtta yok | ölçülmedi | Çapraz doğrulama: aynı değeri birbirinden farklı yayıncılarda bulan kayıt 'doğrulandı' olur. |
+| `cross_verify` | yok | sunucu GitHub betik | — | cross_verify.json, source_provenance.json, research.duckdb, tuik.duckdb | consistency, official_tables, ticaret_aynasi | — | — | 1 | kayıtta yok | ölçülmedi | Çapraz doğrulama: aynı değeri birbirinden farklı yayıncılarda bulan kayıt 'doğrulandı' olur. |
 | `hazine_duzen` | yok | sunucu GitHub betik | hazine_duzen | — | arastirma_dersleri, db_kilit, knowledge | — | — | 2 | kayıtta yok | ölçülmedi | Bilgi hazinesini tek tek tarar, beş motordan birine yazar, ilgisizi karantinaya alır. |
 | `hazine_temizligi` | yok | sunucu GitHub | — | — | consistency, knowledge, konu_kapisi | — | — | 3 | kayıtta yok | ölçülmedi | Hazine temizliği: bilgi olmayan satır kalıcı hazinede birikmesin. |
 | `image_check` | aktif | sunucu GitHub | — | — | — | api.openverse.org, creativecommons.org | — | 1 | Uyarıyla atlanır | ölçülmedi | Openverse görsel adayları: lisans ve bağlam doğrulaması. İndirme ve yayın yok. |
@@ -178,7 +179,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `research_synthesis` | yok | sunucu GitHub betik | — | — | visual_intelligence | — | — | 0 | kayıtta yok | ölçülmedi | Conservative comparison of structured, human-reviewed research observations. |
 | `resmi_kanit` | yok | sunucu | (adım dışı çağrı) | cause_evidence.json | cause_evidence, cause_groups, robots_gate, source_files, source_intake … | — | — | 1 | kayıtta yok | ölçülmedi | Resmî belge okuyucu: nedeni bilinmeyen toplu değişimler için kanıtı sunucu kendisi arar (haftada bir; yapay ze |
 | `su_toprak` | yok | sunucu GitHub | — | su_toprak.json | — | openknowledge.fao.org | — | 0 | kayıtta yok | ölçülmedi | Su ve toprak katmanı (Aşama 1'in devamı): il × yıl (ya da ülke × yıl) su ve toprak göstergeleri. |
-| `uygulanabilirlik` | yok | sunucu GitHub betik | — | sebep_sonuc.json | bulgu_kapisi, comparison.draft, cozum_kesfi, multilingual_pilot | data.tuik.gov.tr, doi.org | — | 1 | kayıtta yok | ölçülmedi | Uygulanabilirlik araştırması: yöntem başka nerede işe yaradı, Türkiye'de nerede uygulanabilir? |
+| `uygulanabilirlik` | yok | sunucu GitHub betik | — | cross_verify.json, sebep_sonuc.json | bulgu_kapisi, comparison.draft, consistency, cozum_kesfi, multilingual_pilot … | apps.fas.usda.gov, comtradeplus.un.org, data.tuik.gov.tr … | — | 2 | kayıtta yok | ölçülmedi | Uygulanabilirlik araştırması: yöntem başka nerede işe yaradı, Türkiye'de nerede uygulanabilir? |
 | `varsayim` | yok | sunucu | (adım dışı çağrı) | — | ai_kopru, analysis_queue, kesif_motoru, knowledge, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Varsayım motoru: fikri yapay zekâ verir, kanıtı veri motoru arar, sonuç yapay zekâya geri döner. |
 | `yem_besin` | yok | sunucu GitHub | — | — | hayvancilik_hesap | dergipark.org.tr | — | 0 | kayıtta yok | ölçülmedi | Yem besin değerleri (kaynaklı) ve besin başına maliyet örnek hesabı. |
 | `yem_eksik` | yok | sunucu GitHub | — | — | yem_besin | — | — | 0 | kayıtta yok | ölçülmedi | Türkiye yem besin değeri eksikleri: Türkiye ölçümleri uluslararası referans tablolarla değerlendirilir. |
@@ -350,7 +351,7 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.
 
-MODULES.md'de adı hiç geçmeyen 12 app modülü: `document_pages`, `document_search`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
+MODULES.md'de adı hiç geçmeyen 13 app modülü: `document_pages`, `document_search`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`, `ticaret_aynasi`.
 
 Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen 5 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `era5_land_saatlik`, `iklim_chirps`, `server_sync tablo aktarımı`.
 
