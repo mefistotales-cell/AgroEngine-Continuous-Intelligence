@@ -77,6 +77,9 @@ periyot() {
   return 0
 }
 
+# Durum dosyası bekçisi (23 Aralık 2026): yarım ya da bozuk kalmış hafıza dosyası motorlardan önce son sağlam kopyayla değiştirilir.
+step durum_bekcisi "$PY" -m app.durum_bekcisi "$OUT" --state "$STATE"
+
 # Hazine `data` dalından tazelenir; indirilemez ya da geçersizse yerel kopya kullanılır (adım "FAIL" olarak kaydedilir).
 valid_archive() { "$PY" -c 'import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}' "$1" >/dev/null 2>&1; }
 # 8 Aralık 2026 09:17 UTC: tek bir indirme hatası döngüyü "degraded" yaptı ve pilotun kesintisiz penceresini sıfırladı.
@@ -96,8 +99,6 @@ refresh_archive() {
   done
   return 1
 }
-# Durum dosyası bekçisi (23 Aralık 2026): yarım ya da bozuk kalmış hafıza dosyası motorlardan önce son sağlam kopyayla değiştirilir.
-step durum_bekcisi "$PY" -m app.durum_bekcisi "$OUT" --state "$STATE"
 if refresh_archive; then
   echo "ok archive_refresh" >>"$RUN/steps.txt"
 else

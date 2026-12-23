@@ -139,7 +139,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `cause_sources` | yok | sunucu | — | cause_sources.json | robots_gate, tls | — | — | 1 | kayıtta yok | ölçülmedi | Neden kaynak kataloğu. |
 | `comparison.store` | yok | GitHub | — | research.duckdb | consistency | — | — | 1 | kayıtta yok | ölçülmedi | Türkiye–dünya karşılaştırmalarının kalıcı tablosu (ortak bilgi hazinesi). |
 | `dongu_hafizasi` | yok | sunucu | dongu_hafizasi | research.duckdb | consistency, toplama_paketi | — | — | 2 | kayıtta yok | ölçülmedi | Döngü hafızası: sunucunun kendi çalışma kayıtları bir döngüden ötekine kaybolmaz. |
-| `durum_bekcisi` | yok | sunucu | durum_bekcisi | tuik.duckdb | — | — | — | 2 | kayıtta yok | ölçülmedi | Durum dosyası bekçisi: motorların kalıcı hafıza dosyası bozulduysa döngü başında fark eder ve son sağlam kopya |
+| `durum_bekcisi` | yok | sunucu | durum_bekcisi | tuik.duckdb | consistency | — | — | 2 | kayıtta yok | ölçülmedi | Durum dosyası bekçisi: motorların kalıcı hafıza dosyası bozulduysa döngü başında fark eder ve son sağlam kopya |
 | `engine_registry` | yok | sunucu GitHub betik | — | engines.json | — | — | — | 2 | kayıtta yok | ölçülmedi | Motor kaydı, motor başına hazine katkısı ve ortak kanıt sözleşmesi uyumu (run_ledger bunu çağırır). |
 | `hafiza` | yok | sunucu betik | — | agrovoc_hafiza.json | knowledge | — | — | 0 | kayıtta yok | ölçülmedi | Hafıza: bilgi hazinesindeki her kaydı serbest metinle çağırma (unutmayan sistem). |
 | `hayvancilik` | aktif | sunucu GitHub betik | — | — | hayvancilik_akil, hayvancilik_hesap | www.fao.org | — | 0 | Kayıt yoksa pilot veri_yok döner, sayı üretilmez | ölçülmedi | Hayvancılık kayıtları. Dört arşivin türetilmiş satırları ve erişim notu. |

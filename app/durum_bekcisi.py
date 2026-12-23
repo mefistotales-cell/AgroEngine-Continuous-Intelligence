@@ -23,6 +23,8 @@ import shutil
 import sqlite3
 from contextlib import closing
 
+from app.consistency import open_archive_db
+
 V2_KATMAN = "Ortak bilgi hazinesi"
 KLASORLER = ("", "neden", "veri-taze")
 KOPYA, KENAR = "son-saglam", "bozuk-dosyalar"
@@ -36,8 +38,7 @@ def _tur(yol: Path):
     if yol.suffix == ".json":
         return type(json.loads(yol.read_text(encoding="utf-8"))).__name__
     if yol.suffix == ".duckdb":
-        import duckdb
-        with closing(duckdb.connect(str(yol), read_only=True)) as c:
+        with open_archive_db(yol, read_only=True) as c:
             return sorted(r[0] for r in c.execute("SHOW TABLES").fetchall())
     with closing(sqlite3.connect(f"file:{yol}?mode=rw", uri=True, timeout=20)) as c:  # rw: yarım kalan WAL burada işlenir
         sonuc = c.execute("PRAGMA quick_check(1)").fetchone()[0]
