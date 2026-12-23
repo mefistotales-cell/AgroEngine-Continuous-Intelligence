@@ -82,3 +82,18 @@ def test_stres_gorevleri_bes_motorda(tmp_path):
     assert say["motorlar"]["agtech_arastirma"]["cikti"] == 2
     assert say["motorlar"]["hayvancilik_arastirmasi"]["hata"] == 1
     assert say["eslesmeyen"] == []
+
+
+def test_toplu_yazma_satirlari_oldugu_gibi_yazar_ve_yeniden_yazilabilir(tmp_path, monkeypatch):
+    """Parça sınırı, boş değer, tırnak ve Türkçe harf bozulmaz; ikinci döngü aynı dizini yeniden yazar."""
+    monkeypatch.setattr(hz, "PARCA", 2)
+    db = tmp_path / "a.duckdb"
+    _db(db, [("technology", f"t{i} \"ğış\" \\ [x], 'y'", {"name": "Sulama", "description": "d", "countries": ["TR"], "stage": "pilot"}) for i in range(5)])
+    for kosu in ("k1", "k2"):
+        rapor = hz.tara(db, _cfg(), kosu=kosu, kok=tmp_path)
+        rapor["indeks"][0]["kaynak"] = None
+        hz.yaz(db, rapor, tmp_path)
+        with duckdb.connect(str(db), read_only=True) as c:
+            yazilan = c.execute(f"SELECT {', '.join(hz.INDEKS)} FROM hazine_indeks ORDER BY anahtar").fetchall()
+        assert yazilan == [tuple(s[k] for k in hz.INDEKS) for s in sorted(rapor["indeks"], key=lambda s: s["anahtar"])]
+        assert len(yazilan) == 5 and {s[-1] for s in yazilan} == {kosu}

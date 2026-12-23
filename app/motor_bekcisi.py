@@ -66,9 +66,9 @@ TUR_ADI = {"development": "haber ve gelişme", "research": "araştırma", "techn
            "recommendation_outcome": "öneri sonucu"}
 # Açık veri kaynağı → son başarılı okumadan sonra beklenen en uzun süre (gün), yayın sıklığına göre. app/open_data.HOSTS
 # içindeki her kaynağın burada karşılığı olur (tests/test_motor_bekcisi.py).
-SESSIZLIK_GUN = {"psd": 3, "fao": 10, "eurostat": 35, "ab_piyasa": 10, "mgm": 2, "mgm_zirai": 3}
+SESSIZLIK_GUN = {"psd": 3, "fao": 10, "eurostat": 35, "ab_piyasa": 10, "ticaret": 5, "mgm": 2, "mgm_zirai": 3}
 KAYNAK_ADI = {"psd": "ABD Tarım Bakanlığı dünya üretim verisi", "fao": "FAO istatistikleri", "eurostat": "Eurostat",
-              "ab_piyasa": "Avrupa Birliği tarım fiyatları", "mgm": "MGM uyarı bülteni", "mgm_zirai": "MGM zirai bülten"}
+              "ab_piyasa": "Avrupa Birliği tarım fiyatları", "ticaret": "BM ve AB dış ticaret kayıtları", "mgm": "MGM uyarı bülteni", "mgm_zirai": "MGM zirai bülten"}
 # Yalnız büyüyen tablolar: satırı azalırsa kayıt kaybolmuştur (yeniden hesaplanan tablolar burada olmaz).
 BUYUYEN = ("knowledge_entries", "indicator_observations", "open_data_records", "cost_observations", "livestock_versions",
            "intake_versions", "turkey_candidates", "world_candidates", "run_ledger", "defect_log", "model_usage")

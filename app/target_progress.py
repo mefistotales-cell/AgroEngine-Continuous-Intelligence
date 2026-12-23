@@ -1166,7 +1166,7 @@ def strict_g3(db, exclude_forecast=True):
             continue
         o = json.loads(origins) if isinstance(origins, str) else (origins or [])
         out["doğrulandı (A2, eski kural)"] += 1
-        own = "TÜİK" if _lowtr(region) in ("türkiye", "turkey") else None  # verinin kendi kökeni
+        own = "TÜİK" if _lowtr(region).startswith(("türkiye", "turkey")) else None  # verinin kendi kökeni
         k1 = {x for x in o if x != own and "öngörü" not in x.lower()
               and not (exclude_forecast and x.startswith("USDA FAS"))}
         out["katı G3" if len(k1) >= 2 else "K1 kökeni tek kalan"] += 1
@@ -1200,7 +1200,7 @@ def g3_analysis(db):
             "SELECT publishers, origins, region, period, spread_pct FROM cross_verifications WHERE status = 'doğrulandı'").fetchall():
         pub = json.loads(publishers) if isinstance(publishers, str) else (publishers or [])
         o = json.loads(origins) if isinstance(origins, str) else (origins or [])
-        own = "TÜİK" if _lowtr(region) in ("türkiye", "turkey") else None
+        own = "TÜİK" if _lowtr(region).startswith(("türkiye", "turkey")) else None
         forecast = {x for x in o if x.startswith("USDA FAS") or "öngörü" in x.lower()}
         k1 = {x for x in o if x != own and x not in forecast}
         out["toplam (doğrulandı, A2)"] += 1

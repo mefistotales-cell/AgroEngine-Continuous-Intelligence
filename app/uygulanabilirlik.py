@@ -7,7 +7,9 @@ faydasını ve hangi soruna çözüm getirebileceğini göstersin, konuları bir
   1. Benzer denemeler: aynı yöntemin başka ülke, ürün ve işletmelerdeki sonucu (OpenAlex, Europe PMC; ücretsiz, özet).
      Sonuç bildirmeyen yayın alınmaz (app/bulgu_kapisi.py).
   2. Bilgi hazinesi: aynı konudaki, bulgusu bilinen kayıtlar.
-  3. Türkiye ürün haritası: ürünün üretimi, en çok yetiştiği iller (TÜİK, son yıl) ve bu illerin yağışı (CHIRPS, 1991-2020).
+  3. Türkiye ürün haritası: ürünün üretimi, en çok yetiştiği iller (TÜİK, son yıl) ve bu illerin yağışı (CHIRPS, 1991-2020). Üretimde TÜİK tek başına
+     bırakılmaz: ABD Tarım Bakanlığı'nın bağımsız tahmini varsa ikisi birlikte, ayrışıyorlarsa aralık olarak verilir. İhracat hem Türkiye'nin hem
+     alıcı ülkelerin gümrük kaydıyla gider (app/ticaret_aynasi.py).
   4. Türkiye senaryosu: araştırmada ölçülen verim artışı Türkiye'nin ortalama verimine ve hasat alanına oranlanır. Alışılmış
      uygulamayla değil gübresiz, susuz ya da işlemsiz parselle karşılaştıran sonuç oranlanmaz: farkı olduğundan büyük gösterir.
 
@@ -23,9 +25,10 @@ import json
 from pathlib import Path
 import re
 
-from app import bulgu_kapisi, cozum_kesfi
+from app import bulgu_kapisi, cozum_kesfi, ticaret_aynasi
 from app import multilingual_pilot as mp
 from app.comparison.draft import sentences
+from app.consistency import open_archive_db
 
 V2_KATMAN = "Uzman araştırma motorları"
 KOK = Path(__file__).resolve().parents[1]
@@ -33,6 +36,8 @@ MEDAS = KOK / "datasets" / "official" / "medas_il.csv.gz"
 YAGIS = KOK / "datasets" / "iklim" / "chirps_il_normal_1991_2020.csv.gz"
 URUNLER = KOK / "config" / "sebep_sonuc.json"
 TUIK, CHIRPS = "https://data.tuik.gov.tr", "https://doi.org/10.15780/G2JQ0P"
+USDA, COMTRADE = "https://apps.fas.usda.gov/psdonline/app/index.html", "https://comtradeplus.un.org"
+EN_AZ_IHRACAT = 1000  # ton: daha küçük ihracat yazının konusu değildir
 ARASTIRMA_TURLERI = ("ana araştırma", "bağlantılı araştırma", "araştırma bulgusu")
 SAGLAYICILAR = ("openalex", "europepmc")
 EN_COK_BENZER, EN_COK_HAZINE, EN_COK_URUN, METIN_SINIRI, EN_AZ_OZET = 4, 2, 2, 2100, 300
@@ -49,7 +54,43 @@ EK_URUNLER = (
     ("kekik", "oregano", ("Kekik, İşlenmemiş",)), ("lavanta", "lavender", ("Lavanta",)), ("keten", "flax", ("Keten Tohumu",)),
     ("maviyemiş", "blueberry", ("Maviyemiş",)), ("ahududu", "raspberry", ("Ahududu",)), ("keçiboynuzu", "carob", ("Keçiboynuzu (Harnup)",)),
     ("tatlı patates", "sweet potato", ("Tatlı Patates",)), ("Trabzon hurması", "persimmon", ("Trabzon Hurması (Cennet Elması)",)),
+    ("bezelye", "pea", ("Bezelye, Taze", "Bezelye, Kuru")), ("yem bezelyesi", "forage pea", ("Bezelye (Yemlik)",)), ("barbunya", "borlotti bean", ("Barbunya, Taze",)),
+    ("bakla", "faba bean", ("Bakla, Taze", "Bakla, Kuru (İnsan Tüketimi İçin)", "Bakla, Kuru (Yemlik)")), ("börülce", "cowpea", ("Börülce, Taze", "Börülce, Kuru")),
+    ("acı bakla", "lupin", ("Acı Bakla (İnsan Tüketimi İçin)",)), ("mürdümük", "grass pea", ("Mürdümük (Yeşilot)", "Mürdümük")), ("burçak", "bitter vetch", ("Burçak (Yeşilot)", "Burçak (Dane)")),
+    ("çayır otu", "meadow grass", ("Çayır Otu (Yeşilot)",)), ("İtalyan çimi", "ryegrass", ("İtalyan Çimi (Yemlik)",)), ("yem şalgamı", "forage turnip", ("Yem Şalgamı",)),
+    ("hayvan pancarı", "fodder beet", ("Hayvan Pancarı",)), ("sudan otu", "sudangrass", ("Sudan Otu (Yemlik)",)), ("üçgül", "clover", ("Üçgül (Yeşilot)",)),
+    ("taze soğan", "green onion", ("Soğan (Taze)",)), ("kuru biber", "dried pepper", ("Biber, Kuru, İşlenmemiş",)), ("turp", "radish", ("Turp (Kırmızı)", "Turp (Bayır)", "Turp (Beyaz)")),
+    ("maydanoz", "parsley", ("Maydanoz",)), ("roka", "arugula", ("Roka",)), ("tere", "garden cress", ("Tere",)), ("dereotu", "dill", ("Dereotu",)), ("nane", "mint", ("Nane",)),
+    ("semizotu", "purslane", ("Semizotu",)), ("pazı", "chard", ("Pazı",)), ("kereviz", "celery", ("Kereviz (Kök)", "Kereviz (Sap)")), ("kırmızı pancar", "beetroot", ("Kırmızı Pancar",)),
+    ("şalgam", "turnip", ("Şalgam",)), ("yer elması", "jerusalem artichoke", ("Yer Elması",)), ("kuşkonmaz", "asparagus", ("Kuşkonmaz",)), ("acur", "armenian cucumber", ("Acur",)),
+    ("bal kabağı", "pumpkin", ("Bal Kabağı",)), ("çerezlik kabak", "pumpkin seed", ("Kabak (Çerezlik)",)), ("kudret narı", "bitter melon", ("Kudret Narı",)),
+    ("dut", "mulberry", ("Dut",)), ("yenidünya", "loquat", ("Yenidünya (Malta Eriği)",)), ("kızılcık", "cornelian cherry", ("Kızılcık",)), ("muşmula", "medlar", ("Muşmula",)),
+    ("böğürtlen", "blackberry", ("Böğürtlen",)), ("frenk üzümü", "currant", ("Frenk Üzümü",)), ("hünnap", "jujube", ("Hünnap",)), ("iğde", "oleaster", ("İğde",)),
+    ("kuşburnu", "rosehip", ("Kuşburnu",)), ("turunç", "sour orange", ("Turunç",)), ("bergamot", "bergamot", ("Bergamot",)), ("kamkat", "kumquat", ("Kamkat",)), ("pomelo", "pomelo", ("Pomelo",)),
+    ("frenk inciri", "prickly pear", ("Frenk İnciri (Hint, Mısır İnciri)",)), ("çarkıfelek", "passion fruit", ("Çarkıfelek",)), ("altın çilek", "goldenberry", ("Altın Çilek (Yer Kirazı)",)),
+    ("yağlık gül", "rosa damascena", ("Gül, Yağlık",)), ("defne", "bay laurel", ("Defne Yaprağı, İşlenmemiş",)), ("çörek otu", "black cumin", ("Çörek Otu Tohumu",)),
+    ("anason", "anise", ("Anason, İşlenmemiş",)), ("rezene", "fennel", ("Rezene, İşlenmemiş",)), ("adaçayı", "salvia", ("Adaçayı",)), ("çemen otu", "fenugreek", ("Buy (Çemen Otu)",)),
+    ("sumak", "sumac", ("Sumak, İşlenmemiş",)), ("fesleğen", "basil", ("Fesleğen (Reyhan)",)), ("biberiye", "rosemary", ("Kuşdili Bitkisi (Biberiye)",)), ("kişniş", "coriander", ("Kişniş, İşlenmemiş",)),
+    ("melisa", "lemon balm", ("Oğul Otu (Melisa)",)), ("salep", "salep", ("Salep",)), ("safran", "saffron", ("Safran , İşlenmemiş",)), ("kapari", "caper", ("Kapari, İşlenmemiş",)),
+    ("zencefil", "ginger", ("Zencefil, Kuru, İşlenmemiş",)), ("şeker otu", "stevia", ("Şeker Otu (Stevia)",)), ("papatya", "chamomile", ("Papatya",)), ("ekinezya", "echinacea", ("Ekinezya",)),
+    ("sarı kantaron", "hypericum", ("Kantaron",)), ("ısırgan", "nettle", ("Isırgan Otu",)), ("kenevir", "hemp", ("Kenevir, Lif", "Kenevir Tohumu")), ("şerbetçiotu", "hop", ("Şerbetçiotu Kozalağı",)),
+    ("kaplıca", "einkorn", ("Kaplıca",)), ("şeker kamışı", "sugarcane", ("Şeker Kamışı",)),
 )
+# Ürünün genel adı bütün çeşitlerinin toplamıdır: soru listesinde ayrı duran çeşit burada ana ürüne de eklenir.
+TAMAMLAYAN = {"buğday": ("Durum Buğdayı",), "ayçiçeği": ("Ayçiçeği Tohumu (Çerezlik)",), "fiğ": ("Fiğ (Diğer) (Yeşil Ot)",),
+              "lahana": ("Lahana (Kırmızı)", "Lahana (Kara Yaprak)", "Lahana (Brüksel)")}
+# TÜİK'ten bağımsız ikinci sayı: ABD Tarım Bakanlığı'nın kendi tahmini. Yalnız sayısı gerçekten ayrı olan ürünler: 2008-2024'te ortanca fark buğday ve
+# arpada %11, mısırda %8,5, ayçiçeğinde %24, soyada %29. Meyvede, yulaf, çavdar, kanola ve yer fıstığında fark %0'dır; orada TÜİK sayısı aktarılmıştır
+# ve ikinci kaynak sayılmaz (23 Aralık 2026 ölçümü). Pirinç (işlenmiş) ile lif pamuğun ölçüsü TÜİK'le aynı değildir.
+IKINCI = {"buğday": "wheat", "arpa": "barley", "mısır": "maize", "ayçiçeği": "sunflower", "soya": "soy"}
+# Yazıdaki ürün → dış ticaret kaydındaki konular (app/ticaret_aynasi.py): ham ürün ile işlenmişi ayrı adla verilir.
+TICARET = {"fındık": ("hazelnut_shelled",), "ceviz": ("walnut_inshell", "walnut_shelled"), "badem": ("almond_shelled",), "Antep fıstığı": ("pistachio_inshell", "pistachio_shelled"),
+           "üzüm": ("grape_fresh", "raisin"), "kayısı": ("apricot", "dried_apricot"), "zeytin": ("olive_oil", "table_olive"), "domates": ("tomato", "tomato_paste"),
+           "buğday": ("wheat", "wheat_flour"), "makarnalık buğday": ("wheat",), "ayçiçeği": ("sunflower", "sunflower_oil"), "çeltik": ("rice",), "soya": ("soy",), "kiraz": ("cherry",),
+           "vişne": ("sour_cherry",), "nektarin": ("peach",), "şeker pancarı": ("sugar",), "bezelye": ("green_pea", "dry_pea"), "bakla": ("faba_bean",), "kuru soğan": ("onion",),
+           "taze soğan": ("onion",), "brokoli": ("cauliflower",), "böğürtlen": ("raspberry",), "ahududu": ("raspberry",), "anason": ("anise",), "rezene": ("anise",),
+           "kabak": ("zucchini",), "bal kabağı": ("zucchini",), "şalgam": ("carrot",), "narenciye": ("lemon", "mandarin", "orange", "grapefruit")}
+YAKIN, UZAK = 5, 25  # yüzde: en çok 5 fark "uyuşuyor" (config/cross_verify.json), 25'ten büyük fark ayrıca söylenir
 TURUNCGIL = ("portakal", "mandalina", "limon", "greyfurt")
 GENEL_SOZCUK = frozenset(
     "about across after among analysis approach approaches assessment based between case challenges characterization comparative "
@@ -104,6 +145,7 @@ def dekar_karsiligi(metin: str) -> str:
 @lru_cache(maxsize=1)
 def _urun_listesi() -> tuple:
     urun = (*(tuple(u) for u in json.loads(URUNLER.read_text(encoding="utf-8"))["urunler"]), *EK_URUNLER)
+    urun = tuple((tr, en, (*cesit, *(c for c in TAMAMLAYAN.get(tr, ()) if c not in cesit))) for tr, en, cesit in urun)
     turuncgil = tuple(c for tr, _, cesit in urun if tr in TURUNCGIL for c in cesit)
     return (*urun, ("narenciye", "citrus", turuncgil))
 
@@ -142,12 +184,15 @@ def _yagis() -> dict:
 def urunler(metin: str) -> list[str]:
     """Metinde adı geçen, Türkiye'de il üretimi bilinen ürünler (Türkçe ya da İngilizce adıyla), geçiş sırasıyla."""
     m = cozum_kesfi._kucuk(metin)
+    gecen = {tr: [x.span() for ad in (re.escape(cozum_kesfi._kucuk(tr)), re.escape(en) + "(?:e?s)?") for x in re.finditer(rf"(?<!\w){ad}(?!\w)", m)]
+             for tr, en, _ in _urun_listesi()}
+    # "lemon balm" limon değildir: başka bir ürünün daha uzun adının içinde geçen sözcük sayılmaz.
+    uzun = [s for b in gecen.values() for s in b]
     yer = {}
-    for tr, en, _ in _urun_listesi():
-        b = [x.start() for ad in (re.escape(cozum_kesfi._kucuk(tr)), re.escape(en) + "(?:e?s)?")
-             if (x := re.search(rf"(?<!\w){ad}(?!\w)", m))]
+    for tr, b in gecen.items():
+        b = [s for s in b if not any(u[0] <= s[0] and s[1] <= u[1] and u[1] - u[0] > s[1] - s[0] for u in uzun)]
         if b:
-            yer[tr] = (min(b), -len(tr))
+            yer[tr] = (min(b)[0], -len(tr))
     sirali = sorted(yer, key=yer.get)
     # "silajlık mısır" geçiyorsa ayrıca "mısır" sayılmaz.
     return [u for u in sirali if not any(u != o and u in o.split() for o in sirali)]
@@ -160,8 +205,74 @@ def buyukluk(v: float, birim: str = "ton") -> str:
     return f"{v / 1000:.0f} bin {birim}" if v >= 1000 else f"{v:.0f} {birim}"
 
 
-def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
-    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, bu illerin yağışı."""
+@lru_cache(maxsize=4)
+def _bagimsiz(hazine_db: str, _damga: float) -> dict:
+    """Hazinedeki TÜİK dışı sayılar: {"uretim": {(konu, yıl): ton}, "ticaret": {(konu, bölge): {yıl: {ölçü: ton}}}}."""
+    uretim, ticaret = {}, defaultdict(lambda: defaultdict(dict))
+    with open_archive_db(hazine_db, read_only=True) as db:
+        if "open_data_records" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return {"uretim": {}, "ticaret": {}}
+        for kaynak, konu, bolge, donem, olcu, deger, birim in db.execute(
+                "SELECT source, subject, region, period, measure, value, unit FROM open_data_records WHERE source IN ('USDA PSD', ?, ?) "
+                "QUALIFY row_number() OVER (PARTITION BY source, series, region, period ORDER BY first_seen DESC, value) = 1",
+                [ticaret_aynasi.KAYNAK, ticaret_aynasi.KAYNAK_AB]).fetchall():
+            if kaynak != "USDA PSD":
+                ticaret[konu, bolge][int(donem)][olcu] = float(deger)
+            elif olcu == "Production" and birim == "(1000 MT)":
+                uretim[konu, int(donem[:4])] = float(deger) * 1000
+    return {"uretim": uretim, "ticaret": {k: dict(v) for k, v in ticaret.items()}}
+
+
+def bagimsiz(hazine_db) -> dict | None:
+    """Hazine okunamazsa yazı TÜİK sayısıyla yazılır."""
+    try:
+        return _bagimsiz(str(hazine_db), Path(hazine_db).stat().st_mtime) if hazine_db else None
+    except Exception as h:  # noqa: BLE001
+        print(f"::warning::ikinci kaynak okunamadı: {type(h).__name__}: {str(h)[:160]}")
+        return None
+
+
+def _fark(a: float, b: float) -> float:
+    return 100 * abs(a - b) / max(a, b)
+
+
+def ikinci_uretim(urun: str, harita: dict, ikinci: dict) -> dict | None:
+    """ABD Tarım Bakanlığı'nın aynı yıl için kendi tahmini ve TÜİK'e göre aralık. O yılın tahmini yoksa yoktur."""
+    h = harita[urun]
+    ton = ikinci["uretim"].get((IKINCI.get(urun), h["yil"]))
+    if not ton:
+        return None
+    yil, tuik, fark = h["yil"], h["toplam"], _fark(ton, h["toplam"])
+    satir = f"ABD Tarım Bakanlığı, Türkiye'nin {yil} yılı {urun} üretimini {buyukluk(ton)} olarak tahmin ediyor; TÜİK {buyukluk(tuik)} açıkladı. "
+    if fark <= YAKIN:
+        satir += "Birbirinden bağımsız iki kaynak uyuşuyor."
+    else:
+        satir += f"İki bağımsız kaynak arasında yüzde {fark:.0f} fark var; üretim {' ile '.join(buyukluk(v) for v in sorted((ton, tuik)))} arasında verilebilir."
+        satir += " Fark büyük olduğundan tek bir sayı kesin kabul edilemez." if fark > UZAK else ""
+    return {"tur": "Türkiye üretimi, ikinci kaynak", "baslik": f"ABD Tarım Bakanlığı üretim tahmini: {urun}", "yil": yil, "metin": satir, "kaynak": USDA}
+
+
+def dis_ticaret(urun: str, ikinci: dict) -> dict | None:
+    """Türkiye'nin bildirdiği ihracat ve alıcı ülkelerin kendi gümrük kaydı (son ortak yıl)."""
+    konular = TICARET.get(urun) or next(((k,) for tr, en, _ in _urun_listesi() if tr == urun for k in (en.replace(" ", "_"),) if k in ticaret_aynasi.URUNLER), ())
+    t, satir, yillar = ticaret_aynasi, [], []
+    for k in konular:
+        ortak, dunya = ikinci["ticaret"].get((k, t.BOLGE_ORTAK), {}), ikinci["ticaret"].get((k, t.BOLGE_DUNYA), {})
+        yil = max((y for y, o in ortak.items() if o.get(t.TR_BILDIRIM) and o.get(t.ALICI_BILDIRIM) and dunya.get(y, {}).get(t.TR_BILDIRIM)), default=None)
+        if yil is None or dunya[yil][t.TR_BILDIRIM] < EN_AZ_IHRACAT:
+            continue
+        ad, tr, alici = t.URUNLER[k][0], ortak[yil][t.TR_BILDIRIM], ortak[yil][t.ALICI_BILDIRIM]
+        fark = _fark(tr, alici)
+        satir.append(f"Türkiye {yil} yılında {buyukluk(dunya[yil][t.TR_BILDIRIM])} {ad} ihraç ettiğini bildirdi. İki tarafın da kayıt verdiği ülkelerde Türkiye'nin bildirimi "
+                     f"{buyukluk(tr)}, alıcıların gümrük kaydı {buyukluk(alici)}: " + ("iki kayıt uyuşuyor." if fark <= YAKIN else f"arada yüzde {fark:.0f} fark var."))
+        yillar.append(yil)
+    if not satir:
+        return None
+    return {"tur": "Türkiye dış ticareti", "baslik": f"Birleşmiş Milletler dış ticaret kayıtları: {urun}", "yil": max(yillar), "metin": " ".join(satir), "kaynak": COMTRADE}
+
+
+def turkiye_haritasi(metin: str, dosya: Path = MEDAS, ikinci: dict | None = None) -> list[dict]:
+    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim (TÜİK ve varsa bağımsız ikinci kaynak), önde gelen iller, bu illerin yağışı, dış ticaret."""
     harita, out, onde_iller = _harita(str(dosya)), [], {}
     for u in urunler(metin)[:EN_COK_URUN]:
         h = harita.get(u)
@@ -175,6 +286,7 @@ def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
             satir += f" Hasat edilen alan {buyukluk(h['hasat'], 'dekar')}, ortalama verim dekara {1000 * h['toplam'] / h['hasat']:.0f} kilogram."
         satir += " Üretimdeki paylarıyla önde gelen iller: " + ", ".join(f"{il} yüzde {p}" for il, _, p in onde) + "."
         out.append({"tur": "Türkiye üretimi", "baslik": f"TÜİK bitkisel üretim istatistikleri: {u}", "yil": h["yil"], "metin": satir, "kaynak": TUIK})
+        out += [x for x in (ikinci_uretim(u, harita, ikinci), dis_ticaret(u, ikinci)) if x] if ikinci else []
     yagis = [f"{il} {_yagis()[plaka]:.0f} mm" for il, plaka in onde_iller.items() if plaka in _yagis()]
     if yagis:
         out.append({"tur": "Türkiye iklimi", "baslik": "CHIRPS v3.0 yağış normali", "yil": "1991-2020", "kaynak": CHIRPS,
@@ -285,8 +397,8 @@ def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE, sart=No
     return out
 
 
-def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None) -> list[dict]:
-    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi, iklimi ve senaryosu."""
+def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None, hazine_db=None) -> list[dict]:
+    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi, dış ticareti, iklimi ve senaryosu."""
     gorulen = {str(k["kaynak"]).lower() for k in ana}
     try:
         benzer = benzer_denemeler(arama, istemci, gorulen, sart=sart) if arama else []
@@ -294,7 +406,7 @@ def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemc
         print(f"::warning::uygulanabilirlik araması yapılamadı: {type(h).__name__}: {str(h)[:160]}")
         benzer = []
     gorulen |= {b["kaynak"].lower() for b in benzer}
-    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *turkiye_haritasi(urun_metni)]
+    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *turkiye_haritasi(urun_metni, ikinci=bagimsiz(hazine_db))]
     kaynaklar = [{"no": i, **k} for i, k in enumerate(kaynaklar, 1)]
     senaryo = turkiye_senaryosu(kaynaklar, urun_metni)
     return [*kaynaklar, {"no": len(kaynaklar) + 1, **senaryo}] if senaryo else kaynaklar
