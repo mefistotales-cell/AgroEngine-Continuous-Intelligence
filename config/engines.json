@@ -497,7 +497,7 @@
         "gaps",
         "searxng"
       ],
-      "fallback": "SearXNG yoksa adım atlanır ya da 'unavailable' (degraded)"
+      "fallback": "SearXNG yoksa adım atlanır ya da 'unavailable' (degraded). Engelli motora istek yok; aday azsa akademik API yedek"
     },
     {
       "name": "searxng",
