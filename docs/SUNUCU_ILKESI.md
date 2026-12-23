@@ -39,6 +39,7 @@ Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik 
 |---|---|---|
 | `source-intake.yml` (kaynak okuma) | `step source_intake` | Sunucuda; GitHub artık yalnız işler ve yayınlar |
 | `open-data.yml` (USDA PSD, FAOSTAT, Eurostat) | `step acik_veri` (`app.open_data kuresel`) | **Yeni.** Sunucuda; günlük / haftalık / aylık |
+| `acik-veri-yedek.yml` (USDA PSD dosyasının günlük kopyası) | `step acik_veri` kaynağın kendisini okuyamazsa kopyayı okur | GitHub'da: `apps.fas.usda.gov` sunucuya cevap vermiyor (23 Aralık 2026) |
 | `agtech-research.yml` | `periyot agtech 24` | **Yeni.** Sunucuda, günde bir; çıktı `$OUT/agtech` |
 | `source-discovery.yml` | `periyot kaynak_arama 168` | **Yeni.** Sunucuda, haftada bir; çıktı `$OUT/kaynak-arama` |
 | — (V7 §26) | `step derin_arastirma` | **Yeni.** Sunucuda, günde bir |
