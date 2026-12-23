@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 211 |
+| app modülü | 212 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 65 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 165 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 166 |
 | GitHub iş akışında yüklü | 121 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -27,7 +27,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 32 |
 | Ortak orchestrator | 34 |
-| Yapay zekâ analiz katmanı | 17 |
+| Yapay zekâ analiz katmanı | 18 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
 | Raporlama ve görselleştirme | 20 |
@@ -237,7 +237,8 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `cozum_uretici` | yok | sunucu betik | (adım dışı çağrı) | sorunlar.json, targets.json | ai_kopru, analysis_queue, arastirma_kuyrugu, comparison.draft, duzeltme_istegi … | — | — | 0 | kayıtta yok | ölçülmedi | Çözüm üretici: çiftçi sorununun nedenlerini ve çözümlerini üretir, bilmediğini yeniden araştırtır. |
 | `duzeltme_istegi` | yok | sunucu betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Panelde "Düzeltme iste" denen otomatik yazı, editörün gerekçesiyle yeniden yazılır. |
 | `hipotez_motoru` | yok | sunucu | hipotez_motoru | — | ai_kopru, analysis_queue, arastirma_havuzu, cozum_kesfi, knowledge … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez motoru: sistemin ana işi. Yapay zekâ her şeyden yeniden yeniden hipotez kurar; motor boşluğu bulur ve  |
-| `makale` | yok | sunucu betik | — | — | ai_kopru, analysis_queue, comparison.draft, cozum_kesfi, model_router … | — | — | 0 | kayıtta yok | ölçülmedi | Yazı ustası: bulgulardan akıcı Türkçe anlatı (yazar → kod süzgeci → denetçi → düzeltme). |
+| `kaynak_eslesme` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, uygulanabilirlik, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Kaynak eşleşmesi: cümledeki sonuç, anılan kaynakta gerçekten o üründe ve o uygulamada mı ölçülmüş (kod denetle |
+| `makale` | yok | sunucu betik | — | — | ai_kopru, analysis_queue, comparison.draft, cozum_kesfi, kaynak_eslesme … | — | — | 0 | kayıtta yok | ölçülmedi | Yazı ustası: bulgulardan akıcı Türkçe anlatı (yazar → kod süzgeci → denetçi → düzeltme). |
 | `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 2 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
 | `model_router` | aktif | sunucu GitHub betik | — | — | consistency, model_draft | — | MODEL_BREAKER_H, MODEL_KAPALI, MODEL_RETRY_WAIT_S | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
 | `mza_reasoning` | yok | otomatik çalıştırıcı yok | — | — | model_router | — | — | 0 | kayıtta yok | ölçülmedi | Bounded, evidence-linked synthesis using the existing model router. |
