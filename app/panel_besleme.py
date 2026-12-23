@@ -23,7 +23,7 @@ import os
 import threading
 from urllib.parse import urlsplit
 
-from app import hafiza_raporu, makale, panel_backend, panel_rbac
+from app import hafiza_raporu, makale, model_router, panel_backend, panel_rbac
 from app.arastirma_kuyrugu import SORUN_DOSYASI
 from app.consistency import open_archive_db
 
@@ -54,7 +54,8 @@ def _denetim_notu(denetim) -> str:
     d = denetim or {}
     sorunlar = "; ".join(str(x) for x in d.get("issues") or [])
     ad = "Yapay zekâ denetimi (yazan sağlayıcının ikinci bakışı, bağımsız değil)" if d.get("bagimsiz") is False else "Bağımsız yapay zekâ denetimi"
-    return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
+    yedek = " Asıl denetçi cevap vermediği için yedek model denetledi; dikkatle okuyun." if d.get("reviewer") == model_router.YEDEK else ""
+    return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "." + yedek
 
 
 def _icerik(tur, konu, surum, **alanlar) -> dict:
