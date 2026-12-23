@@ -189,6 +189,13 @@ def test_kirilgan_ve_surekli_dusen_adim(s):
     assert b["M-adim_kirilgan-agtech"]["ne"].startswith("Tarım teknolojisi taraması")
 
 
+def test_duzelen_adim_eski_hatasiyla_suclanmaz(s):
+    """Tarım teknolojisi taraması 21 Aralık akşamı dört kez düştü, ertesi gün düzeldi; alarm sürüyordu."""
+    s.adimlar("ok agtech", "FAIL science")
+    s.gecmis({24: ["ok agtech", "ok science"], 40: ["ok agtech", "ok science"], **{h: ["FAIL agtech", "FAIL science"] for h in (52, 53, 54, 55)}})
+    assert set(s.calis(mb.adim_kirilgan)[0]) == {"M-adim_kirilgan-science"}
+
+
 def test_uyuyan_adim_yeni_adimi_suclamaz(s):
     s.gecmis({100: ["ok agtech", "ok science"], 90: ["skip agtech (yeni)", "ok science"], 2: ["skip agtech (devre)", "ok science", "ok kesif_motoru"]})
     b = s.calis(mb.adim_uykuda)[0]
@@ -213,6 +220,17 @@ def test_susan_bilgi_turu(s):
     knowledge.store(s.arsiv, [knowledge.entry("research", "r1", {"title": "t", "subjects": ["x"], "finding": "f", "location": "-", "design": "d"},
                                               ["https://doi.org/10.1/a"], "science")], (T0.date() - timedelta(days=6)).isoformat())
     assert "6 gündür yeni kayıt yok" in s.calis(mb.uretim_durdu)[0]["M-uretim_durdu-research"]["kanit"]
+
+
+def test_degismeyen_olcum_durmus_uretim_degildir(s):
+    kayit = lambda no: knowledge.entry("institutional_gap", f"g{no}", {"title": "Bitkisel verim", "type": "indicator_behind", "subjects": ["wheat"]}, ["https://ornek.org/a"])
+    for i in range(6):
+        knowledge.store(s.arsiv, [kayit(i)], (T0.date() - timedelta(days=16 - i)).isoformat())
+    s.adimlar("ok gaps")
+    s.cikti("gaps-report.json", {"gaps": [{"id": "g1"}]})
+    assert "M-uretim_durdu-institutional_gap" not in s.calis(mb.uretim_durdu)[0]
+    s.cikti("gaps-report.json", {"gaps": []})  # ölçüm boş dönüyorsa arızadır
+    assert "M-uretim_durdu-institutional_gap" in s.calis(mb.uretim_durdu)[0]
 
 
 def test_sessiz_kaynak(s):
