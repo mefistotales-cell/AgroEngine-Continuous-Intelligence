@@ -265,6 +265,12 @@ def test_kurulum_yarida_kalirsa_kod_geri_doner_zamanlayici_acilir(tmp_path):
     assert log.rindex("systemctl start agroengine-cycle.timer") > log.index("systemctl stop agroengine-cycle.timer")
 
 
+def test_kurulum_acik_paneli_yeni_kodla_baslatir():
+    """23 Aralık 2026: panel eski kodla kaldı, gece üretilen yazılar onay kuyruğuna girmedi."""
+    blok = SCRIPT[SCRIPT.index("deploy() {"):SCRIPT.index("SEARX_DIR=")]
+    assert blok.index("checkout --quiet --force FETCH_HEAD") < blok.index("try-restart agroengine-panel.service ||")
+
+
 def test_bekleyen_kurulum_main_betigiyle_ve_sure_sinirli():
     blok = SCRIPT[SCRIPT.index("kurulumu_ertele() {"):SCRIPT.index("deploy() {")]
     assert "fetch --quiet origin main" in blok and "FETCH_HEAD:scripts/server/bootstrap.sh" in blok

@@ -30,8 +30,8 @@ def test_elle_yazilmis_ornek_gecer_ve_kaynaklari_bagli():
     s = m.sonuc_kaydi({"yazi": y, "denetim": UYGUN, "tur": 1}, ORNEK["kaynaklar"], kategori="Araştırma yazısı")
     assert s["bicim"] == m.BICIM and s["publish_enabled"] is False and s["kategori"] == "Araştırma yazısı"
     assert "?" not in s["govde"] and "yapay zek" not in s["govde"].lower() and "[" not in s["govde"] and "turkiye" not in s
-    basliklar = [p.split("\n")[0] for p in s["govde"].split("\n\n") if "\n" in p]
-    assert basliklar == ["Sorunun nedenleri", "Çözüm", "Türkiye'de uygulanırsa", "Öneriler", "Kaynaklar"], "giriş ve kapanış başlıksız akar"
+    satirlar = s["govde"].split("\n\nKaynaklar\n")[0].split("\n")
+    assert all(x == "" or len(x) > 90 and x[-1] in ".…" for x in satirlar), "yazı ara başlıksız akar"
     metin, kaynakca = s["govde"].split("\n\nKaynaklar\n")
     assert metin.startswith("Mısır haziranda") and "http" not in metin and "Precision" not in metin, "kaynaklar yalnız en sonda durur"
     assert [x[:2] for x in kaynakca.split("\n")] == ["1.", "2.", "3.", "4.", "5.", "6."] and "\n5. TÜİK" in kaynakca
@@ -291,11 +291,38 @@ def test_denetcinin_gosterdigi_cumle_cikar_gosteremedigi_yazara_gider():
     assert rota.cagri[1][0]["duzeltmeler"] == DUZELT["issues"]
 
 
-def test_uslup_kusuru_son_turda_yaziyi_dusurmez():
-    kuru = yazi(ek="Bu çalışmada su azaldı. Bu makalede hasat korundu. Bu araştırmada masraf geriledi.")
-    rota = _rota(kuru)
+def test_yazarin_duzeltmedigi_rapor_cumlesi_son_turda_cikar():
+    """Editör (23 Aralık 2026): "Bu derleme ... inceleyen araştırmaları, böyle yazıyor"."""
+    rota = _rota(yazi(ek="Bu derleme, kısıntılı sulamanın etkilerini inceleyen araştırmaları özetledi. Bu makalede hasat korundu. Bu çalışmada masraf geriledi."))
     c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
-    assert len(rota.cagri) == m.EN_COK_TUR and c["uslup"][0].startswith("Rapor dili var")
+    assert len(rota.cagri) == m.EN_COK_TUR and len(c["cikan"]) == 3 and not m.RAPOR_DILI.search(m.govde(c["yazi"]).lower())
+
+
+def test_uslup_kusuru_son_turda_yaziyi_dusurmez():
+    kuru = " ".join(f"{x} artmıştır." for x in ("Nem", "Verim", "Gölge", "Hasat", "Kök", "Yaprak", "Gelir", "Ürün", "Tane", "Çiçek", "Sap", "Meyve", "Başak", "Filiz", "Tohum"))
+    rota = _rota(yazi(ek=kuru))
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == m.EN_COK_TUR and "yalın dille yaz" in c["uslup"][0]
+
+
+@pytest.mark.parametrize("ham, duz", [
+    ("Film çözüldü [1]. Anahtar kelimeler: biyobozunur malç filmi, depolama, verim\nVerim korundu.", "Film çözüldü [1].\nVerim korundu."),
+    ("GİRİŞ\nTarla kurudu.", "Tarla kurudu."), ("1. Materyal ve Yöntem\nİki parsel kuruldu.", "İki parsel kuruldu."),
+    ("**Türkiye'de uygulanırsa**\n\nVerim artar.", "Verim artar."), ("Giriş: tarla kurudu. Öneriler: iki köşe ayrılır.", "Tarla kurudu. İki köşe ayrılır."),
+    ("Sonuç olarak su azaldı. Çözüm suyu damlatmak oldu.", "Sonuç olarak su azaldı. Çözüm suyu damlatmak oldu."),
+    ("Bunun iki nedeni var: su ve ilaç.", "Bunun iki nedeni var: su ve ilaç."), ("Keywords: mulch, yield", "")])
+def test_baslik_etiket_ve_anahtar_kelime_yaziya_girmez(ham, duz):
+    assert m.basliksiz(ham) == duz and m.basliksiz(duz) == duz
+
+
+def test_modelin_yazdigi_baslik_okura_gitmez():
+    y = yazi()
+    y["giris"] = "Giriş\n" + y["giris"]
+    y["bolumler"][0]["metin"] += "\nAnahtar kelimeler: malç, su"
+    y["bolumler"][-1]["metin"] = "Öneriler\n" + y["bolumler"][-1]["metin"]
+    assert m.coz(json.dumps(y)) == m.coz(json.dumps(yazi()))
+    assert "Tez kalıbı" in _sorun(yazi(ek="Materyal ve yöntem bölümünde iki parsel anlatıldı."))
+    assert m.coz(json.dumps(yazi(giris="Giriş"))) is None
 
 
 def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir(monkeypatch):
@@ -365,19 +392,17 @@ def test_tamamlama_olmazsa_denetlenmis_yazi_durur_yarim_paragraf_okura_gitmez():
 
 # --- Üslup: kısaltma, aynı düşüncenin yinelenmesi, büyük harfli yayın adı (editör, 22 Aralık 2026) -------------------------------
 
-def test_acilmamis_kisaltma_yazara_geri_gider_acilmis_olan_gecer():
-    assert "LSTM" in _sorun(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir."))
-    assert _sorun(yazi(ek="Pamuk çekirdeği yan ürünü (CSB) ucuzdur. CSB'nin rasyona girmesi masrafı düşürür. ABD'de ve TÜİK kayıtlarında da geçer.")) == "" and m.acilmamis("Havadaki CO2 arttı.") == []
-    rota = _rota(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir."), yazi())
-    assert m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))["tur"] == 2 and "LSTM" in rota.cagri[1][0]["duzeltmeler"][0]
-    kalan = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir.")), _denetci(UYGUN))
-    assert kalan["uslup"][0].startswith("Açılmamış kısaltma"), "üslup kusuru yazıyı düşürmez, editöre not olur"
-
-
-def test_bir_kez_gecen_ayracli_kisaltma_silinir_kullanilan_kalir():
-    c = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek="Artık bırakılan parsellerde (PBB+R) toprak nemli kaldı. Yan ürün (CSB) ucuzdur. CSB masrafı düşürür.")), _denetci(UYGUN))
-    metin = m.govde(c["yazi"])
-    assert "parsellerde toprak nemli" in metin and "PBB" not in metin and "(CSB)" in metin and c["cikan"] == []
+def test_kisaltma_yaziya_girmez():
+    """Editör (23 Aralık 2026): "WP, RB" gibi kısaltmalar yazıda çıkıyordu; Türkçe adı verilmiş olsa da geçmez."""
+    assert "WP, RB" in _sorun(yazi(ek="Mısırda WP arttı, RB suyu tuttu."))
+    assert _sorun(yazi(ek="ABD'de ve TÜİK kayıtlarında da geçer.")) == "" and m.kisaltmalar("Havadaki CO2 arttı.") == []
+    acik = yazi(ek="Kısıntılı sulama (DI) ve yükseltilmiş sırt (RB) suyu korudu (WP, RB). Avrupa Birliği (AB) destek verdi.")
+    metin = m.govde(m.yaz("arastirma", KAYNAK, {}, _rota(acik), _denetci(UYGUN))["yazi"])
+    assert "Kısıntılı sulama ve yükseltilmiş sırt suyu korudu. Avrupa Birliği (AB) destek verdi." in metin
+    rota = _rota(yazi(ek="Mısırda WP arttı."), yazi())
+    assert m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))["tur"] == 2 and "WP" in rota.cagri[1][0]["duzeltmeler"][0]
+    kalan = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek="Mısırda WP arttı.")), _denetci(UYGUN))
+    assert kalan["cikan"] == ["Mısırda WP arttı."], "yazar düzeltmezse son turda cümle çıkar"
 
 
 @pytest.mark.parametrize("ad, beklenen", [
