@@ -190,6 +190,7 @@ RAPORSUZ = {
     "run_ledger": "hazineye yazar (run_ledger); panel okur",
     "github_watch": "raporu `github_schedule` adıyla gider",
     "tuik_sdmx": "kendi paketi vardır (`tuik_sdmx`)",
+    "veri_tazele": "taze kopyayı $STATE/veri-taze altına yazar; kesif_motoru, bulgu_dogrulama ve ongoru_defteri okur, geciken veriyi motor bekçisi söyler",
     "tuik_tazele": "dosyayı sunucuya indirir; kesif_motoru, varsayim, bulgu_dogrulama ve ongoru_defteri okur",
     "auto_inventory": "özeti panel sunucudaki dosyadan okur",
 }

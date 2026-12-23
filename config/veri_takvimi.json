@@ -1,0 +1,57 @@
+{
+  "note": "Depoyla ya da sunucu durumuyla gelen verinin en geç ne zaman yenilenmiş olması gerektiği. en_cok_gun: verinin kapsadığı son günden bugüne geçebilecek en çok gün. Süresi geçen veri motor bekçisinde görünür (app/veri_tazele.py).",
+  "publish_enabled": false,
+  "veriler": [
+    {
+      "id": "nasa-sicaklik",
+      "ad": "NASA POWER sıcaklık serisi",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "yil": "yil",
+      "ay": "ay",
+      "en_cok_gun": 60,
+      "yenileme": "İklim verisi tazeleme adımının kaydı incelenmeli."
+    },
+    {
+      "id": "chirps-yagis",
+      "ad": "CHIRPS yağış serisi",
+      "dosya": "datasets/iklim/chirps_il_aylik.csv.gz",
+      "yil": "yil",
+      "ay": "ay",
+      "en_cok_gun": 455,
+      "yenileme": "Yeni yılın dosyası üretilip depoya konmalı (docs/IKLIM_KATMANI.md)."
+    },
+    {
+      "id": "era5-land",
+      "ad": "ERA5-Land iklim serisi",
+      "dosya": "datasets/iklim/era5land_il_aylik.csv.gz",
+      "yil": "yil",
+      "ay": "ay",
+      "en_cok_gun": 455,
+      "yenileme": "Yeni yılın dosyası üretilip depoya konmalı (docs/IKLIM_KATMANI.md)."
+    },
+    {
+      "id": "tuik-medas",
+      "ad": "TÜİK MEDAS il tablosu",
+      "dosya": "datasets/official/medas_il.csv.gz",
+      "yil": "year",
+      "en_cok_gun": 540,
+      "yenileme": "Yeni yılın tablosu MEDAS'tan elle indirilmeli; siteye otomatik bağlanılmaz."
+    },
+    {
+      "id": "faostat-okuma",
+      "ad": "FAO verisinin sunucudaki okuması",
+      "durum_dosyasi": "faostat-son.json",
+      "alan": "okundu",
+      "en_cok_gun": 21,
+      "yenileme": "FAO okuma adımının kaydı incelenmeli."
+    },
+    {
+      "id": "faostat-yil",
+      "ad": "FAO üretim ve verim yılı",
+      "durum_dosyasi": "faostat-son.json",
+      "alan": "veri_sonu",
+      "en_cok_gun": 820,
+      "yenileme": "FAO'nun yeni yılı yayımlayıp yayımlamadığına bakılmalı."
+    }
+  ]
+}

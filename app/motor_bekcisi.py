@@ -410,6 +410,17 @@ def sessiz_kaynak(b):
     return out
 
 
+def donmus_veri(b):
+    """Yenilenmesi gereken gün geçtiği hâlde yenilenmeyen veri (config/veri_takvimi.json). Okuma hatası olmasa da görünür."""
+    from app import veri_tazele
+    if "server_runs" not in b.tablolar:  # yalnız gerçek arşivde anlamlı
+        return []
+    return [bulgu("donmus_veri", x["id"], "P2", f"{x['ad']} yenilenmiyor.",
+                  (f"son veri {x['son'][8:]}.{x['son'][5:7]}.{x['son'][:4]}, {x['gun']} gün geçti" if x["son"] else "veri yok")
+                  + f", sınır {x['izin']} gün", x["yapilacak"])
+            for x in veri_tazele.gecikenler(b.simdi.date(), b.kosu_dizini.parent.parent)]
+
+
 def kuyruk(b):
     """Yapay zekâ kuyruğu: sunucunun kendi kuyruğu (GitHub'daki kopya sunucunun işini görmez)."""
     from app.analysis_queue import problems
@@ -451,7 +462,7 @@ def panel_onayi(b):
 
 
 KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
-            uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim, panel_onayi)
+            uretim_durdu, sessiz_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
 # --- Çalıştırma --------------------------------------------------------------------------------------------------------

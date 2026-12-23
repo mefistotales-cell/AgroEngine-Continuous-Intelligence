@@ -45,6 +45,7 @@ Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik 
 | MGM, AB piyasası, TÜİK SDMX, hedef tazeleme, küresel keşif | `step uyari/piyasa/tuik_sdmx/...` | Zaten sunucuda |
 | `server-sync.yml`, `health-check.yml`, `backup.yml`, `test.yml`, `main-guard.yml`, `*-smoke.yml`, `pilot-report.yml` | — | GitHub'da kalır: yayın, denetim, yedek |
 | `iklim-arsiv-topla.yml`, `chirps-il.yml`, `agera5-*.yml`, `era5-land-*.yml`, `nasa-power-*.yml`, `faostat-toplu.yml`, `tuik-sdmx-*.yml` (toplu arşivler) | — | GitHub'da kalır. Büyük netCDF ve toplu indirmeler 4 GB RAM sunucuda ölçülmeden taşınmaz; ERA5/AgERA5 için CDS anahtarının sunucuda olması gerekir |
+| NASA POWER ve FAOSTAT tazelemesi (23 Aralık 2026) | `veri_tazele` (haftada bir), `faostat` | Sunucu kendisi okur; kaynak cevap vermezse Release kopyası, o da olmazsa eldeki son iyi kopya kullanılır. Geciken veriyi motor bekçisi bildirir (`config/veri_takvimi.json`). |
 | `pdf-tables.yml` (PyTorch'lu tablo çıkarma) | — | GitHub'da kalır. CPU torch kurulumu sunucu belleğini zorlar; ölçüm gerekli |
 | `medas-monthly.yml`, `agrovoc.yml` | — | Ayda bir, küçük. Dondurma sonrası sunucuya alınabilir |
 
