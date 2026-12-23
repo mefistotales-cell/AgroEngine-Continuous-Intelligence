@@ -421,3 +421,50 @@ def test_ayni_dusunceyi_yineleyen_cumleyi_denetci_gosterir_kod_cikarir():
     tekrar = "Boruyla sulanan tarla aynı ürünü daha az suyla verdi."
     c = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek=tekrar)), _denetci({"verdict": "düzeltilmeli", "issues": ["Aynı düşünce yinelenmiş"], "sentences": [tekrar]}))
     assert c["cikan"] == [tekrar] and c["denetim"]["verdict"] == "uygun"
+
+
+# --- Yinelenen cümleyi kod çıkarır (23 Aralık 2026: en sık ret nedeni; her biri yazara yeniden yazdırılıyordu) ---------------------
+AYNI = ("Borulu parsellerde su tüketimi azaldı, hasat miktarı ise yerinde kaldı.", "Borulu parsellerde tüketim azaldı, hasat ise o yıl yerinde kaldı.")
+
+
+def _bolume(tur, ek):
+    y = yazi()
+    next(b for b in y["bolumler"] if b["tur"] == tur)["metin"] += " " + ek
+    return y
+
+
+def test_yinelenen_cumle_yazara_donmeden_cikar():
+    y = _bolume("uygulama", f"{AYNI[0]} {AYNI[1]} {AYNI[0]}")  # üç cümle: onarım sınırının (2) üstünde
+    assert "Aynı bilgi birden çok kez" in _sorun(y)
+    rota = _rota(y)
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == 1 and c["tur"] == 1 and len(c["yinelenen"]) == 3 and c["cikan"] == []
+    assert m.govde(c["yazi"]) == m.govde(m.coz(json.dumps(yazi()))), "yazının geri kalanı aynen durur"
+    assert len(m.sonuc_kaydi(c, KAYNAK)["yinelenen_cumleler"]) == 3
+
+
+def test_yeni_sayi_tasiyan_cumle_yineleme_diye_silinmez():
+    ilk = "Damla sulanan pamuk tarlasında verim dekara 500 kilograma, su ise 400 milimetreye geldi."
+    y = m.coz(json.dumps(_bolume("uygulama", f"{ilk} {ilk.replace('500', '620')}")))
+    assert m.tekrarlar(m.govde(y)) and m.tekrarsiz(y) == (y, [])
+
+
+def test_turkiye_bolumunun_ilk_cumlesi_durur_yineleyen_cikar():
+    y = m.coz(json.dumps(yazi()))
+    ilk = m.sentences(next(b["metin"] for b in y["bolumler"] if b["tur"] == "turkiye"))[0]
+    y["giris"] += " " + ilk
+    yeni, cikan = m.tekrarsiz(y)
+    assert cikan == [ilk] and ilk not in yeni["giris"] and ilk in m.govde(yeni)
+
+
+def test_cikarma_baska_cumleyi_dusurecekse_ya_da_bolumu_bosaltacaksa_yaziya_dokunulmaz():
+    bagli = m.coz(json.dumps(_bolume("uygulama", f"{AYNI[0]} Bu sayede köy ikinci ürünü konuşmaya başladı.")))
+    assert m.tekrarsiz(bagli) == (bagli, [])
+    bos = m.coz(json.dumps(yazi(sonuc=AYNI[0])))
+    assert m.tekrarsiz(bos) == (bos, [])
+
+
+def test_saglam_yazida_hicbir_sey_silinmez():
+    for y in (ORNEK["yazi"], yazi(), yazi("kesif")):
+        y = m.coz(json.dumps(y))
+        assert m.tekrarsiz(y) == (y, [])
