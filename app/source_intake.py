@@ -400,19 +400,42 @@ def source_execution_status(results,saglik=None):
     toplam=len(results);calisan=say["github_basarili"]+say["sunucu_basarili"]
     return {"sayim":say,"toplam":toplam,"dogrulanmis_calisan":calisan,"dogrulanmis_oran":round(calisan/toplam,4) if toplam else 0.0,
             "sunucu_ozeti":{k:(v if k!="failed" else len(v)) for k,v in (saglik or {}).items() if k in ("total","ok","failed")} or None}
-def run(output):
+def _onbellek_anahtari(source,day):
+    """OpenAlex kanalının o günkü isteği (gün ve kurum adresin içindedir); başka kaynakta None."""
+    if not str(source.get("api") or "").startswith("openalex"):return None
+    from app import api_kanallari
+    try:return source["name"]+" "+api_kanallari.istek(source["api"],day,source)
+    except (ValueError,KeyError):return None
+def _onbellek_oku(yol):
+    try:return json.loads(Path(yol).read_text(encoding="utf-8")) if yol else {}
+    except (OSError,ValueError):return {}
+def run(output,onbellek=None):
+    """onbellek: OpenAlex kanallarının o günkü sonuçları. Haftalık kanal kendi gününde her döngüde yeniden soruluyordu: 22 Aralık 2026
+    salı günü 291 kanal, on döngüden fazla; ücretsiz günlük hak akşam bitti, haber sayısı 7.460'tan 1.762'ye düştü. Bir kez okunan
+    kanal o gün saklanan sonucuyla gelir, okunamayan sonraki döngüde yeniden sorulur."""
     p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
     inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
     sources=registry()
     sunucu_durumu.saglik=None
     yon,sunucu_adaylari=sunucu_durumu()
+    sakli,yeni=_onbellek_oku(onbellek),{}
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
         # (server-status.json) işleme zincirine buradan girer, hazineye ayrıca paketle yazılır.
         if yon.get(s["name"],yon.get("*"))=="sunucu":
             return {"name":s["name"],"status":"sunucuda","items":sunucudan(sunucu_adaylari.get(s["name"],[]),day),"homepage":s["homepage"]}
-        return read_source(s,day)
+        anahtar=_onbellek_anahtari(s,day) if onbellek else None
+        if anahtar in sakli:
+            yeni[anahtar]=sakli[anahtar]
+            return {**sakli[anahtar],"onbellek":True}
+        r=read_source(s,day)
+        if anahtar and r["status"]=="ok" and r.get("method")=="api":yeni[anahtar]=dict(r)
+        return r
     with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(oku,sources))
+    if onbellek:
+        gecici=Path(str(onbellek)+".yeni")
+        gecici.write_text(json.dumps(yeni,ensure_ascii=False),encoding="utf-8")
+        gecici.replace(onbellek)
     seen=set();items=[]
     for r in results:
         for item in r.pop("items"):
@@ -431,4 +454,4 @@ def run(output):
     return report
 if __name__=="__main__":
     import sys
-    run(sys.argv[1] if len(sys.argv)>1 else "pilot-output")
+    run(sys.argv[1] if len(sys.argv)>1 else "pilot-output",sys.argv[2] if len(sys.argv)>2 else None)
