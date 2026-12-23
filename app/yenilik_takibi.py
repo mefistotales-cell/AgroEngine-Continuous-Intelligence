@@ -14,6 +14,7 @@ Akış (her çalışmada, bütçe içinde):
      Türkçe araştırma yazısını bu kayıttan yazı masası yazar (app/yazi_masasi.py).
 
 Kuyruk (app.analysis_queue): aynı özet için model ikinci kez çağrılmaz; hata/kota sonraki çalışmada yeniden denenir.
+Hazinesinde `yenilik|<araştırma>` kaydı duruyorsa aday yeniden işlenmez; içerik değişmediyse yeni sürüm yazılmaz.
 Yayın yoktur (publish_enabled=False). Sayı uydurulmaz.
 """
 from __future__ import annotations
@@ -133,6 +134,34 @@ def _doi(e) -> str:
     return str((e["payload"] or {}).get("doi") or "").lower().removeprefix("https://doi.org/")
 
 
+def yazilmis_arastirmalar(hazine_db) -> set[str]:
+    """Hazinesinde yenilik kaydı duran araştırma anahtarları. Kuyruk unutulsa da aynı kayıt yeniden yazılmaz."""
+    return {e["key"].removeprefix("yenilik|") for e in knowledge.latest(hazine_db, kinds=["technology"], include_withdrawn=True)
+            if str(e["key"]).startswith("yenilik|")}
+
+
+def _kanon_payload(payload) -> dict:
+    """Yazım farkı yeni sürüm sayılmaz: boş sorun None ile '' aynıdır."""
+    p = dict(payload or {})
+    if p.get("sorun") in (None, ""):
+        p["sorun"] = ""
+    return p
+
+
+def degismeyenleri_ayikla(hazine_db, kayitlar: list[dict]) -> list[dict]:
+    """Son sürümle aynı içerik yeniden yazılmaz; gerçek alan değişince yeni sürüm kalır."""
+    if not kayitlar:
+        return []
+    mevcut = {e["key"]: e for e in knowledge.latest(hazine_db, kinds=["technology"], include_withdrawn=True)}
+    out = []
+    for e in kayitlar:
+        eski = mevcut.get(e["key"])
+        if eski and _kanon_payload(eski.get("payload")) == _kanon_payload(e.get("payload")) and sorted(eski.get("sources") or []) == sorted(e.get("sources") or []):
+            continue
+        out.append(e)
+    return out
+
+
 def adaylar(hazine_db, islenmis: set[str], en_cok: int) -> list[dict]:
     """DOI'li, henüz yenilik takibinden geçmemiş araştırma kayıtları; çiftçi sorunu için bulunanlar, sonra en yenisi."""
     out = []
@@ -229,9 +258,9 @@ def _denetle(aday: dict, cikti: dict, ozet: dict, kaynak_metin: str) -> dict | N
     return kayit_olustur(aday, cikti, ozet)
 
 
-def isle(aday: dict, ozet: dict, rota, hafiza: Hafiza | None = None) -> dict:
-    """Tek aday: hafıza + çıkarım + kaynak bağı. Hata fırlatırsa kuyruğa alınır."""
-    onceki = onceki_bilgi(hafiza, aday, ozet)
+def isle(aday: dict, ozet: dict, rota, hafiza: Hafiza | None = None, onceki: dict | None = None) -> dict:
+    """Tek aday: hafıza + çıkarım + kaynak bağı. Hata fırlatırsa kuyruğa alınır. onceki verilmişse hafızaya yeniden bakılmaz."""
+    onceki = onceki_bilgi(hafiza, aday, ozet) if onceki is None else onceki
     # Kaynak bağı: özet + hafızadan verilen kayıtların metni (onlar da kaynaklıdır)
     kaynak_metin = f"{ozet['baslik']} {ozet['ozet']} " + " ".join(k["ozet"] for k in onceki["kayitlar"])
     duzeltme = None
@@ -269,57 +298,75 @@ def hazine_kaydi(aday: dict, sonuc: dict) -> dict:
     return knowledge.entry("technology", f"yenilik|{aday['key']}", payload, aday["sources"], KAYNAK)
 
 
-def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, opener=None, gun=None):
-    """Bir çalışma. Bütçe dolunca kalan adaylar sonraki çalışmaya kalır."""
+def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, opener=None, gun=None, isci=1):
+    """Bir çalışma. Bütçe dolunca kalan adaylar sonraki çalışmaya kalır. isci: aynı anda değerlendirilen aday.
+
+    Özet, hafıza ve kuyruk tek iş parçacığında okunur ve yazılır; aynı anda çalışan yalnız yapay zekâ çağrısıdır."""
     rota = ai_kopru.ac("yenilik_takibi", rota)
     kuyruk = Queue.load(kuyruk_db) if kuyruk_db else Queue()
     islenmis = {t["subject"] for t in kuyruk.tasks.values() if t.get("kind") == "yenilik" and t.get("status") in ("done", "needs_editor")}
+    islenmis |= yazilmis_arastirmalar(hazine_db)
     secilen = adaylar(hazine_db, islenmis, en_cok)
     hafiza = Hafiza.ac(hazine_db) if secilen else None  # bir kez kurulur (~1 sn), her adayda çağrılır
     basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0,
                                                      "ozet_yok": 0, "hata": 0, "bekleyen": 0, "sure_doldu": 0}
-    for aday in secilen:
-        if time.monotonic() - basla > butce_s:
-            rapor["sure_doldu"] += 1
-            continue
-        try:
-            ozet = ozet_getir(aday["payload"]["doi"], opener=opener)
-        except YayinGeriCekildi as e:
-            kuyruk.done("yenilik", aday["key"], "geri-cekildi", {"yenilik": False, "neden": str(e)})
-            rapor["yenilik_degil"] += 1
-            continue
-        except Exception as e:  # ağ/OpenAlex: sonraki çalışmada yeniden denenir (kuyruğa girmez)
-            rapor["hata"] += 1
-            print(f"::warning::yenilik_takibi özet alınamadı {aday['key']}: {type(e).__name__}")
-            continue
-        girdi = hashlib.sha256(ozet["ozet"].encode("utf-8")).hexdigest()[:20]
-        if len(ozet["ozet"]) < EN_AZ_OZET:
-            kuyruk.done("yenilik", aday["key"], girdi, {"yenilik": False, "neden": "özet yok ya da çok kısa"})
-            rapor["ozet_yok"] += 1
-            continue
-        if kuyruk.blocked("yenilik", aday["key"], girdi) or kuyruk.cooling("yenilik", aday["key"], girdi) is not None or not rota.yeter():
-            rapor["bekleyen"] += 1
-            continue
-        try:
-            sonuc = isle(aday, ozet, rota, hafiza=hafiza)
-        except ValueError as e:  # kaynak bağı ya da şema: kalite hatası
-            kuyruk.fail("yenilik", aday["key"], girdi, str(e)[:300], error_kind="quality")
-            rapor["hata"] += 1
-            continue
-        except RuntimeError as e:  # sağlayıcı/kota
-            if kuyruk.fail("yenilik", aday["key"], girdi, str(e)[:300], error_kind="ai") is None:
+    dur, beklenmedik = False, None
+
+    def hazir():
+        for aday in secilen:
+            if dur:
+                return  # sağlayıcı tanımlı değil: bu çalışmada model yok
+            if time.monotonic() - basla > butce_s:
+                rapor["sure_doldu"] += 1
+                continue
+            try:
+                ozet = ozet_getir(aday["payload"]["doi"], opener=opener)
+            except YayinGeriCekildi as e:
+                kuyruk.done("yenilik", aday["key"], "geri-cekildi", {"yenilik": False, "neden": str(e)})
+                rapor["yenilik_degil"] += 1
+                continue
+            except Exception as e:  # ağ/OpenAlex: sonraki çalışmada yeniden denenir (kuyruğa girmez)
+                rapor["hata"] += 1
+                print(f"::warning::yenilik_takibi özet alınamadı {aday['key']}: {type(e).__name__}")
+                continue
+            girdi = hashlib.sha256(ozet["ozet"].encode("utf-8")).hexdigest()[:20]
+            if len(ozet["ozet"]) < EN_AZ_OZET:
+                kuyruk.done("yenilik", aday["key"], girdi, {"yenilik": False, "neden": "özet yok ya da çok kısa"})
+                rapor["ozet_yok"] += 1
+                continue
+            if kuyruk.blocked("yenilik", aday["key"], girdi) or kuyruk.cooling("yenilik", aday["key"], girdi) is not None or not rota.yeter():
                 rapor["bekleyen"] += 1
-                break  # sağlayıcı tanımlı değil: bu çalışmada model yok
+                continue
+            yield aday, girdi, ozet, onceki_bilgi(hafiza, aday, ozet)
+
+    def degerlendir(is_):
+        aday, _, ozet, onceki = is_
+        return isle(aday, ozet, rota.kopya() if isci > 1 else rota, onceki=onceki)
+
+    for (aday, girdi, _, _), sonuc, h in ai_kopru.es_zamanli(hazir(), degerlendir, isci):
+        if isinstance(h, ValueError):  # kaynak bağı ya da şema: kalite hatası
+            kuyruk.fail("yenilik", aday["key"], girdi, str(h)[:300], error_kind="quality")
             rapor["hata"] += 1
-            continue
-        kuyruk.done("yenilik", aday["key"], girdi, sonuc)
-        if sonuc["yenilik"]:
-            kayitlar.append(hazine_kaydi(aday, sonuc))
-            rapor["yenilik"] += 1
-            rapor.setdefault("iliski", {}).setdefault(sonuc["iliski"]["durum"], 0)
-            rapor["iliski"][sonuc["iliski"]["durum"]] += 1
+        elif isinstance(h, RuntimeError):  # sağlayıcı/kota
+            if kuyruk.fail("yenilik", aday["key"], girdi, str(h)[:300], error_kind="ai") is None:
+                rapor["bekleyen"] += 1
+                dur = True
+            else:
+                rapor["hata"] += 1
+        elif h:  # beklenmedik hata yalnız bu adayı durdurur; ötekilerin sonucu kaybolmaz
+            print(f"::warning::yenilik_takibi {aday['key']}: {type(h).__name__}: {str(h)[:200]}")
+            kuyruk.fail("yenilik", aday["key"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network")
+            rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
-            rapor["yenilik_degil"] += 1
+            kuyruk.done("yenilik", aday["key"], girdi, sonuc)
+            if sonuc["yenilik"]:
+                kayitlar.append(hazine_kaydi(aday, sonuc))
+                rapor["yenilik"] += 1
+                rapor.setdefault("iliski", {}).setdefault(sonuc["iliski"]["durum"], 0)
+                rapor["iliski"][sonuc["iliski"]["durum"]] += 1
+            else:
+                rapor["yenilik_degil"] += 1
+    kayitlar = degismeyenleri_ayikla(hazine_db, kayitlar)
     if kayitlar:
         knowledge.store(hazine_db, kayitlar, (gun or date.today()).isoformat())
     if kuyruk_db:
@@ -328,6 +375,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out) / "yenilik-takibi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    if beklenmedik and not (rapor["yenilik"] or rapor["yenilik_degil"]):
+        raise beklenmedik  # hiç aday değerlendirilemediyse arıza geneldir: adım başarısız görünür
     return rapor
 
 
@@ -338,8 +387,9 @@ def main(argv=None):
     ap.add_argument("--queue")
     ap.add_argument("--en-cok", type=int, default=30)
     ap.add_argument("--butce-sn", type=int, default=600)
+    ap.add_argument("--isci", type=int, default=1, help="aynı anda değerlendirilen aday")
     a = ap.parse_args(argv)
-    rapor = calistir(a.out, a.knowledge, a.queue, a.en_cok, a.butce_sn)
+    rapor = calistir(a.out, a.knowledge, a.queue, a.en_cok, a.butce_sn, isci=a.isci)
     print(json.dumps({k: v for k, v in rapor.items() if k != "ornekler"}, ensure_ascii=False))
     return 0
 

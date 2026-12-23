@@ -90,6 +90,21 @@ def _isle(kuyruk, t) -> None:
     kuyruk.touched.add(t["task_id"])
 
 
+def _yeni_kusur(eski: dict, yeni: dict, g: dict) -> set[str]:
+    """Cümle çıkınca doğan süzgeç kusurları. Yazıda önceden duran üslup notu yeni kusur sayılmaz."""
+    bul = lambda y: set(makale.suzgec(y, g["plan"], g["kaynaklar"], makale.sayi_metni(g["notlar"])))
+    return bul(yeni) - bul(eski)
+
+
+def _teslim_edilir(y: dict) -> bool:
+    """Kısalan yazı da editöre gitmeden önceki son kapıdan geçer (akış, bölüm boyu, ölçülmüş sayı)."""
+    try:
+        makale.teslim({"yazi": y, "denetim": {}})
+    except makale.YaziReddi:
+        return False
+    return True
+
+
 def _sonuclandir(kuyruk, t: dict, bulgu: dict, gun: str) -> str:
     s, g = t["result"], t["result"][GIRDI]
     kayit = {"model": yerel_model.MODEL, "gun": gun, "itiraz": bulgu["itiraz"], "teyit": [x["itiraz"] for x in bulgu["teyit"]]}
@@ -101,14 +116,16 @@ def _sonuclandir(kuyruk, t: dict, bulgu: dict, gun: str) -> str:
     cumleler = list(dict.fromkeys(x["cumle"] for x in bulgu["teyit"]))
     yeni, atilan = makale.cumle_at(g["yazi"], cumleler)
     if (all(cumleler) and len(atilan) >= len(cumleler) and len(atilan) <= makale.AZ_CIKARMA and not makale.bosluk(yeni, atilan)
-            and not makale.suzgec(yeni, g["plan"], g["kaynaklar"], makale.sayi_metni(g["notlar"]))):
-        t["result"] = {**temiz, **makale.metin_alanlari(yeni, g["kaynaklar"]), "cikarilan_cumleler": [*(s.get("cikarilan_cumleler") or []), *atilan],
+            and not _yeni_kusur(g["yazi"], yeni, g) and _teslim_edilir(yeni)):
+        t["result"] = {**temiz, **makale.metin_alanlari(yeni, g["kaynaklar"], str(s.get("ulke") or "")), "cikarilan_cumleler": [*(s.get("cikarilan_cumleler") or []), *atilan],
                        "son_denetim": {**kayit, "karar": "hatalı cümle çıkarıldı"}}
         _isle(kuyruk, t)
         return "hatalı cümle çıkarıldı"
     # Yazar aynı kaynaklarla düzeltir; düzelen yazı yeniden buraya gelir.
     kalan = {"yazi": g["yazi"], "duzeltmeler": kayit["teyit"], "yazar": (s.get("denetim") or {}).get("writer"), "kaynaklar": g["kaynaklar"], **(g.get("ek") or {})}
-    kuyruk.fail(t["kind"], t["subject"], t["input_key"], "Son denetçi: " + "; ".join(kayit["teyit"]), error_kind="quality", partial={"kalan": kalan})
+    kuyruk.fail(t["kind"], t["subject"], t["input_key"], "Son denetçi: " + "; ".join(kayit["teyit"]), error_kind="quality",
+                # temel_girdi: editörün düzeltme isteğiyle yazılan yazı aynı istekle sürer (app/duzeltme_istegi.py).
+                partial={**{a: s[a] for a in ("temel_girdi",) if a in s}, "kalan": kalan})
     return "yazara döndü"
 
 

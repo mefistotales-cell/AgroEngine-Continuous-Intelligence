@@ -7,6 +7,7 @@ import json
 import pytest
 
 from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
+from app.hafiza import Hafiza
 from app.analysis_queue import Queue
 from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
@@ -26,7 +27,7 @@ def _cevap(**degis):
 
 def _bulgu(i, gorev="sor-biber-para-etmiyor-202612"):
     return knowledge.entry("research", f"kesif:{gorev}:{i}", {
-        "title": f"Pepper study {gorev[-3:]} {i}", "subjects": ["pepper"], "finding": "Storage raised income by 38%.", "location": "-",
+        "title": f"Pepper study {gorev[-3:]} {i}", "subjects": ["pepper"], "year": 2025, "finding": "Storage raised income by 38%.", "location": "-",
         "design": "d", "gorev_id": gorev, "sorun": "s"}, [f"https://doi.org/10.1234/{gorev[-3:]}{i}"], "science")
 
 
@@ -59,7 +60,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     assert s["bicim"] == makale.BICIM and "kökün dibine damlatmak oldu" in s["govde"] and "Pepper study 612 " in s["govde"]
     assert "?" not in s["govde"] and s["oneriler"] == ["Tek alıcı", "Köy kurutma birimi"] and s["cozumler"][0] == "Ortak depo"
     yuk = cagri.yazi[0]
-    assert [k["tur"] for k in yuk["kaynaklar"]] == ["araştırma bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "biber haritası eklenir"
+    assert [k["tur"] for k in yuk["kaynaklar"]] == ["tarla bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "yazara tarla dilinde tür adı gider"
     assert yuk["notlar"]["cozumler"][0]["dayanak"] == [2] and yuk["notlar"]["cozumler"][2]["dayanak"] == cu.ONERI
     assert "bilinmeyenler" not in yuk["notlar"], "bilinmeyen nokta yazıya değil araştırmaya gider"
     (panel,) = pb.adaylar(db)
@@ -130,7 +131,7 @@ def test_cumle_icindeki_kaynak_numarasi_sayi_iddiasi_sayilmaz(tmp_path):
     assert r["cozum"] == 1 and len(cagri) == 1, "düzeltme istenmez"
     n = cagri.yazi[0]["notlar"]
     assert n["nedenler"][1] == {"ad": "Tek alıcı", "aciklama": "Bulgu göre tek alıcı fiyatı düşürüyor. Depo eksikliği bunu ağırlaştırıyor.", "dayanak": [1, 2, 3]}
-    assert n["ornek_proje"]["adimlar"] == ["Grubu kur", "Depoyu kirala"]
+    assert n["baslangic_denemesi"]["kim_ne_yapar"] == ["Grubu kur", "Depoyu kirala"] and "ornek_proje" not in n and "amac" not in n["baslangic_denemesi"]
 
 
 @pytest.mark.parametrize("cumle", ["Verim 14 kat arttı.", "Bulgu 9 bunu gösteriyor.", "Kayıp azaldı [12].", "Bulgu 2,5 kat artış gösteriyor.",
@@ -152,6 +153,15 @@ def test_talep_masasinin_one_aldigi_sorun_once_cozulur(tmp_path, monkeypatch):
     son = [s["id"] for s in cu.arastirma_kuyrugu.tum_sorunlar()][-1]
     cu.calistir(None, _hazine(tmp_path), tmp_path / "k.duckdb", rota=lambda *a, **k: "", oncelik=[son])
     assert sira[0] == son
+
+
+def test_dort_haneli_soru_numarasi_bulguya_girer(tmp_path):
+    """23 Aralık 2026 ek soruları 7.001'den numaralanır; üç haneli kalıp bu görev kimliğini görmüyordu."""
+    db = tmp_path / "h.duckdb"
+    knowledge.store(db, [_bulgu(i, "sor-bugday-verim-acigi-202612-q7001") for i in range(3)], "2026-12-23")
+    sorun = next(s for s in aq.tum_sorunlar() if s["id"] == "bugday-verim-acigi")
+    bulgu, _ = cu.bulgular(sorun, knowledge.latest(db, kinds=["research"]), Hafiza.ac(db))
+    assert len(bulgu) == 3
 
 
 def test_arama_adresi_ve_basliksiz_kayit_kaynakcaya_girmez():

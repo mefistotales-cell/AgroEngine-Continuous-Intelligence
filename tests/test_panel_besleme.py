@@ -50,7 +50,7 @@ def test_yazilar_onay_bekler_ve_bir_kez_girer(tmp_path):
     assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Bölümlerin kaynak numaraları: Ara başlık 1" in ilk["source_verification_note"]
     assert "özetleri okundu" not in ilk["summary"], "çalışma notu yazıya girmez"
     assert kuyruk["Damla sulama 1"]["source_verification"] == "uyari"
-    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
+    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "tekrar": 0, "basliksiz": 0, "publish_enabled": False}
 
 
 def _eski_panel():
@@ -134,16 +134,38 @@ def test_cozum_hedefi_gelen_ve_onayli_sorunu_sayar(tmp_path):
     for s in ("biber", "mazot"):
         k.done("cozum", s, "g1", _yazi(s))
     k.save()
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 0, "onayli": 0}
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 0, "onayli": 0}
     pb.besle(db)
     kimlik = next(c["id"] for c in panel_rbac.get_approval_queue(YONETICI) if c["title"] == "biber")
     panel_rbac.approve_content(YONETICI, kimlik, source_verification="dogrulandi")
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 2, "onayli": 1}
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 2, "onayli": 1}
     _eski_panel()
     with panel_rbac.rbac_db() as con:
         pb._hazirla(con)
         assert pb._eskileri_sil(con) == 2
-    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
+    assert pb.cozum_hedefi() == {"sorun": 42, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
+
+
+def test_onayli_yaziyla_iki_ortak_yayini_olan_yazi_girmez_reddedilince_girer(tmp_path, monkeypatch):
+    """PR #210'daki mısır damla sulama yazısının tekrarı gibi: aynı konu, en az iki ortak yayın."""
+    def aday(n, baslik, *doi, **ek):
+        ozet = "Metin.\n\nKaynaklar\n" + "\n".join(f"{i}. Yayın, 2024. https://doi.org/10.1234/{d}" for i, d in enumerate(doi, 1))
+        return {**{a: "" for a in pb.ALANLAR}, "id": f"oto_{n}", "title": baslik, "summary": ozet, "ingested_at": "2026-12-23", "source_verification": "bekliyor",
+                "screen": "research", "konu": f"yazi|{n}", "tur": "yazi", "bicim": makale.BICIM, "duzeltme": False, **ek}
+    arsiv = tmp_path / "a.duckdb"
+    arsiv.write_text("")
+    liste = [aday(1, "Mısırda damla sulama", "a", "b", "c")]
+    monkeypatch.setattr(pb, "adaylar", lambda _: liste)
+    assert pb.besle(arsiv)["eklenen"] == 1
+    liste += [aday(2, "Mısırda suyu köke vermek", "b", "c", "d"), aday(3, "Mısırda azot", "c", "e"), aday(4, "Pamukta azot", "a", "b")]
+    r = pb.besle(arsiv)
+    assert (r["eklenen"], r["tekrar"]) == (2, 1), "tek ortak yayın ve ayrı ürün engel değildir"
+    with panel_rbac.rbac_db() as con:
+        con.execute("UPDATE contents SET status = 'onaylandi' WHERE id = 'oto_1'")
+    assert pb.besle(arsiv)["tekrar"] == 1
+    with panel_rbac.rbac_db() as con:
+        con.execute("UPDATE contents SET status = 'reddedildi' WHERE id = 'oto_1'")
+    assert pb.besle(arsiv)["eklenen"] == 1, "engelleyen yazı reddedilince sıradaki girer"
 
 
 def test_acik_kayit_siniri_kalani_sirada_tutar(tmp_path):
@@ -177,3 +199,73 @@ def test_api_acilinca_besleme_baslar(tmp_path, monkeypatch):
                 await asyncio.sleep(0.1)
     asyncio.run(ac())
     assert len(panel_rbac.get_approval_queue(YONETICI)) == 1
+
+
+def test_panel_onayi_sunucu_paketiyle_haftalik_hedefe_ulasir(tmp_path, monkeypatch):
+    """23 Aralık 2026: panelde verilen onay hedef raporuna hiç yazılmıyordu. Panel → sunucu paketi → durum dosyası → hedef."""
+    from datetime import date, timedelta
+    from fastapi import HTTPException, Request
+    from app import api, server_sync as ss, target_progress as tp
+    db = _arsiv(tmp_path, 3)
+    pb.besle(db)
+    kimlikler = [x["id"] for x in panel_rbac.get_approval_queue(YONETICI)]
+    for k in kimlikler:
+        panel_rbac.approve_content(YONETICI, k, source_verification="dogrulandi")
+    panel_rbac.request_revision(YONETICI, kimlikler[0], "düzeltilmeli")  # son karar onay değil: sayılmaz
+
+    def istek(*basliklar):
+        return api.onay_sayisi(Request({"type": "http", "headers": [(b.encode(), b"x") for b in basliklar]}))
+    assert [r.endpoint for r in api.app.routes if r.path == "/onay-sayisi"] == [api.onay_sayisi]
+    yanit = istek("host")
+    bugun = date.fromisoformat(next(iter(yanit["gunler"])))
+    assert yanit == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0, "kararlar": {"onay": 2, "duzeltme": 1, "ret": 0}}
+    for baslik in ("cf-ray", "cf-connecting-ip", "x-forwarded-for"):
+        with pytest.raises(HTTPException) as h:
+            istek("host", baslik)
+        assert h.value.status_code == 404, "tünelden okunamaz"
+
+    monkeypatch.setattr(ss, "panel_onay", lambda: yanit)
+    (tmp_path / "durum").mkdir()
+    paket = ss.export(tmp_path / "durum", tmp_path / "paket.json", code_version="abc1234")
+    ss.ingest(paket, tmp_path / "hazine.duckdb", tmp_path / "server-status.json")
+    ss.ingest({**paket, "panel_onay": None}, tmp_path / "hazine.duckdb", tmp_path / "server-status.json")  # panel kapalı: son bilinen kalır
+    hafta = (bugun - timedelta(days=7)).isoformat()
+    assert tp.panel_onaylari(tmp_path / "hazine.duckdb", hafta) == 2
+    assert tp.panel_onaylari(tmp_path / "hazine.duckdb", (bugun + timedelta(days=1)).isoformat()) == 0, "eski onay haftaya sayılmaz"
+    assert tp.panel_onaylari(tmp_path / "yok" / "a.duckdb") == tp.panel_onaylari(None) == 0
+
+
+def test_panel_onayi_panel_kapaliyken_none_yanlis_yanitta_none():
+    import http.server
+    import threading
+    from app import server_sync as ss
+    assert ss.panel_onay("http://127.0.0.1:9/onay-sayisi") is None
+    govde = [b'{"gunler": {"2026-12-23": 2}, "bekleyen": 1}', b'{"gunler": {"<b>": 2}, "bekleyen": 1}', b"[]"]
+
+    class Yanit(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(govde.pop(0))
+
+        def log_message(self, *a):
+            pass
+    s = http.server.HTTPServer(("127.0.0.1", 0), Yanit)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        adres = f"http://127.0.0.1:{s.server_port}/"
+        assert ss.panel_onay(adres) == {"gunler": {"2026-12-23": 2}, "bekleyen": 1}
+        assert ss.panel_onay(adres) is None and ss.panel_onay(adres) is None
+    finally:
+        s.shutdown()
+
+
+def test_bekci_panel_onayi_kopunca_haber_verir(tmp_path, monkeypatch):
+    from app import motor_bekcisi as mb, server_sync as ss
+    monkeypatch.setattr(ss, "panel_onay", lambda: None)
+    monkeypatch.setattr(mb, "PANEL_KLASORU", tmp_path / "yok")
+    assert mb.panel_onayi(None) == [], "panel kurulu değilse bulgu yok"
+    monkeypatch.setattr(mb, "PANEL_KLASORU", tmp_path)
+    assert [(x["kimlik"], x["oncelik"]) for x in mb.panel_onayi(None)] == [("M-panel_onayi", "P1")] and mb.panel_onayi in mb.KURALLAR
+    monkeypatch.setattr(ss, "panel_onay", lambda: {"gunler": {}, "bekleyen": 0})
+    assert mb.panel_onayi(None) == [], "onay sıfır olabilir; önemli olan sayının okunması"

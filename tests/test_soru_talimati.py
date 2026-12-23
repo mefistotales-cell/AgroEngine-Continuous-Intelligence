@@ -22,7 +22,9 @@ def test_bes_bin_tekil_soru_ve_her_sorun_kapsanir():
     assert [x["no"] for x in q] == list(range(1, st.SORU_SAYISI + 1))
     assert len({x["soru"] for x in q}) == len({x["arama"].lower() for x in q}) == st.SORU_SAYISI
     assert all(x["soru"].endswith("?") and "{" not in x["soru"] + x["arama"] for x in q)
-    assert {x["sorun"] for x in q if x["sorun"]} == {s["id"] for s in SORUNLAR}
+    ek = st.ek_sorular()
+    assert {x["sorun"] for x in q + ek if x["sorun"]} == {s["id"] for s in SORUNLAR}
+    assert not {x["arama"].lower() for x in q} & {x["arama"].lower() for x in ek}
 
 
 def test_eleme_konu_disini_ve_turkiye_disini_almaz():
@@ -58,7 +60,7 @@ def test_derle_hazineye_girer_ve_cozum_yazisini_besler(tmp_path):
     (ham / "kol-0.jsonl").write_text(json.dumps({"no": q["no"], "aday": [
         _aday("Pepper: " + q["arama"], cumle=f"Result: {q['arama']} changed by 20%.")]}) + "\n")
     ozet = st.derle(ham, tmp_path / "veri")
-    assert ozet["durum"] == {"var": 1, "aranmadı": st.SORU_SAYISI + st.SEBEP_SONUC_SAYISI - 1} and ozet["bulgu"] == 1
+    assert ozet["durum"] == {"var": 1, "aranmadı": len(st.tum_sorular()) - 1} and ozet["bulgu"] == 1
     (k,) = st.kayitlar(tmp_path / "veri")
     assert k["payload"]["verification"] == "künye" and k["sources"] == ["https://doi.org/10.1/x"]
     db = tmp_path / "h.duckdb"
@@ -128,6 +130,20 @@ def test_yerel_bulgu_yoksa_genel_neden_bir_kez_aranir(monkeypatch):
     for _ in 1, 2:
         assert st.ara_ele(None, q, None, bellek=bellek)[0]["bulgu"]
     assert aranan == [q["arama"], q["yedek"], q["arama"]]
+
+
+def test_openalex_hakki_dolunca_crossref_ve_europepmc_aranir(monkeypatch):
+    q = {"arama": "wheat yield gap", "tur": "neden", "urun": "wheat", "capa": "wheat"}
+
+    def oa(*a, **k):
+        raise mp.Erisilemedi("OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi")
+    monkeypatch.setattr(mp, "openalex_ara", oa)
+    monkeypatch.setattr(mp, "europepmc_ara", lambda *a, **k: [])
+    monkeypatch.setattr(mp, "crossref_ara", lambda *a, **k: [
+        {"doi": "10.1/w", "kimlik": "doi:10.1/w", "url": None, "baslik": "Wheat yield gap", "ozet": "Yield gap closed by 20%.",
+         "yil": 2020, "ulkeler": []}])
+    rows = st.ara(object(), q, __import__("app.cozum_kesfi", fromlist=["terimler"]).terimler())
+    assert [r["doi"] for r in rows] == ["10.1/w"]
 
 
 def test_il_urun_sinyalleri():

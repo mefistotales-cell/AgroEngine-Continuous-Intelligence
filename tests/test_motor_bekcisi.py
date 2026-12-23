@@ -152,6 +152,19 @@ def test_ayni_yenilik_ikinci_kez_uretilirse_gorulur(s):
     assert x["oncelik"] == "P1" and "3 kaydın 3 tanesi" in x["kanit"]
 
 
+def test_yeni_alan_ekleyen_surum_tekrar_sayilmaz(s):
+    """23 Aralık 2026: künyeye sırayla yazar, tam metin ve bulgu eklenmesi 2.484 kayıtta 'boşa tekrar' diye bildirildi."""
+    def yaz(ek):
+        knowledge.store(s.arsiv, [knowledge.entry("research", f"doi:10.1/{i}", {"title": f"Başlık {i}", "finding": "f", "subjects": ["x"], "location": "TR", "design": "deneme", **ek}, [f"https://doi.org/10.1/{i}"], "test")
+                                  for i in range(mb.TEKRAR_EN_AZ)], T0.date().isoformat())
+    for ek in ({}, {"authors": ["A"]}, {"authors": ["A"], "fulltext": {"is_oa": True}}):
+        yaz(ek)
+    assert s.calis(mb.tekrar_is)[0] == {}
+    for metin in ("g", "h"):
+        yaz({"finding": metin})
+    assert "M-tekrar_is-research" in s.calis(mb.tekrar_is)[0], "aynı alanları değiştirip duran motor yine görünür"
+
+
 def test_gunluk_yapay_zeka_siniri_asilirsa_gorulur(s, monkeypatch):
     monkeypatch.setattr(model_router, "limits", lambda *a, **k: {"deepseek": 2})
     s.yaz("CREATE TABLE model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, error VARCHAR)",
@@ -189,6 +202,13 @@ def test_kirilgan_ve_surekli_dusen_adim(s):
     assert b["M-adim_kirilgan-agtech"]["ne"].startswith("Tarım teknolojisi taraması")
 
 
+def test_duzelen_adim_eski_hatasiyla_suclanmaz(s):
+    """Tarım teknolojisi taraması 21 Aralık akşamı dört kez düştü, ertesi gün düzeldi; alarm sürüyordu."""
+    s.adimlar("ok agtech", "FAIL science")
+    s.gecmis({24: ["ok agtech", "ok science"], 40: ["ok agtech", "ok science"], **{h: ["FAIL agtech", "FAIL science"] for h in (52, 53, 54, 55)}})
+    assert set(s.calis(mb.adim_kirilgan)[0]) == {"M-adim_kirilgan-science"}
+
+
 def test_uyuyan_adim_yeni_adimi_suclamaz(s):
     s.gecmis({100: ["ok agtech", "ok science"], 90: ["skip agtech (yeni)", "ok science"], 2: ["skip agtech (devre)", "ok science", "ok kesif_motoru"]})
     b = s.calis(mb.adim_uykuda)[0]
@@ -213,6 +233,17 @@ def test_susan_bilgi_turu(s):
     knowledge.store(s.arsiv, [knowledge.entry("research", "r1", {"title": "t", "subjects": ["x"], "finding": "f", "location": "-", "design": "d"},
                                               ["https://doi.org/10.1/a"], "science")], (T0.date() - timedelta(days=6)).isoformat())
     assert "6 gündür yeni kayıt yok" in s.calis(mb.uretim_durdu)[0]["M-uretim_durdu-research"]["kanit"]
+
+
+def test_degismeyen_olcum_durmus_uretim_degildir(s):
+    kayit = lambda no: knowledge.entry("institutional_gap", f"g{no}", {"title": "Bitkisel verim", "type": "indicator_behind", "subjects": ["wheat"]}, ["https://ornek.org/a"])
+    for i in range(6):
+        knowledge.store(s.arsiv, [kayit(i)], (T0.date() - timedelta(days=16 - i)).isoformat())
+    s.adimlar("ok gaps")
+    s.cikti("gaps-report.json", {"gaps": [{"id": "g1"}]})
+    assert "M-uretim_durdu-institutional_gap" not in s.calis(mb.uretim_durdu)[0]
+    s.cikti("gaps-report.json", {"gaps": []})  # ölçüm boş dönüyorsa arızadır
+    assert "M-uretim_durdu-institutional_gap" in s.calis(mb.uretim_durdu)[0]
 
 
 def test_sessiz_kaynak(s):
@@ -334,3 +365,43 @@ def test_ust_uste_kismi_hata_bildirilir(s):
     # Son çalışma hatasızsa kapanır
     s.cikti("agtech/discovery.json", {"queries": 20, "errors": [], "records": [{}]})
     assert not s.calis(mb.kismi_hata)[0]
+
+
+def test_dusen_adim_hatasiyla_raporlanir_ikinci_denemede_gecen_ayri_yazilir(s):
+    """Hata nedeni sunucuya bağlanmadan görülür; gizli bilgi rapora girmez."""
+    s.adimlar("FAIL yazi_masasi", "ok sorun_avcisi", "FAIL agtech", "ok motor_bekcisi")
+    anahtar = "sk-" + "a1B2" * 10
+    (s.kosu / "hatalar.txt").write_text(
+        f"yazi_masasi\t1\t1\tValueError: ilk\nyazi_masasi\t2\t1\tduckdb.ConnectionException: https://ornek.org/v1?key={anahtar} kisi@ornek.org 10.1.2.3 {anahtar}\n"
+        "sorun_avcisi\t1\t1\tTimeoutError: yanıt yok\nsorun_avcisi\t2\t0\t\nagtech\t1\t124\t\nbozuk satır\n", encoding="utf-8")
+    b, r = s.calis(mb.adim_dustu)
+    assert set(b) == {"M-adim_dustu-yazi_masasi", "M-adim_dustu-agtech"}
+    kanit = b["M-adim_dustu-yazi_masasi"]["kanit"]
+    assert kanit.startswith("2 deneme, son hata: duckdb.ConnectionException: https://ornek.org") and "süre sınırı" in b["M-adim_dustu-agtech"]["kanit"]
+    metin = json.dumps(r, ensure_ascii=False)
+    assert not any(x in metin for x in (anahtar, "kisi@", "10.1.2.3", "?key")), metin
+    assert r["ikinci_denemede_duzelen"] == {"sorun_avcisi": "TimeoutError: yanıt yok"}
+
+
+@pytest.mark.parametrize("komut, durum, deneme", [
+    ("exit 1", "FAIL", [("1", "1"), ("2", "1")]),
+    ('[ -f "$RUN/gecti" ] || { touch "$RUN/gecti"; echo "ValueError: geçici"; exit 3; }', "ok", [("1", "3"), ("2", "0")]),
+    ("exit 124", "FAIL", [("1", "124")]),
+    ("exit 0", "ok", []),
+])
+def test_dongu_dusen_adimi_bir_kez_daha_dener(tmp_path, komut, durum, deneme):
+    import subprocess
+    govde = DONGU[DONGU.index("hata_yaz() {"):DONGU.index("\n# periyot ")]
+    betik = f"""set -uo pipefail
+export RUN={str(tmp_path)!r}; OZ_DURUM=/yok; ADIM_BEKLE=0; failed=()
+echo "KeyError: önceki adımın hatası" >"$RUN/log.txt"
+{govde}
+step deneme bash -c '{komut}'
+echo "${{#failed[@]}}"
+"""
+    p = subprocess.run(["bash", "-c", betik], capture_output=True, text=True, check=True)
+    assert (tmp_path / "steps.txt").read_text(encoding="utf-8") == f"{durum} deneme\n" and p.stdout.strip() == str(int(durum == "FAIL")), p.stderr
+    yol = tmp_path / "hatalar.txt"
+    satirlar = [x.split("\t") for x in yol.read_text(encoding="utf-8").splitlines()] if yol.exists() else []
+    assert [(x[1], x[2]) for x in satirlar] == deneme
+    assert not any("KeyError" in x[3] for x in satirlar), "başka adımın hatası bu adıma yazılmaz"

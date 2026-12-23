@@ -11,9 +11,11 @@ spec.loader.exec_module(ai_env)
 def test_sira_sabit_ve_sinirlar_degismez():
     out, _, _ = ai_env.satirlar({"GROQ_API_KEY": "g", "DEEPSEEK_API_KEY": "d", "OPENROUTER_API_KEY": "o",
                                  "MODEL_ORDER": "groq,openrouter", "MODEL_PROVIDER": "groq",
-                                 "MODEL_DAILY_LIMITS": "deepseek=500", "DEEPSEEK_MIN_BALANCE_USD": "0"})
-    assert "MODEL_ORDER=deepseek,gemini" in out
-    assert "PAID_PROVIDERS=deepseek" in out
+                                 "MODEL_DAILY_LIMITS": "deepseek=500", "DEEPSEEK_MIN_BALANCE_USD": "0",
+                                 "GEMINI_API_KEY": "gizli", "GEMINI_MODEL": "m"})
+    assert "MODEL_ORDER=deepseek" in out and "NANOGPT_MODEL=deepseek/deepseek-v4-pro-0813" in out
+    assert not any("gemini" in x.lower() or "gizli" in x for x in out), "Gemini çıkarıldı (editör, 23 Aralık 2026): anahtarı sunucuya taşınmaz"
+    assert "PAID_PROVIDERS=deepseek,nanogpt" in out
     assert not any(x.startswith(("MODEL_PROVIDER=", "MODEL_DAILY_LIMITS=", "DEEPSEEK_MIN_BALANCE_USD=")) for x in out)
     assert not any(x.startswith(("ANTHROPIC_API_KEY=", "MISTRAL_API_KEY=", "SAMBANOVA_API_KEY=", "OLLAMA_API_KEY=")) for x in out)
 

@@ -20,7 +20,7 @@ def clean(monkeypatch):
 def test_order_uses_only_configured_and_preferred_first(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
-    assert r.order() == ["gemini", "groq"]
+    assert r.order() == ["groq"]  # Gemini varsayılan sırada yok (editör, 23 Aralık 2026); açıkken adıyla istenirse çalışır
     assert r.order({"GEMINI_API_KEY": "g", "GROQ_API_KEY": "q", "MODEL_ORDER": "groq,gemini"}) == ["groq", "gemini"]
     monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
     assert "claude" not in r.order()  # sıfır harcama varsayılan açık
@@ -120,11 +120,11 @@ def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
     assert r.order(env | {"ZERO_SPEND": "0", "MODEL_PROVIDER": "claude"})[0] == "claude"
 
 
-def test_denetci_gemini_sonra_claude_yazmaz():
+def test_claude_denetler_yazmaz_gemini_denetci_degil():
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "GEMINI_API_KEY": "g"}
-    assert r.order(env) == ["gemini", "groq"]        # Claude yazmaz
-    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["gemini", "groq"]
-    assert r.review_order(env) == ["gemini", "claude", "groq"]  # kapalı değilse Claude, Gemini'nin arkasında denetler
+    assert r.order(env) == ["groq"]        # Claude yazmaz
+    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq"]
+    assert r.review_order(env) == ["claude", "groq"]  # kapalı değilse Claude denetler
     assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
 
 
@@ -247,9 +247,9 @@ def test_bekleme_suresi_uzun_hesap_adiyla_kesilmez(monkeypatch):
 def test_editorun_kapattigi_saglayici_hicbir_sirada_yok(monkeypatch):
     monkeypatch.delenv("MODEL_KAPALI")
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "OPENROUTER_API_KEY": "o", "DEEPSEEK_API_KEY": "d", "PAID_PROVIDERS": "deepseek",
-           "GEMINI_API_KEY": "g", "MODEL_ORDER": "deepseek,groq,openrouter"}
-    assert r.order(env) == ["deepseek"] and r.review_order(env) == ["gemini", "deepseek"], "Claude kapalı (kredisi bitti): denetçi Gemini"
-    assert r.autonomous_order({k: v for k, v in env.items() if k != "MODEL_ORDER"}) == ["deepseek", "gemini"]
+           "GEMINI_API_KEY": "g", "MODEL_ORDER": "deepseek,gemini,groq,openrouter"}
+    assert r.order(env) == ["deepseek"] and r.review_order(env) == ["deepseek"], "Gemini ayarda adı geçse de çağrılmaz"
+    assert r.autonomous_order({k: v for k, v in env.items() if k != "MODEL_ORDER"}) == ["deepseek"]
 
 
 @pytest.mark.parametrize("kota, bekler", [("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", True), ("GenerateRequestsPerDayPerProjectPerModel-FreeTier", False)])
@@ -287,3 +287,17 @@ def test_denetci_once_baska_saglayici_yoksa_yazanin_ikinci_bakisi(monkeypatch, s
     assert r.denet(sor, {}, "yönerge", None, "deepseek") == beklenen
     assert "savunmuyorsun" in yonerge["deepseek"] if "deepseek" in yonerge else True
 
+
+
+def test_kullanim_kaydi_acilamazsa_cagri_durmaz(monkeypatch, tmp_path, capsys):
+    duckdb = pytest.importorskip("duckdb")
+    from app import consistency
+
+    def acilmaz(*a, **k):
+        raise duckdb.ConnectionException("başka bağlantı açık")
+    monkeypatch.setenv("MODEL_USAGE_DB", str(tmp_path / "a.duckdb"))
+    monkeypatch.setattr(consistency, "connect_archive_db", acilmaz)
+    monkeypatch.setattr(r.time, "sleep", lambda s: None)
+    assert r.record("groq", True)["ok"] and r.USAGE[-1]["provider"] == "groq"
+    assert r.used_today("groq", r.USAGE[-1]["day"]) == 1 and r.cooling("groq") is None
+    assert "kullanım kaydı açılamadı" in capsys.readouterr().out

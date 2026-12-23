@@ -26,9 +26,18 @@ mkdir -p "$OUT"
 cd "$APP"
 
 OZ_DURUM="$STATE/oz-onarim-durum.json"
+export VERI_TAZE="$STATE/veri-taze"  # depodaki veri dosyasının sunucuda tazelenen kopyası (app/veri_tazele.py)
 failed=()
-step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir
-  local name=$1 neden rc bas=$SECONDS; shift
+# hata_yaz <ad> <deneme> <çıkış kodu> <günlüğün başlangıç baytı>: adımın kendi son hata satırı. Motor bekçisi gizli bilgiyi ayıklayıp rapora koyar.
+hata_yaz() {
+  local satir
+  satir=$(tail -c +"$(( $4 + 1 ))" "$RUN/log.txt" 2>/dev/null | grep -aE '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Exit|Interrupt|Timeout)\b' | tail -n 1 | tr '\t' ' ' | cut -c1-400)
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$satir" >>"$RUN/hatalar.txt"
+}
+# step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir. Düşen adım aynı döngüde bir kez daha
+# denenir (23 Aralık 2026: bozuk 16 döngünün 15'inde tek adım düşmüştü). Süre sınırına takılan (124) ya da 5 dakikadan uzun süren denenmez.
+step() {
+  local name=$1 neden rc kayma bas=$SECONDS; shift
   if [ -f "$OZ_DURUM" ] && [ "$name" != "oz_onarim" ]; then
     neden=$("$PY" -m app.oz_onarim --durum "$OZ_DURUM" --adim-kontrol "$name" 2>/dev/null); rc=$?
     if [ "$rc" -eq 42 ]; then
@@ -37,7 +46,19 @@ step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hat
       return 0
     fi
   fi
-  if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
+  kayma=$(stat -c %s "$RUN/log.txt" 2>/dev/null || echo 0)
+  "$@" >>"$RUN/log.txt" 2>&1; rc=$?
+  if [ "$rc" -ne 0 ]; then
+    hata_yaz "$name" 1 "$rc" "$kayma"
+    if [ "$rc" -ne 124 ] && [ $((SECONDS - bas)) -le 300 ]; then
+      sleep "${ADIM_BEKLE:-20}"
+      echo "$name: ikinci deneme" >>"$RUN/log.txt"
+      kayma=$(stat -c %s "$RUN/log.txt")
+      "$@" >>"$RUN/log.txt" 2>&1; rc=$?
+      hata_yaz "$name" 2 "$rc" "$kayma"
+    fi
+  fi
+  if [ "$rc" -eq 0 ]; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
   echo "$name $((SECONDS - bas))" >>"$RUN/sureler.txt"  # adım süresi (sn): motor bekçisi yavaşlayan adımı buradan görür
 }
@@ -105,16 +126,19 @@ fi
 # kontrolü ve eşleştirme içindir; bunlar GitHub'daki işleme zincirinde yapılır.
 echo "skip inventory (site, toplama yükünden ayrıldı)" >>"$RUN/steps.txt"
 # İkinci yol: OpenAlex kanalları günde bir kez okunur, gün içinde saklanan sonuç kullanılır (22 Aralık 2026: günlük hak akşam bitti).
-step source_intake "$PY" -m app.source_intake "$OUT" "$STATE/openalex-gunluk.json"
+# Üçüncü yol: kaynak nöbeti. Hiç okunmamış ya da günü kaçmış kaynak gününü beklemez, boş dönen akış onarılır (23 Aralık 2026).
+step source_intake "$PY" -m app.source_intake "$OUT" "$STATE/openalex-gunluk.json" "$STATE/kaynak-nobeti.json"
 step content_intake "$PY" -m app.content_intake "$OUT"
 step corroboration "$PY" -m app.corroboration "$OUT"
 step research_scoring "$PY" -m app.research_scoring "$OUT"
 step research_memory "$PY" -m app.research_memory "$OUT"
 step match "$PY" -m app.comparison.match "$OUT" --archive "$OUT/research.duckdb"
 step events "$PY" -m app.comparison.events "$OUT" --queue "$OUT/research.duckdb"
-step faostat "$PY" -m app.comparison.faostat "$OUT" --years 2022,2023
+# 23 Aralık 2026: GitHub'dan taşınırken yıllar 2022-2023'e sabitlenmiş, resmî tablolar ve üretim dosyası düşmüştü. Artık bütün yıllar
+# okunur; FAO haftada bir sorulur, arada ve kaynak kapalıyken son iyi okuma kullanılır.
+step faostat "$PY" -m app.comparison.faostat "$OUT" --durum "$STATE/faostat-son.json"
 step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --registry "$OUT/gaps-registry.json" --status config/gap_status.json
-step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --output "$OUT"
+step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" config/official_tables.json "$OUT/faostat-production.json" --output "$OUT"
 # V10-C: SearXNG ile olası Türkiye karşılıkları (kurulduysa; kurulu değilse adım atlanır ve kaydedilir).
 if [ -f /etc/agroengine/searxng/settings.yml ]; then
   step turkey_search "$PY" -m app.turkey_search "$OUT" --archive "$OUT/research.duckdb"
@@ -170,6 +194,9 @@ export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_be
 periyot talep_masasi 1 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
   --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
   --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
+# Kaynak nöbeti (23 Aralık 2026): yeni haber, yeni kanıt ya da çoğalan sessiz kaynak, saatini bekleyen motoru bu döngüde çalıştırır.
+step kaynak_nobeti "$PY" -m app.kaynak_nobeti "$OUT" --durum "$STATE/kaynak-nobeti.json" --talepler "$STATE/talepler" \
+  --resmi-kanit "$STATE/neden/resmi-kanit.json"
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
@@ -189,35 +216,44 @@ step kunye_okuyucu timeout 600 "$PY" -m app.kunye_okuyucu "$OUT" --hazine "$OUT/
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
-# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, bağımsız yargıç (günde en çok
-# 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
+# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, yapay zekâsız kaynak karşılaştırması
+# (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
+# Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
+# hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
+step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \
+  --hazine "$OUT/research.duckdb" --durum "$STATE/hipotezler.sqlite3" --havuz "$STATE/arastirma-havuzu.json" --butce-sn 480
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
 step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
   --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
-# Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Gemini sırası, bütçeli, publish_enabled=false).
+# Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
-step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,gemini}" \
+# Kapalı (--kapali; 23 Aralık 2026): eski karar notu biçimi 7 günde 18 cevabın hiçbirini geçirmedi. Ölçülmüş verim eksiklerinin
+# konuları config/sorunlar.json üzerinden çözüm üreticide yazılır. Açmak için ESKI_TASLAK=1.
+[ "${ESKI_TASLAK:-0}" = 1 ] && TASLAK_BAYRAK= || TASLAK_BAYRAK=--kapali
+step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
   MODEL_USAGE_DB="$OUT/research.duckdb" DRAFT_TIME_BUDGET_S="${DRAFT_TIME_BUDGET_S:-180}" \
-  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb"
+  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb" $TASLAK_BAYRAK
 # Yenilik takibi (21 Aralık 2026): hazinedeki araştırmaların özeti OpenAlex'ten alınır; yapay zekâ yenilik kaydı (fayda,
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600 --isci 5
+# Yazar DeepSeek V4 Pro (NanoGPT paketi), denetçi DeepSeek (editör, 23 Aralık 2026). V4 Pro cevap vermezse DeepSeek yazar, V4 Pro denetler.
+YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
-step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
-step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5
 # Son denetçi (23 Aralık 2026, editör kararı: "Gemma'yı denetçi yap"): bu döngüde yazılan yazıları sunucudaki yerel model (Gemma) bağımsız
 # okur, itirazını DeepSeek kaynağa bakarak teyit eder (app/son_denetci.py). Model yalnız bu adım boyunca açıktır; kurulu değilse
 # (scripts/server/yerel_model_kur.sh) adım hemen biter. Yayın yok.
@@ -253,6 +289,8 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# Sıcaklık serisi haftada bir tazelenir; okunamazsa son iyi kopya kalır (23 Aralık 2026: seri Aralık 2025'te donmuştu).
+periyot veri_tazele 168 timeout 1500 "$PY" -m app.veri_tazele "$VERI_TAZE"
 # TÜİK il verisi (22 Aralık 2026; günde bir): keşif, varsayım, doğrulama ve öngörü motorları $STATE/tuik.duckdb okur. Dosyayı GitHub
 # hazineye yazar, sunucuya getiren adım yoktu; dört motor hiç çalışmadı ve kayda da düşmedi. İndirme başarısızsa eski dosya kalır.
 periyot tuik_tazele 24 timeout 600 "$PY" "$HAZINE_INDIR" --taban-url "$ARCHIVE_BASE_URL" --hedef "$STATE/tuik.duckdb" --ad tuik
@@ -310,6 +348,12 @@ step auto_inventory "$PY" -m app.auto_inventory \
   --json-out "$STATE/auto-inventory.json" \
   --summary-out "$OUT/auto-inventory-summary.json"
 
+# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik; fikir halkası ve son 24 saat. Yalnız okur.
+if [ -f "$OUT/research.duckdb" ]; then
+  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs" \
+    --havuz "$STATE/arastirma-havuzu.json" --gecmis "$STATE/gun-izleme.json"
+fi
+
 # Motor bekçisi (22 Aralık 2026, editör isteği): her döngünün sonunda motorların kusurunu arar; kopan hafıza satırını geri
 # taşır, kalanını kusur kaydına, panele ve sunucu paketiyle GitHub uyarısına yazar. Son adımdır, arşiv kopyasından önce
 # çalışır. Veri silmez, yayın yok.
@@ -332,6 +376,8 @@ printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"github_schedule"
 
 # Sunucu paketi (GitHub server-sync.yml okur): son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü.
 "$PY" -m app.server_sync export --state "$STATE" --out "$EXPORT" >>"$RUN/log.txt" 2>&1 || echo "paket yazılamadı" >>"$RUN/log.txt"
+# Paket yazıldı: aktarım GitHub'ın zamanlayıcısı beklenmeden başlatılır (23 Aralık 2026). Yalnız iş başlatır; saatlik bekçi yedektir.
+timeout 120 "$PY" -m app.github_watch "$OUT" --paket >>"$RUN/log.txt" 2>&1 || echo "aktarım başlatılamadı" >>"$RUN/log.txt"
 
 # Eski çalışma klasörleri temizlenir (son KEEP_RUNS kalır).
 ls -1d "$STATE"/runs/*/ 2>/dev/null | sort | head -n -"$KEEP_RUNS" | xargs -r rm -rf

@@ -62,19 +62,23 @@ URETIM = {
 KISMI = {"agtech": ("agtech/discovery.json", "errors", "queries")}
 # Hafızaya düzenli yazması beklenen bilgi türleri ve en uzun sessizlik (gün). Listede olmayan tür kendi geçmişiyle ölçülür.
 BEKLENEN_GUN = {"development": 2, "research": 2, "technology": 3}
+# Yalnız değer değişince yeni satır yazan türler: tür → (ölçümü yenileyen adım, raporu, liste alanı). Adım çalışıyor ve rapor doluysa sessizlik
+# arıza değildir (23 Aralık 2026: 11 ölçülmüş eksik değişmediği için "yeni kurumsal eksik gelmiyor" alarmı verildi).
+DEGISINCE = {"institutional_gap": ("gaps", "gaps-report.json", "gaps")}
 TUR_ADI = {"development": "haber ve gelişme", "research": "araştırma", "technology": "yenilik",
            "source_reliability": "kaynak güvenilirliği", "institutional_gap": "kurumsal eksik",
            "recommendation_outcome": "öneri sonucu"}
 # Açık veri kaynağı → son başarılı okumadan sonra beklenen en uzun süre (gün), yayın sıklığına göre. app/open_data.HOSTS
 # içindeki her kaynağın burada karşılığı olur (tests/test_motor_bekcisi.py).
-SESSIZLIK_GUN = {"psd": 3, "fao": 10, "eurostat": 35, "ab_piyasa": 10, "mgm": 2, "mgm_zirai": 3}
+SESSIZLIK_GUN = {"psd": 3, "fao": 10, "eurostat": 35, "ab_piyasa": 10, "ticaret": 5, "mgm": 2, "mgm_zirai": 3}
 KAYNAK_ADI = {"psd": "ABD Tarım Bakanlığı dünya üretim verisi", "fao": "FAO istatistikleri", "eurostat": "Eurostat",
-              "ab_piyasa": "Avrupa Birliği tarım fiyatları", "mgm": "MGM uyarı bülteni", "mgm_zirai": "MGM zirai bülten"}
+              "ab_piyasa": "Avrupa Birliği tarım fiyatları", "ticaret": "BM ve AB dış ticaret kayıtları", "mgm": "MGM uyarı bülteni", "mgm_zirai": "MGM zirai bülten"}
 # Yalnız büyüyen tablolar: satırı azalırsa kayıt kaybolmuştur (yeniden hesaplanan tablolar burada olmaz).
 BUYUYEN = ("knowledge_entries", "indicator_observations", "open_data_records", "cost_observations", "livestock_versions",
            "intake_versions", "turkey_candidates", "world_candidates", "run_ledger", "defect_log", "model_usage")
 # Kural → config/kusurlar.json kaydı: düzeltilmiş kusur geri gelirse raporda numarasıyla görünür.
 KUSUR = {"hafiza_kaybi": "K-021", "tekrar_is:technology": "K-021"}
+PANEL_KLASORU = Path("/var/lib/agroengine-panel")  # yalnız panelin kurulu olduğu sunucuda vardır
 
 
 def _naif(t):
@@ -123,6 +127,7 @@ class Baglam:
         self.tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
         self.gecmis = self._gecmis(kosular)
         self.bu_kosu = dict((ad, durum) for durum, ad in self.gecmis.get(self.kosu, []))
+        self.hatalar = self._hatalar()
         self.olcum = self._olc()
         self.olcumler = self._olcum_gecmisi()
         self.hafiza = None
@@ -141,6 +146,18 @@ class Baglam:
             if re.fullmatch(r"\d{8}T\d{6}Z", k.name) and (k / "steps.txt").is_file():
                 out[k.name] = adim_satirlari((k / "steps.txt").read_text(encoding="utf-8"))
         return dict(sorted(((k, v) for k, v in out.items() if k <= self.kosu), reverse=True))
+
+    def _hatalar(self):
+        """{adım: {"deneme", "kod", "hata"}}: bu döngüde düşen adımın son denemesi (cycle.sh hata_yaz). İkinci denemede geçen adımda
+        kod 0'dır, hata ilk denemeninkidir."""
+        yol, out = self.kosu_dizini / "hatalar.txt", {}
+        for satir in yol.read_text(encoding="utf-8", errors="replace").splitlines() if yol.is_file() else []:
+            ad, deneme, kod, hata = (satir.split("\t", 3) + ["", "", ""])[:4]
+            if not (deneme.isdigit() and kod.lstrip("-").isdigit()):
+                continue
+            hata = temiz_hata(hata) or ("süre sınırına takıldı" if kod == "124" else f"çıkış kodu {kod}" if kod != "0" else "")
+            out[ad] = {"deneme": int(deneme), "kod": int(kod), "hata": hata or out.get(ad, {}).get("hata", "")}
+        return out
 
     def _olc(self):
         """Bu döngünün ölçümü: motor başına girdi/çıktı, büyüyen tabloların satır sayısı, ağır adımların süresi."""
@@ -181,6 +198,15 @@ class Baglam:
             onceki = [(k, json.loads(o)) for k, o in self.db.execute(
                 "SELECT kosu, olcum FROM motor_olcum WHERE kosu < ? ORDER BY kosu DESC LIMIT 400", [self.kosu]).fetchall()]
         return [(self.kosu, self.olcum)] + onceki
+
+
+def temiz_hata(metin):
+    """Hata satırı herkese açık durum dosyasına gider: adresin yolu, e-posta, IP ve anahtara benzeyen uzun diziler çıkarılır."""
+    from app.server_sync import _public_error
+    metin = re.sub(r"(https?://[^/\s?#'\"]+)[^\s'\"]*", r"\1", metin)
+    metin = re.sub(r"[\w.+-]+@[\w.-]+", "***", metin)
+    metin = re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|[A-Za-z0-9_\-]{28,}", "***", metin)
+    return _public_error(metin)
 
 
 def bulgu(kural, konu, oncelik, ne, kanit, yapilacak, onarildi=False):
@@ -242,14 +268,16 @@ def temizlik_durdu(b):
 
 
 def tekrar_is(b):
-    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor."""
+    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor. Yeni alan ekleyen sürüm (yazar, tam metin, bulgu)
+    tekrar değildir: 23 Aralık 2026'da 2.484 araştırma kaydı bu yüzden yanlış uyarı verdi, hiçbiri boşa yazılmamıştı."""
     if "knowledge_entries" not in b.tablolar:
         return []
     basla = (b.simdi - timedelta(days=TEKRAR_GUN - 1)).date()
     out = []
     for tur, n, iki, uc in b.db.execute(
             "SELECT kind, count(*), sum(CASE WHEN n >= 2 THEN 1 ELSE 0 END), sum(CASE WHEN n >= 3 THEN 1 ELSE 0 END) FROM "
-            "(SELECT kind, key, count(*) n FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? GROUP BY kind, key) "
+            "(SELECT kind, key, max(s) n FROM (SELECT kind, key, count(*) s FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? "
+            "GROUP BY kind, key, list_sort(json_keys(payload))) GROUP BY kind, key) "
             "GROUP BY kind ORDER BY kind", [basla, b.simdi.date()]).fetchall():
         # Yapay zekâ kaydı (yenilik) bir kez üretilir: iki sürüm bile aynı işin yeniden ödendiğini gösterir.
         if (tur == "technology" and iki >= 3) or (uc >= TEKRAR_EN_AZ and uc / n >= TEKRAR_ORAN):
@@ -295,13 +323,22 @@ def yapay_zeka(b):
     return out
 
 
+def adim_dustu(b):
+    """Bu döngüde düşen ve ikinci denemede de geçmeyen adım, hatasıyla. Sürekli düşen adımı `adim_kirilgan` ayrıca söyler."""
+    return [bulgu("adim_dustu", ad, "P2", f"{b.ad(ad)} bu döngüde düştü.", f"{h['deneme']} deneme, son hata: {h['hata']}", "Hata düzeltilmeli.")
+            for ad, h in b.hatalar.items() if h["kod"] and b.bu_kosu.get(ad) == "FAIL"]
+
+
 def adim_kirilgan(b):
-    """Denendiğinde sık düşen adım. Döngü 'ok' görünse de o motor çalışmıyordur."""
+    """Denendiğinde sık düşen adım. Döngü 'ok' görünse de o motor çalışmıyordur. Son denemeleri art arda başarılı olan adım düzelmiştir;
+    eski hataları sayılmaz (günde bir çalışan adımda bir akşamlık arıza bir hafta alarm verirdi)."""
     out = []
     for adim in b.adimlar:
         deneme = [d for v in list(b.gecmis.values())[:SON_KOSU] for d, a in v if a == adim and d != "skip"]
         hata = deneme.count("FAIL")
         art_arda = next((i for i, d in enumerate(deneme) if d != "FAIL"), len(deneme))
+        if "FAIL" not in deneme[:ART_ARDA]:
+            continue
         if art_arda >= ART_ARDA:
             out.append(bulgu("adim_kirilgan", adim, "P1", f"{b.ad(adim)} sürekli düşüyor.", f"son {art_arda} deneme de hatayla bitti",
                              "Çalışma günlüğündeki hata düzeltilmeli."))
@@ -374,6 +411,14 @@ def kismi_hata(b):
     return out
 
 
+def _degisince_yazilir(b, tur):
+    """Tür yalnız değişince yazılıyor ve ölçümü bu döngüde yenilendi mi?"""
+    if tur not in DEGISINCE:
+        return False
+    adim, dosya, alan = DEGISINCE[tur]
+    return b.bu_kosu.get(adim) == "ok" and bool(_say(_oku(b.out / dosya) or {}, alan))
+
+
 def uretim_durdu(b):
     """Hafızaya düzenli giren bilgi türü sustu mu?"""
     if "knowledge_entries" not in b.tablolar:
@@ -385,7 +430,7 @@ def uretim_durdu(b):
             "SELECT kind, max(d), count(*), max(b) FROM f GROUP BY kind ORDER BY kind", [b.simdi.date()]).fetchall():
         izin = BEKLENEN_GUN.get(tur) or (max(3, 3 * bosluk) if gun_sayisi >= 5 and bosluk else None)
         sessiz = (b.simdi.date() - son).days
-        if izin and sessiz > izin:
+        if izin and sessiz > izin and not _degisince_yazilir(b, tur):
             out.append(bulgu("uretim_durdu", tur, "P1" if tur in BEKLENEN_GUN else "P2",
                              f"Hafızaya yeni {TUR_ADI.get(tur, tur)} kaydı girmiyor.",
                              f"son kayıt {son:%d.%m.%Y}, {sessiz} gündür yeni kayıt yok (beklenen en çok {izin} gün)",
@@ -408,6 +453,31 @@ def sessiz_kaynak(b):
                              (f"son başarılı okuma {_zaman(son):%d.%m.%Y}" if son else "hiç başarılı okuma yok") + f", sınır {izin} gün",
                              "Kaynağın adresi ve biçimi denetlenmeli."))
     return out
+
+
+def susan_kaynak(b):
+    """Haber kaynağı okunuyor ama bilgi vermiyor (app/kaynak_nobeti.py). Yalnız yeni yazmayan yayıncı burada sayılmaz."""
+    r = _oku(b.out / "kaynak-nobeti.json") or {}
+    s = r.get("susan") or []
+    if not s:
+        return []
+    say = {}
+    for x in s:
+        say[x["neden"]] = say.get(x["neden"], 0) + 1
+    return [bulgu("susan_kaynak", "kaynaklar", "P2", f"{len(s)} kaynak okunuyor ama bilgi vermiyor.",
+                  ", ".join(f"{n}: {a}" for n, a in sorted(say.items())) + ". " + "; ".join(x["ad"] for x in s[:12]),
+                  "Kaynağın akış adresi ya da biçimi değişmiş olabilir; izinli başka yolu aranmalı.")]
+
+
+def donmus_veri(b):
+    """Yenilenmesi gereken gün geçtiği hâlde yenilenmeyen veri (config/veri_takvimi.json). Okuma hatası olmasa da görünür."""
+    from app import veri_tazele
+    if "server_runs" not in b.tablolar:  # yalnız gerçek arşivde anlamlı
+        return []
+    return [bulgu("donmus_veri", x["id"], "P2", f"{x['ad']} yenilenmiyor.",
+                  (f"son veri {x['son'][8:]}.{x['son'][5:7]}.{x['son'][:4]}, {x['gun']} gün geçti" if x["son"] else "veri yok")
+                  + f", sınır {x['izin']} gün", x["yapilacak"])
+            for x in veri_tazele.gecikenler(b.simdi.date(), b.kosu_dizini.parent.parent)]
 
 
 def kuyruk(b):
@@ -441,8 +511,17 @@ def yavas_adim(b):
     return out
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
-            uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
+def panel_onayi(b):
+    """Editörün paneldeki onayı hedef sayacına ulaşıyor mu? 23 Aralık 2026'ya kadar hiç ulaşmıyordu ve kimse fark etmedi."""
+    from app import server_sync
+    if not PANEL_KLASORU.exists() or server_sync.panel_onay():
+        return []
+    return [bulgu("panel_onayi", "", "P1", "Panelde verilen onaylar hedefe sayılamıyor.", "panel onay sayısını vermedi",
+                  "Panelin çalıştığı ve güncel sürümde olduğu denetlenmeli.")]
+
+
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_dustu, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
+            uretim_durdu, sessiz_kaynak, susan_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
 # --- Çalıştırma --------------------------------------------------------------------------------------------------------
@@ -494,7 +573,7 @@ def calistir(out, arsiv, kosu, onceki=None, kosular=None, dongu=DONGU, simdi=Non
         ozet = _isle(db, bulgular, b.kosu, b.olcum, b.simdi)
         rapor = {"ts": b.simdi.strftime("%Y%m%dT%H%M%SZ"), "kosu": b.kosu, "denetlenen_kural": len(kurallar), "denetlenen_adim": len(b.adimlar),
                  "bulgular": bulgular, "duzelen": ozet["duzelen"], "olcum": b.olcum, "yapay_zeka": ai_kopru.ozet(db, b.simdi),
-                 "publish_enabled": False}
+                 "ikinci_denemede_duzelen": {ad: h["hata"] for ad, h in b.hatalar.items() if not h["kod"]}, "publish_enabled": False}
         db.execute(RAPOR_DDL)
         db.execute("DELETE FROM bekci_raporu")  # yalnız son rapor; geçmiş defect_log içindedir
         db.execute("INSERT INTO bekci_raporu VALUES (?, ?)", [b.kosu, json.dumps(rapor, ensure_ascii=False)])

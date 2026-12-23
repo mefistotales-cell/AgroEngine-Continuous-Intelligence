@@ -1,0 +1,19 @@
+{
+  "aciklama": "Türkiye karşılığı aramasında kullanılacak SearXNG motorları, sunucuda engellenen motorlar ve sonuç azsa denenecek anahtarsız akademik API yedekleri. CAPTCHA, 403 ve hız sınırı aşılmaz; engelli motora istek gönderilmez.",
+  "engelli_motorlar": [
+    "brave",
+    "duckduckgo",
+    "qwant"
+  ],
+  "izinli_searxng_motorlari": [
+    "bing",
+    "google cse"
+  ],
+  "api_yedek": [
+    "crossref",
+    "europepmc",
+    "doaj",
+    "openalex"
+  ],
+  "api_yedek_aday_esigi": 5
+}

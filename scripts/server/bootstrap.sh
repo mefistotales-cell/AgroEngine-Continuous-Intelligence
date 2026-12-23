@@ -316,7 +316,10 @@ deploy() {
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-denetci.service /opt/agroengine/app/deploy/systemd/agroengine-denetci.timer /etc/systemd/system/
   # 24 saatlik sunucu testi birimi kurulur ama başlatılmaz (Server bootstrap → stres-baslat; docs/STRES_TESTI_24S.md).
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-stres.service /etc/systemd/system/
+  # Yayın köprüsü (docs/PUBLISH_BRIDGE.md): anahtar dosyası yoksa ya da PUBLISH_BRIDGE=on değilse hiçbir istek atmaz.
+  install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-yayin-koprusu.service /opt/agroengine/app/deploy/systemd/agroengine-yayin-koprusu.timer /etc/systemd/system/
   systemctl daemon-reload
+  if id agroengine-panel >/dev/null 2>&1; then systemctl enable --now agroengine-yayin-koprusu.timer; fi
   systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
   systemctl enable --now agroengine-denetci.timer
@@ -819,6 +822,9 @@ panel_status() {
   snap=/var/lib/agroengine/snapshot/research-readonly.duckdb
   if [ -f "$snap" ]; then stat -c 'boyut_bayt=%s zaman=%y' "$snap"; else echo "anlık görüntü yok"; fi
   systemctl is-active agroengine-mza-snapshot.timer || true
+  say "Yayın köprüsü"
+  systemctl is-active agroengine-yayin-koprusu.timer || true
+  journalctl -u agroengine-yayin-koprusu.service -n 40 -o cat --no-pager 2>/dev/null | grep '^YAYIN_KOPRUSU ' | tail -1 || true
   panel_yonetici_sayisi
 }
 

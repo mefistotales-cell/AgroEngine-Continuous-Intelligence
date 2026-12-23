@@ -1,12 +1,12 @@
 """Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
 
-- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, gemini, groq, openrouter, claude).
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, groq, openrouter, claude).
   Ollama varsayılan sırada değildir (bulut kredisi gerekir, 4 GB sunucuda yerel model çalışmaz);
   MODEL_ORDER ya da MODEL_PROVIDER ile açıkça seçilebilir.
   MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
 - Yalnızca anahtarı tanımlı sağlayıcılar denenir.
 - Bir sağlayıcı hata, zaman aşımı, kota (HTTP 429) ya da geçersiz JSON döndürürse sıradakine geçilir.
-- Günlük kota: MODEL_DAILY_LIMITS="gemini=40,groq=200". Kullanım MODEL_USAGE_DB (DuckDB) içinde
+- Günlük kota: MODEL_DAILY_LIMITS="groq=200". Kullanım MODEL_USAGE_DB (DuckDB) içinde
   model_usage tablosunda tutulur ve data dalında kalıcıdır.
 Anahtarlar kayda yazılmaz.
 """
@@ -23,16 +23,16 @@ from app import model_draft as md
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini
-# 22 Aralık 2026'da geri alındı: DeepSeek'in denetçisi ve yazımda yedeği. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
+# 23 Aralık 2026'da bütünüyle çıkarıldı (editör). Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
 # PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ayrıca uygulanır,
 # taban altında ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
-DEFAULT_ORDER = ("deepseek", "gemini", "groq", "openrouter", "claude")
-# Otonom sunucu döngüsü sırası (editör kararı, 22 Aralık 2026): DeepSeek → Gemini, ardından açılırsa ötekiler.
-AUTONOMOUS_ORDER = ("deepseek", "gemini", "claude", "groq", "openrouter")
-PAID = {"claude", "deepseek"}
+DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
+# Otonom sunucu döngüsü sırası (editör kararı, 23 Aralık 2026): DeepSeek, ardından açılırsa ötekiler. Gemini hiçbir sırada yok.
+AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
+PAID = {"claude", "deepseek", "nanogpt"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
@@ -40,12 +40,17 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 # DeepSeek'in 2 USD bakiye tabanı ayrı bir korumadır ve durur (app/model_draft.py).
 
 
-# Denetçiler yazandan önce denenir, sırayla. Editör kararı (22 Aralık 2026): "Claude bitmiş, kullanma; DeepSeek ve Gemini'ye geç." Yazan DeepSeek,
-# denetleyen Gemini. Claude'un kredisi yüklenince MODEL_KAPALI'dan çıkarmak yeter: Gemini'nin arkasında yine denetler, yazmaz.
-DENETCILER = ("gemini", "claude")
+# Denetçiler yazandan önce denenir, sırayla. Editör kararı (23 Aralık 2026): "Gemini'yi tamamen çıkar" (kredisi bitti, HTTP 402). Açık denetçi yoksa
+# DeepSeek yazıyı görmemiş yeni oturumda ikinci kez okur (denet) ve karara "bagimsiz: false" yazılır. Claude'un kredisi yüklenirse MODEL_KAPALI'dan
+# çıkarmak yeter: denetler, yazmaz.
+DENETCILER = ("claude",)
 # Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
 # beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
-KAPALI = "groq,openrouter,claude"
+# NanoGPT açık (editör, 23 Aralık 2026): sunucuda yalnız yazı adımlarında, yazar olarak (scripts/server/ai_env.py, cycle.sh).
+KAPALI = "groq,openrouter,claude,gemini"
+# Yedek (editör, 23 Aralık 2026: "diğeri denesin, yedek"): sıradaki sağlayıcıların hiçbiri cevap vermezse aynı isteği bu dener; onlar çalışırken
+# hiç çağrılmaz. Denetçi sınavında zor metinlerde 12 hatanın 7'sini buldu (DeepSeek 12'sini): denetimde de yalnız DeepSeek susunca bakar.
+YEDEK = "nanogpt"
 
 
 def kapali() -> set[str]:
@@ -66,7 +71,7 @@ def zero_spend(env=None):
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",),
-        "deepseek": ("DEEPSEEK_API_KEY",)}
+        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",)}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -84,11 +89,11 @@ EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar bekleni
 
 def providers():
     return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
-            "deepseek": md.deepseek}
+            "deepseek": md.deepseek, "nanogpt": md.nanogpt}
 
 
 def autonomous_order(env=None):
-    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → Gemini → ötekiler.
+    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → ötekiler.
 
     Anahtar ya da maliyet izni yoksa boş/yedek liste döner (asla çökmez)."""
     base_env = dict(os.environ if env is None else env)
@@ -123,6 +128,15 @@ def paid_allowed(env=None):
     return {n.strip().lower() for n in (env.get("PAID_PROVIDERS") or "").split(",") if n.strip()} - {"claude"}
 
 
+def yedek(env=None) -> list[str]:
+    """Yedek sağlayıcı: anahtarı varsa, kapalı değilse ve ücretliyse açık izni varsa. MODEL_YEDEK ile değiştirilir (boş değer kapatır)."""
+    env = os.environ if env is None else env
+    ad = env.get("MODEL_YEDEK", YEDEK).strip().lower()
+    if ad not in KEYS or ad in kapali() or not any(env.get(k) for k in KEYS[ad]):
+        return []
+    return [ad] if ad not in BILLABLE or not zero_spend(env) or ad in paid_allowed(env) else []
+
+
 def limits(env=None):
     """Günlük çağrı sınırları: yalnız MODEL_DAILY_LIMITS ile açıkça konanlar; varsayılan sınır yok."""
     env = os.environ if env is None else env
@@ -139,11 +153,19 @@ def _db():
     if not path:
         return None
     try:
-        import duckdb  # noqa: F401
+        import duckdb
     except ImportError:
         return None
     from app.consistency import connect_archive_db
-    return connect_archive_db(path)
+    # Kullanım kaydı yazarı durdurmaz: dosya o an açılamıyorsa kısa beklenir, yine açılamazsa çağrı yalnız bellekte sayılır.
+    for bekle in (.2, .5, 1, 0):
+        try:
+            return connect_archive_db(path)
+        except duckdb.Error as h:
+            if not bekle:
+                print(f"::warning::yapay zekâ kullanım kaydı açılamadı: {type(h).__name__}: {str(h)[:160]}")
+            time.sleep(bekle)
+    return None
 
 
 def used_today(provider, day):
@@ -160,6 +182,11 @@ def used_today(provider, day):
 # modellerde HTTP 402 aldı (3 günde 177 boş çağrı). OpenRouter günlük ücretsiz kotası UTC gece yarısı yenilenir.
 BREAKER_H = int(os.environ.get("MODEL_BREAKER_H", "24"))
 HTTP_CODE = re.compile(r"HTTP (\d{3})")
+# Erişim kesintisi (23 Aralık 2026): anahtar reddi, sunucu hatası ve zaman aşımında her iş sağlayıcıyı yeniden deniyor, çağrı başına üç dakikaya
+# kadar bekliyordu; adımın süresi boşa gidiyordu. Anahtar reddi bir saat, art arda üç erişim hatası on beş dakika bekletir. Süre dolunca bir çağrı
+# denenir; başarılı olursa bekleme biter, olmazsa yenilenir.
+RED_DK, KESINTI_DK, KESINTI_SAYISI = 60, 15, 3
+ERISIM_HATASI = re.compile(r"HTTP 5\d\d|(?:başarısız|okunamadı): [A-Z]\w+$")
 
 
 def block_until(error, ts):
@@ -170,7 +197,16 @@ def block_until(error, ts):
     codes = set(HTTP_CODE.findall(error))
     if codes == {"402"}:
         return ts + timedelta(hours=BREAKER_H)
+    if codes and codes <= {"401", "403"}:
+        return ts + timedelta(minutes=RED_DK)
     return None
+
+
+def _neden(error):
+    error = error or ""
+    if "free-models-per-day" in error.lower():
+        return "günlük ücretsiz kota"
+    return "HTTP 402 ödeme" if "402" in HTTP_CODE.findall(error) else "anahtar reddedildi"
 
 
 def _naive(ts):
@@ -193,13 +229,19 @@ def _history(provider, since):
 def cooling(provider, now=None):
     """Sağlayıcı beklemedeyse (bitiş zamanı, neden) döndürür; son hesap düzeyi engelden sonra başarı varsa None."""
     now = _naive(now or datetime.now(timezone.utc))
+    kesinti, son = 0, None  # en yeniden geriye art arda erişim hatası
     for ts, ok, error in _history(provider, now - timedelta(hours=max(BREAKER_H, 24))):
         if ok:
             return None
         until = block_until(error, _naive(ts))
         if until:
-            return (until, "HTTP 402 ödeme" if "free-models-per-day" not in (error or "").lower()
-                    else "günlük ücretsiz kota") if until > now else None
+            return (until, _neden(error)) if until > now else None
+        if kesinti is not None and ERISIM_HATASI.search((error or "").strip()):
+            kesinti, son = kesinti + 1, son or _naive(ts)
+            if kesinti >= KESINTI_SAYISI and son + timedelta(minutes=KESINTI_DK) > now:
+                return son + timedelta(minutes=KESINTI_DK), "erişim kesintisi"
+        else:
+            kesinti = None
     return None
 
 
@@ -225,12 +267,12 @@ def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
     """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
     görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür."""
     sira = review_order()
-    baska = [n for n in sira if n != yazar]
+    baska = [n for n in sira if n != yazar and n not in yedek()]
     if baska or yazar not in sira:
         try:
             return sor(yuk, system=system, validate=validate, _names=baska or sira, exclude=(yazar,) if yazar else ()), True
         except RuntimeError:
-            if yazar not in sira:
+            if yazar not in sira + yedek():
                 raise
     return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar]), False
 
@@ -250,6 +292,7 @@ def route(payload, call=None, _names=None, _retrying=0, system=None, validate=No
     validate = validate or _valid
     table = call or providers()
     names = [n for n in (_names or order()) if n not in exclude]
+    names += [n for n in yedek() if n not in names and n not in exclude and n in table]
     if not names:
         raise RuntimeError("Model credentials or model ID not configured")
     caps, day = limits(), datetime.now(timezone.utc).date().isoformat()

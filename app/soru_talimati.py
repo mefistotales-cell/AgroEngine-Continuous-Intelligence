@@ -106,8 +106,15 @@ def sebep_sonuc_sorulari() -> list[dict]:
     return out
 
 
+def ek_sorular(ayar=None) -> list[dict]:
+    """Listeye sonradan giren sorunların elle yazılmış soruları. Numaraları sona eklenir: sorulmuş soruların kaydı numaraya bağlıdır."""
+    a = ayar or json.loads(AYAR.read_text(encoding="utf-8"))
+    return [{"no": q["no"], "tur": q["tur"], "soru": q["soru"], "arama": q["arama"], "grup": "sorun", "urun": "",
+             "sorun": q["sorun"], "capa": a["capalar"][q["sorun"]]} for q in a["cekirdek_ek"]]
+
+
 def tum_sorular() -> list[dict]:
-    return sorular() + sebep_sonuc_sorulari()
+    return sorular() + sebep_sonuc_sorulari() + ek_sorular()
 
 
 def ele(q, adaylar) -> list[dict]:
@@ -142,11 +149,26 @@ def durum(elenen) -> str:
 
 
 def ara(ist, q, t, yildan=2005) -> list[dict]:
-    """Bir sorunun OpenAlex sonuçları, sonuç cümleleriyle. Erişilemezse multilingual_pilot.Erisilemedi."""
+    """Bir sorunun yayınları, sonuç cümleleriyle. OpenAlex günlük hakkı dolunca Europe PMC ve Crossref aranır.
+
+    Erişilemezse multilingual_pilot.Erisilemedi. Ön baskı alınmaz."""
     from app import arastirma_dersleri as dersler, cozum_kesfi, multilingual_pilot as mp
+    try:
+        kayitlar = mp.openalex_ara(ist, q["arama"], n=10, yildan=yildan)
+    except mp.Erisilemedi as ilk:
+        kayitlar, cevap = [], False
+        for ara_, suzgec in ((mp.europepmc_ara, ' NOT SRC:PPR NOT PUB_TYPE:"Retracted Publication"'),
+                             (mp.crossref_ara, ",type:journal-article")):
+            try:
+                kayitlar += ara_(ist, q["arama"], n=10, yildan=yildan, suzgec=suzgec)
+                cevap = True
+            except (mp.Erisilemedi, ValueError, KeyError, TypeError):
+                continue
+        if not cevap:
+            raise ilk
     return [{"anahtar": k["doi"] or k["kimlik"], **{a: k[a] for a in ("doi", "url", "baslik", "ozet", "yil", "ulkeler")},
              "cozumler": cozum_kesfi.cozum_cumleleri(k["ozet"], t)}
-            for k in mp.openalex_ara(ist, q["arama"], n=10, yildan=yildan)
+            for k in kayitlar
             if k["baslik"] and not dersler.dislama_eslesmesi(f"{k['baslik']} {k['ozet'] or ''}")]
 
 
@@ -219,7 +241,7 @@ def derle(out, veri=VERI) -> dict:
         if d in ("zayıf", "yok"):
             cevapsiz.append(q["no"])
         _bulgu_ekle(bulgular, q, elenen)
-    ozet = {"soru": SORU_SAYISI + SEBEP_SONUC_SAYISI, "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
+    ozet = {"soru": len(tum_sorular()), "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
             "grup": {k: dict(v) for k, v in grup.items()}, "bulgu": len(bulgular), "yayin": len({k[1] for k in bulgular}),
             "cevapsiz": cevapsiz, "publish_enabled": False}
     veri = Path(veri)

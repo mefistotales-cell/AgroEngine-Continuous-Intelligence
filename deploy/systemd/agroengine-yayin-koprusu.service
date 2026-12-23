@@ -1,0 +1,32 @@
+[Unit]
+Description=AgroEngine yayın köprüsü (onaylı yazıyı site deposuna yalnız TASLAK istek olarak gönderir; docs/PUBLISH_BRIDGE.md)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Panel kullanıcısı: onay kayıtlarını yalnız o okur. Döngü (agroengine) site anahtarını göremez.
+User=agroengine-panel
+Group=agroengine-panel
+WorkingDirectory=/opt/agroengine/app
+Environment=PUBLISH_BRIDGE=off
+# Dosyada PUBLISH_BRIDGE ve SITE_TASLAK_TOKEN bulunur (600 root); dosya yoksa köprü kapalıdır.
+EnvironmentFile=-/etc/agroengine/yayin-koprusu.env
+Environment=PANEL_RBAC_DB=/var/lib/agroengine-panel/panel_rbac.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/agroengine/venv/bin/python -m app.yayin_koprusu
+TimeoutStartSec=10min
+StateDirectory=agroengine-panel
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+MemoryMax=256M

@@ -40,8 +40,9 @@ import re
 import subprocess
 import sys
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+import urllib.request
 
 SCHEMA = 1
 RUNS_IN_BUNDLE = 6
@@ -139,6 +140,7 @@ def paketle_tablolar(state, beats, surum):
 
 
 KESIF_SINIRI = 400_000
+PANEL_ONAY = "http://127.0.0.1:8790/onay-sayisi"
 
 
 # Döngü raporları: durum dosyasındaki ad → çıktı klasöründeki dosya. Buraya yazılmayan rapor sunucudan dışarı çıkmaz.
@@ -148,11 +150,11 @@ RAPORLAR = {
     "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "tob_erisim": "tob-erisim.json",
     "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "bilgi_bekcisi": "bilgi-bekcisi.json", "ai_drafts": "drafts-report.json",
     "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
-    "soru_taramasi": "soru-taramasi.json", "kunye_okuyucu": "kunye-okuma.json", "sorun_avcisi": "sorun-avcisi.json", "talep_masasi": "talep-masasi.json", "cozum_uretici": "cozum-uretici.json",
+    "soru_taramasi": "soru-taramasi.json", "kunye_okuyucu": "kunye-okuma.json", "sorun_avcisi": "sorun-avcisi.json", "talep_masasi": "talep-masasi.json", "hipotez_motoru": "hipotez-motoru.json", "cozum_uretici": "cozum-uretici.json",
     "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json", "bulgu_dogrulama": "bulgu-dogrulama.json", "ongoru_defteri": "ongoru-defteri.json",
     "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "son_denetci": "son-denetci.json", "arastirma_havuzu": "arastirma-havuzu.json", "yenilik_takibi": "yenilik-takibi.json",
-    "motor_sayim": "motor-sayim.json",
+    "motor_sayim": "motor-sayim.json", "kaynak_nobeti": "kaynak-nobeti.json", "olgunluk": "olgunluk.json",
 }
 # Raporu durum dosyasına girmeyen döngü adımı → nedeni. Her adım ya RAPORLAR'da ya buradadır (tests/test_raporsuz_adimlar.py);
 # sonucu hiçbir yere ulaşmayan adım döngüye girmez.
@@ -188,6 +190,7 @@ RAPORSUZ = {
     "run_ledger": "hazineye yazar (run_ledger); panel okur",
     "github_watch": "raporu `github_schedule` adıyla gider",
     "tuik_sdmx": "kendi paketi vardır (`tuik_sdmx`)",
+    "veri_tazele": "taze kopyayı $STATE/veri-taze altına yazar; kesif_motoru, bulgu_dogrulama ve ongoru_defteri okur, geciken veriyi motor bekçisi söyler",
     "tuik_tazele": "dosyayı sunucuya indirir; kesif_motoru, varsayim, bulgu_dogrulama ve ongoru_defteri okur",
     "auto_inventory": "özeti panel sunucudaki dosyadan okur",
 }
@@ -266,6 +269,17 @@ def resolve_code_version(version_file=None, app_dir=None):
     return None, err
 
 
+def panel_onay(adres=PANEL_ONAY):
+    """Paneldeki editör onaylarının gün gün sayısı; panel kapalıysa None. Döngü kullanıcısı panel veritabanını okuyamaz, sayıyı panelden ister."""
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(adres, timeout=5) as r:
+            d = json.loads(r.read(100_000))
+        return {"gunler": {str(date.fromisoformat(g)): int(n) for g, n in d["gunler"].items()}, "bekleyen": int(d["bekleyen"]),
+                **({"kararlar": {k: int(d["kararlar"].get(k, 0)) for k in ("onay", "duzeltme", "ret")}} if "kararlar" in d else {})}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def export(state, out, code_version=None, version_file=None, app_dir=None):
     """Son çalışmaların paketini atomik olarak yazar (sunucuda, döngü sonunda)."""
     state = Path(state)
@@ -288,7 +302,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     watch = read_watch(state / "watch" / "github-watch.json")  # saatlik bekçi; döngü 4 saatte bir kopyalar
     from app import tuik_sdmx
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
-              "code_version": code_version, "resources": olcu, "runs": runs, "calisma_kaydi": kayit_ozeti, "github_watch": watch,
+              "code_version": code_version, "resources": olcu, "runs": runs, "calisma_kaydi": kayit_ozeti, "github_watch": watch, "panel_onay": panel_onay(),
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
     from app import toplama_paketi as tp
     paketle_tablolar(state, beats, code_version or "")
@@ -467,6 +481,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
     status["calisma_kaydi"] = bundle.get("calisma_kaydi")  # hazineye ulaşmayı bekleyen çalışma sayısı
+    status["panel_onay"] = bundle.get("panel_onay") or onceki_durum(status_path).get("panel_onay")  # panel o an kapalıysa son bilinen sayı
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     onceki = onceki_durum(status_path)
     # Üst denetçi döngüden bağımsızdır; özeti saatlik bekçi dosyasıyla gelir (app/github_watch.py), RAPORLAR'da değildir.

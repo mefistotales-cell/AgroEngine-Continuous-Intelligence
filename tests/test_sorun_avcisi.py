@@ -36,7 +36,7 @@ def test_yeni_sorun_motorlarin_listesine_girer_ve_tekrar_eklenmez(tmp_path, monk
     r = _calis(tmp_path, YENI)
     assert r["haber"] == 2 and len(r["yeni"]) == 1 and r["yeni"][0]["id"].startswith("bulunan-")
     monkeypatch.setenv("BULUNAN_SORUNLAR", str(tmp_path / "liste.json"))
-    assert len(aq.tum_sorunlar()) == 32
+    assert len(aq.tum_sorunlar()) == 43
     assert any(g["eksik"] == YENI["sorun"] and g["konu"] == "periyodisite" for g in aq.sorun_gorevleri(T0))
     r = _calis(tmp_path, YENI)
     assert r["yeni"] == [] and r["elenen"][0]["neden"].startswith("bilinen sorun") and r["toplam"] == 1

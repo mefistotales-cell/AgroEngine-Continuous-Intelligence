@@ -21,6 +21,7 @@ INDEKS = (
     "il_kapsami", "dogrulama", "durum", "kosu",
 )
 KARANTINA = ("depo", "anahtar", "sinif", "motor", "neden", "kanit", "kosu")
+PARCA = 20_000
 
 
 def yukle(yol=None):
@@ -309,6 +310,14 @@ def _isle(kayit, cfg, iller, geri, kosu, indeks, karantina):
     indeks.append(_satir(kayit["depo"], kayit["key"], karar, kosu))
 
 
+def _toplu_yaz(db, tablo, kolonlar, satirlar):
+    """Sütun başına tek JSON dizisiyle toplu ekleme. Satır satır ekleme yüz binlerce kayıtta döngünün en uzun adımıydı (865 sn, 23 Aralık 2026)."""
+    sec = ", ".join("unnest(from_json(?, '[\"VARCHAR\"]'))" for _ in kolonlar)
+    for i in range(0, len(satirlar), PARCA):
+        parca = satirlar[i:i + PARCA]
+        db.execute(f"INSERT INTO {tablo} SELECT {sec}", [json.dumps([None if s[k] is None else str(s[k]) for s in parca], ensure_ascii=False) for k in kolonlar])
+
+
 def yaz(db_yol, rapor, cikti):
     cikti = Path(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
@@ -324,10 +333,8 @@ def yaz(db_yol, rapor, cikti):
                        "neden VARCHAR, kanit VARCHAR, kosu VARCHAR, PRIMARY KEY(depo, anahtar))")
             db.execute("DELETE FROM hazine_indeks")
             db.execute("DELETE FROM hazine_karantina")
-            for s in rapor["indeks"]:
-                db.execute(f"INSERT INTO hazine_indeks VALUES ({','.join('?' * len(INDEKS))})", [s[k] for k in INDEKS])
-            for s in rapor["karantina"]:
-                db.execute(f"INSERT INTO hazine_karantina VALUES ({','.join('?' * len(KARANTINA))})", [s[k] for k in KARANTINA])
+            _toplu_yaz(db, "hazine_indeks", INDEKS, rapor["indeks"])
+            _toplu_yaz(db, "hazine_karantina", KARANTINA, rapor["karantina"])
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import io
 import json
+import threading
 
 import pytest
 
 from app import knowledge, yenilik_takibi as yt
+from app.analysis_queue import Queue
 from app.engine_registry import LAYERS
 
 OZET = ("We evaluated subsurface drip irrigation in cotton fields in Adana, Turkey, over two seasons. Compared with "
@@ -138,6 +140,35 @@ def test_islenen_makale_icin_model_ikinci_kez_cagrilmaz(tmp_path):
     assert rapor["aday"] == 0
 
 
+def test_hazine_kaydi_varken_kuyruk_bos_olsa_da_yeniden_yazilmaz(tmp_path):
+    """Kuyruk unutulunca aynı 9 yenilik kaydı model yeniden yazdığı için çoğalıyordu."""
+    db = _hazine(tmp_path)
+    yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI), opener=_opener())
+    from app.consistency import open_archive_db
+    with open_archive_db(str(db)) as con:
+        con.execute("DELETE FROM analysis_queue")
+        n1 = con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0]
+
+    def patlar(*a, **k):
+        raise AssertionError("hazine kaydı varken model çağrıldı")
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=patlar, opener=_opener())
+    with open_archive_db(str(db)) as con:
+        n2 = con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0]
+    assert rapor["aday"] == 0 and n1 == n2 == 1
+
+
+def test_bos_sorun_alani_yeni_surum_yazmaz(tmp_path):
+    db = _hazine(tmp_path)
+    yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI), opener=_opener())
+    mevcut = [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK][0]
+    ayni = knowledge.entry("technology", mevcut["key"], {**mevcut["payload"], "sorun": None}, mevcut["sources"], yt.KAYNAK)
+    assert yt.degismeyenleri_ayikla(db, [ayni]) == []
+    knowledge.store(db, yt.degismeyenleri_ayikla(db, [ayni]), "2026-12-23")
+    from app.consistency import open_archive_db
+    with open_archive_db(str(db), read_only=True) as con:
+        assert con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0] == 1
+
+
 def test_kisa_ozetten_cikarim_yapilmaz(tmp_path):
     db = _hazine(tmp_path)
 
@@ -217,3 +248,47 @@ def test_hafizadaki_kaynakli_sayi_aktarilabilir(tmp_path):
                                             "aciklama": "Önceki pilotta 4200 kg/da ölçülmüştü"}}
     rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti), opener=_opener())
     assert rapor["yenilik"] == 1 and rapor["hata"] == 0, "hafızadan gelen kaynaklı sayı uydurma sayılmaz"
+
+
+def test_adaylar_ayni_anda_degerlendirilir_ve_sonuclar_karismaz(tmp_path):
+    """23 Aralık 2026: tek tek işlenince her döngüde 100 adayın 46'sı süreye yetişmiyordu."""
+    db, bulusma, kilit, sira = _hazine(tmp_path, n=6), threading.Barrier(3, timeout=20), threading.Lock(), []
+
+    def rota(yuk, system=None, validate=None):
+        bulusma.wait()  # üç çağrı aynı anda sürmüyorsa sınama hata verir
+        with kilit:
+            sira.append(yuk)
+            n = len(sira)
+        return json.dumps(CIKTI if n % 2 else {"yenilik": False, "neden": "gözlem"}, ensure_ascii=False)
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener(), isci=3)
+    assert (rapor["yenilik"], rapor["yenilik_degil"], rapor["hata"], rapor["sure_doldu"]) == (3, 3, 0, 0)
+    gorevler = [t for t in Queue.load(db).tasks.values() if t["kind"] == "yenilik"]
+    assert len(gorevler) == 6 and all(t["status"] == "done" for t in gorevler)
+    kayitli = {e["payload"]["kaynak_arastirma"] for e in knowledge.latest(db, kinds=["technology"])}
+    assert kayitli == {t["subject"] for t in gorevler if t["result"]["yenilik"]} and len(kayitli) == 3
+
+
+def test_beklenmedik_hata_oteki_adaylari_durdurmaz(tmp_path):
+    db, kilit, sayac = _hazine(tmp_path, n=4), threading.Lock(), []
+
+    def rota(yuk, system=None, validate=None):
+        with kilit:
+            sayac.append(1)
+            n = len(sayac)
+        if n == 1:
+            raise KeyError("beklenmedik")
+        return json.dumps(CIKTI, ensure_ascii=False)
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener(), isci=2)
+    assert (rapor["yenilik"], rapor["hata"]) == (3, 1)
+    durum = sorted(t["status"] for t in Queue.load(db).tasks.values())
+    assert durum == ["done", "done", "done", "pending"]
+
+
+def test_hepsi_beklenmedik_hatayla_biterse_adim_basarisiz_gorunur(tmp_path):
+    db = _hazine(tmp_path, n=2)
+
+    def rota(*a, **k):
+        raise KeyError("genel arıza")
+    with pytest.raises(KeyError):
+        yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener(), isci=2)
+    assert {t["status"] for t in Queue.load(db).tasks.values()} == {"pending"}  # görev kaybolmaz

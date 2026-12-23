@@ -2,7 +2,8 @@
 
 - USDA FAS PSD (apps.fas.usda.gov/psdonline, giriş gerektirmez): psd_alldata_csv.zip içinden Türkiye (TU) satırları,
   seçili ürünlerin alan, üretim, verim ve arz-talep kalemleri. USDA kendi tahminini yapar (ataşe raporları):
-  TÜİK/FAO aktarımı değildir; çapraz doğrulamada bağımsız yayıncıdır.
+  TÜİK/FAO aktarımı değildir; çapraz doğrulamada bağımsız yayıncıdır. Kaynak okunamazsa aynı dosyanın diğer
+  resmî yolu, sonra GitHub günlük kopyası denenir.
 - Eurostat apro_cpsh1 (Avrupa Komisyonu, SDMX 2.1 API, giriş gerektirmez): Türkiye (geo=TR) bitkisel üretim;
   alan, üretim, verim (Türkiye verisi ulusal kaynaktan aktarılır: aktarım tutarlılığı).
 - FAOSTAT toplu dosya: yalnız HEAD/koşullu istek; değiştiyse kaydedilir (indirme source-intake'tedir).
@@ -23,6 +24,9 @@
   üye ülkeler, son 35 gün. Fiyat, birim, ürün, pazar ve teslim aşaması portalın YAZDIĞI GİBİ kaydedilir (para birimi
   çevrilmez, vadeli işlem fiyatı değildir). Küresel 1000 haftalık programı: cuma, haftada bir.
 
+- Dış ticaret aynası (app/ticaret_aynasi.py; BM Comtrade ve Eurostat Comext, giriş gerektirmez): Türkiye'nin bildirdiği
+  ihracat ile alıcıların bildirdiği ithalat, miktar olarak; bütün ürünlerin son altı yılı bir haftada döner. Çapraz doğrulamada iki ayrı köken.
+
 Borsa ve hal fiyatı bu depoda toplanmaz (editör kararı, 22 Aralık 2026): Çukurova Defteri deposundadır.
 
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
@@ -36,19 +40,25 @@ Kullanım (open-data.yml):
   python -m app.open_data report --archive A --out DIR [--apply]
   python -m app.open_data uyari --archive A --out DIR   (sunucu döngüsü, her döngü; değişmeyen bülten atlanır)
 """
+from app import ticaret_aynasi
 from app.consistency import open_archive_db
 import argparse
 import csv
+import hashlib
 import io
 import json
 import os
 import re
+import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 PSD_URL = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+# Aynı dosyanın büyük/küçük harf farkı: bazı ağlar bir yolu düşürüp ötekini verebiliyor (23 Aralık 2026).
+PSD_URL_YEDEK = "https://apps.fas.usda.gov/PSDOnline/Downloads/psd_alldata_csv.zip"
+PSD_ZAMAN_ASIMI = 45  # sunucu apps.fas.usda.gov'a ulaşamazsa 300 sn beklenmez, yedek yola geçilir
 PSD_COMMODITIES = {410000: "wheat", 430000: "barley", 440000: "maize", 2224000: "sunflower", 2631000: "cotton",
                    2222000: "soy", 422110: "rice"}  # kod sayı olarak karşılaştırılır (baştaki sıfır dosyada olmayabilir)
 TURKEY_NAMES = {"turkey", "türkiye", "turkiye"}
@@ -66,8 +76,18 @@ AB_URUNLER = ("cereal", "dairy", "beef", "pigmeat", "poultry", "oilseeds", "rice
 AB_ULKELER = "IT,ES,FR,GR,PT,CY,BG,RO,HU,PL,DE,NL"  # Akdeniz, Türkiye'ye komşu ve büyük üreticiler
 AB_GUN = 35
 HOSTS["ab_piyasa"] = ["api.tech.ec.europa.eu"]
+HOSTS["ticaret"] = list(ticaret_aynasi.SUNUCULAR)
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "mgm": "Meteoroloji Genel Müdürlüğü",
-                "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı"}
+                "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı",
+                "ticaret": ticaret_aynasi.KAYNAK}
+# Sunucudan okunamayan dosyanın yedeği: apps.fas.usda.gov sunucuya cevap vermiyor (13-23 Aralık 2026), GitHub'a
+# veriyor. "Açık veri yedeği" iş akışı (acik-veri-yedek.yml) dosyayı günde bir kez kaynağından indirir ve hiç
+# değiştirmeden bu Release ekine koyar. 23 Aralık 2026 arşivi: son başarılı okuma 13.12; sunucu denemeleri
+# `HTTPError: 404` (Release henüz yok, asıl hata gizlenmiş). Sıra: asıl adres → aynı dosyanın diğer resmî yolu →
+# GitHub Release kopyası. Kayıt ve atıf her zaman asıl kaynağa aittir; özeti tutmayan ya da bayat kopya kullanılmaz.
+YEDEK_TABAN = "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-acik/"
+YEDEK = {"psd": (PSD_URL, "psd_alldata_csv.zip")}
+YEDEK_GUN = 3
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -321,6 +341,23 @@ def _collect_ab(archive, opener, accessed, now):
     return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
 
 
+def _okuma_sayisi(kaynak, archive):
+    if not archive or not Path(archive).is_file():
+        return 0
+    with open_archive_db(str(archive), read_only=True) as db:
+        if "source_yield" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return 0
+        return db.execute("SELECT count(*) FROM source_yield WHERE source = ? AND status = 'ok'", [kaynak]).fetchone()[0]
+
+
+def _collect_ticaret(archive, opener, accessed, now, bekle=time.sleep):
+    konular, yillar = ticaret_aynasi.sira(_okuma_sayisi("ticaret", archive), now.year)
+    kayit, hata = ticaret_aynasi.topla(lambda u: _fetch(u, HOSTS["ticaret"], None, opener=opener)["data"], konular, yillar, accessed, bekle)
+    if not kayit:
+        raise OSError("dış ticaret okunamadı: " + "; ".join(hata))
+    return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
+
+
 def _tekil(kayitlar):
     gor, out = set(), []
     for r in kayitlar:
@@ -331,14 +368,75 @@ def _tekil(kayitlar):
     return out
 
 
-def _fetch(url, hosts, meta, head_only=False, opener=None):
+def _fetch(url, hosts, meta, head_only=False, opener=None, timeout=300, retries=2):
     from app import robots_gate, source_files
     from app.cost_discovery import _get_once
     if not robots_gate.allowed(url, AGENT, lambda u: _get_once(u, hosts, None if opener is None else (lambda x: opener(x, {})[2]))):
         raise PermissionError("robots.txt izin vermiyor")
     if head_only:
         return source_files.head(url, meta, opener=opener, agent=AGENT)
-    return source_files.fetch(url, meta, opener=opener, agent=AGENT, max_bytes=300_000_000, timeout=300)
+    return source_files.fetch(url, meta, opener=opener, agent=AGENT, max_bytes=300_000_000, timeout=timeout, retries=retries)
+
+
+def _hata_yaz(e):
+    return f"{type(e).__name__}: {getattr(e, 'code', '') or str(e)[:200]}"
+
+
+def _fetch_psd(meta, opener=None):
+    """USDA PSD: önce kayıtlı adres, olmazsa aynı dosyanın diğer resmî yolu. İkisi de robots ve TLS ile okunur.
+    Künye ve atıf her zaman kayıtlı asıl adrese aittir."""
+    hatalar = []
+    for url in (PSD_URL, PSD_URL_YEDEK):
+        try:
+            got = _fetch(url, HOSTS["psd"], meta, opener=opener, timeout=PSD_ZAMAN_ASIMI, retries=1)
+            if got.get("meta") is not None:
+                got["meta"]["url"] = PSD_URL
+            return got
+        except Exception as e:
+            hatalar.append(f"{url}: {_hata_yaz(e)}")
+    raise OSError("PSD kaynağı okunamadı: " + " | ".join(hatalar))
+
+
+def yedekle(kaynak, out, opener=None, now=None):
+    """GitHub işi: dosyayı kaynağından indirir (robots kapısı dahil), ayrıştırılabildiğini sınar, dosyayı ve künyesini `out` içine yazar."""
+    now = now or datetime.now(timezone.utc)
+    url, ad = YEDEK[kaynak]
+    got = _fetch(url, HOSTS[kaynak], None, opener=opener)
+    kayit = len({"psd": parse_psd}[kaynak](got["data"], now.date().isoformat()))
+    kunye = {"kaynak": kaynak, "url": url, "dosya": ad, "okundu": now.isoformat(timespec="minutes"), "kayit": kayit, "publish_enabled": False,
+             **{k: got["meta"].get(k) for k in ("sha256", "size", "etag", "last_modified")}}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / ad).write_bytes(got["data"])
+    (Path(out) / f"{kaynak}-kunye.json").write_text(json.dumps(kunye, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("ACIK_VERI_YEDEK " + json.dumps(kunye, ensure_ascii=False))
+    return kunye
+
+
+def _yedekten(kaynak, meta, now, opener=None):
+    """Kaynağın GitHub'daki günlük kopyası; _fetch ile aynı biçimde döner. Künye asıl adresin kaydını tazeler."""
+    from app import source_files
+    url, ad = YEDEK[kaynak]
+
+    def oku(dosya, sinir):
+        try:
+            return source_files.fetch(YEDEK_TABAN + dosya, None, opener=opener, agent=AGENT, max_bytes=sinir, timeout=120)["data"]
+        except Exception as e:
+            kod = getattr(e, "code", "")
+            raise FileNotFoundError(f"yedek kopya yok ({YEDEK_TABAN}{dosya}): {_hata_yaz(e)}"
+                                    + (f" HTTP {kod}" if kod else "")) from e
+    kunye = json.loads(oku(f"{kaynak}-kunye.json", 100_000))
+    okundu = datetime.fromisoformat(kunye["okundu"])
+    if kunye.get("url") != url or now - okundu > timedelta(days=YEDEK_GUN):
+        raise ValueError(f"yedek kopya kullanılmadı: {kunye.get('url')}, okunduğu gün {okundu:%d.%m.%Y}")
+    meta = {**(meta or {})}
+    durum = "yeni" if not meta.get("sha256") else "değişmedi" if meta["sha256"] == kunye["sha256"] else "değişti"
+    veri = None if durum == "değişmedi" else oku(ad, 300_000_000)
+    if veri is not None and hashlib.sha256(veri).hexdigest() != kunye["sha256"]:
+        raise ValueError("yedek kopyanın özeti künyesiyle tutmuyor")
+    an = now.isoformat(timespec="minutes")
+    meta.update({k: kunye.get(k) for k in ("url", "sha256", "size", "etag", "last_modified")}, last_seen=an, status=durum,
+                first_seen=meta.get("first_seen") or an, last_changed=meta.get("last_changed") if durum == "değişmedi" else an)
+    return {"status": durum, "data": veri, "meta": meta}
 
 
 class _Bitti(Exception):
@@ -350,7 +448,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI,
-           "ab_piyasa": AB_API}[source]
+           "ab_piyasa": AB_API, "ticaret": ticaret_aynasi.COMTRADE}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
@@ -358,7 +456,21 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["records"], rep["files"], rep["note"] = _collect_ab(archive, opener, accessed, now)
             rep["file_status"] = f"{AB_GUN} gün"
             raise _Bitti
-        got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
+        if source == "ticaret":
+            rep["records"], rep["files"], rep["note"] = _collect_ticaret(archive, opener, accessed, now)
+            rep["file_status"] = "listenin bir bölümü"
+            raise _Bitti
+        try:
+            got = _fetch_psd(meta, opener) if source == "psd" else _fetch(
+                url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
+        except Exception as e:
+            if source not in YEDEK:
+                raise
+            try:
+                got = _yedekten(source, meta, now, opener)
+                rep["note"] = f"kaynağın kendisi okunamadı ({_hata_yaz(e)}); GitHub'daki günlük kopyadan okundu"
+            except Exception as yedek_hata:
+                raise RuntimeError(f"{_hata_yaz(e)}; yedek {_hata_yaz(yedek_hata)}") from yedek_hata
         rep["file"] = got["meta"]
         rep["file_status"] = got["status"]
         if got["status"] != "değişmedi" and source != "fao":
@@ -406,9 +518,9 @@ def persist(rep, archive):
 
 
 # Sunucu ilkesi (13 Aralık 2026): GitHub'ın open-data iş akışındaki uluslararası açık veriler sunucuda da okunur.
-# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık); dosya değişmediyse
+# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret 6 saatte bir listenin bir bölümü); dosya değişmediyse
 # (ETag / Last-Modified) ayrıştırılmaz. Yeni satırlar sunucu paketiyle GitHub'a gelir, yayın GitHub'dan.
-KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28}
+KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28, "ticaret": 6}
 
 
 def _damga_yas_saat(dosya, now):
@@ -421,7 +533,8 @@ def _damga_yas_saat(dosya, now):
 
 def kuresel(archive, out=None, son_dizin=None, now=None, opener=None, aralik=None):
     """Sunucu döngüsü: KURESEL_ARALIK_SAAT'e göre zamanı gelen açık veri kaynaklarını toplar ve arşive yazar.
-    Damga kaynak başınadır ve yalnız okuma başarılıysa yazılır; erişilemeyen kaynak sonraki döngüde yeniden denenir."""
+    Damga kaynak başınadır ve yalnız okuma başarılıysa yazılır; erişilemeyen kaynak sonraki döngüde yeniden denenir.
+    Okunamayan kaynak da source_yield'a nedeniyle yazılır: 13-23 Aralık 2026'da USDA hiç okunamadı, adım her döngüde "ok" göründü."""
     from app.kaynak_kesfi import damgala
     now = now or datetime.now(timezone.utc)
     sonuc = {}
@@ -433,10 +546,9 @@ def kuresel(archive, out=None, son_dizin=None, now=None, opener=None, aralik=Non
             continue
         rep = collect(k, archive, out, opener=opener, now=now)
         sonuc[k] = {"durum": rep["status"], "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
-        if rep["status"] == "ok":
-            sonuc[k].update(persist(rep, archive))
-            if damga:
-                damgala(damga, now)
+        sonuc[k].update(persist(rep, archive))
+        if rep["status"] == "ok" and damga:
+            damgala(damga, now)
     print("KURESEL_ACIK_VERI " + json.dumps(sonuc, ensure_ascii=False))
     return sonuc
 
@@ -523,9 +635,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "mgm", "mgm_zirai", "ab_piyasa"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "mgm", "mgm_zirai", "ab_piyasa", "ticaret"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
+    y = sub.add_parser("yedekle", help="GitHub: sunucudan okunamayan dosyanın değiştirilmemiş kopyası ve künyesi (acik-veri-yedek.yml)")
+    y.add_argument("source", choices=sorted(YEDEK))
+    y.add_argument("--out", required=True)
     p = sub.add_parser("persist")
     p.add_argument("report")
     p.add_argument("--archive", required=True)
@@ -537,7 +652,7 @@ def main(argv=None):
     pz.add_argument("--archive", required=True)
     pz.add_argument("--out", default="open-data")
     pz.add_argument("--son", help="son okuma damgası; yalnız cuma, haftada bir")
-    k = sub.add_parser("kuresel", help="sunucu: USDA PSD, FAOSTAT, Eurostat (aralıklı, damgalı)")
+    k = sub.add_parser("kuresel", help="sunucu: USDA PSD, FAOSTAT, Eurostat, dış ticaret (aralıklı, damgalı)")
     k.add_argument("--archive", required=True)
     k.add_argument("--out", default="open-data")
     k.add_argument("--son-dizin", help="kaynak başına son okuma damgalarının klasörü")
@@ -553,6 +668,8 @@ def main(argv=None):
         uyari(a.archive, a.out)
     elif a.cmd == "collect":
         collect(a.source, a.archive, a.out)
+    elif a.cmd == "yedekle":
+        yedekle(a.source, a.out)
     elif a.cmd == "persist":
         persist(json.loads(Path(a.report).read_text()), a.archive)
     else:

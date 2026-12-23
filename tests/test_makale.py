@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from app import makale as m
+from app import arastirma_havuzu, makale as m
 from app.engine_registry import LAYERS
 from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
@@ -142,7 +142,7 @@ def test_kesif_yazisinda_iliski_neden_gibi_yazilmaz(cumle, beklenen):
 
 
 def test_yapay_zeka_konulu_arastirma_yazilabilir():
-    kaynak = [{**KAYNAK[0], "metin": "A deep learning model detected leaf disease."}, KAYNAK[1]]
+    kaynak = [{**KAYNAK[0], "metin": "A deep learning model detected 38 percent more leaf disease."}, KAYNAK[1]]
     assert _sorun(yazi(ek="Yapay zekâ modeli yaprak hastalığını fotoğraftan tanıdı."), kaynak) == ""
 
 
@@ -221,7 +221,7 @@ def test_duzeltme_turu_sorunlari_yazara_verir():
     assert "77" in rota.cagri[1][0]["duzeltmeler"][0] and rota.cagri[1][0]["onceki_yazi"]["bolumler"]
     assert rota.cagri[2][0]["duzeltmeler"] == DUZELT["issues"]
     ilk, sistem = rota.cagri[0]
-    assert "kaynak" not in ilk["kaynaklar"][0] and "hikâye gibi akan" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında" in sistem
+    assert "kaynak" not in ilk["kaynaklar"][0] and ilk["kaynaklar"][0]["tur"] == "ana deneme" and "hikâye gibi akan" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında" in sistem
     yuk, denetim_sistemi = denetci.cagri[0]
     assert denetim_sistemi == m.DENETIM and "they are allowed" in denetim_sistemi
     assert yuk["sources"][0]["excerpt"].startswith("[1] Drip irrigation") and yuk["sources"][1]["excerpt"].startswith("[2] TÜİK")
@@ -354,7 +354,7 @@ def test_cikan_cumleye_baglanan_cumle_de_cikar():
 
 # --- Boşluk: onarım yazıda delik bırakırsa yazar tamamlar --------------------------------------------------------------------
 
-YARIM = "Üçüncü çözüm sürü yönetimidir."
+YARIM = "Bir de sürü yönetimi vardır."
 
 
 def _yarim():
@@ -421,3 +421,69 @@ def test_ayni_dusunceyi_yineleyen_cumleyi_denetci_gosterir_kod_cikarir():
     tekrar = "Boruyla sulanan tarla aynı ürünü daha az suyla verdi."
     c = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek=tekrar)), _denetci({"verdict": "düzeltilmeli", "issues": ["Aynı düşünce yinelenmiş"], "sentences": [tekrar]}))
     assert c["cikan"] == [tekrar] and c["denetim"]["verdict"] == "uygun"
+
+
+# --- Yinelenen cümleyi kod çıkarır (23 Aralık 2026: en sık ret nedeni; her biri yazara yeniden yazdırılıyordu) ---------------------
+AYNI = ("Borulu parsellerde su tüketimi azaldı, hasat miktarı ise yerinde kaldı.", "Borulu parsellerde tüketim azaldı, hasat ise o yıl yerinde kaldı.")
+
+
+def _bolume(tur, ek):
+    y = yazi()
+    next(b for b in y["bolumler"] if b["tur"] == tur)["metin"] += " " + ek
+    return y
+
+
+def test_yinelenen_cumle_yazara_donmeden_cikar():
+    y = _bolume("uygulama", f"{AYNI[0]} {AYNI[1]} {AYNI[0]}")  # üç cümle: onarım sınırının (2) üstünde
+    assert "Aynı bilgi birden çok kez" in _sorun(y)
+    rota = _rota(y)
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == 1 and c["tur"] == 1 and len(c["yinelenen"]) == 3 and c["cikan"] == []
+    assert m.govde(c["yazi"]) == m.govde(m.coz(json.dumps(yazi()))), "yazının geri kalanı aynen durur"
+    assert len(m.sonuc_kaydi(c, KAYNAK)["yinelenen_cumleler"]) == 3
+
+
+def test_yeni_sayi_tasiyan_cumle_yineleme_diye_silinmez():
+    ilk = "Damla sulanan pamuk tarlasında verim dekara 500 kilograma, su ise 400 milimetreye geldi."
+    y = m.coz(json.dumps(_bolume("uygulama", f"{ilk} {ilk.replace('500', '620')}")))
+    assert m.tekrarlar(m.govde(y)) and m.tekrarsiz(y) == (y, [])
+
+
+def test_turkiye_bolumunun_ilk_cumlesi_durur_yineleyen_cikar():
+    y = m.coz(json.dumps(yazi()))
+    ilk = m.sentences(next(b["metin"] for b in y["bolumler"] if b["tur"] == "turkiye"))[0]
+    y["giris"] += " " + ilk
+    yeni, cikan = m.tekrarsiz(y)
+    assert cikan == [ilk] and ilk not in yeni["giris"] and ilk in m.govde(yeni)
+
+
+def test_cikarma_baska_cumleyi_dusurecekse_ya_da_bolumu_bosaltacaksa_yaziya_dokunulmaz():
+    bagli = m.coz(json.dumps(_bolume("uygulama", f"{AYNI[0]} Bu sayede köy ikinci ürünü konuşmaya başladı.")))
+    assert m.tekrarsiz(bagli) == (bagli, [])
+    bos = m.coz(json.dumps(yazi(sonuc=AYNI[0])))
+    assert m.tekrarsiz(bos) == (bos, [])
+
+
+def test_saglam_yazida_hicbir_sey_silinmez():
+    for y in (ORNEK["yazi"], yazi(), yazi("kesif")):
+        y = m.coz(json.dumps(y))
+        assert m.tekrarsiz(y) == (y, [])
+
+
+def test_yazar_yonergesi_rapor_dilini_ornekle_yasaklar():
+    """Süzgeç rapor dilini geri çevirir; yazar yönergesi kalıbı ve doğru karşılığını baştan verir. Denetim kuralı değişmez."""
+    y = m.sistem("arastirma")
+    assert "RAPOR DİLİ YASAĞI" in y and "bu derleme" in y and "meta-analiz" in y and "this study" in y
+    assert "Borulu parsellerde su yüzde 38 azaldı" in y and "Bu çalışmada damla sulama incelenmiş" in y
+    assert m.RAPOR_DILI.search("bu çalışmada damla sulama incelendi") and "Rapor dili" in _sorun(yazi(ek="Bu çalışmada su azaldı."))
+    assert m.yazar_kaynaklari(KAYNAK)[0]["tur"] == "ana deneme" and "kaynak" not in m.yazar_kaynaklari(KAYNAK)[0]
+    assert KAYNAK[0]["tur"] == "ana araştırma"
+
+
+@pytest.mark.parametrize("plan", list(m.PLANLAR))
+def test_yonerge_uretimin_nerede_artip_nerede_azalacagini_ister(plan):
+    """Editör (23 Aralık 2026): Türkiye'den yayın olmasa da nasıl uygulanacağı, faydası, üretimin nerede artıp nerede azalacağı ve sulamanın etkisi yazılır."""
+    y = m.sistem(plan)
+    assert "hangi koşulda artacağı ve nerede etkisiz kalacağı ya da azalacağı" in m.PLANLAR[plan]["turkiye"]
+    assert "sulu tarımda ve kuru tarımda" in y and "azalma uydurma" in y and "serada, ahırda ve kümeste kuru tarım" in y and "deneme olmaması bu bölümü kısaltmaz" in y
+    assert "sulama düzeninde" in arastirma_havuzu.URET and "azalma uydurma" in arastirma_havuzu.URET

@@ -117,6 +117,27 @@ def test_cumlesi_bulunamayan_hata_yazara_doner(tmp_path, kurulu, tur):
     assert pb.adaylar(db) == [], "düzeltilmeyi bekleyen yazı panele girmez"
 
 
+def test_yazara_donen_duzeltme_istegi_kaybolmaz(tmp_path, kurulu):
+    db = _kuyruk(tmp_path)
+    q = Queue.load(db)
+    q.done("yazi", "konu|0", "g1", {**q.get("yazi", "konu|0")["result"], "temel_girdi": "t1"})
+    q.save()
+    ac, _ = _model("düzeltilmeli", ["Sonuç yanlış parsele bağlandı"])
+    rota, _ = _hakem((True, "Bu cümle yazıda hiç geçmiyor ve bulunamaz."))
+    sd.calistir(None, db, ac=ac, rota=rota)
+    assert _gorev(db)["result"]["temel_girdi"] == "t1" and _gorev(db)["result"]["kalan"]
+
+
+def test_cumle_cikinca_son_kapidan_gecmeyen_yazi_yazara_doner(tmp_path, kurulu, monkeypatch):
+    """Çıkarılan cümle yazıyı kopuk ya da sayısız bıraktıysa yazı editöre gitmez (makale.teslim)."""
+    def geri(cikti, bitis=None):
+        raise makale.YaziReddi({"yazi": cikti["yazi"], "duzeltmeler": ["Yazıda ölçülmüş hiçbir sayı kalmadı"]})
+    monkeypatch.setattr(makale, "teslim", geri)
+    ac, _ = _model("düzeltilmeli", ["Kaynakta yok"], [EK_CUMLE])
+    rota, _ = _hakem((True, EK_CUMLE))
+    assert sd.calistir(None, _kuyruk(tmp_path), ac=ac, rota=rota)["sonuc"] == {"yazara döndü": 1}
+
+
 def test_cevap_alinamazsa_yazi_bekler_iki_hatada_durur(tmp_path, kurulu):
     db = _kuyruk(tmp_path, 4)
 

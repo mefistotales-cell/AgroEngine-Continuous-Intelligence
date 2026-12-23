@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yazı süzgecinin sözlükleri: Türkiye'de bulunmayanlar, tarım terimleri, ağır terimler ve veri DOI önekleri",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "turkiyede_yok", "terimler", "agir_terimler", "veri_doi"],
+  "$defs": {
+    "adlar": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 3, "pattern": "^[^A-ZÇĞİÖŞÜ]+$"}}
+  },
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "turkiyede_yok": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["ad", "tur", "adlar"],
+        "properties": {"ad": {"type": "string", "minLength": 3}, "tur": {"enum": ["bitki", "zararlı", "hastalık"]}, "adlar": {"$ref": "#/$defs/adlar"}}
+      }
+    },
+    "terimler": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["baglam", "yanlis", "dogru", "cekimler"],
+        "properties": {
+          "baglam": {"type": "string", "minLength": 3}, "yanlis": {"type": "string", "minLength": 3}, "dogru": {"type": "string", "minLength": 3},
+          "cekimler": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 3}}
+        }
+      }
+    },
+    "agir_terimler": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["adlar", "sade"],
+        "properties": {"adlar": {"$ref": "#/$defs/adlar"}, "sade": {"type": "string", "minLength": 5}}
+      }
+    },
+    "veri_doi": {"type": "array", "items": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/$"}, "uniqueItems": true}
+  }
+}

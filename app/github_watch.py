@@ -7,10 +7,14 @@ sonucu döngü kaydına yazar.
 
 Tetikleme (editör kararı, 8 Aralık 2026): /etc/agroengine/github-dispatch.token varsa (yalnızca bu depoda
 "Actions: Read and write" yetkili ince taneli anahtar), gecikmiş iş akışı `workflow_dispatch` ile başlatılır.
-Her iş akışı en çok 2 saatte bir tetiklenir; adres ve iş akışı listesi sabittir. Sunucu yine hiçbir şey yazmaz:
+Gecikme bekçisi her iş akışını en çok 2 saatte bir tetikler; adres ve iş akışı listesi sabittir. Sunucu yine hiçbir şey yazmaz:
 işi GitHub çalıştırır ve hazineye yine GitHub yazar (tek yazar kuralı korunur).
 
-Kullanım: python -m app.github_watch <çıktı klasörü>   (her durumda 0 ile çıkar; döngüyü bozmaz)
+Döngü sonu aktarımı (editör isteği, 23 Aralık 2026): GitHub iki saatte bir başlaması gereken aktarımı 17 saatte yalnız 3 kez
+kendisi başlattı, 6 kez bekçi başlattı. Artık döngü paketi yazılınca aktarım beklenmeden başlatılır (`--paket`); saatlik bekçi
+yedek olarak kalır. Aynı kilit, süren koşuyu bekleme ve devre kesici burada da geçerlidir.
+
+Kullanım: python -m app.github_watch <çıktı klasörü> [--kick | --paket]   (her durumda 0 ile çıkar; döngüyü bozmaz)
 """
 import json
 import sys
@@ -35,6 +39,7 @@ EVENTS = {"schedule", "workflow_dispatch", "workflow_run"}  # PR çalışmaları
 FILES = {"Source intake and category validation": "source-intake.yml", "Server sync": "server-sync.yml", "Health check": "health-check.yml"}
 TOKEN_FILE = Path("/etc/agroengine/github-dispatch.token")
 KICK_EVERY_H = 2
+PAKET_ARASI_H = 0.5  # döngü sonu: arka arkaya kısa döngüler aktarımı üst üste başlatmaz
 
 
 def fetch(url=API, opener=None):
@@ -103,8 +108,8 @@ def son_kosular(name):
     return fetch(RUNS_ALL.format(file=FILES[name])).get("workflow_runs", [])
 
 
-def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None):
-    """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok KICK_EVERY_H saatte bir.
+def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None, pencere_h=KICK_EVERY_H):
+    """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok pencere_h saatte bir.
 
     Öz onarım (Seviye 1, app/oz_onarim.py): tetiklemeden önce son koşulara bakılır; bir koşu sürüyorsa beklenir,
     iş üst üste `devre_esigi` kez düştüyse tetiklenmez (devre kesici) ve neden `result["oz_onarim"]`a yazılır."""
@@ -128,13 +133,13 @@ def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None)
         lock.close()
         return []
     try:
-        return _kick(result, state_file, token, now, opener, kosu_getir)
+        return _kick(result, state_file, token, now, opener, kosu_getir, pencere_h)
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
 
 
-def _kick(result, state_file, token, now, opener, kosu_getir=None):
+def _kick(result, state_file, token, now, opener, kosu_getir=None, pencere_h=KICK_EVERY_H):
     try:
         last = json.loads(Path(state_file).read_text())
     except (OSError, ValueError):
@@ -142,9 +147,9 @@ def _kick(result, state_file, token, now, opener, kosu_getir=None):
     kicked = []
     for name in result.get("stale", []):
         prev = last.get(name)
-        # Tam KICK_EVERY_H saatte yeniden başlatılır (`<` eşit süreyi engellemez).
+        # Tam pencere_h saatte yeniden başlatılır (`<` eşit süreyi engellemez).
         # Başarısız tetikleme last'a yazılmaz; pencere dolmaz, sonraki bakış yeniden dener.
-        if prev and (now - _parse(prev)).total_seconds() < KICK_EVERY_H * 3600:
+        if prev and (now - _parse(prev)).total_seconds() < pencere_h * 3600:
             continue
         # Sahte tetikleyiciyle (opener) koşu geçmişi verilmemişse eski davranış korunur; gerçekte API'den okunur.
         getir = kosu_getir or (son_kosular if opener is None else None)
@@ -168,15 +173,31 @@ def _kick(result, state_file, token, now, opener, kosu_getir=None):
     return kicked
 
 
+def paket_gonder(state_file, token=None, now=None, opener=None, kosu_getir=None):
+    """Döngü paketi yeni yazıldı: gecikme beklenmeden Server sync başlatılır. Süren koşu varsa ya da iş üst üste düştüyse
+    başlatılmaz; saatlik bekçi sonra yeniden bakar. Başlatma aynı durum dosyasına yazılır, bekçi ikinci kez başlatmaz."""
+    result = {"status": "gecikme", "stale": ["Server sync"]}
+    kick(result, state_file, token, now, opener, kosu_getir, PAKET_ARASI_H)
+    return {"status": "paket", **{k: v for k, v in result.items() if k not in ("status", "stale")}}
+
+
 def main():
-    """python -m app.github_watch <klasör> [--kick]. Tetikleme yalnızca --kick ile (saatlik zamanlayıcı);
-    araştırma döngüsü yalnızca gözler, böylece iki yerden çift tetikleme olmaz."""
+    """python -m app.github_watch <klasör> [--kick | --paket]. --kick: saatlik zamanlayıcı, yalnız gecikmiş işi başlatır.
+    --paket: döngü sonu, yeni paketin aktarımını başlatır. Döngünün github_watch adımı (bayraksız) yalnız gözler.
+    Kilit, ortak durum dosyası ve süren koşu denetimi çift tetiklemeyi önler."""
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     out = Path(args[0]) if args else Path(".")
     out.mkdir(parents=True, exist_ok=True)
+    state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
+    if "--paket" in sys.argv:
+        try:
+            result = paket_gonder((state if state.is_dir() else out) / "github-kick.json")
+        except Exception as e:  # aktarım başlatılamazsa döngü bozulmaz; saatlik bekçi dener
+            result = {"status": "paket", "error": f"{type(e).__name__}: {str(e)[:120]}"}
+        print("GITHUB_PAKET " + json.dumps(result, ensure_ascii=False))
+        return
     result = check()
     if "--kick" in sys.argv:
-        state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
         kick(result, (state if state.is_dir() else out) / "github-kick.json")
         # Üst denetçinin özeti bu dosyayla taşınır: iş akışı bu dosyayı döngü paketinden ayrı çeker; döngü takılıp
         # paket yazılamasa da denetçinin uyarısı durum dosyasına ulaşır.

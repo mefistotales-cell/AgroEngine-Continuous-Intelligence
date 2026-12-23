@@ -107,6 +107,21 @@ def test_geri_cekilen_bilgi_dusulur(tmp_path):
     assert g["bilgi"]["geri_cekilen"] == 1 and g["buyume"] == {"once": 0, "sonra": 0}
 
 
+def test_ayni_gun_ayni_revizyonda_son_surum_kucuk_digesttir(tmp_path):
+    """İkinci sayım knowledge.latest gibi küçük digest'i seçer; ters sıra 7.901/7.909 farkını üretiyordu."""
+    db = tmp_path / "c.duckdb"
+    c = duckdb.connect(str(db))
+    c.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE)")
+    kaynak = json.dumps(["https://doi.org/10.1/tie"])
+    c.execute("INSERT INTO knowledge_entries VALUES ('research', 'k', 'aaa', ?, ?, 'science', DATE '2026-12-22')",
+              [json.dumps({"revision": 1, "doi": "10.1/tie", "finding": "Verim %12 arttı"}), kaynak])
+    c.execute("INSERT INTO knowledge_entries VALUES ('research', 'k', 'zzz', ?, ?, 'science', DATE '2026-12-22')",
+              [json.dumps({"revision": 1, "doi": "10.1/tie", "finding": "Verim %12 arttı", "geri_cekildi": True}), kaynak])
+    c.close()
+    r = hr.rapor(db, date(2026, 12, 23))
+    assert r["gun"]["buyume"]["sonra"] == 1, "küçük digest canlı bulgudur; büyük digest geri çekmedir"
+
+
 @pytest.mark.parametrize("onceki, bugunku, sonuc", [
     ([1, 1, 1], (2, 2), "ilerledi"), ([1, 1, 1], (2, 0), "çoğaldı, ölçülmüş oranı düştü"), ([3, 3, 3], (1, 1), "geriledi"),
     ([1, 1, 1], (1, 1), "değişmedi"), ([0, 9, 0], (1, 1), "ilerledi"), ([0, 0, 0], (0, 0), "üretim yok"), ([], (4, 4), "kıyaslanacak dönem yok")])

@@ -331,3 +331,7 @@ Mersin kıyısını bu hücre temsil etmez. Bu yüzden NASA POWER narenciye donu
 - Bir çalıştırma en çok yaklaşık 5,5 saat sürer; kalan aylar için başlangıç ayı girdisiyle yeniden çalıştırılır.
 - ECMWF kullanıcı başına aynı anda 10 isteğe izin verir ve ERA5-Land için ayda bir istek önerir. #260 ile birlikte aynı anda iki istek olur.
 - Bu yolla gelen aylar main'deki manifestte yok; manifest, iki taraf buluşunca Release eklerinden tek seferde güncellenecek.
+
+### Sunucuda tazeleme (23 Aralık 2026)
+
+`app/veri_tazele.py` haftada bir depodaki NASA POWER özetinden sonraki yılları okur ve tamamlanan ayları ekler. Depo dosyası değişmez; birleşik kopya sunucuda `$STATE/veri-taze` klasöründedir ve motorlar onu okur. 141 noktanın hepsi okunamazsa `veri-nasa-power` Release kopyasına bakılır; o da olmazsa eldeki kopya kalır. CHIRPS, ERA5-Land ve MEDAS dosyaları yılda bir elle yenilenir; süreleri `config/veri_takvimi.json` içindedir ve geçince motor bekçisi bildirir.

@@ -498,16 +498,29 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None)
     return report
 
 
+def kapat(output, queue):
+    """Eski karar notu motoru kapalı: yapay zekâ çağrılmaz, bekleyen işleri kapanır (silinmez), boş raporu yazılır. Editörün onayladığı
+    ("done") taslaklar yazı masasının konusu olarak kalır."""
+    from app.model_router import report as usage_report
+    kapanan = queue.obsolete("draft", set())
+    report = {"items": [], "durum": "kapalı: konular çözüm üreticide", "kapanan": len(kapanan), "model_usage": usage_report(),
+              "queue": queue.summary()["counts"].get("draft", {}), "publish_enabled": False}
+    (Path(output) / "drafts-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"drafts": 0, "durum": report["durum"], "kapanan": len(kapanan), "publish_enabled": False}, ensure_ascii=False))
+    return report
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Öneri kartlarından yazı brifi ve editör incelemeli taslak")
     parser.add_argument("output", nargs="?", default="pilot-output")
     parser.add_argument("--knowledge", help="Bilgi birikimi veritabanı (research.duckdb): brife geçmiş bilgi eklenir")
     parser.add_argument("--reviewed", help="Editörün incelediği alıntılar: <eksik-id>.json dosyalarının klasörü")
     parser.add_argument("--queue", help="Bekleyen analiz kuyruğu (research.duckdb); verilmezse kalıcı değildir")
+    parser.add_argument("--kapali", action="store_true", help="Yapay zekâ çağrılmaz; bekleyen taslak işleri kapanır (sunucu döngüsü)")
     args = parser.parse_args(argv)
     from app.analysis_queue import Queue
     queue = Queue.load(args.queue)
-    report = run(args.output, args.reviewed, knowledge_db=args.knowledge, queue=queue)
+    report = kapat(args.output, queue) if args.kapali else run(args.output, args.reviewed, knowledge_db=args.knowledge, queue=queue)
     queue.save()
     queue.write_report(args.output)
     return report

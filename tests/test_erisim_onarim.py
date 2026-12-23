@@ -246,4 +246,6 @@ def test_verified_registry_fixes_stay():
     assert reg["MAFF Japan"]["homepage"] == "https://www.maff.go.jp/"  # maff.go.jp DNS yok
     assert reg["ICAR India"]["homepage"] == "https://icar.org.in/"
     assert reg["WATT Poultry"]["feed_url"] == "https://www.wattagnet.com/rss"
-    assert reg["INTA"]["filter"] == "agri_only"  # genel hükümet akışı
+    # Genel hükümet akışı yerine kurumun kendi listesi (23 Aralık 2026): süzgeç ancak liste INTA'nınsa kalkabilir.
+    assert reg["INTA"].get("filter") == "agri_only" or reg["INTA"]["liste_url"] == "https://www.argentina.gob.ar/inta/noticias"
+    assert reg["INTA"]["feed_url"] is None

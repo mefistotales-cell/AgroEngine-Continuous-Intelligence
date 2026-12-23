@@ -46,7 +46,7 @@ OZGU = r"""agro\w* agri\w* (?<!wind\ )(?<!solar\ )farm(?:s|er|ers|ing|land|yard|
  insect\ meals? monogastric variable\ rate geographical\ indications? producer\ organi[sz]ations? micropropagation seed\ (?:systems?|security|yield|quality|treatment|rate) yield\ gaps? smallholders? peasants? slaughter\w* carcass\w* meats? cheeses?
  food\ (?:waste\w*|safety|security|loss(?:es)?|prices?|commodit\w*|supply|self|industr\w*|processing|chains?) functional\ foods? feed\ (?:quality|safety|intake|efficiency|conversion) mycotoxins? aflatoxins? endometritis
  milk yogh?urts? whey wool silkworm\w* olive\ oil flours? breads? wines? winer\w* juices?
- riego cultivos? ganad\w* leche plantacion\w* siembra sembrada pepino cunicul\w* elevage bovins? betail lait cereales mais landwirt\w* suinicol\w*
+ riego cultivos? ganad\w* leche plantacion\w* siembra sembrada pepino cunicul\w* elevage bovins? betail lait cereales landwirt\w* suinicol\w*
  tarim\w* ciftci\w* hayvancili\w* ziraat\w* zirai\w* sulama\w* gubre\w* tohum\w* hasat\w* sera(?:lar|larda|da|ci\w*)? sut(?:u|un)? sigir\w* koyun\w* keci\w* bugday\w* misir arpa pamuk\w* silaj\w* yem(?:i|in|ler|leri|lerin)? zeytin\w* meyve\w* sebze\w* yerfistig\w* pirasa"""
 # Hem tarımda hem başka alanda geçer: iki ayrı sözcük birlikte aranır.
 GENEL = r"""plants? soils? irrigat\w* foods? rural yields? feed(?:s|ing)? seeds? drought\w* rainfall weather groundwater cultivat\w* breeding genotypes? germinat\w* leaf leaves foliar roots? rhizospher\w*
@@ -60,6 +60,18 @@ BASKA = r"""endoscop\w* dental dentin\w* root\ canal\w* endodont\w* osseointegra
 HABER_OZGU = r"""landbouw\w* veeteelt\w* visserij\w* boer(?:en|derij)? gewas\w* rijst\w* oogst\w* \w*ernte\w* agrar\w* getreide\w* vieh\w* schlacht\w* \w*milch\w* schwein\w* rinder\w* kartoffel\w* \w*gemuse\w* \w*obst acker\w* dunge\w*
  coltivazion\w* zootecn\w* allevament\w* vendemmia olivicol\w* pecuari\w* cultiv\w* avicol\w* porcin\w* aftosa\w* pesca\w* sawit kelapa pekebun petani rabies zoono\w* foot\ and\ mouth hayvan\w*
  cardamom pepper turmeric sugar paddy oil\ palms? palm\ oil edible\ oil food\ (?:import|export|grain|inflation)\w* kharif rabi mandis?"""
+# Türkçe haber başlığında tarıma özgü sözcükler. Son sessizi yumuşayan biçimler (pamuğun, çeltiği) ayrıca yazılır.
+HABER_TR = r"""pamug\w* celtig?k?\w* hububat\w* bakliyat\w* tahil\w* yagli\ tohum\w* aricili\w* aricilar\w* ari\ yetistiric\w* arili\ kovan\w* kovan(?:i|in|lar\w*)? bal\ uretim\w* besicili\w* mera(?:lar\w*|si|nin|da)? buzagi\w* inek\w* inegi\w* danacili\w*
+ karkas\w* kirmizi\ et\w* kanatli\ et\w* et\ (?:kesim|ithalat|fiyat)\w* kesim\ fiyat\w* kurbanlik\w* pirinc\ (?:fiyat|ithalat|uretim|ihracat)\w* un\ ihracat\w* pancar\w* seker\ pancar\w* tarla\w* bahceci\w* fide(?:ci\w*|ler\w*|si)? fidan(?:lar\w*|cili\w*|i|lik\w*)? bagci\w* bagbozum\w*
+ balikcili\w* su\ urunler\w* alabalik\w* kultur\ balig\w* yas\ cay\w* zirai\w* pestisit\w* sap\ hastali\w* kahverengi\ kokarca\w* lisansli\ depo\w* toprak\ mahsul\w* arazi\ toplulastirma\w* cig\ sut\w* kuraklik\w* don\ (?:zarar|vurdu|riski|uyari)\w*
+ ciftlig\w* destekleme\ odeme\w* gida\ (?:ihracat|ithalat)\w* beyaz\ et(?:i|in|te)? balig(?:i|in|a|ini|inda)? hamsi\w*"""
+# Ürün adı olduğu halde günlük dilde başka anlama da gelen sözcükler: başlıkta üretim ya da ticaret sözcüğü de aranır.
+COK_ANLAMLI = r"""cay nar dut nane tere mantar kaplica defne melisa papatya safran keten kenevir hashas kiraz bakla roka pazi sumak acur aspir dari muz kivi limon biber elma turp soya misir gul igde fig kimyon turunc kekik iskorpit rezene adacayi"""
+URETIM_SOZU = re.compile(r"\b(?:uretic\w*|uretim\w*|uretti\w*|yetistir\w*|ihrac\w*|ithal\w*|hasa[dt]\w*|fiyat\w*|bahce\w*|rekolte\w*|verim\w*|zararli\w*|dikim\w*|dikil\w*|ekil\w*|ekimi\w*|tarla\w*|mahsul\w*"
+                         r"|agac\w*|fide\w*|fidan\w*|tescil\w*|cografi isaret\w*|kilo\w*|ton\w*|cift[cl]\w*|dondu|don|dolu|kurakli\w*|hastalig\w*|destek\w*|prim\w*|alim\w*|gelecegi)\b")
+# Ek almış ürün adı: çoğul, iyelik ve durum ekleri (domatesin, elmada, kayısılar, üzümünün, patatesten).
+EK = (r"(?:l[ae]r)?(?:[iu]|[iu]n|n[iu]n|y[iu]|s[iu]|[iu]n[iu]n|s[iu]n[iu]n|s[iu]n[iu]|[iu]n[iu]|[iu]nd[ae]|s[iu]nd[ae]|y?[ae]|[iu]n[ae]|s[iu]n[ae]|[dt][ae]|[dt][ae]n|[iu]nd[ae]n|s[iu]nd[ae]n|y?l[ae]"
+      r"|c[iu]|c[iu]l[iu]k\w*|c[iu]l[ae]r\w*|l[iu]k)?")
 BORSA_YORUMU = r"""stocks?\ to\ watch broker\ s\ call f\ o\ tracker tech\ query sensex nifty bulls\ on real\ estate"""
 # İçeriği olmayan başlık: kayıt hiçbir soruya cevap vermez.
 ICERIKSIZ = r"""^(?:issue\ information|editorial\ board|cover\ (?:image|picture)|front\ matter|back\ matter|(?:table\ of\ )?contents|newsletter(?:\ \d+)?|obituary|call\ for\ papers|reviewer\ acknowledg\w*)$ ^(?:corrigendum|erratum|errata|correction|retraction)\b
@@ -70,7 +82,7 @@ BASKA_YAYIN = r"""cancers? carcinom\w* leuk\w*mia lymphoma\w* melanoma\w* tumou?
  drug\ delivery wound\ healing bone\ regeneration osteo\w* arthrit\w* snakebite\w* venom\w* ophthalm\w* glaucoma retinopath\w* radiotherap\w* chemotherap\w* immunotherap\w* anticancer cytotoxic\w* mice rats? wistar murine
  spp?\ nov gen\ nov comb\ nov nom\ nov new\ species new\ genus lectotyp\w* neotyp\w* cretaceous jurassic triassic miocene pliocene pleistocene eocene devonian fossils? dinosaur\w* hominin\w* chiroptera primates? gorilla\w* chimpanzee\w* whales? dolphins? seabirds? penguin\w* sharks? amphibian\w*
  frogs? snakes? lizards? cephalopod\w*"""
-MISIR_ULKESI = re.compile(r"\bM[ıi]s[ıi]r['’`´]\w+")  # "Mısır'da seçim": kesme işaretiyle ek alan ülkedir, bitki değil
+MISIR_ULKESI = re.compile(r"\bM[ıi]s[ıi]r(?:['’`´]\w+|(?=\s+(?:[Cc]umhurbaşkan|[Dd]ışişleri|[Bb]aşbakan|[Dd]evlet|[Hh]ükûmet|[Hh]ükümet|[Oo]rdu|[Pp]olis|[Mm]illi|[Ll]ig|[Pp]iramit|[Ll]irası)))|\b[Bb]iber(?=\s+gaz)")  # "Mısır'da seçim": kesme işaretiyle ek alan ya da kurum adı izleyen ülkedir; "biber gazı" da ürün değildir
 TUR_ADI = re.compile(r"^[A-Z][a-z]{3,} (?:[a-z]{4,}(?: [a-z]{4,})?)$")  # yalnız Latince tür adı: "Girella fimbriata"
 
 
@@ -118,11 +130,36 @@ def kaynak(ad) -> dict:
     return _kaynak_kaydi().get(ad or "", {})
 
 
+def _yumusak(ad):
+    """Sessiz yumuşaması: mercimek → mercimeg, kabak → kabag. Ünlüyle başlayan ekten önce geçerlidir."""
+    return ad[:-1] + "g" if len(ad) > 4 and ad.endswith("k") else None
+
+
+@lru_cache(maxsize=1)
+def _turkce_urun():
+    """Türkçe ürün adları, ek almış biçimleriyle: (tek başına yeten, üretim sözcüğü isteyen)."""
+    from app.uygulanabilirlik import EK_URUNLER, URUNLER
+    adlar = {normalize(u[0]) for u in (*json.loads(URUNLER.read_text(encoding="utf-8"))["urunler"], *EK_URUNLER)}
+    cok = set(COK_ANLAMLI.split())
+    # "taze soğan", "kuru biber" gibi adların son sözcüğü değil kendisi aranır; tek sözcüklüler ayrıca eklenir.
+    def desen(liste):
+        govde = [re.escape(a) for a in liste] + [re.escape(y) for a in liste if (y := _yumusak(a))]
+        return re.compile(r"\b(?:" + "|".join(sorted(govde, key=len, reverse=True)) + ")" + EK + r"\b")
+    return desen((adlar - cok) | {"sogan", "fasulye", "nohut", "mercimek"}), desen(cok)
+
+
+def _turkce_tarim(m):
+    """`m`: normalize edilmiş başlık. Türkçe ek almış ürün adı ya da tarıma özgü Türkçe haber sözcüğü."""
+    ozgu, cok = _turkce_urun()
+    return bool(_desen(HABER_TR).search(m) or ozgu.search(m) or (cok.search(m) and URETIM_SOZU.search(m)))
+
+
 def tarim_basligi(baslik) -> bool:
     """Genel akıştaki başlık tarım haberi mi? Akış ve site haritası okuyucuları da bunu kullanır (filter: "agri_only")."""
     ek, borsa, *_ = _haber_desenleri()
-    m = normalize(baslik or "")
-    return not borsa.search(m) and (is_agricultural(baslik) or tarimsal(baslik) or bool(ek.search(m)))
+    baslik = MISIR_ULKESI.sub(" ", baslik or "")
+    m = normalize(baslik)
+    return not borsa.search(m) and (is_agricultural(baslik) or tarimsal(baslik) or bool(ek.search(m)) or _turkce_tarim(m))
 
 
 def haber_disi(baslik, kayit=None, urunlu=False) -> str | None:

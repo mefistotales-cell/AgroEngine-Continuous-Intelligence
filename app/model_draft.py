@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,urllib.error,urllib.parse,urllib.request
+import http.client,json,os,re,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -67,7 +67,7 @@ def _post(url,body,headers,timeout=60):
             detail=""
         # Kuruluş ve hizmet adı atılır: 200 harflik ileti onlarla doluyor, "try again in 26.6s" bölümü kesiliyordu (22 Aralık 2026).
         raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {HESAP_ADI.sub('',detail)[:200]}".strip()) from None
-    except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
+    except (OSError,ValueError,http.client.HTTPException) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez; yarıda kesilen yanıt da ağ hatasıdır
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
 # Model döndürme: bir sağlayıcıda günlük kotası dolan, isteği büyük bulan ya da geçersiz yanıt veren model bu
@@ -462,13 +462,15 @@ def deepseek_balance(key,get=None):
                 return json.loads(r.read(200_000))
     try:
         data=get(DEEPSEEK_URL+"/user/balance",{"Authorization":"Bearer "+key,"Accept":"application/json","User-Agent":"AgroEngine"})
-    except (OSError,ValueError) as e:
+        usd=None
+        if data.get("is_available"):
+            for b in data.get("balance_infos") or []:
+                if b.get("currency")=="USD":
+                    usd=float(b.get("total_balance") or 0)
+    except urllib.error.HTTPError as e:  # anahtar reddi ilk burada görülür; kod yazılmazsa devre kesici nedeni bilemez
+        raise RuntimeError(f"DeepSeek bakiyesi okunamadı: HTTP {e.code}") from None
+    except (OSError,ValueError,TypeError,AttributeError,http.client.HTTPException) as e:
         raise RuntimeError(f"DeepSeek bakiyesi okunamadı: {type(e).__name__}") from None
-    usd=None
-    if data.get("is_available"):
-        for b in data.get("balance_infos") or []:
-            if b.get("currency")=="USD":
-                usd=float(b.get("total_balance") or 0)
     DEEPSEEK_BALANCE["usd"]=usd
     return usd
 
@@ -492,6 +494,32 @@ def deepseek(payload,system=None,get=None,post=None):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("DeepSeek yanıtında metin yok") from None
     return _json_object(text,"deepseek",model)
+
+# Abonelik adresi: yalnız paketteki modeller çalışır, ön ödemeli bakiyeden düşülmez (paket: haftada 60 milyon token; editör, 23 Aralık 2026).
+NANOGPT_URL="https://nano-gpt.com/api/subscription/v1"
+NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
+
+def nanogpt(payload,system=None,post=None):
+    """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
+    satar, varsayılan seçilmez; sunucuda DeepSeek V4 Pro (scripts/server/ai_env.py). Metinler aracıdan geçer."""
+    key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
+    if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
+    _announce("nanogpt",model)
+    body={"model":model,"max_tokens":16000,"temperature":0.3,"response_format":{"type":"json_object"},
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
+    for bekle in (*NANOGPT_BEKLEME,None):
+        try:
+            data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+            break
+        except RuntimeError as h:
+            if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
+            time.sleep(bekle)
+    try:
+        text=data["choices"][0]["message"]["content"] or ""
+        if data["choices"][0].get("finish_reason")=="length":raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("NanoGPT yanıtında metin yok") from None
+    return _json_object(text,"nanogpt",model)
 
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.

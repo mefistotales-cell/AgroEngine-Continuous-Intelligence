@@ -37,6 +37,23 @@ def test_parse_psd_turkey_selected_items():
     assert all("USDA FAS" in r["citation"] for r in rows)
 
 
+def test_parse_psd_canli_csv_bicimi():
+    """23 Aralık 2026 resmi dosya: CRLF, tırnaklı virgül, baştaki sıfırlı kod, ondalık değer."""
+    csv = ("Commodity_Code,Commodity_Description,Country_Code,Country_Name,Market_Year,Calendar_Year,Month,Attribute_ID,"
+           "Attribute_Description,Unit_ID,Unit_Description,Value\r\n"
+           '0410000,"Wheat, Durum",TU,"Turkey",2026,2026,12,028,Production,8,(1000 MT),23500.0000\r\n'
+           "0410000,Wheat,TU,Turkey,2026,2026,12,004,Area Harvested,4,(1000 HA),6900.0000\r\n"
+           "0410000,Wheat,TU,Turkey,2026,2026,12,184,Yield,26,(MT/HA),3.0400\r\n")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("psd_alldata.csv", csv)
+    rows = od.parse_psd(b.getvalue(), "2026-12-23")
+    assert {(r["subject"], r["measure"], r["period"], r["value"]) for r in rows} == {
+        ("wheat", "Production", "2026/27", "23500.0000"), ("wheat", "Area Harvested", "2026/27", "6900.0000"),
+        ("wheat", "Yield", "2026/27", "3.0400")}
+    assert {r["source_url"] for r in rows} == {od.PSD_URL}
+
+
 def test_parse_eurostat_turkey_rows():
     rows = od.parse_eurostat(EURO_CSV, "2026-12-08")
     assert [(r["series"], r["value"], r["unit"]) for r in rows] == [("C1100|PR_HU_EU", "22000.00", "1000 t"), ("C1100|AR", "6900.00", "1000 ha")]
@@ -266,18 +283,180 @@ def test_piyasa_hic_okunamazsa_damga_yazilmaz(tmp_path):
 
 
 def test_kuresel_acik_veri_sunucuda_araligina_gore_okunur(tmp_path, monkeypatch):
-    """Sunucu ilkesi: USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık; damga yalnız başarıda, kaynak başına."""
+    """Sunucu ilkesi: USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret 6 saatte bir; damga yalnız başarıda, kaynak başına."""
     cagri = []
 
     def collect(k, archive, out, opener=None, now=None):
         cagri.append(k)
         return {"source": k, "status": "failed" if k == "eurostat" else "ok", "records": [1], "note": ""}
     monkeypatch.setattr(od, "collect", collect)
-    monkeypatch.setattr(od, "persist", lambda rep, archive: {"new": 1, "total": 1})
+    yazilan = []
+    monkeypatch.setattr(od, "persist", lambda rep, archive: yazilan.append((rep["source"], rep["status"])) or {"new": 1, "total": 1})
     t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0)
-    assert cagri == ["psd", "fao", "eurostat"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
+    assert cagri == ["psd", "fao", "eurostat", "ticaret"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
     assert not (tmp_path / "acik-veri-eurostat-son.json").exists()  # başarısız: sonraki döngü yeniden dener
+    assert ("eurostat", "failed") in yazilan  # okunamayan kaynak da iz bırakır
     cagri.clear()
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0 + timedelta(hours=25))
-    assert cagri == ["psd", "eurostat"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir
+    assert cagri == ["psd", "eurostat", "ticaret"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir
+
+
+def test_ticaret_payi_arsivdeki_okuma_sayisindan_ilerler(tmp_path, monkeypatch):
+    """Her okuma listenin sıradaki bölümünü alır; hiçbir şey okunamazsa kaynak "erişilemedi" olur ve sıra ilerlemez."""
+    db, gorulen = tmp_path / "a.duckdb", []
+
+    def topla(getir, konular, yillar, erisim, bekle=None):
+        gorulen.append((tuple(konular), yillar))
+        return ([] if len(gorulen) == 2 else [{**od.ticaret_aynasi._kayit(konular[0], yillar[0], "b", "ö", 5, "n", "https://x", erisim)}]), ["limon: HTTPError 429"]
+    monkeypatch.setattr(od.ticaret_aynasi, "topla", topla)
+    now = datetime(2026, 12, 23, tzinfo=timezone.utc)
+    durum = []
+    for i in range(4):
+        rep = od.collect("ticaret", db, now=now + timedelta(hours=6 * i))
+        durum.append(rep["status"])
+        if rep["status"] == "ok":
+            assert od.persist(rep, db)["new"] == 1 and "429" in rep["note"]
+    assert durum == ["ok", "erişilemedi", "ok", "ok"]
+    assert gorulen[1] == gorulen[2] and len({k for k, _ in gorulen}) == 3 and {y for _, y in gorulen} == {(2024, 2025)}
+
+
+def _yedekli(kunye, zip_=None):
+    """USDA cevap vermiyor; GitHub'daki kopya duruyor."""
+    istek = []
+
+    def opener(url, headers):
+        istek.append(url)
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        return 200, {}, json.dumps(kunye).encode() if url.endswith("-kunye.json") else (zip_ or psd_zip())
+    opener.istek = istek
+    return opener
+
+
+def test_kaynak_cevap_vermezse_github_kopyasi_okunur(tmp_path, monkeypatch):
+    """13-23 Aralık 2026: USDA sunucuya cevap vermedi, adım "ok" göründü. Artık günlük kopya okunur; kayıt asıl kaynağa aittir."""
+    robots_gate.clear()
+    now = datetime(2026, 12, 23, 9, tzinfo=timezone.utc)
+    kunye = od.yedekle("psd", tmp_path / "y", opener=server(psd_zip()), now=now - timedelta(hours=5))
+    assert kunye["kayit"] == 3 and (tmp_path / "y" / "psd_alldata_csv.zip").read_bytes() == psd_zip()
+    robots_gate.clear()
+    db = tmp_path / "a.duckdb"
+    rep = od.collect("psd", db, opener=_yedekli(kunye), now=now)
+    assert rep["status"] == "ok" and rep["file_status"] == "yeni" and len(rep["records"]) == 3 and "GitHub" in rep["note"]
+    assert {r["source_url"] for r in rep["records"]} == {od.PSD_URL} and rep["file"]["url"] == od.PSD_URL
+    od.persist(rep, db)
+    robots_gate.clear()
+    ikinci = _yedekli(kunye)
+    rep = od.collect("psd", db, opener=ikinci, now=now + timedelta(hours=25))
+    assert rep["status"] == "ok" and rep["file_status"] == "değişmedi" and not rep["records"]
+    assert not any(u.endswith(".zip") for u in ikinci.istek if "github" in u)  # değişmeyen dosya indirilmez
+    robots_gate.clear()
+
+
+@pytest.mark.parametrize("bozuk, neden", [({"okundu": "2026-12-18T09:00+00:00"}, "18.12.2026"), ({"sha256": "0" * 64}, "özeti"),
+                                          ({"url": "https://ornek.org/x.zip"}, "ornek.org")])
+def test_bayat_ya_da_ozeti_tutmayan_kopya_kullanilmaz(tmp_path, bozuk, neden):
+    robots_gate.clear()
+    now = datetime(2026, 12, 23, 9, tzinfo=timezone.utc)
+    kunye = {**od.yedekle("psd", tmp_path, opener=server(psd_zip()), now=now), **bozuk}
+    robots_gate.clear()
+    rep = od.collect("psd", opener=_yedekli(kunye), now=now)
+    robots_gate.clear()
+    assert rep["status"] == "erişilemedi" and neden in rep["note"] and not rep["records"]
+
+
+def test_okunamayan_kaynak_iz_birakir(tmp_path, monkeypatch):
+    """Hiç okunamayan kaynak da source_yield'a nedeniyle girer: motor bekçisi sessiz kaynağı böyle görür."""
+    def dusuk(k, archive, out, opener=None, now=None):
+        return {"source": k, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "erişilemedi", "file": None, "records": [], "note": "TimeoutError: timed out"}
+    monkeypatch.setattr(od, "collect", dusuk)
+    db = tmp_path / "a.duckdb"
+    od.kuresel(db, None, tmp_path, now=datetime(2026, 12, 23, tzinfo=timezone.utc))
+    with od.open_archive_db(str(db), read_only=True) as c:
+        satir = c.execute("SELECT source, status, note FROM source_yield ORDER BY source").fetchall()
+    assert [r[0] for r in satir] == ["eurostat", "fao", "psd", "ticaret"] and {r[1:] for r in satir} == {("erişilemedi", "TimeoutError: timed out")}
+    assert not list(tmp_path.glob("acik-veri-*-son.json"))
+
+
+def test_yedek_is_akisi_yalniz_mainden_yazar():
+    import yaml
+    from pathlib import Path
+    metin = (Path(__file__).resolve().parents[1] / ".github/workflows/acik-veri-yedek.yml").read_text(encoding="utf-8")
+    adimlar = yaml.safe_load(metin)["jobs"]["yedek"]["steps"]
+    koy = next(a for a in adimlar if "gh release" in a.get("run", ""))
+    assert "refs/heads/main" in koy["if"] and "pull_request" in koy["if"] and "--latest=false" in koy["run"]
+    assert "git push" not in metin and "secrets." not in metin and all(len(a["uses"].split("@")[1].split()[0]) == 40 for a in adimlar if "uses" in a)
+    assert all(ad in koy["run"] for _, ad in od.YEDEK.values()) and od.YEDEK_TABAN.endswith("/veri-acik/")
+
+
+def test_birincil_yol_dusunce_diger_resmi_adres_okunur():
+    """Asıl zip yolu cevap vermezse aynı dosyanın diğer resmi yolu denenir; atıf asıl kaynağa aittir."""
+    robots_gate.clear()
+    govde = psd_zip()
+    istenen = []
+
+    def opener(url, headers):
+        istenen.append(url)
+        if url.endswith("robots.txt"):
+            return 200, {}, b"User-agent: *\nAllow: /\n"
+        if url == od.PSD_URL:
+            raise TimeoutError("timed out")
+        if url == od.PSD_URL_YEDEK:
+            return 200, {"ETag": '"e2"'}, govde
+        raise AssertionError(url)
+    rep = od.collect("psd", opener=opener)
+    robots_gate.clear()
+    assert od.PSD_URL in istenen and od.PSD_URL_YEDEK in istenen
+    assert rep["status"] == "ok" and len(rep["records"]) == 3 and not rep["note"]
+    assert {r["source_url"] for r in rep["records"]} == {od.PSD_URL} and rep["file"]["url"] == od.PSD_URL
+    assert all("USDA FAS" in r["citation"] for r in rep["records"])
+
+
+def test_psd_indirme_45_saniye_bekler(monkeypatch):
+    """Sunucu USDA'ya ulaşamazsa 300 sn beklenmez; her resmi yol 45 sn ile denenir."""
+    robots_gate.clear()
+    gorulen = []
+    asil = od._fetch
+
+    def izle(*a, **k):
+        gorulen.append((a[0] if a else k.get("url"), k.get("timeout"), k.get("retries")))
+        return asil(*a, **k)
+    monkeypatch.setattr(od, "_fetch", izle)
+    rep = od.collect("psd", opener=server(psd_zip()))
+    robots_gate.clear()
+    assert rep["status"] == "ok" and gorulen == [(od.PSD_URL, od.PSD_ZAMAN_ASIMI, 1)]
+    assert od.PSD_ZAMAN_ASIMI == 45
+
+
+def test_yedek_404_asil_hatayi_gizlemez():
+    """Release 404 asıl USDA hatasının üstüne geçmez; not her iki nedeni de yazar."""
+    robots_gate.clear()
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        err = OSError("Not Found")
+        err.code = 404
+        raise err
+    rep = od.collect("psd", opener=opener, now=datetime(2026, 12, 23, 16, tzinfo=timezone.utc))
+    robots_gate.clear()
+    assert rep["status"] == "erişilemedi" and not rep["records"]
+    assert "TimeoutError" in rep["note"] and "404" in rep["note"]
+    assert "yedek kopya yok" in rep["note"]
+
+
+def test_depoda_usda_yerel_kopya_yok():
+    """10 MB'lık USDA zip depoya konmaz; günlük GitHub yedeği yeter. TLS doğrulaması açık kalır."""
+    import ssl
+    from pathlib import Path
+    from app import tls
+    kok = Path(__file__).resolve().parents[1]
+    assert not hasattr(od, "_yerelden") and not hasattr(od, "YEREL_KLASOR")
+    assert not (kok / "datasets" / "usda").exists()
+    metin = (kok / "app" / "open_data.py").read_text(encoding="utf-8")
+    assert "CERT_NONE" not in metin and "verify=False" not in metin and "_create_unverified_context" not in metin
+    ctx = tls.context()
+    assert ctx.verify_mode == ssl.CERT_REQUIRED and ctx.check_hostname
