@@ -343,6 +343,6 @@ def test_tuik_dosyasi_motorlardan_once_iner_yoksa_atlama_kayda_duser(tmp_path, d
     script = (f'set -uo pipefail; STATE="{tmp_path}"; RUN="{tmp_path}"; OUT="{tmp_path}"; PY=python; HAZINE_INDIR=x; ARCHIVE_BASE_URL=y\n'
               f'periyot() {{ echo "kos $1" >>"$RUN/steps.txt"; if [ "$1" = tuik_tazele ]; then {indirme}; fi; }}\n' + blok)
     subprocess.run(["bash", "-c", script], check=False)
-    motorlar = ["kesif_motoru", "varsayim", "bulgu_dogrulama", "ongoru_defteri"]
+    motorlar = ["kesif_motoru", "varsayim", "bulgu_dogrulama", "ongoru_defteri", "hipotez_kesfi"]
     beklenen = [f"kos {m}" for m in motorlar] if dosya_var else [f"skip {m} (tuik.duckdb yok)" for m in motorlar]
     assert (tmp_path / "steps.txt").read_text(encoding="utf-8").splitlines() == ["kos tuik_tazele", *beklenen]

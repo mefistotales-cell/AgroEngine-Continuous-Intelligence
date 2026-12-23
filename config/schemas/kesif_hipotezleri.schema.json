@@ -1,0 +1,195 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "note",
+  "publish_enabled",
+  "hedef",
+  "gruplar",
+  "kurallar",
+  "bolgesel",
+  "kosul",
+  "kume"
+ ],
+ "properties": {
+  "note": {
+   "type": "string",
+   "minLength": 2
+  },
+  "publish_enabled": {
+   "const": false
+  },
+  "hedef": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "gruplar": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 2
+    }
+   }
+  },
+  "kurallar": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "grup",
+     "olcu",
+     "kayma",
+     "aylar",
+     "yon",
+     "neden",
+     "alternatif"
+    ],
+    "properties": {
+     "grup": {
+      "type": "string",
+      "minLength": 2
+     },
+     "olcu": {
+      "enum": [
+       "yağış",
+       "yağış düzensizliği",
+       "sıcaklık",
+       "en yüksek sıcaklık",
+       "en düşük sıcaklık",
+       "don günü"
+      ]
+     },
+     "kayma": {
+      "enum": [
+       -1,
+       0
+      ]
+     },
+     "aylar": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 9,
+      "uniqueItems": true,
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 18
+      }
+     },
+     "yon": {
+      "enum": [
+       -1,
+       1
+      ]
+     },
+     "neden": {
+      "type": "string",
+      "minLength": 2
+     },
+     "alternatif": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 2
+      }
+     }
+    }
+   }
+  },
+  "bolgesel": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "urun",
+     "olcu",
+     "kayma",
+     "aylar",
+     "ayrac",
+     "guclu",
+     "neden"
+    ],
+    "properties": {
+     "urun": {
+      "type": "string",
+      "minLength": 2
+     },
+     "olcu": {
+      "enum": [
+       "yağış",
+       "yağış düzensizliği",
+       "sıcaklık",
+       "en yüksek sıcaklık",
+       "en düşük sıcaklık",
+       "don günü"
+      ]
+     },
+     "kayma": {
+      "enum": [
+       -1,
+       0
+      ]
+     },
+     "aylar": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 9,
+      "uniqueItems": true,
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 18
+      }
+     },
+     "ayrac": {
+      "enum": [
+       "uzun yıllar yağışı",
+       "uzun yıllar sıcaklığı"
+      ]
+     },
+     "guclu": {
+      "enum": [
+       "düşük",
+       "yüksek"
+      ]
+     },
+     "neden": {
+      "type": "string",
+      "minLength": 2
+     }
+    }
+   }
+  },
+  "kosul": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 2
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "kume": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 2,
+    "items": {
+     "type": "string",
+     "minLength": 2
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2487 @@
+{
+ "note": "Konu keşif sistemi (app/konu_kesfi.py, editör isteği, 23 Aralık 2026): 12 araştırma alanı ve konu hedefi. nesneler: anahtar → [kalma hâli, yalın ad, İngilizce arama deseni]. etkenler ve sonuçlar: [Türkçe ad, desen]. Desenler hazinedeki yayın başlığı ve özet cümlesinde aranır. Liste araştırma yönüdür; bilgi, sayı ya da kanıt içermez.",
+ "publish_enabled": false,
+ "nesneler": {
+  "bugday": [
+   "buğdayda",
+   "buğday",
+   "\\bwheat\\b|triticum aestivum|triticum durum"
+  ],
+  "arpa": [
+   "arpada",
+   "arpa",
+   "\\bbarley\\b|hordeum"
+  ],
+  "misir": [
+   "mısırda",
+   "mısır",
+   "\\bmaize\\b|\\bcorn\\b|zea mays"
+  ],
+  "celtik": [
+   "çeltikte",
+   "çeltik",
+   "\\brice\\b|oryza"
+  ],
+  "sorgum": [
+   "sorgumda",
+   "sorgum",
+   "\\bsorghum\\b"
+  ],
+  "yulaf": [
+   "yulafta",
+   "yulaf",
+   "\\boats?\\b|avena"
+  ],
+  "cavdar": [
+   "çavdarda",
+   "çavdar",
+   "\\brye\\b|secale"
+  ],
+  "tritikale": [
+   "tritikalede",
+   "tritikale",
+   "triticale"
+  ],
+  "nohut": [
+   "nohutta",
+   "nohut",
+   "chickpea|cicer"
+  ],
+  "mercimek": [
+   "mercimekte",
+   "mercimek",
+   "\\blentils?\\b|lens culinaris"
+  ],
+  "fasulye": [
+   "fasulyede",
+   "fasulye",
+   "common bean|phaseolus|dry bean|snap bean"
+  ],
+  "bakla": [
+   "baklada",
+   "bakla",
+   "faba bean|vicia faba|broad bean"
+  ],
+  "soya": [
+   "soyada",
+   "soya",
+   "soybean|glycine max"
+  ],
+  "yerfistigi": [
+   "yerfıstığında",
+   "yerfıstığı",
+   "\\bpeanut|groundnut|arachis"
+  ],
+  "aycicegi": [
+   "ayçiçeğinde",
+   "ayçiçeği",
+   "sunflower|helianthus"
+  ],
+  "kanola": [
+   "kanolada",
+   "kanola",
+   "rapeseed|canola|brassica napus"
+  ],
+  "pamuk": [
+   "pamukta",
+   "pamuk",
+   "\\bcotton\\b|gossypium"
+  ],
+  "pancar": [
+   "şeker pancarında",
+   "şeker pancarı",
+   "sugar ?beet"
+  ],
+  "patates": [
+   "patateste",
+   "patates",
+   "\\bpotato(es)?\\b|solanum tuberosum"
+  ],
+  "susam": [
+   "susamda",
+   "susam",
+   "\\bsesame\\b"
+  ],
+  "aspir": [
+   "aspirde",
+   "aspir",
+   "safflower"
+  ],
+  "domates": [
+   "domateste",
+   "domates",
+   "\\btomato(es)?\\b|solanum lycopersicum"
+  ],
+  "biber": [
+   "biberde",
+   "biber",
+   "\\bpeppers?\\b|capsicum"
+  ],
+  "patlican": [
+   "patlıcanda",
+   "patlıcan",
+   "eggplant|aubergine"
+  ],
+  "hiyar": [
+   "hıyarda",
+   "hıyar",
+   "cucumber"
+  ],
+  "sogan": [
+   "soğanda",
+   "soğan",
+   "\\bonions?\\b"
+  ],
+  "sarimsak": [
+   "sarımsakta",
+   "sarımsak",
+   "\\bgarlic\\b"
+  ],
+  "marul": [
+   "marulda",
+   "marul",
+   "\\blettuce\\b"
+  ],
+  "ispanak": [
+   "ıspanakta",
+   "ıspanak",
+   "spinach"
+  ],
+  "lahana": [
+   "lahanada",
+   "lahana",
+   "cabbage|brassica oleracea"
+  ],
+  "havuc": [
+   "havuçta",
+   "havuç",
+   "\\bcarrots?\\b"
+  ],
+  "karpuz": [
+   "karpuzda",
+   "karpuz",
+   "watermelon"
+  ],
+  "kavun": [
+   "kavunda",
+   "kavun",
+   "\\bmelons?\\b|cucumis melo"
+  ],
+  "elma": [
+   "elmada",
+   "elma",
+   "\\bapples?\\b|malus domestica"
+  ],
+  "armut": [
+   "armutta",
+   "armut",
+   "\\bpears?\\b"
+  ],
+  "seftali": [
+   "şeftalide",
+   "şeftali",
+   "\\bpeach(es)?\\b|nectarine|prunus persica"
+  ],
+  "kayisi": [
+   "kayısıda",
+   "kayısı",
+   "apricot"
+  ],
+  "kiraz": [
+   "kirazda",
+   "kiraz",
+   "\\bcherr(y|ies)\\b"
+  ],
+  "uzum": [
+   "asmada",
+   "asma",
+   "grapevine|\\bgrapes?\\b|vineyard|vitis"
+  ],
+  "narenciye": [
+   "narenciyede",
+   "narenciye",
+   "\\bcitrus\\b|\\borange|\\blemon|mandarin|grapefruit"
+  ],
+  "zeytin": [
+   "zeytinde",
+   "zeytin",
+   "\\bolives?\\b|olea europaea"
+  ],
+  "findik": [
+   "fındıkta",
+   "fındık",
+   "hazelnut|corylus"
+  ],
+  "ceviz": [
+   "cevizde",
+   "ceviz",
+   "\\bwalnuts?\\b"
+  ],
+  "badem": [
+   "bademde",
+   "badem",
+   "\\balmonds?\\b"
+  ],
+  "antepfistigi": [
+   "antepfıstığında",
+   "antepfıstığı",
+   "pistachio"
+  ],
+  "nar": [
+   "narda",
+   "nar",
+   "pomegranate"
+  ],
+  "incir": [
+   "incirde",
+   "incir",
+   "\\bfigs?\\b|ficus carica"
+  ],
+  "cilek": [
+   "çilekte",
+   "çilek",
+   "strawberr"
+  ],
+  "muz": [
+   "muzda",
+   "muz",
+   "\\bbananas?\\b"
+  ],
+  "cay": [
+   "çayda",
+   "çay",
+   "\\btea (plant|garden|leaves|soil|yield|plantation)|camellia sinensis"
+  ],
+  "yonca": [
+   "yoncada",
+   "yonca",
+   "alfalfa|lucerne|medicago sativa"
+  ],
+  "fig": [
+   "fiğde",
+   "fiğ",
+   "\\bvetch"
+  ],
+  "silaj": [
+   "silajda",
+   "silaj",
+   "silage"
+  ],
+  "mera": [
+   "merada",
+   "mera",
+   "rangeland|\\bpastures?\\b|grassland|grazing land"
+  ],
+  "sut_sigiri": [
+   "süt sığırında",
+   "süt sığırı",
+   "dairy (cow|cattle|herd)|lactating cow|holstein"
+  ],
+  "besi_sigiri": [
+   "besi sığırında",
+   "besi sığırı",
+   "beef cattle|\\bsteers?\\b|feedlot|fattening bull|beef cow"
+  ],
+  "buzagi": [
+   "buzağıda",
+   "buzağı",
+   "\\bcal(f|ves)\\b"
+  ],
+  "koyun": [
+   "koyunda",
+   "koyun",
+   "\\bsheep\\b|\\bewes?\\b|\\blambs?\\b"
+  ],
+  "keci": [
+   "keçide",
+   "keçi",
+   "\\bgoats?\\b"
+  ],
+  "manda": [
+   "mandada",
+   "manda",
+   "\\bbuffalo"
+  ],
+  "etlik": [
+   "etlik piliçte",
+   "etlik piliç",
+   "\\bbroilers?\\b"
+  ],
+  "yumurta": [
+   "yumurta tavuğunda",
+   "yumurta tavuğu",
+   "laying hens?|\\blayers? hens?|egg production"
+  ],
+  "ari": [
+   "bal arısında",
+   "bal arısı",
+   "honey ?bees?|apis mellifera"
+  ],
+  "sera": [
+   "serada",
+   "sera",
+   "greenhouse (crop|cultivation|production|tomato|cucumber|pepper|vegetable|soil)|protected cultivation|in greenhouses?"
+  ],
+  "meyvebahcesi": [
+   "meyve bahçesinde",
+   "meyve bahçesi",
+   "\\borchards?\\b"
+  ],
+  "sebze": [
+   "sebzede",
+   "sebze",
+   "\\bvegetables?\\b"
+  ],
+  "tahil": [
+   "tahıllarda",
+   "tahıllar",
+   "\\bcereals?\\b|grain crops"
+  ],
+  "tarla": [
+   "tarla tarımında",
+   "tarla tarımı",
+   "arable|cropland|field crops?|farmland"
+  ],
+  "isletme": [
+   "çiftlikte",
+   "çiftlik",
+   "\\bfarms?\\b|farmers?|smallholder"
+  ],
+  "baklagil": [
+   "baklagillerde",
+   "baklagiller",
+   "\\blegumes?\\b|\\bpulses?\\b"
+  ]
+ },
+ "alanlar": [
+  {
+   "id": "iklim",
+   "ad": "İklim değişikliği ve tarımsal üretim",
+   "hedef": 120,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme"
+   ],
+   "etkenler": [
+    [
+     "yüksek sıcaklık",
+     "heat stress|high temperatures?|elevated temperature|heat wave"
+    ],
+    [
+     "çiçeklenme dönemindeki sıcaklık",
+     "(flowering|anthesis|bloom).{0,60}(temperature|heat)|(temperature|heat).{0,60}(flowering|anthesis|bloom)"
+    ],
+    [
+     "kuraklık",
+     "\\bdrought\\b|water deficit"
+    ],
+    [
+     "ilkbahar geç donu",
+     "\\bfrost\\b|freezing"
+    ],
+    [
+     "kış soğuklaması eksikliği",
+     "chilling|\\bchill\\b|warm winter"
+    ],
+    [
+     "yükselen karbondioksit",
+     "elevated co2|elevated \\[?co2|co2 enrichment|elevated carbon dioxide"
+    ],
+    [
+     "yağış düzensizliği",
+     "rainfall (variability|pattern|distribution)|precipitation (variability|pattern|change)|erratic rain"
+    ],
+    [
+     "aşırı yağış ve su baskını",
+     "waterlog|\\bflood(ing|s|ed)?\\b(?! (irrigat|furrow))|heavy rain|excess(ive)? (rain|water)"
+    ],
+    [
+     "gölgeleme",
+     "shading|shade net|\\bshade\\b"
+    ],
+    [
+     "ekim tarihinin kaydırılması",
+     "sowing (date|time)|planting (date|time)|early sowing|late sowing"
+    ],
+    [
+     "güneş paneli altında yetiştirme",
+     "agrivoltaic|agriphotovoltaic|photovoltaic panel"
+    ],
+    [
+     "yükselen gece sıcaklığı",
+     "night(time)? (temperature|warming)|minimum temperature"
+    ],
+    [
+     "iklim değişikliği",
+     "climate change|climate scenario|future climate|rcp ?\\d|global warming"
+    ],
+    [
+     "dolu ve rüzgâr",
+     "\\bhail\\b|wind ?break|strong wind|shelterbelt"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "su tüketimini",
+     "water (use(?![- ]?efficien)|consumption|requirement)|evapotranspiration"
+    ],
+    [
+     "fotosentezi",
+     "photosynth|chlorophyll|stomatal"
+    ],
+    [
+     "kuraklığa dayanımı",
+     "drought (tolerance|resistance|stress)"
+    ],
+    [
+     "çiçeklenme zamanını",
+     "phenolog|flowering (time|date)|bloom date|growing season|maturity"
+    ],
+    [
+     "meyve ve tane tutumunu",
+     "fruit set|grain (number|filling|weight)|seed set|pollen"
+    ],
+    [
+     "su kullanım etkinliğini",
+     "water[- ]use efficiency|water productivity|\\bwue\\b"
+    ]
+   ]
+  },
+  {
+   "id": "toprak",
+   "ad": "Toprak sağlığı ve verimlilik",
+   "hedef": 120,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme",
+    "mera",
+    "yonca"
+   ],
+   "etkenler": [
+    [
+     "azaltılmış toprak işleme",
+     "no[- ]till|zero[- ]till|reduced tillage|conservation tillage|minimum tillage|strip[- ]till"
+    ],
+    [
+     "örtü bitkisi",
+     "cover crops?|green manure"
+    ],
+    [
+     "biyokömür",
+     "biochar"
+    ],
+    [
+     "kompost",
+     "compost"
+    ],
+    [
+     "çiftlik gübresi",
+     "\\bmanure\\b|farmyard"
+    ],
+    [
+     "solucan gübresi",
+     "vermicompost"
+    ],
+    [
+     "malç",
+     "mulch"
+    ],
+    [
+     "ekim nöbeti",
+     "crop rotation|rotations?\\b"
+    ],
+    [
+     "birlikte ekim",
+     "intercropping|intercrop|mixed cropping"
+    ],
+    [
+     "anız ve sap bırakma",
+     "crop residue|straw (return|incorporat|retention|mulch)|stubble"
+    ],
+    [
+     "mikorizal mantar",
+     "mycorrhiz"
+    ],
+    [
+     "alçı uygulaması",
+     "gypsum|phosphogypsum"
+    ],
+    [
+     "kireçleme",
+     "\\bliming\\b|\\blime\\b"
+    ],
+    [
+     "toprak sıkışması",
+     "compaction|subsoil|bulk density"
+    ],
+    [
+     "toprak tuzluluğu",
+     "salinity|saline|sodic|salt[- ]affected"
+    ],
+    [
+     "arıtma çamuru",
+     "sewage sludge|biosolid"
+    ],
+    [
+     "hümik asit",
+     "humic"
+    ],
+    [
+     "toprağın güneşle ısıtılması",
+     "solariz"
+    ],
+    [
+     "erozyon önleme",
+     "erosion|terrac|contour"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "toprağın organik maddesini",
+     "organic (matter|carbon)|\\bsoc\\b"
+    ],
+    [
+     "topraktaki mikrobiyal yaşamı",
+     "microbial|microbiome|bacterial communit|fungal communit|enzyme activit"
+    ],
+    [
+     "toprağın nemini",
+     "soil (moisture|water)|water holding|water retention"
+    ],
+    [
+     "kök gelişimini",
+     "\\broots?\\b"
+    ],
+    [
+     "azot yıkanmasını",
+     "leaching|nitrate loss|n loss|nitrogen loss"
+    ],
+    [
+     "toprağın fosforunu",
+     "(available|soil|olsen) (p\\b|phosphorus)|phosphorus availability"
+    ],
+    [
+     "toprağın yapısını",
+     "aggregat|soil structure|porosity|infiltration|bulk density"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "toprağın tuzluluğunu",
+     "salinity|\\bsalt\\b|electrical conductivity"
+    ],
+    [
+     "sera gazı salımını",
+     "greenhouse gas|\\bn2o\\b|nitrous oxide|methane|\\bco2 emission|carbon footprint"
+    ]
+   ]
+  },
+  {
+   "id": "besleme",
+   "ad": "Bitki besleme ve gübreleme",
+   "hedef": 100,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme",
+    "yonca"
+   ],
+   "etkenler": [
+    [
+     "azotlu gübre dozu",
+     "nitrogen (fertili[sz]|rate|application|dose|level)|n (rate|fertili[sz]er|application)"
+    ],
+    [
+     "fosforlu gübre",
+     "phosph(orus|ate) (fertili|application|rate)|p fertili|phosphorus"
+    ],
+    [
+     "potasyumlu gübre",
+     "potassium"
+    ],
+    [
+     "çinko",
+     "\\bzinc\\b|\\bzn\\b"
+    ],
+    [
+     "demir",
+     "\\biron\\b|chlorosis"
+    ],
+    [
+     "bor",
+     "\\bboron\\b"
+    ],
+    [
+     "kükürt",
+     "\\bsulph?ur\\b"
+    ],
+    [
+     "silisyum",
+     "\\bsilicon\\b"
+    ],
+    [
+     "kalsiyum",
+     "\\bcalcium\\b"
+    ],
+    [
+     "nano gübre",
+     "nano[- ]?(fertili|particle|zinc|zn|urea)"
+    ],
+    [
+     "yavaş salımlı gübre",
+     "(slow|controlled)[- ]release|polymer[- ]coated"
+    ],
+    [
+     "azotun yıkanmasını önleyen katkı",
+     "nitrification inhibitor|urease inhibitor|\\bdmpp\\b|\\bdcd\\b|\\bnbpt\\b"
+    ],
+    [
+     "yapraktan gübreleme",
+     "foliar"
+    ],
+    [
+     "sulama suyuyla gübreleme",
+     "fertigation"
+    ],
+    [
+     "bakteri gübresi",
+     "rhizobacteria|\\bpgpr\\b|biofertili|azotobacter|bacillus|rhizobium|inoculat"
+    ],
+    [
+     "deniz yosunu özütü",
+     "seaweed"
+    ],
+    [
+     "amino asit ve biyouyarıcı",
+     "biostimulant|amino acid|protein hydrolysate"
+    ],
+    [
+     "gübreyi banda verme",
+     "band(ed|ing)|deep placement|subsurface (placement|application)"
+    ],
+    [
+     "bölünmüş gübreleme",
+     "split (application|n|nitrogen)|topdress"
+    ],
+    [
+     "yaprak analiziyle gübreleme",
+     "leaf analysis|\\bspad\\b|chlorophyll meter|site[- ]specific nutrient|soil test"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "azot alımını",
+     "nitrogen (uptake|use efficiency|recovery)|n uptake|\\bnue\\b"
+    ],
+    [
+     "azot yıkanmasını",
+     "leaching|nitrate loss|n loss|nitrogen loss"
+    ],
+    [
+     "kök gelişimini",
+     "\\broots?\\b"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "kuraklığa dayanımı",
+     "drought (tolerance|resistance|stress)"
+    ],
+    [
+     "sera gazı salımını",
+     "greenhouse gas|\\bn2o\\b|nitrous oxide|methane|\\bco2 emission|carbon footprint"
+    ],
+    [
+     "fotosentezi",
+     "photosynth|chlorophyll|stomatal"
+    ],
+    [
+     "tuza dayanımı",
+     "salt (tolerance|stress)|salinity"
+    ],
+    [
+     "topraktaki mikrobiyal yaşamı",
+     "microbial|microbiome|bacterial communit|fungal communit|enzyme activit"
+    ]
+   ]
+  },
+  {
+   "id": "koruma",
+   "ad": "Bitki hastalıkları ve zararlılar",
+   "hedef": 120,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "yonca"
+   ],
+   "etkenler": [
+    [
+     "faydalı böcek salımı",
+     "parasitoid|predator|natural enem|trichogramma|predatory"
+    ],
+    [
+     "faydalı mantar",
+     "trichoderma|beauveria|metarhizium|entomopathogenic fung"
+    ],
+    [
+     "faydalı bakteri",
+     "bacillus|pseudomonas fluorescens|antagonistic bacteri|biocontrol (agent|bacteri)"
+    ],
+    [
+     "feromon tuzağı ve çiftleşmeyi bozma",
+     "pheromone|mating disruption|mass trapping"
+    ],
+    [
+     "dayanıklı çeşit",
+     "resistant (cultivar|variet|genotype|line)|host resistance|resistance gene"
+    ],
+    [
+     "aşılı fide ve anaç",
+     "rootstock|graft"
+    ],
+    [
+     "ekim nöbeti",
+     "crop rotation|rotations?\\b"
+    ],
+    [
+     "bitkisel yağ ve özüt",
+     "essential oil|plant extract|botanical|neem"
+    ],
+    [
+     "ilaç direnci",
+     "(insecticide|fungicide|herbicide|acaricide|pesticide) resistance|resistant population"
+    ],
+    [
+     "toprağı bitki artığıyla arındırma",
+     "biofumigat|solariz|anaerobic soil disinfestation"
+    ],
+    [
+     "mekanik ot mücadelesi",
+     "mechanical weed|hoeing|weeding"
+    ],
+    [
+     "yabancı ot yoğunluğu",
+     "\\bweeds?\\b"
+    ],
+    [
+     "nematod",
+     "nematod"
+    ],
+    [
+     "yaprak biti",
+     "\\baphids?\\b"
+    ],
+    [
+     "beyazsinek",
+     "whitefl|bemisia"
+    ],
+    [
+     "güve ve kurt",
+     "\\bmoths?\\b|bollworm|armyworm|borer|tuta absoluta|helicoverpa|spodoptera"
+    ],
+    [
+     "kırmızı örümcek",
+     "spider mite|tetranychus"
+    ],
+    [
+     "külleme",
+     "powdery mildew"
+    ],
+    [
+     "pas hastalığı",
+     "\\brusts?\\b|puccinia"
+    ],
+    [
+     "fusarium",
+     "fusarium"
+    ],
+    [
+     "virüs hastalıkları",
+     "\\bvirus|viral"
+    ],
+    [
+     "kök çürüklüğü",
+     "root rot|phytophthora|rhizoctonia|pythium|damping"
+    ],
+    [
+     "yaprak lekesi ve yanıklık",
+     "leaf spot|\\bblight\\b|alternaria|septoria|botrytis|gr[ea]y mold"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "zararlı yoğunluğunu",
+     "population|densit|abundance|infestation"
+    ],
+    [
+     "hastalık şiddetini",
+     "disease (severity|incidence|index|control)|severity|incidence"
+    ],
+    [
+     "ilaç kullanımını",
+     "pesticide (use|application|reduction)|insecticide (use|application|spray)|fungicide (use|application|spray)|herbicide (use|application)"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "ürün kaybını",
+     "\\bloss(es)?\\b|damage"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "faydalı böcekleri",
+     "natural enem|beneficial|parasitism|predat|pollinator"
+    ]
+   ]
+  },
+  {
+   "id": "sulama",
+   "ad": "Sulama ve su yönetimi",
+   "hedef": 100,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "tarla",
+    "isletme",
+    "yonca"
+   ],
+   "etkenler": [
+    [
+     "damla sulama",
+     "\\bdrip\\b|trickle irrigation"
+    ],
+    [
+     "toprak altı damla sulama",
+     "subsurface drip|\\bsdi\\b"
+    ],
+    [
+     "yağmurlama sulama",
+     "sprinkler|center pivot"
+    ],
+    [
+     "kısıntılı sulama",
+     "deficit irrigation|limited irrigation|reduced irrigation"
+    ],
+    [
+     "yarı ıslatmalı sulama",
+     "partial root|alternate (furrow|partial)"
+    ],
+    [
+     "tuzlu suyla sulama",
+     "saline (water|irrigation)|brackish|salinity of irrigation"
+    ],
+    [
+     "arıtılmış atık suyla sulama",
+     "(treated |reclaimed )?wastewater|reclaimed water"
+    ],
+    [
+     "toprak nemi sensörüyle sulama",
+     "soil moisture sensor|sensor[- ]based irrigation|smart irrigation|irrigation controller|tensiometer"
+    ],
+    [
+     "yaprak sıcaklığıyla sulama zamanı",
+     "canopy temperature|\\bcwsi\\b|crop water stress index|infrared thermo"
+    ],
+    [
+     "ek sulama",
+     "supplement(al|ary) irrigation"
+    ],
+    [
+     "yağmur suyu hasadı",
+     "rainwater harvest|water harvesting"
+    ],
+    [
+     "güneş enerjili sulama",
+     "solar[- ](powered|pump|irrigation|photovoltaic)|photovoltaic (irrigation|pump)"
+    ],
+    [
+     "sulama sıklığı",
+     "irrigation (frequency|interval|schedul)"
+    ],
+    [
+     "plastik ve organik malç",
+     "mulch"
+    ],
+    [
+     "su tutan polimer",
+     "superabsorbent|hydrogel|water[- ]absorbing polymer"
+    ],
+    [
+     "yeraltı suyunun azalması",
+     "groundwater|aquifer"
+    ],
+    [
+     "karık sulama",
+     "furrow irrigation|surface irrigation|border irrigation"
+    ],
+    [
+     "sulama suyu fiyatı",
+     "water pric|irrigation water (price|charge|tariff)|water (cost|market)"
+    ],
+    [
+     "gece ve sabah sulaması",
+     "irrigation (timing|time)|night irrigation"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "su kullanım etkinliğini",
+     "water[- ]use efficiency|water productivity|\\bwue\\b"
+    ],
+    [
+     "su tüketimini",
+     "water (use(?![- ]?efficien)|consumption|requirement)|evapotranspiration"
+    ],
+    [
+     "toprağın tuzluluğunu",
+     "salinity|\\bsalt\\b|electrical conductivity"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "kök gelişimini",
+     "\\broots?\\b"
+    ],
+    [
+     "azot yıkanmasını",
+     "leaching|nitrate loss|n loss|nitrogen loss"
+    ],
+    [
+     "toprağın nemini",
+     "soil (moisture|water)|water holding|water retention"
+    ],
+    [
+     "enerji tüketimini",
+     "\\benergy\\b"
+    ],
+    [
+     "fotosentezi",
+     "photosynth|chlorophyll|stomatal"
+    ]
+   ]
+  },
+  {
+   "id": "tahil",
+   "ad": "Buğday, arpa, mısır ve tahıllar",
+   "hedef": 100,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "tahil"
+   ],
+   "etkenler": [
+    [
+     "ekim sıklığı",
+     "(plant|seeding|sowing|planting) (density|densities|rate)|plant population"
+    ],
+    [
+     "ekim tarihi",
+     "sowing (date|time)|planting (date|time)"
+    ],
+    [
+     "sırta ekim",
+     "raised bed|ridge|bed planting"
+    ],
+    [
+     "doğrudan ekim",
+     "direct[- ]seed|no[- ]till|zero[- ]till|direct sowing"
+    ],
+    [
+     "yerel çeşit",
+     "landrace|local variet|traditional variet"
+    ],
+    [
+     "melez çeşit",
+     "\\bhybrids?\\b"
+    ],
+    [
+     "yarı bodur çeşit",
+     "dwarf|plant height|lodging"
+    ],
+    [
+     "tohum kaplama ve ön ıslatma",
+     "seed (priming|coating|treatment)"
+    ],
+    [
+     "baklagille birlikte ekim",
+     "intercrop|mixed cropping|legume"
+    ],
+    [
+     "başak yanıklığı",
+     "head blight|fusarium"
+    ],
+    [
+     "sarı pas",
+     "stripe rust|yellow rust"
+    ],
+    [
+     "yabancı ot yoğunluğu",
+     "\\bweeds?\\b"
+    ],
+    [
+     "geç dönem azotu",
+     "(late|anthesis|heading|split).{0,30}(nitrogen|\\bn\\b)"
+    ],
+    [
+     "büyüme düzenleyici",
+     "growth regulator|chlormequat|trinexapac|gibberell|paclobutrazol"
+    ],
+    [
+     "hasat zamanı ve kaybı",
+     "harvest(ing)? (time|loss|date|moisture)|combine harvester|header loss"
+    ],
+    [
+     "depolama koşulları",
+     "storage|stored grain|hermetic"
+    ],
+    [
+     "tane dolumunda sıcaklık",
+     "grain[- ]filling|terminal heat|post[- ]anthesis"
+    ],
+    [
+     "ön bitki seçimi",
+     "preceding crop|previous crop|rotation"
+    ],
+    [
+     "kışa dayanım",
+     "winter ?hard|cold (tolerance|stress|acclimation)|freezing tolerance|vernali"
+    ],
+    [
+     "su kısıntısı",
+     "deficit irrigation|water deficit|\\bdrought\\b"
+    ],
+    [
+     "çinko uygulaması",
+     "\\bzinc\\b|\\bzn\\b|biofortif"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "tane proteinini",
+     "protein"
+    ],
+    [
+     "bin tane ağırlığını",
+     "(thousand|1000)[- ]?(grain|kernel|seed)|grain weight|kernel weight"
+    ],
+    [
+     "su kullanım etkinliğini",
+     "water[- ]use efficiency|water productivity|\\bwue\\b"
+    ],
+    [
+     "azot alımını",
+     "nitrogen (uptake|use efficiency|recovery)|n uptake|\\bnue\\b"
+    ],
+    [
+     "yatmayı",
+     "lodging"
+    ],
+    [
+     "kök gelişimini",
+     "\\broots?\\b"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "küf zehrini",
+     "mycotoxin|aflatoxin|deoxynivalenol|\\bdon\\b contamination|fumonisin"
+    ],
+    [
+     "çimlenme ve çıkışı",
+     "germinat|emergence|seedling"
+    ],
+    [
+     "saman ve biyokütle verimini",
+     "biomass|straw yield|dry matter"
+    ]
+   ]
+  },
+  {
+   "id": "bahce",
+   "ad": "Meyvecilik ve sebzecilik",
+   "hedef": 100,
+   "nesneler": [
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze"
+   ],
+   "etkenler": [
+    [
+     "budama",
+     "prun(ing|ed)"
+    ],
+    [
+     "meyve seyreltme",
+     "thinning"
+    ],
+    [
+     "sık dikim",
+     "high[- ]density|planting density|plant density|spacing"
+    ],
+    [
+     "anaç seçimi",
+     "rootstock"
+    ],
+    [
+     "aşılı fide",
+     "graft"
+    ],
+    [
+     "topraksız yetiştirme",
+     "hydropon|soilless|substrate|aeropon"
+    ],
+    [
+     "tamamlayıcı aydınlatma",
+     "\\bled\\b|supplemental light|light spectrum|red light|blue light"
+    ],
+    [
+     "örtü ağı",
+     "\\bnets?\\b|netting|shade net|plastic cover"
+    ],
+    [
+     "hasat olgunluğu",
+     "harvest (maturity|time|date|stage)|ripening|maturity stage"
+    ],
+    [
+     "soğukta depolama",
+     "cold storage|low[- ]temperature storage|refrigerat|chilling injury"
+    ],
+    [
+     "denetimli atmosferde depolama",
+     "controlled atmosphere|modified atmosphere|\\bmap\\b packag|1-mcp|1-methylcyclopropene"
+    ],
+    [
+     "yenilebilir kaplama",
+     "edible coating|chitosan|coating"
+    ],
+    [
+     "hasat sonrası sıcak su",
+     "hot water|heat treatment"
+    ],
+    [
+     "kalsiyum uygulaması",
+     "\\bcalcium\\b"
+    ],
+    [
+     "tozlayıcı arı",
+     "pollinat|bumble ?bee|honey ?bee"
+    ],
+    [
+     "büyüme düzenleyici",
+     "gibberell|growth regulator|auxin|cytokinin|prohexadione|ethephon"
+    ],
+    [
+     "seçici hasat ve ilk ürün erkenciliği",
+     "early (yield|harvest|maturit)|earliness"
+    ],
+    [
+     "organik yetiştirme",
+     "\\borganic (farming|production|management|cultivation|system)"
+    ],
+    [
+     "kurutma yöntemi",
+     "\\bdrying\\b|dried"
+    ],
+    [
+     "melatonin ve salisilik asit",
+     "melatonin|salicylic|jasmon"
+    ],
+    [
+     "fide yetiştirme ortamı",
+     "\\bpeat\\b|seedling (production|quality)|transplant|growing media"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "raf ömrünü",
+     "shelf[- ]life|storability|postharvest|storage life|decay"
+    ],
+    [
+     "meyve iriliğini",
+     "fruit (size|weight|diameter)"
+    ],
+    [
+     "meyve rengini",
+     "colou?r|anthocyanin"
+    ],
+    [
+     "çatlama ve yanığı",
+     "cracking|sunburn|split"
+    ],
+    [
+     "hasat sonrası kaybı",
+     "weight loss|decay|postharvest loss|rot\\b"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "periyodisiteyi",
+     "alternate bearing|biennial"
+    ],
+    [
+     "iş gücünü",
+     "\\blabou?r\\b"
+    ],
+    [
+     "besin içeriğini",
+     "antioxidant|phenolic|vitamin|ascorbic|lycopene"
+    ],
+    [
+     "fotosentezi",
+     "photosynth|chlorophyll|stomatal"
+    ]
+   ]
+  },
+  {
+   "id": "ekonomi",
+   "ad": "Tarımsal ekonomi ve maliyet",
+   "hedef": 70,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sut_sigiri",
+    "besi_sigiri",
+    "buzagi",
+    "koyun",
+    "keci",
+    "manda",
+    "etlik",
+    "yumurta",
+    "ari",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme"
+   ],
+   "etkenler": [
+    [
+     "kooperatif üyeliği",
+     "cooperative"
+    ],
+    [
+     "sözleşmeli üretim",
+     "contract farming|production contract"
+    ],
+    [
+     "tarım sigortası",
+     "insurance"
+    ],
+    [
+     "destekleme ödemesi",
+     "subsid|support payment|direct payment"
+    ],
+    [
+     "küçük ve parçalı arazi",
+     "fragment|farm size|small farms?|smallholder"
+    ],
+    [
+     "arazi toplulaştırma",
+     "land consolidation"
+    ],
+    [
+     "pazar zinciri",
+     "value chain|supply chain|middlem|marketing channel"
+    ],
+    [
+     "fiyat dalgalanması",
+     "price (volatil|fluctuat|variab|transmission|risk)"
+    ],
+    [
+     "kredi erişimi",
+     "\\bcredit\\b|\\bloans?\\b|finance"
+    ],
+    [
+     "yayım ve danışmanlık",
+     "extension (service|agent|program|contact)|advisory|training"
+    ],
+    [
+     "ortak makine kullanımı",
+     "machinery (sharing|ring|service|rental)|custom hiring|mechani[sz]ation service"
+    ],
+    [
+     "enerji gideri",
+     "energy (cost|use|input|consumption|efficien)"
+    ],
+    [
+     "iş gücü açığı",
+     "labou?r (shortage|cost|scarcity|use)"
+    ],
+    [
+     "coğrafi işaret ve sertifika",
+     "geographical indication|certif|organic premium|eco[- ]label"
+    ],
+    [
+     "doğrudan satış",
+     "direct (sale|market)|farmers'? market|short food|e-commerce|online"
+    ],
+    [
+     "dış ticaret",
+     "\\bexports?\\b|\\bimports?\\b|trade polic|tariff"
+    ],
+    [
+     "teknik etkinlik",
+     "technical efficiency|data envelopment|stochastic frontier"
+    ],
+    [
+     "genç ve kadın çiftçi",
+     "\\bwomen\\b|\\bgender\\b|young farmer|\\byouth\\b|ageing|aging farm"
+    ],
+    [
+     "ürün kaybı",
+     "food loss|postharvest loss|food waste"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "üretim maliyetini",
+     "\\bcosts?\\b"
+    ],
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "teknoloji benimsemeyi",
+     "adopt"
+    ],
+    [
+     "çiftçinin eline geçen fiyatı",
+     "farm[- ]?gate|producer price|\\bprices?\\b"
+    ],
+    [
+     "risk ve belirsizliği",
+     "\\brisks?\\b|uncertaint|resilien"
+    ],
+    [
+     "üretim etkinliğini",
+     "efficiency"
+    ],
+    [
+     "üretimden vazgeçmeyi",
+     "abandon|exit|migration|off[- ]farm"
+    ]
+   ]
+  },
+  {
+   "id": "uzaktan",
+   "ad": "Uzaktan algılama ve yapay zekâ",
+   "hedef": 70,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme",
+    "sut_sigiri",
+    "etlik",
+    "mera",
+    "yonca",
+    "ari"
+   ],
+   "etkenler": [
+    [
+     "uydu görüntüsü",
+     "satellite|sentinel|landsat|modis"
+    ],
+    [
+     "drone görüntüsü",
+     "\\buavs?\\b|\\bdrones?\\b|unmanned aerial"
+    ],
+    [
+     "bitki örtüsü indisi",
+     "\\bndvi\\b|vegetation ind(ex|ices)|\\bevi\\b|red[- ]edge"
+    ],
+    [
+     "ısıl kamera",
+     "thermal (imag|camera|infrared|remote)|thermograph"
+    ],
+    [
+     "derin öğrenme",
+     "deep learning|convolutional|\\bcnn\\b|yolo|neural network"
+    ],
+    [
+     "makine öğrenmesi",
+     "machine learning|random forest|support vector|gradient boost|xgboost"
+    ],
+    [
+     "çok bantlı görüntü",
+     "multispectral|hyperspectral"
+    ],
+    [
+     "radar uydusu",
+     "\\bsar\\b|sentinel-1|radar|microwave"
+    ],
+    [
+     "bitki büyüme modeli",
+     "crop (growth )?(simulation )?model|dssat|aquacrop|apsim|wofost|cropsyst"
+    ],
+    [
+     "tarla sensör ağı",
+     "sensor network|\\biot\\b|internet of things|wireless sensor"
+    ],
+    [
+     "cep telefonu görüntüsü",
+     "smartphone|mobile (app|phone)"
+    ],
+    [
+     "lidar ve üç boyutlu ölçüm",
+     "lidar|3d (point|model|recon)|point cloud"
+    ],
+    [
+     "yapay zekâyla hastalık tanıma",
+     "disease (detection|recognition|classification|identification|diagnos)"
+    ],
+    [
+     "görüntüyle yabancı ot tanıma",
+     "weed (detection|recognition|mapping|classification)"
+    ],
+    [
+     "mevsimlik iklim tahmini",
+     "seasonal (forecast|climate forecast|prediction)|weather forecast"
+    ],
+    [
+     "toprak haritalama",
+     "digital soil mapping|soil (mapping|map|property prediction)"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verim tahminini",
+     "yield (prediction|estimation|forecast|mapping|model)|predict(ing|ed)? yield|estimat(e|ing) yield"
+    ],
+    [
+     "hastalık teşhisini",
+     "disease"
+    ],
+    [
+     "sulama kararını",
+     "irrigation|water stress|evapotranspiration"
+    ],
+    [
+     "azot kararını",
+     "nitrogen|\\bn status|chlorophyll"
+    ],
+    [
+     "biyokütle ölçümünü",
+     "biomass|leaf area|\\blai\\b"
+    ],
+    [
+     "ürün deseni haritasını",
+     "crop (type|mapping|classification)|land cover"
+    ],
+    [
+     "toprak nemi ölçümünü",
+     "soil moisture"
+    ],
+    [
+     "hayvan izlemeyi",
+     "behavio|monitoring|activity"
+    ],
+    [
+     "zararlı izlemeyi",
+     "\\bpests?\\b|insect"
+    ]
+   ]
+  },
+  {
+   "id": "cesitlilik",
+   "ad": "Biyoçeşitlilik ve sürdürülebilirlik",
+   "hedef": 50,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme",
+    "mera",
+    "ari",
+    "domates",
+    "biber"
+   ],
+   "etkenler": [
+    [
+     "çiçekli şerit",
+     "flower(ing)? strip|wildflower|field margin|hedgerow"
+    ],
+    [
+     "tarla kenarı ve ağaçlandırma",
+     "agroforest|silvopast|hedgerow|tree[- ]based|alley crop"
+    ],
+    [
+     "yerel çeşit ve gen kaynağı",
+     "landrace|genetic (diversity|resource)|germplasm|wild relative"
+    ],
+    [
+     "organik tarım",
+     "organic (farming|agriculture|management|system|production)"
+    ],
+    [
+     "birlikte ekim",
+     "intercrop|polyculture|mixed cropping|crop diversif"
+    ],
+    [
+     "ürün çeşitlendirme",
+     "diversif"
+    ],
+    [
+     "koruyucu tarım",
+     "conservation agriculture|no[- ]till|reduced tillage"
+    ],
+    [
+     "ilaç azaltımı",
+     "pesticide (reduction|use|exposure|residue)|reduced pesticide|neonicotinoid|integrated pest"
+    ],
+    [
+     "onarıcı tarım",
+     "regenerative|agroecolog|sustainable intensification"
+    ],
+    [
+     "tozlayıcı böcekler",
+     "pollinator|wild bee|bumble"
+    ],
+    [
+     "toprak canlıları",
+     "earthworm|soil fauna|soil biodiversity|microbial diversity"
+    ],
+    [
+     "dönüşümlü otlatma",
+     "rotational grazing|grazing (management|intensity)|adaptive.{0,20}grazing"
+    ],
+    [
+     "tarımsal atığın geri kazanımı",
+     "agricultural waste|circular|by-?product|biogas|anaerobic digest|\\bresidues? valori"
+    ],
+    [
+     "yaşam döngüsü yükü",
+     "life cycle|\\blca\\b|environmental (impact|footprint)"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "böcek çeşitliliğini",
+     "(species|insect|arthropod|bee|pollinator).{0,30}(richness|diversity|abundance)|biodiversity"
+    ],
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "sera gazı salımını",
+     "greenhouse gas|\\bn2o\\b|nitrous oxide|methane|\\bco2 emission|carbon footprint"
+    ],
+    [
+     "toprağın organik maddesini",
+     "organic (matter|carbon)|\\bsoc\\b"
+    ],
+    [
+     "topraktaki mikrobiyal yaşamı",
+     "microbial|microbiome|bacterial communit|fungal communit|enzyme activit"
+    ],
+    [
+     "zararlı baskısını",
+     "\\bpests?\\b|biological control|natural enem"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "tozlaşmayı",
+     "pollinat|fruit set|seed set"
+    ],
+    [
+     "su kirliliğini",
+     "water (quality|pollution)|nitrate|runoff|eutroph"
+    ],
+    [
+     "genetik çeşitliliği",
+     "genetic diversity"
+    ],
+    [
+     "çevre yükünü",
+     "environmental impact|footprint|global warming potential"
+    ]
+   ]
+  },
+  {
+   "id": "hayvan",
+   "ad": "Hayvancılık ve yem bitkileri",
+   "hedef": 50,
+   "nesneler": [
+    "sut_sigiri",
+    "besi_sigiri",
+    "buzagi",
+    "koyun",
+    "keci",
+    "manda",
+    "etlik",
+    "yumurta",
+    "ari",
+    "yonca",
+    "fig",
+    "silaj",
+    "mera"
+   ],
+   "etkenler": [
+    [
+     "sıcak stresi",
+     "heat stress|\\bthi\\b|temperature[- ]humidity"
+    ],
+    [
+     "serinletme",
+     "cooling|sprinkl|misting|\\bfans?\\b|evaporative|\\bshade\\b"
+    ],
+    [
+     "yem katkısı",
+     "feed additive|supplement"
+    ],
+    [
+     "canlı maya",
+     "\\byeast\\b|saccharomyces"
+    ],
+    [
+     "probiyotik",
+     "probiotic|lactobacill"
+    ],
+    [
+     "uçucu yağ ve bitki özütü",
+     "essential oil|plant extract|phytogenic|tannin|saponin|oregano"
+    ],
+    [
+     "deniz yosunu",
+     "seaweed|asparagopsis|macroalga"
+    ],
+    [
+     "yağ katkısı",
+     "\\bfat supplement|linseed|fish oil|sunflower oil|fatty acid"
+    ],
+    [
+     "rasyon proteini",
+     "(dietary|crude|low)[- ]protein|protein level|metaboli[sz]able protein"
+    ],
+    [
+     "yan ürünle besleme",
+     "by-?product|pomace|olive cake|distiller|beet pulp|cottonseed"
+    ],
+    [
+     "silaj katkısı",
+     "silage (additive|inoculant|quality)|ensil|inoculant"
+    ],
+    [
+     "otlatma",
+     "grazing|\\bpasture"
+    ],
+    [
+     "robotla sağım",
+     "automatic milking|robotic milking"
+    ],
+    [
+     "hareket sensörü",
+     "accelerometer|sensor|activity monitor|wearable"
+    ],
+    [
+     "ıslak altlık ve havalandırma",
+     "litter|bedding|ventilation|ammonia"
+    ],
+    [
+     "yerleşim sıklığı",
+     "stocking density|space allowance|crowding"
+    ],
+    [
+     "kolostrum ve buzağı beslemesi",
+     "colostrum|milk replacer|weaning|pre-?weaning"
+    ],
+    [
+     "mastitis",
+     "mastitis|somatic cell"
+    ],
+    [
+     "ayak hastalığı",
+     "lameness|hoof|claw|footpad"
+    ],
+    [
+     "iç parazit",
+     "parasit|helminth|nematod|coccidi"
+    ],
+    [
+     "varroa",
+     "varroa"
+    ],
+    [
+     "böcek unu",
+     "insect meal|black soldier|mealworm"
+    ],
+    [
+     "yem bitkisi karışımı",
+     "mixture|mixed (sward|cropping)|intercrop|legume[- ]grass"
+    ],
+    [
+     "biçim zamanı",
+     "cutting (time|stage|frequency|interval)|harvest stage|maturity stage"
+    ],
+    [
+     "ıslah ve genomik seçim",
+     "genomic selection|breeding value|crossbre|heritab"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "süt verimini",
+     "milk (yield|production)"
+    ],
+    [
+     "canlı ağırlık artışını",
+     "weight gain|\\badg\\b|body weight|growth performance|live weight"
+    ],
+    [
+     "yemden yararlanmayı",
+     "feed (efficiency|conversion|intake)|\\bfcr\\b"
+    ],
+    [
+     "metan salımını",
+     "methane"
+    ],
+    [
+     "döl verimini",
+     "fertilit|conception|pregnan|reproduct"
+    ],
+    [
+     "ölüm ve hastalığı",
+     "mortality|morbidity|disease|surviv"
+    ],
+    [
+     "süt ve et kalitesini",
+     "(milk|meat|carcass|egg) (quality|fat|protein|composition)|tenderness"
+    ],
+    [
+     "yem değerini",
+     "digestib|nutritive value|crude protein|\\bndf\\b|forage quality"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "ot verimini",
+     "(forage|herbage|dry matter|biomass) (yield|production)"
+    ],
+    [
+     "yumurta verimini",
+     "egg production|laying rate|egg mass"
+    ],
+    [
+     "koloni gücünü",
+     "colony (strength|loss|surviv)|overwinter"
+    ]
+   ]
+  },
+  {
+   "id": "teknoloji",
+   "ad": "Tarımsal teknoloji ve mekanizasyon",
+   "hedef": 50,
+   "nesneler": [
+    "bugday",
+    "arpa",
+    "misir",
+    "celtik",
+    "sorgum",
+    "yulaf",
+    "cavdar",
+    "tritikale",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "soya",
+    "yerfistigi",
+    "aycicegi",
+    "kanola",
+    "pamuk",
+    "pancar",
+    "patates",
+    "susam",
+    "aspir",
+    "domates",
+    "biber",
+    "patlican",
+    "hiyar",
+    "sogan",
+    "sarimsak",
+    "marul",
+    "ispanak",
+    "lahana",
+    "havuc",
+    "karpuz",
+    "kavun",
+    "elma",
+    "armut",
+    "seftali",
+    "kayisi",
+    "kiraz",
+    "uzum",
+    "narenciye",
+    "zeytin",
+    "findik",
+    "ceviz",
+    "badem",
+    "antepfistigi",
+    "nar",
+    "incir",
+    "cilek",
+    "muz",
+    "cay",
+    "sera",
+    "meyvebahcesi",
+    "sebze",
+    "tahil",
+    "baklagil",
+    "tarla",
+    "isletme",
+    "sut_sigiri",
+    "yonca",
+    "silaj"
+   ],
+   "etkenler": [
+    [
+     "değişken oranlı uygulama",
+     "variable[- ]rate|\\bvra\\b|site[- ]specific|precision agriculture"
+    ],
+    [
+     "otomatik dümenleme",
+     "auto[- ]?steer|auto[- ]?guidance|gnss|\\brtk\\b|\\bgps\\b"
+    ],
+    [
+     "drone ile ilaçlama",
+     "(uav|drone|unmanned).{0,40}(spray|pesticide|application)|aerial spray"
+    ],
+    [
+     "tarım robotu",
+     "\\brobot"
+    ],
+    [
+     "robotla hasat",
+     "(robot|automat|mechani[cs]al?|machine).{0,25}(harvest|picking)|harvester"
+    ],
+    [
+     "hassas ekim makinesi",
+     "precision (seed|plant|sow|drill)|seed (drill|meter)|\\bplanters?\\b"
+    ],
+    [
+     "elektrikli traktör",
+     "electric tractor|electrif|battery"
+    ],
+    [
+     "kontrollü tarla trafiği",
+     "controlled traffic|wheel traffic|compaction"
+    ],
+    [
+     "lazerle tesviye",
+     "laser (land )?level"
+    ],
+    [
+     "sera otomasyonu",
+     "greenhouse (climate|control|automation|environment)|climate control"
+    ],
+    [
+     "dikey tarım",
+     "vertical farm|plant factor"
+    ],
+    [
+     "kurutma makinesi",
+     "\\bdryers?\\b|solar dry|heat pump dry"
+    ],
+    [
+     "toprak işleme makinesi",
+     "tillage|plough|plow|rotary|subsoil|chisel"
+    ],
+    [
+     "yakıt tüketimi",
+     "fuel (consumption|use)|diesel"
+    ],
+    [
+     "ilaçlama memesi ve sürüklenme",
+     "nozzle|spray (drift|deposition)|droplet"
+    ],
+    [
+     "görüntüyle ürün ayırma",
+     "(grading|sorting).{0,40}(vision|image|automat)|machine vision|computer vision"
+    ],
+    [
+     "depolama teknolojisi",
+     "cold (storage|chain)|hermetic|storage technolog|refrigerat"
+    ],
+    [
+     "güneş enerjisi",
+     "solar (energy|power|panel|pump|greenhouse)|photovoltaic"
+    ],
+    [
+     "blokzincir ve izlenebilirlik",
+     "blockchain|traceab|rfid"
+    ]
+   ],
+   "sonuclar": [
+    [
+     "verimi",
+     "\\byields?\\b|(?<!water )(?<!labor )(?<!labour )\\bproductivity"
+    ],
+    [
+     "üretim maliyetini",
+     "\\bcosts?\\b"
+    ],
+    [
+     "iş gücünü",
+     "\\blabou?r\\b|working time|work(ing)? (rate|capacity|efficiency)|field capacity"
+    ],
+    [
+     "yakıt ve enerjiyi",
+     "\\bfuel\\b|\\benergy\\b"
+    ],
+    [
+     "ilaç kullanımını",
+     "pesticide|herbicide|spray volume"
+    ],
+    [
+     "ürün kaybını",
+     "\\bloss(es)?\\b|damage"
+    ],
+    [
+     "gübre kullanımını",
+     "fertili[sz]er|nitrogen"
+    ],
+    [
+     "üretici gelirini",
+     "profit|net return|\\bincome\\b|gross margin|benefit[- ]cost|economic return"
+    ],
+    [
+     "sıkışmayı",
+     "compaction|bulk density|penetration resistance"
+    ],
+    [
+     "teknoloji benimsemeyi",
+     "adopt"
+    ],
+    [
+     "ürün kalitesini",
+     "\\bquality\\b|protein content|soluble solids|fruit size|oil content"
+    ],
+    [
+     "su tüketimini",
+     "water (use(?![- ]?efficien)|consumption|requirement)|evapotranspiration"
+    ]
+   ]
+  }
+ ]
+}
