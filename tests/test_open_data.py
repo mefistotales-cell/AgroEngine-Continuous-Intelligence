@@ -37,6 +37,23 @@ def test_parse_psd_turkey_selected_items():
     assert all("USDA FAS" in r["citation"] for r in rows)
 
 
+def test_parse_psd_canli_csv_bicimi():
+    """23 Aralık 2026 resmi dosya: CRLF, tırnaklı virgül, baştaki sıfırlı kod, ondalık değer."""
+    csv = ("Commodity_Code,Commodity_Description,Country_Code,Country_Name,Market_Year,Calendar_Year,Month,Attribute_ID,"
+           "Attribute_Description,Unit_ID,Unit_Description,Value\r\n"
+           '0410000,"Wheat, Durum",TU,"Turkey",2026,2026,12,028,Production,8,(1000 MT),23500.0000\r\n'
+           "0410000,Wheat,TU,Turkey,2026,2026,12,004,Area Harvested,4,(1000 HA),6900.0000\r\n"
+           "0410000,Wheat,TU,Turkey,2026,2026,12,184,Yield,26,(MT/HA),3.0400\r\n")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("psd_alldata.csv", csv)
+    rows = od.parse_psd(b.getvalue(), "2026-12-23")
+    assert {(r["subject"], r["measure"], r["period"], r["value"]) for r in rows} == {
+        ("wheat", "Production", "2026/27", "23500.0000"), ("wheat", "Area Harvested", "2026/27", "6900.0000"),
+        ("wheat", "Yield", "2026/27", "3.0400")}
+    assert {r["source_url"] for r in rows} == {od.PSD_URL}
+
+
 def test_parse_eurostat_turkey_rows():
     rows = od.parse_eurostat(EURO_CSV, "2026-12-08")
     assert [(r["series"], r["value"], r["unit"]) for r in rows] == [("C1100|PR_HU_EU", "22000.00", "1000 t"), ("C1100|AR", "6900.00", "1000 ha")]
@@ -371,3 +388,75 @@ def test_yedek_is_akisi_yalniz_mainden_yazar():
     assert "refs/heads/main" in koy["if"] and "pull_request" in koy["if"] and "--latest=false" in koy["run"]
     assert "git push" not in metin and "secrets." not in metin and all(len(a["uses"].split("@")[1].split()[0]) == 40 for a in adimlar if "uses" in a)
     assert all(ad in koy["run"] for _, ad in od.YEDEK.values()) and od.YEDEK_TABAN.endswith("/veri-acik/")
+
+
+def test_birincil_yol_dusunce_diger_resmi_adres_okunur():
+    """Asıl zip yolu cevap vermezse aynı dosyanın diğer resmi yolu denenir; atıf asıl kaynağa aittir."""
+    robots_gate.clear()
+    govde = psd_zip()
+    istenen = []
+
+    def opener(url, headers):
+        istenen.append(url)
+        if url.endswith("robots.txt"):
+            return 200, {}, b"User-agent: *\nAllow: /\n"
+        if url == od.PSD_URL:
+            raise TimeoutError("timed out")
+        if url == od.PSD_URL_YEDEK:
+            return 200, {"ETag": '"e2"'}, govde
+        raise AssertionError(url)
+    rep = od.collect("psd", opener=opener)
+    robots_gate.clear()
+    assert od.PSD_URL in istenen and od.PSD_URL_YEDEK in istenen
+    assert rep["status"] == "ok" and len(rep["records"]) == 3 and not rep["note"]
+    assert {r["source_url"] for r in rep["records"]} == {od.PSD_URL} and rep["file"]["url"] == od.PSD_URL
+    assert all("USDA FAS" in r["citation"] for r in rep["records"])
+
+
+def test_psd_indirme_45_saniye_bekler(monkeypatch):
+    """Sunucu USDA'ya ulaşamazsa 300 sn beklenmez; her resmi yol 45 sn ile denenir."""
+    robots_gate.clear()
+    gorulen = []
+    asil = od._fetch
+
+    def izle(*a, **k):
+        gorulen.append((a[0] if a else k.get("url"), k.get("timeout"), k.get("retries")))
+        return asil(*a, **k)
+    monkeypatch.setattr(od, "_fetch", izle)
+    rep = od.collect("psd", opener=server(psd_zip()))
+    robots_gate.clear()
+    assert rep["status"] == "ok" and gorulen == [(od.PSD_URL, od.PSD_ZAMAN_ASIMI, 1)]
+    assert od.PSD_ZAMAN_ASIMI == 45
+
+
+def test_yedek_404_asil_hatayi_gizlemez():
+    """Release 404 asıl USDA hatasının üstüne geçmez; not her iki nedeni de yazar."""
+    robots_gate.clear()
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        err = OSError("Not Found")
+        err.code = 404
+        raise err
+    rep = od.collect("psd", opener=opener, now=datetime(2026, 12, 23, 16, tzinfo=timezone.utc))
+    robots_gate.clear()
+    assert rep["status"] == "erişilemedi" and not rep["records"]
+    assert "TimeoutError" in rep["note"] and "404" in rep["note"]
+    assert "yedek kopya yok" in rep["note"]
+
+
+def test_depoda_usda_yerel_kopya_yok():
+    """10 MB'lık USDA zip depoya konmaz; günlük GitHub yedeği yeter. TLS doğrulaması açık kalır."""
+    import ssl
+    from pathlib import Path
+    from app import tls
+    kok = Path(__file__).resolve().parents[1]
+    assert not hasattr(od, "_yerelden") and not hasattr(od, "YEREL_KLASOR")
+    assert not (kok / "datasets" / "usda").exists()
+    metin = (kok / "app" / "open_data.py").read_text(encoding="utf-8")
+    assert "CERT_NONE" not in metin and "verify=False" not in metin and "_create_unverified_context" not in metin
+    ctx = tls.context()
+    assert ctx.verify_mode == ssl.CERT_REQUIRED and ctx.check_hostname
