@@ -5045,6 +5045,118 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "91b23344de73c059",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1038/s41467-024-44950-8",
+        "https://doi.org/10.1080/1343943x.2023.2241712",
+        "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa"
+      ],
+      "evidence_publishers": [
+        "africarice.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa",
+      "development_title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa",
+      "development_region": "Afrika",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://celtik.com.tr/",
+          "domain": "celtik.com.tr",
+          "title": "Çeltik Meat & Chicken Bowl | Lezzetli ve Sağlıklı Kaseler",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://islamansiklopedisi.org.tr/celtik",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "ÇELTİK - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41467-024-44950-8",
+          "url": "https://doi.org/10.1038/s41467-024-44950-8",
+          "title": "Intensifying rice production to reduce imports and land conversion in Africa",
+          "year": 2024,
+          "venue": "Nature Communications",
+          "authors": [
+            "Yuan, Shen",
+            "Saito, Kazuki",
+            "van Oort, Pepijn A. J.",
+            "van Ittersum, Martin K.",
+            "Peng, Shaobing",
+            "Grassini, Patricio"
+          ],
+          "cited_by": 121,
+          "term_overlap": 3,
+          "open_access": "https://www.nature.com/articles/s41467-024-44950-8.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4391282980"
+        },
+        {
+          "doi": "10.1080/1343943x.2023.2241712",
+          "url": "https://doi.org/10.1080/1343943x.2023.2241712",
+          "title": "Status quo and challenges of rice production in sub-Saharan Africa",
+          "year": 2023,
+          "venue": "Plant Production Science",
+          "authors": [
+            "Saito, K.",
+            "Senthilkumar, K.",
+            "Dossou-Yovo, E. R.",
+            "Ali, I.",
+            "Johnson, J-M.",
+            "Mujawamariya, G.",
+            "Rodenburg, J."
+          ],
+          "cited_by": 91,
+          "term_overlap": 3,
+          "open_access": "https://www.tandfonline.com/doi/pdf/10.1080/1343943X.2023.2241712?needAccess=true&role=button",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4385548189"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "9521fa134705e973",
       "agrovoc": [
         "c_1926"
@@ -6967,7 +7079,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -8279,13 +8391,15 @@
         "hazelnut"
       ],
       "evidence": [
-        "https://doi.org/10.3389/fpls.2026.2009331"
+        "https://doi.org/10.3389/fpls.2026.2009331",
+        "https://doi.org/10.3390/foods13203307",
+        "https://doi.org/10.3390/w15091683"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -8327,7 +8441,79 @@
           "last_seen": "20261223T025143Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.2009331",
+          "url": "https://doi.org/10.3389/fpls.2026.2009331",
+          "title": "Yield response of grafted hazelnut orchards to water availability and planting density: seasonal dynamics of physiological, vegetative, and thermal traits",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Traini, Chiara",
+            "Pallozzi, Emanuele",
+            "Rende, Antonio",
+            "Stefanoni, Walter",
+            "Gavrichkova, Olga",
+            "Facchin, Simona Lucia",
+            "Vinci, Alessandra",
+            "Rabica, Emanuele",
+            "Brigante, Raffaella",
+            "De Vargas, Rodrigo Josè",
+            "Villa, Fabiola",
+            "Portarena, Silvia",
+            "Farinelli, Daniela"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2009331/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252712547"
+        },
+        {
+          "doi": "10.3390/foods13203307",
+          "url": "https://doi.org/10.3390/foods13203307",
+          "title": "Effect of Tree Density on Yield and Fruit Quality of the Grafted Hazelnut Cultivar ‘Tonda Francescana®’",
+          "year": 2024,
+          "venue": "Foods",
+          "authors": [
+            "Portarena, Silvia",
+            "Proietti, Simona",
+            "Moscatello, Stefano",
+            "Zadra, Claudia",
+            "Cinosi, Nicola",
+            "Traini, Chiara",
+            "Farinelli, Daniela"
+          ],
+          "cited_by": 13,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2304-8158/13/20/3307/pdf?version=1729240103",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4403544880"
+        },
+        {
+          "doi": "10.3390/w15091683",
+          "url": "https://doi.org/10.3390/w15091683",
+          "title": "Assessment of the Midseason Crop Coefficient for the Evaluation of the Water Demand of Young, Grafted Hazelnut Trees in High-Density Orchards",
+          "year": 2023,
+          "venue": "Water",
+          "authors": [
+            "Vinci, Alessandra",
+            "Traini, Chiara",
+            "Portarena, Silvia",
+            "Farinelli, Daniela"
+          ],
+          "cited_by": 17,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2073-4441/15/9/1683/pdf?version=1682498855",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4367055614"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "028daf3b9fe4ec66",
@@ -8990,7 +9176,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -11525,25 +11711,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://cukobirlik.com.tr/sayfa/yer-fistigi-yetistiriciligi",
-          "domain": "cukobirlik.com.tr",
-          "title": "Yer Fıstığı Yetiştiriciliği - Çukobirlik",
-          "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/253443",
+          "url": "https://dergipark.org.tr/en/download/article-file/223192",
           "domain": "dergipark.org.tr",
-          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
+          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
+          "last_seen": "20261223T060743Z"
         },
         {
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
+          "last_seen": "20261223T060743Z"
+        },
+        {
+          "url": "https://www.osmaniye.gov.tr/basinda-osmaniye-yer-fistigi",
+          "domain": "osmaniye.gov.tr",
+          "title": "Basında Osmaniye Yer Fıstığı",
+          "turkish_domain": true,
+          "last_seen": "20261223T060743Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -14270,7 +14456,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.patates.net.tr/patates",
@@ -16116,7 +16302,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://avesis.comu.edu.tr/proje/4b8cf427-9b0d-4b65-92ef-610cfcf7295f/celtik-yetistiricilerinin-iklim-degisikligi-ile-mucadele-yontemlerini-benimseme-durumu-cevresel-etkinlik-ve-olasi-karbon-vergisi-uygulamasinin-celtik-yetistiren-isletmelere-etkisi",
+          "domain": "avesis.comu.edu.tr",
+          "title": "Çeltik Yetiştiricilerinin İklim Değişikliği ile Mücadele Yöntemlerini ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
+          "domain": "dergipark.org.tr",
+          "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/celtik-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Çeltik Yetiştiriciliği: Ekim, Sulama ve Hasat Rehberi - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261223T080728Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "5e7d7b10870d32a7",
@@ -16830,7 +17040,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.patates.net.tr/patates",
@@ -18574,7 +18784,17 @@
           "openalex": "https://openalex.org/W7250266247"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://tr.movilforum.com/Windows-10'da-kontrol-paneli-nas%C4%B1l-a%C3%A7%C4%B1l%C4%B1r/",
+          "domain": "tr.movilforum.com",
+          "title": "Windows 10'da kontrol paneli nasıl açılır",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6c3a90d9cc83a00f",
@@ -19807,6 +20027,45 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "809dfb6f4c4c6a8d",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "La France peut-elle engraisser davantage de bovins ? — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins"
+      ],
+      "evidence_publishers": [
+        "lafranceagricole.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins",
+      "development_title": "La France peut-elle engraisser davantage de bovins ?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "La France peut-elle engraisser davantage de bovins ?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "id": "80df3ba1cb824bb2",
@@ -21179,119 +21438,31 @@
           "openalex": "https://openalex.org/W7247555741"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "91b23344de73c059",
-      "agrovoc": [
-        "c_6599"
-      ],
-      "type": "practice_absent",
-      "title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa — Türkiye karşılığı bulunamadı",
-      "topic": "finance",
-      "metric": null,
-      "subjects": [
-        "rice"
-      ],
-      "evidence": [
-        "https://doi.org/10.1038/s41467-024-44950-8",
-        "https://doi.org/10.1080/1343943x.2023.2241712",
-        "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa"
-      ],
-      "evidence_publishers": [
-        "africarice.org",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa",
-      "development_title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa",
-      "development_region": "Afrika",
-      "development_published": "2026-12-22",
-      "world_titles": [
-        "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://celtik.com.tr/",
-          "domain": "celtik.com.tr",
-          "title": "Çeltik Meat & Chicken Bowl | Lezzetli ve Sağlıklı Kaseler",
+          "url": "https://zeytin.org.tr/",
+          "domain": "zeytin.org.tr",
+          "title": "zeytin.org.tr – zeytinist",
           "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
+          "last_seen": "20261223T060743Z"
         },
         {
-          "url": "https://islamansiklopedisi.org.tr/celtik",
-          "domain": "islamansiklopedisi.org.tr",
-          "title": "ÇELTİK - TDV İslâm Ansiklopedisi",
-          "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
+          "url": "https://www.cnnturk.com/saglik/zeytinin-faydalari-ve-zararlari-nelerdir-ne-ise-yarar-zeytin-nasil-tuketilmeli-1765836",
+          "domain": "cnnturk.com",
+          "title": "Zeytinin faydaları ve zararları nelerdir? Ne işe yarar? Zeytin nasıl ...",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
         },
         {
-          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
-          "domain": "sozluk.gov.tr",
-          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
-          "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
+          "url": "https://zeytin.net/",
+          "domain": "zeytin.net",
+          "title": "Zeytin, Zeytinyağı ve Akdeniz Mutfağı | Zeytin.NET",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1038/s41467-024-44950-8",
-          "url": "https://doi.org/10.1038/s41467-024-44950-8",
-          "title": "Intensifying rice production to reduce imports and land conversion in Africa",
-          "year": 2024,
-          "venue": "Nature Communications",
-          "authors": [
-            "Yuan, Shen",
-            "Saito, Kazuki",
-            "van Oort, Pepijn A. J.",
-            "van Ittersum, Martin K.",
-            "Peng, Shaobing",
-            "Grassini, Patricio"
-          ],
-          "cited_by": 121,
-          "term_overlap": 3,
-          "open_access": "https://www.nature.com/articles/s41467-024-44950-8.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4391282980"
-        },
-        {
-          "doi": "10.1080/1343943x.2023.2241712",
-          "url": "https://doi.org/10.1080/1343943x.2023.2241712",
-          "title": "Status quo and challenges of rice production in sub-Saharan Africa",
-          "year": 2023,
-          "venue": "Plant Production Science",
-          "authors": [
-            "Saito, K.",
-            "Senthilkumar, K.",
-            "Dossou-Yovo, E. R.",
-            "Ali, I.",
-            "Johnson, J-M.",
-            "Mujawamariya, G.",
-            "Rodenburg, J."
-          ],
-          "cited_by": 91,
-          "term_overlap": 3,
-          "open_access": "https://www.tandfonline.com/doi/pdf/10.1080/1343943X.2023.2241712?needAccess=true&role=button",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4385548189"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "942831a7903d03a4",
@@ -23120,7 +23291,17 @@
           "openalex": "https://openalex.org/W3010112093"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://forum.lowyat.net/topic/5580272",
+          "domain": "forum.lowyat.net",
+          "title": "WhatsApp malware - Lowyat.NET",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "ab78132ae45d2caa",
@@ -24646,7 +24827,24 @@
           "openalex": "https://openalex.org/W7252705882"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T060743Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b9f7efe68a7593f5",
@@ -24770,6 +24968,62 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "bac01760460d18f7",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "El Niño and the global potato outlook: Brazil cuts its crop forecast as risks vary by region — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/22/el-nino-and-the-global-potato-outlook-brazil-cuts-its-crop-forecast-as-risks-vary-by-region/?utm_source=rss&utm_medium=rss&utm_campaign=el-nino-and-the-global-potato-outlook-brazil-cuts-its-crop-forecast-as-risks-vary-by-region"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/22/el-nino-and-the-global-potato-outlook-brazil-cuts-its-crop-forecast-as-risks-vary-by-region/?utm_source=rss&utm_medium=rss&utm_campaign=el-nino-and-the-global-potato-outlook-brazil-cuts-its-crop-forecast-as-risks-vary-by-region",
+      "development_title": "El Niño and the global potato outlook: Brazil cuts its crop forecast as risks vary by region",
+      "development_region": "Dünya",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "El Niño and the global potato outlook: Brazil cuts its crop forecast as risks vary by region"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T060743Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "bbb29b6a03f3c072",
@@ -26697,7 +26951,24 @@
           "openalex": "https://openalex.org/W7240211131"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.anadolusaglik.org/saglikli-yasam/yulafin-faydalari-nelerdir-yulaf-neye-iyi-gelir",
+          "domain": "anadolusaglik.org",
+          "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
+        },
+        {
+          "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
+          "domain": "etietieti.com",
+          "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
+          "turkish_domain": false,
+          "last_seen": "20261223T060743Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "c649dc94b6f3afa2",
@@ -26866,6 +27137,45 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "c87ab1506e766a9f",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato"
+      ],
+      "evidence_publishers": [
+        "potatopro.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato",
+      "development_title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "id": "ca2f7eb6e112b7bd",
@@ -28149,7 +28459,24 @@
           "openalex": "https://openalex.org/W7250719339"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.anadolusaglik.org/saglikli-yasam/yulafin-faydalari-nelerdir-yulaf-neye-iyi-gelir",
+          "domain": "anadolusaglik.org",
+          "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
+          "domain": "etietieti.com",
+          "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "dc55ecfb410b1749",
@@ -28414,7 +28741,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://zeytin.org.tr/",
+          "domain": "zeytin.org.tr",
+          "title": "zeytin.org.tr – zeytinist",
+          "turkish_domain": true,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://www.cnnturk.com/saglik/zeytinin-faydalari-ve-zararlari-nelerdir-ne-ise-yarar-zeytin-nasil-tuketilmeli-1765836",
+          "domain": "cnnturk.com",
+          "title": "Zeytinin faydaları ve zararları nelerdir? Ne işe yarar? Zeytin nasıl ...",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://www.hataydanal.com/blog/evde-zeytin-yapimi",
+          "domain": "hataydanal.com",
+          "title": "Püf Noktalarıyla Evde Siyah Zeytin Yapımı - Hataydan Al",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "debe612648d6a866",
@@ -28911,7 +29262,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -28974,7 +29325,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -29037,7 +29388,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -29804,7 +30155,31 @@
           "openalex": "https://openalex.org/W7239905393"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.segmen.com.tr/bal",
+          "domain": "segmen.com.tr",
+          "title": "Bal | %100 Doğal Çiçek Balı ve Çam Balı Fiyatları | Seğmen",
+          "turkish_domain": true,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://www.balcigokmen.com/bal",
+          "domain": "balcigokmen.com",
+          "title": "Bal Fiyatları ve Bal Çeşitleri - Balcı Gökmen",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        },
+        {
+          "url": "https://www.egricayir.com/tr/",
+          "domain": "egricayir.com",
+          "title": "Organik Bal ve Arı Ürünleri | Eğriçayır",
+          "turkish_domain": false,
+          "last_seen": "20261223T080728Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "fa045ca4b18fd972",
@@ -30231,7 +30606,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 337,
+    "practice_absent": 340,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
