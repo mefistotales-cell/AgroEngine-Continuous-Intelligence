@@ -27,7 +27,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
-from app import ai_kopru, model_router
+from app import ai_kopru, model_router, yazi_kurallari
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -40,7 +40,8 @@ TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sa
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
-USLUP = ('"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
+# Son turda yazıyı düşürmeyen kusurlar: editöre not olur.
+USLUP = ('"-mıştır, -maktadır"', yazi_kurallari.KISA_TUR, yazi_kurallari.UYARI, yazi_kurallari.BASLIK_IDDIASI)
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
@@ -89,7 +90,7 @@ SISTEM = (
     "-maktadır\" ile biten rapor dili, övgü ve ünlem yok. Teknik terimi günlük sözle anlat.\n"
     "- Her bilgi yazıda bir kez geçer. Aynı sonucu girişte, bölümde ve kapanışta yineleme; kapanış yeni bir düşünceyle bitirir.\n"
     "- Yazı araştırmaları değil olayı anlatır. Yayınları, yazarları ve dergileri anma; \"bir çalışmada, bu makalede, araştırmacılara göre\" diye "
-    "cümle kurma. Sonucu doğrudan söyle, denendiği yeri gerekiyorsa cümlenin içinde ver.\n"
+    "cümle kurma. Sonucu doğrudan söyle, denendiği ülkeyi cümlenin içinde ver.\n"
     "- Soru sorma, soruya cevap verir gibi ilerleme.\n"
     "Örnek anlatım (başka konu, yalnız üslup için; bilgisini kullanma): \"Soğan depoya sağlam girer, ocakta çürümeye başlar. Suçlu çoğu zaman "
     "soğan değil, deponun nemidir. Nem düşürülünce çürüme de azaldı [1]. Sarımsakta aynı kapıyı başka bir anahtar açtı: hava akımı [2]. Demek "
@@ -133,6 +134,7 @@ SISTEM = (
     "-ecektir) kullanma. Yöntemin Türkiye'de uygulandığını ya da uygulanmadığını söyleme.\n"
     "- Yazının hiçbir yerinde kaynak, kanıt, veri ya da araştırma yokluğundan, belirsizlikten, ek araştırma ihtiyacından, özetten ve yazının nasıl "
     "hazırlandığından söz etme. Bilmediğin noktayı yazma, atla.\n"
+    + yazi_kurallari.YONERGE +
     "duzeltmeler verilmişse onceki_yazi metnini bunların hepsine göre düzelt, sorunsuz bölümleri koru.\n"
     "BÖLÜM TÜRLERİ (hepsi zorunlu, bu sırayla)\n%s\n"
     "Bölüm başına bir ile üç paragraf, yazının tamamı 3.500 ile 7.000 karakter olsun. Bağlantılı araştırmalardan konuyla gerçekten ilgisi "
@@ -147,7 +149,7 @@ DENETIM = (
     "statement about the research, a number, a place or a crop that the excerpts contradict or do not contain; (2) a result attributed to the wrong "
     "study; (3) a correlation written as a cause, or a laboratory or greenhouse result written as a field result; (4) a definite statement "
     "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports; (5) an invented person, visit, meeting or conversation told as if it happened; "
-    "(6) a sentence that only repeats, in other words or from another source, an idea an earlier sentence already gave and adds no new number, condition, place or crop: list the later sentence. Conditional or expected results for "
+    "(6) a sentence that only repeats, in other words or from another source, an idea an earlier sentence already gave and adds no new number, condition, place or crop: list the later sentence; " + yazi_kurallari.DENETIM_EKI + "Conditional or expected results for "
     "Turkey ('uygulanması hâlinde', 'uygulanırsa', 'beklenir', 'öngörülür', -abilir/-ebilir), how they would develop over the years as the method spreads, and "
     "general explanations of how a method works, scene-setting and everyday farming knowledge are the author's assessment: they are allowed, do not report them. Do not ask for evidence, risks, limitations, "
     "missing information or more detail. "
@@ -289,13 +291,13 @@ def govde(y) -> str:
 
 def kisaltmalar(metin: str) -> list[str]:
     """Okurun bilmediği kısaltmalar (WP, RB, DI). Editör (23 Aralık 2026): Türkçe adı verilmiş olsa da yazıda geçmez."""
-    return [k for k in dict.fromkeys(KISALTMA.findall(metin)) if k not in BILINEN]
+    return [k for k in dict.fromkeys(KISALTMA.findall(metin) + yazi_kurallari.KISA_AD.findall(metin)) if k not in BILINEN]
 
 
 def _ayrac_kisaltmasiz(y: dict) -> dict:
-    """Türkçe adın yanına konan kısaltmayı siler: "yükseltilmiş sırt (RB)" → "yükseltilmiş sırt"."""
-    sil = lambda metin: AYRAC_KISALTMA.sub(lambda m: m.group(0) if m.group(1) in BILINEN else "", metin)
-    return {**y, "baslik": sil(y["baslik"]), "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
+    """Türkçe adın yanına konan kısaltmayı siler ("yükseltilmiş sırt (RB)" → "yükseltilmiş sırt"), çeviri sözcüğünü ve başlık yazımını düzeltir."""
+    sil = lambda metin: yazi_kurallari.cevir(AYRAC_KISALTMA.sub(lambda m: m.group(0) if m.group(1) in BILINEN else "", metin))
+    return {**y, "baslik": yazi_kurallari.baslik_duzeni(sil(y["baslik"]), govde(y)), "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
 
 
 def baslik_bicimi(ad: str) -> str:
@@ -356,14 +358,14 @@ def tekrarsiz(y: dict) -> tuple[dict, list[str]]:
 def _cumle_onar(c: str, plan: str, izinli: str, onceki: list, son: bool = False) -> str:
     """Kusurlu cümle için boş metin, sağlam cümle için kendisi."""
     kucuk, duz = _kucuk(c), atifsiz(c)
-    if ("?" in c or TEZ_SOZU.search(kucuk) or (son and (RAPOR_DILI.search(kucuk) or kisaltmalar(duz))) or EKSIK.search(kucuk) or KIYAS.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
+    if ("?" in c or TEZ_SOZU.search(kucuk) or (son and (RAPOR_DILI.search(kucuk) or kisaltmalar(duz) or yazi_kurallari.cumle_kusurlu(duz))) or EKSIK.search(kucuk) or KIYAS.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
             or (plan == "kesif" and NEDEN_HUKMU.search(kucuk)) or kaynaksiz_sayilar([duz], izinli) or tekrarlar("\n".join([*onceki, duz]))[-1:] == [duz]):
         return ""
     onceki.append(duz)
     return c.replace("!", ".")
 
 
-BAGLI = re.compile(r"(?:Bu,|Bunlar(?:ın|dan|ı)?\b|Bunun\b|Böylece\b|Bu (?:sayede|yüzden|nedenle|sonuç|artış|azalma|fark)\b)")
+BAGLI = re.compile(r"(?:Yani\b|Bu,|Bunlar(?:ın|dan|ı)?\b|Bunun\b|Böylece\b|Bu (?:sayede|yüzden|nedenle|sonuç|durum|artış|azalma|fark)\b)")
 
 
 def _cikar(y: dict, islem) -> tuple[dict, list[str]]:
@@ -397,7 +399,7 @@ def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "", son: bool 
     anilan = {b["tur"]: " ".join([*(metinler.get(n, "") for n in b["kaynak"]), notlar]) for b in y["bolumler"]}
 
     def islem(alan, c):
-        c = _cumle_onar(c, plan, izinli, onceki, son)
+        c = "" if son and yazi_kurallari.onerilemez(atifsiz(c), alan) else _cumle_onar(c, plan, izinli, onceki, son)
         if c and alan in anilan and (baska := kaynaksiz_sayilar([atifsiz(c)], anilan[alan])):
             nerede = [n for n, m in metinler.items() if not kaynaksiz_sayilar(baska, m)]
             if len(nerede) == 1:
@@ -488,7 +490,7 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     az = [t for t in ("turkiye", "uygulama") if t in bolum and len(BEKLENTI.findall(bolum[t])) < 2]
     if az:
         sorun.append(f"Koşul, beklenti ya da olasılık kipiyle yaz (uygulanması hâlinde, beklenir, -abilir): {', '.join(az)}")
-    sorun += _kaynak_sorunlari(y, kaynaklar, notlar)
+    sorun += yazi_kurallari.kusurlar(y, metin) + _kaynak_sorunlari(y, kaynaklar, notlar)
     yabanci = foreign_script(tam, " ".join(_kaynak_metni(k) for k in kaynaklar))
     if yabanci:
         sorun.append("Yabancı alfabe: " + ", ".join(yabanci[:5]))
@@ -611,13 +613,14 @@ def _bos_paragraflar(y: dict) -> list[str]:
 
 
 def bosluk(y: dict, cikan: list[str]) -> list[str]:
-    """Onarımın bıraktığı boşluklar, yazara düzeltme olarak. Az cümle çıkmış ve paragraflar doluysa boş."""
-    bos = _bos_paragraflar(y)
-    if len(cikan) <= EN_COK_BOSLUK and not bos:
+    """Onarımın bıraktığı boşluklar, yazara düzeltme olarak. Az cümle çıkmış, paragraflar dolu ve akış kopmamışsa boş."""
+    bos, kopuk = _bos_paragraflar(y), yazi_kurallari.kopukluk(y)
+    if len(cikan) <= EN_COK_BOSLUK and not bos and not kopuk:
         return []
     return [*(f"Bu paragraf yarım kaldı; kaynaklardaki bilgiyle tamamla ya da bir önceki paragrafa bağla: {p}" for p in bos),
-            "Yazıdan şu hatalı cümleler çıkarıldı, bıraktıkları boşluğu kaynaklarda gerçekten yazan bilgiyle doldur ve akışı yeniden bağla; bu cümleleri yineleme: "
-            + " | ".join(c[:200] for c in cikan[:15])]
+            *(f"Akış kopuk, {k}. Eksik düşünceyi kaynaklardaki bilgiyle anlat ya da cümleyi öncesine bağla" for k in kopuk),
+            *([] if not cikan else ["Yazıdan şu hatalı cümleler çıkarıldı, bıraktıkları boşluğu kaynaklarda gerçekten yazan bilgiyle doldur ve akışı yeniden bağla; bu cümleleri yineleme: "
+                                    + " | ".join(c[:200] for c in cikan[:15])])]
 
 
 def _dolu_bolum(b: dict) -> dict:
@@ -659,8 +662,11 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
         return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen}
 
     def azsa(yeni, atilan, tur):
-        """Onarılmış yazı, çıkarılan cümle azsa kabul edilir: iki cümleye kadar hemen, son turda yazının beşte birine kadar."""
+        """Onarılmış yazı, çıkarılan cümle azsa kabul edilir: iki cümleye kadar hemen, son turda yazının beşte birine kadar. Son turdan önce,
+        çıkarma akışı koparıyorsa (kaybolan halka, öncülsüz cümle) yazı kabul edilmez, yazar düzeltir."""
         nonlocal y, cikan
+        if tur < EN_COK_TUR and set(yazi_kurallari.kopukluk(yeni)) - set(yazi_kurallari.kopukluk(y)):
+            return False
         sinir = max(AZ_CIKARMA, int(EN_COK_CIKARMA * len(sentences(govde(y))))) if tur == EN_COK_TUR else AZ_CIKARMA
         if len(atilan) > sinir or suzgec(yeni, plan, kaynaklar, not_metni) and not _yalniz_uslup(suzgec(yeni, plan, kaynaklar, not_metni), tur):
             return False
@@ -710,8 +716,8 @@ def _yalniz_uslup(sorunlar: list[str], tur: int) -> bool:
 
 def kunye(k: dict) -> str:
     """Kaynakça satırı."""
-    parca = [baslik_bicimi(str(k.get("kunye") or k["baslik"])).rstrip("."), *(baslik_bicimi(str(k[a])) for a in ("dergi", "yil") if k.get(a))]
-    return ", ".join(parca) + f". {k['kaynak']}"
+    parca = [baslik_bicimi(yazi_kurallari.temiz_ad(str(k.get("kunye") or k["baslik"]))).rstrip("."), *(baslik_bicimi(str(k[a])) for a in ("dergi", "yil") if k.get(a))]
+    return ", ".join(parca) + (f" ({yazi_kurallari.ON_BASKI_NOTU})" if yazi_kurallari.on_baski(k["kaynak"]) else "") + f". {k['kaynak']}"
 
 
 def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
@@ -730,4 +736,5 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
             "kaynaklar": list(kullanilan),
             "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
             "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [],
-            "yinelenen_cumleler": cikti.get("yinelenen") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}
+            "yinelenen_cumleler": cikti.get("yinelenen") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [],
+            "editor_notlari": yazi_kurallari.editor_notlari(y, atifsiz(govde(y)), list(kullanilan.values())), "publish_enabled": False, **ek}
