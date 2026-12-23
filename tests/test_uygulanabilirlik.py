@@ -151,3 +151,31 @@ def test_bagimsiz_ikinci_kaynak_ve_dis_ticaret(tmp_path):
     assert domates["tur"] == "Türkiye dış ticareti" and "402 bin ton domates ihraç" in domates["metin"] and "arada yüzde 35 fark var" in domates["metin"]
     assert len(u.turkiye_haritasi("orange", ikinci=ikinci)) == 2, "USDA portakalda TÜİK sayısını aktarır"
     assert u.bagimsiz(tmp_path / "yok.duckdb") is None and u.bagimsiz(None) is None
+
+
+def test_ikinci_kaynak_okunurken_yapay_zeka_kullanimi_yazilabilir(tmp_path, monkeypatch):
+    """Aynı süreçte okuma ve yazma bağlantısı çakışmaz: v0.7.11'de yazı masası bu çakışmayla yarıda kaldı."""
+    import threading
+    from app import model_router
+    db, hata, bitti = str(tmp_path / "a.duckdb"), [], threading.Event()
+    with u.open_archive_db(db) as c:
+        c.execute("CREATE TABLE open_data_records AS SELECT 'USDA PSD' AS source, 'wheat' AS subject, 'Türkiye' AS region, '2024' AS period, 'Production' AS measure, "
+                  "'1' AS value, '(1000 MT)' AS unit, '1' AS first_seen, i::VARCHAR AS series FROM range(20000) t(i)")
+    monkeypatch.setenv("MODEL_USAGE_DB", db)
+    monkeypatch.setattr(model_router.time, "sleep", lambda s: hata.append("bekledi"))
+
+    def yazar():
+        while not bitti.is_set():
+            try:
+                model_router.record("deneme", True)
+            except Exception as h:  # noqa: BLE001
+                hata.append(h)
+    isler = [threading.Thread(target=yazar) for _ in range(3)]
+    [i.start() for i in isler]
+    for _ in range(15):
+        u._bagimsiz.cache_clear()
+        assert u.bagimsiz(db)["uretim"]
+    bitti.set()
+    [i.join() for i in isler]
+    model_router.USAGE.clear()
+    assert not hata, hata[:2]
