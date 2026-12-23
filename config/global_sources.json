@@ -250,26 +250,27 @@
       "economics"
     ],
     "status": "ok",
-    "feed_url": "https://www.statcan.gc.ca/en/rss.xml",
+    "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/32-eng.atom",
     "enabled": true,
     "discovery_method": "rss",
-    "filter": "agri_only"
+    "access_note": "23 Aralık 2026: kayıtlı akış (https://www.statcan.gc.ca/en/rss.xml) güncel haber vermiyordu; yayıncının güncel akışı okundu. Kurumun yalnız tarım ve gıda bültenleri; öğeler yalnız Atom güncelleme tarihi taşır."
   },
   {
     "name": "Agriculture and Agri-Food Canada",
     "region": "Kanada",
     "language": "en",
     "kind": "official",
-    "homepage": "https://agriculture.canada.ca/",
+    "homepage": "https://www.canada.ca/en/agriculture-agri-food.html",
     "topics": [
       "policy",
       "market",
       "trade"
     ],
     "status": "ok",
-    "feed_url": "https://agriculture.canada.ca/en/rss.xml",
+    "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=agricultureagrifood&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "access_note": "23 Aralık 2026: kayıtlı akış (https://agriculture.canada.ca/en/rss.xml) güncel haber vermiyordu; yayıncının güncel akışı okundu. Kanada hükûmetinin resmî haber servisi; öğeler yalnız Atom güncelleme tarihi taşır."
   },
   {
     "name": "Western Producer",
@@ -339,10 +340,12 @@
       "trade"
     ],
     "status": "ok",
-    "feed_url": "https://www.gov.br/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.gov.br/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.gov.br/conab/pt-br/assuntos/noticias",
+    "liste_deseni": "^/conab/pt-br/assuntos/noticias/[a-z0-9-]{12,}$"
   },
   {
     "name": "CEPEA",
@@ -447,11 +450,12 @@
       "technology"
     ],
     "status": "ok",
-    "feed_url": "https://www.argentina.gob.ar/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "filter": "agri_only",
-    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): argentina.gob.ar genel akışı; yalnız tarım başlıkları alınır",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.argentina.gob.ar/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.argentina.gob.ar/inta/noticias",
+    "liste_deseni": "^/noticias/[a-z0-9-]{12,}$"
   },
   {
     "name": "Infocampo",
@@ -594,9 +598,12 @@
       "crops"
     ],
     "status": "ok",
-    "feed_url": "https://teagasc.ie/feed",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://teagasc.ie/news--events/daily/",
+    "liste_deseni": "^/news--events/daily/(?!page/)[a-z0-9-/]{12,}$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://teagasc.ie/feed) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "AHDB",
@@ -1436,16 +1443,19 @@
     "region": "Dünya",
     "language": "en",
     "kind": "industry",
-    "homepage": "https://fertilizer.org/",
+    "homepage": "https://www.fertilizer.org/",
     "topics": [
       "inputs",
       "market",
       "production"
     ],
     "status": "ok",
-    "feed_url": "https://www.fertilizer.org/feed/",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://www.fertilizer.org/news-events/ifa-news/",
+    "liste_deseni": "^/news/[a-z0-9-]{8,}/$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.fertilizer.org/feed/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "AgriBusiness Global",
@@ -1697,16 +1707,19 @@
     "region": "Dünya",
     "language": "en",
     "kind": "research",
-    "homepage": "https://www.icarda.org/",
+    "homepage": "https://icarda.org/",
     "topics": [
       "science",
       "crops",
       "livestock"
     ],
     "status": "ok",
-    "feed_url": "https://icarda.org/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://icarda.org/media/news",
+    "liste_deseni": "^/media/(news|blog)/[a-z0-9-]{12,}$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://icarda.org/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "CIP",
@@ -1752,9 +1765,12 @@
       "livestock"
     ],
     "status": "ok",
-    "feed_url": "https://worldfishcenter.org/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://worldfishcenter.org/news",
+    "liste_deseni": "^/(blog|updates|press-release)/[a-z0-9-]{12,}$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://worldfishcenter.org/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "ICBA",
@@ -1768,9 +1784,12 @@
       "livestock"
     ],
     "status": "ok",
-    "feed_url": "https://www.biosaline.org/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://www.biosaline.org/news",
+    "liste_deseni": "^/news/20\\d\\d-\\d\\d-\\d\\d-\\d+$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.biosaline.org/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "ScienceDaily Agriculture",
@@ -1843,9 +1862,10 @@
       "machinery"
     ],
     "status": "ok",
-    "feed_url": "https://www.greenhousegrower.com/home/feed/",
+    "feed_url": "https://www.greenhousegrower.com/feed/",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "access_note": "23 Aralık 2026: kayıtlı akış (https://www.greenhousegrower.com/home/feed/) güncel haber vermiyordu; yayıncının güncel akışı okundu."
   },
   {
     "name": "Urban Ag News",
@@ -2009,9 +2029,12 @@
       "production"
     ],
     "status": "ok",
-    "feed_url": "https://www.ars.usda.gov/rss",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://www.ars.usda.gov/news-events/news-archive/",
+    "liste_deseni": "^/news-events/news/research-news/20\\d\\d/[a-z0-9-]+/$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.ars.usda.gov/rss) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "NOAA Climate",
@@ -2057,9 +2080,12 @@
       "livestock"
     ],
     "status": "ok",
-    "feed_url": "https://cropwatch.unl.edu/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://cropwatch.unl.edu/news-search/",
+    "liste_deseni": "^/news/[a-z0-9-]{12,}/$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://cropwatch.unl.edu/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "UW Extension",
@@ -2098,16 +2124,19 @@
     "region": "ABD",
     "language": "en",
     "kind": "media",
-    "homepage": "https://www.brownfieldagnews.com/",
+    "homepage": "https://brownfieldagnews.com/",
     "topics": [
       "crops",
       "market",
       "technology"
     ],
     "status": "ok",
-    "feed_url": "https://brownfieldagnews.com/feed/",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://brownfieldagnews.com/news/",
+    "liste_deseni": "^/news/[a-z0-9-]{12,}/$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://brownfieldagnews.com/feed/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "High Plains Journal",
@@ -2261,9 +2290,12 @@
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://www.rothamsted.ac.uk/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://www.rothamsted.ac.uk/news",
+    "liste_deseni": "^/news/[a-z0-9-]{12,}$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.rothamsted.ac.uk/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "John Innes Centre",
@@ -2664,9 +2696,12 @@
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://www.jircas.go.jp/ja/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "liste",
+    "liste_url": "https://www.jircas.go.jp/ja/release",
+    "liste_deseni": "^/ja/release/20\\d\\d/press\\d+$",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.jircas.go.jp/ja/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "NDDB",
@@ -3247,9 +3282,9 @@
     "enabled": true,
     "filter": "agri_only",
     "liste_url": "https://www.zafer.gov.tr/",
-    "liste_deseni": "^/duyurular/[^?]+$",
+    "liste_deseni": "^/haberler/[a-z0-9-]{12,}$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Afyon, Kütahya, Manisa, Uşak. Yalnız tarım başlıkları (agri_only)."
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.zafer.gov.tr/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı."
   },
   {
     "name": "Güney Marmara Kalkınma Ajansı",
@@ -7944,11 +7979,13 @@
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://iita.org/feed/",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
-    "okuma_gunu": "carsamba"
+    "discovery_method": "liste",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://iita.org/feed/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "okuma_gunu": "carsamba",
+    "liste_url": "https://iita.org/news-item/",
+    "liste_deseni": "^/news-item/[a-z0-9-]{12,}/$"
   },
   {
     "name": "Crop Trust",
@@ -17183,10 +17220,12 @@
       "policy"
     ],
     "status": "ok",
-    "feed_url": "https://www.gov.br/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.gov.br/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.gov.br/agricultura/pt-br/assuntos/noticias",
+    "liste_deseni": "^/agricultura/pt-br/assuntos/noticias/20\\d\\d/[a-z0-9-]{12,}$"
   },
   {
     "name": "Brezilya ABPA",
@@ -17232,10 +17271,11 @@
       "production"
     ],
     "status": "ok",
-    "feed_url": "https://agenciabrasil.ebc.com.br/rss.xml",
+    "feed_url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı akış (https://agenciabrasil.ebc.com.br/rss.xml) güncel haber vermiyordu; yayıncının güncel akışı okundu. Genel ekonomi akışıdır; yalnız tarım başlıkları alınır.",
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Arjantin SAGyP",
@@ -18393,10 +18433,12 @@
       "policy"
     ],
     "status": "ok",
-    "feed_url": "https://lv.vlaanderen.be/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://lv.vlaanderen.be/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://lv.vlaanderen.be/nieuws",
+    "liste_deseni": "^/nieuws/[^?]{8,}$"
   },
   {
     "name": "Belçika Statbel",
@@ -20005,10 +20047,12 @@
       "consumption"
     ],
     "status": "ok",
-    "feed_url": "https://www.irta.cat/feed/",
+    "feed_url": null,
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://www.irta.cat/feed/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.irta.cat/",
+    "liste_deseni": "^/noticia/[^?]{12,}/$"
   },
   {
     "name": "İspanya Valensiya Tarım Araştırma Enstitüsü (IVIA)",
@@ -20104,10 +20148,12 @@
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://agro.au.dk/element/1214968/rss.xml",
+    "feed_url": null,
     "enabled": true,
-    "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://agro.au.dk/element/1214968/rss.xml) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "discovery_method": "liste",
+    "liste_url": "https://agro.au.dk/aktuelt/nyheder",
+    "liste_deseni": "^/aktuelt/nyheder/vis/artikel/[a-z0-9-]+$"
   },
   {
     "name": "Danimarka SEGES Innovation",
@@ -21460,10 +21506,10 @@
     "status": "ok",
     "feed_url": null,
     "enabled": true,
-    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://beeflambnz.com) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
     "discovery_method": "liste",
-    "liste_url": "https://beeflambnz.com",
-    "liste_deseni": "^/index%2Ephp/news/[^?]+$"
+    "liste_url": "https://beeflambnz.com/news",
+    "liste_deseni": "^/news/(?!e-?diary|media-releases)[a-z0-9-]{8,}$"
   },
   {
     "name": "Pasifik Topluluğu (SPC) Arazi Kaynakları",
@@ -21995,10 +22041,12 @@
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://agrifutures.com.au/feed/",
+    "feed_url": null,
     "enabled": true,
-    "discovery_method": "rss",
-    "access_note": "21 Aralık 2026 aday doğrulaması (source_candidates): canlı RSS akışı eklendi."
+    "discovery_method": "liste",
+    "access_note": "23 Aralık 2026: kayıtlı adres (https://agrifutures.com.au/feed/) güncel haber vermiyordu; yayıncının kendi haber listesi robots.txt izniyle okundu ve son 30 günün tarihli haberi alındı.",
+    "liste_url": "https://agrifutures.com.au/",
+    "liste_deseni": "^/news/[a-z0-9-]{12,}/$"
   },
   {
     "name": "Yeşil Ekonomi",
