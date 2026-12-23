@@ -19,6 +19,7 @@ Yönlendirici (app/model_router.py) aynen çalışır: sağlayıcı sırası, g�
 from __future__ import annotations
 
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 import json
@@ -149,6 +150,12 @@ class Kopru:
                     self._dersler = sik_hatalar(db, self.motor, self.saat())
         return self._dersler
 
+    def kopya(self) -> "Kopru":
+        """Aynı anda çalışan işler için: son cevabın akıbeti (`son`) işler arasında karışmaz."""
+        k = Kopru(self.motor, self.rota, self.saat, self.ayar)
+        k.son_an, k._dersler = self.son_an, self.dersler()
+        return k
+
     def denetci(self) -> "Kopru":
         """Aynı işin bağımsız denetçisi; çağrıları ayrı sayılır."""
         k = Kopru(DENETIM, self.rota, self.saat, self.ayar)
@@ -163,6 +170,32 @@ def sik_hatalar(db, motor: str, simdi=None, en_az: int = DERS_EN_AZ) -> list[str
                        [motor, SUZGEC, (simdi or _simdi()) - timedelta(days=DERS_GUN)]).fetchall()
     sayac = Counter(t for (n,) in satir for t in {hata_turu(x) for x in json.loads(n or "[]")} if t)
     return [t for t, n in sorted(sayac.items(), key=lambda x: (-x[1], x[0])) if n >= en_az][:DERS_EN_COK]
+
+
+def es_zamanli(isler, yap, isci: int = 1):
+    """`isler` üreticisinden iş alır, en çok `isci` tanesini aynı anda yapar, bitenleri (iş, sonuç, hata) olarak verir.
+
+    Sıradaki iş ancak yer açılınca üreticiden istenir: süre ve adet sınırına, bitmiş yazılara o an bakılır. Üretici ve sonucu işleyen
+    kod tek iş parçacığında çalışır; kuyruğu ve raporu yalnız o değiştirir."""
+    def dene(i):
+        try:
+            return i, yap(i), None
+        except Exception as h:  # hata çağırana verilir; öteki işler sürer
+            return i, None, h
+    if isci <= 1:
+        yield from map(dene, isler)
+        return
+    isler = iter(isler)
+    with ThreadPoolExecutor(max_workers=isci) as havuz:
+        suren = set()
+        while True:
+            while len(suren) < isci and (yeni := next(isler, None)) is not None:
+                suren.add(havuz.submit(dene, yeni))
+            if not suren:
+                return
+            biten, suren = wait(suren, return_when=FIRST_COMPLETED)
+            for b in biten:
+                yield b.result()
 
 
 def ac(motor: str, rota=None) -> Kopru:
