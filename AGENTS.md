@@ -7,7 +7,7 @@ Bu depoda çalışan her yapay zekâ ajanı (Claude, Codex vb.) bu kurallara uya
 3. **Kontroller bitip geçmeden birleştirme yok.** `lint`, `tests`, `intake` ve `gate` kontrollerinin hepsi bitmiş ve yeşil olmalıdır; bekleyen (`pending`, `in_progress`) kontrol varken birleştirilmez. Dal koruması olmadığı için (`--required` boş döner) her kontrol tek tek okunur. Kırmızı PR birleştirilmez, düzeltilir. Birleştirmeyi yalnız editör (Mustafa) yapar.
 4. **Force push ve dal silme.** `main` ve `data` dallarına force push yapılmaz, bu dallar silinmez. Birleşen görev dalı silinir.
 5. **`data` dalı.** Yalnızca `source-intake` iş akışı yazar. Ajanlar `data` dalına commit atmaz, dosyalarını elle değiştirmez.
-6. **Otomatik yayın kapalı.** `publish_enabled` hiçbir yerde `true` yapılmaz. `tarimdapusula-brecete` deposuna, Cloudflare'a ve siteye yazan kod eklenmez. Her içerik editör onayından geçer.
+6. **Otomatik yayın kapalı.** `publish_enabled` hiçbir yerde `true` yapılmaz. `tarimdapusula-brecete` deposuna, Cloudflare'a ve siteye yazan kod eklenmez. Her içerik editör onayından geçer. Tek istisna yayın köprüsüdür (`app/yayin_koprusu.py`, editör kararı, 23 Aralık 2026): panelde onaylanan yazıyı site deposuna yalnız **taslak istek** olarak gönderir; `main`'e yazmaz, birleştirmez, varsayılanı kapalıdır (`docs/PUBLISH_BRIDGE.md`).
 7. **Kaynaksız sayı yok.** Karşılaştırma, gösterge ve fuar tarihi kaynağıyla girilir; kaynak yoksa alan boş bırakılır.
 8. **Yeni yapılandırma dosyası** şemasıyla birlikte gelir (`config/schemas/`, `tests/test_config_schemas.py`).
 9. **Belgeler güncel tutulur.** Her PR `MODULES.md`'yi ve gerekiyorsa `ROADMAP.md`'yi günceller.
