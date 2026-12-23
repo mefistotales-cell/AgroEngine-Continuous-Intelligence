@@ -371,6 +371,8 @@ printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"github_schedule"
 
 # Sunucu paketi (GitHub server-sync.yml okur): son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü.
 "$PY" -m app.server_sync export --state "$STATE" --out "$EXPORT" >>"$RUN/log.txt" 2>&1 || echo "paket yazılamadı" >>"$RUN/log.txt"
+# Paket yazıldı: aktarım GitHub'ın zamanlayıcısı beklenmeden başlatılır (23 Aralık 2026). Yalnız iş başlatır; saatlik bekçi yedektir.
+timeout 120 "$PY" -m app.github_watch "$OUT" --paket >>"$RUN/log.txt" 2>&1 || echo "aktarım başlatılamadı" >>"$RUN/log.txt"
 
 # Eski çalışma klasörleri temizlenir (son KEEP_RUNS kalır).
 ls -1d "$STATE"/runs/*/ 2>/dev/null | sort | head -n -"$KEEP_RUNS" | xargs -r rm -rf
