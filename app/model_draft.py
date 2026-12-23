@@ -493,12 +493,13 @@ def deepseek(payload,system=None,get=None,post=None):
         raise RuntimeError("DeepSeek yanıtında metin yok") from None
     return _json_object(text,"deepseek",model)
 
-NANOGPT_URL="https://nano-gpt.com/api/v1"
+# Abonelik adresi: yalnız paketteki modeller çalışır, ön ödemeli bakiyeden düşülmez (paket: haftada 60 milyon token; editör, 23 Aralık 2026).
+NANOGPT_URL="https://nano-gpt.com/api/subscription/v1"
 NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
 
 def nanogpt(payload,system=None,post=None):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
-    satar, varsayılan seçilmez; sunucuda GPT-6 Luna (scripts/server/ai_env.py). Metinler aracıdan geçer."""
+    satar, varsayılan seçilmez; sunucuda DeepSeek V4 Pro (scripts/server/ai_env.py). Metinler aracıdan geçer."""
     key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
     if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
     _announce("nanogpt",model)
