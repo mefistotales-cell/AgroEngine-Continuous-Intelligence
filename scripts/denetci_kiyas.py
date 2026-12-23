@@ -111,7 +111,7 @@ def zor_isler():
 
 
 def uzun_isler():
-    """Gerçek yazı boyunda (kaynaklarıyla yaklaşık 17 bin karakter) tek metin: üç uzun yazı ve üç kısa metin birleşir, içine tek ince hata konur."""
+    """Gerçek yazı boyunda (kaynaklarıyla yaklaşık 11 bin karakter) tek metin: üç uzun yazı ve üç kısa metin birleşir, içine tek ince hata konur."""
     import re
     bolum, kaynak = [], []
     for ozetler, metin in [(["damla", "patlican"], _PAMUK), (["gozlem", "tavuk"], _SUT), (["saksi", "gollevez", "celtik"], _MISIR), *((o, m) for a, o, m, *_ in SET if a in ("sure", "turkiye", "yer_degisen_sayi"))]:

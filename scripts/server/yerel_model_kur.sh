@@ -5,7 +5,7 @@
 set -euo pipefail
 KLASOR=${1:-/opt/agroengine/yerel-model}
 LLAMA_SURUM=b13638
-LLAMA_SHA=bilinmiyor
+LLAMA_SHA=62c807f09f4450e346cbd288115e13950ff49f4ff8ad6bf86650ed4eb7aa09e4
 MODEL_URL=https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
 MODEL_SHA=811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052
 DAMGA="$LLAMA_SURUM $MODEL_SHA"
