@@ -1,34 +1,23 @@
-"""Geçici ölçüm 3: USDA'nın Türkiye ürünleri, Comext hataları, Comtrade toplu istek. Yalnız okur."""
-import json,time,io,csv,zipfile,urllib.request,urllib.error,collections
+"""Geçici ölçüm 4: yeni toplayıcıyı gerçek ağda dener; kayıtları günlüğe sıkıştırıp yazar (açık veri)."""
+import sys,json,gzip,base64,time,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-def ham(u,t=50):
-    b=time.time()
-    try: d=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"AgroEngineResearch"}),timeout=t).read(); return d,round(time.time()-b,1),None
-    except urllib.error.HTTPError as e: return b"",round(time.time()-b,1),f"{e.code} {e.read()[:150]}"
-    except Exception as e: return b"",round(time.time()-b,1),str(e)[:100]
+sys.path.insert(0,"kod")
+from app import open_data as od, ticaret_aynasi as ta
+def getir(u): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":od.AGENT}),timeout=60).read()
 def psd():
-    d,s,h=ham("https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"); g={}
-    z=zipfile.ZipFile(io.BytesIO(d))
-    for r in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]),encoding="utf-8",errors="replace")):
-        if r["Country_Code"]=="TU" and r["Attribute_Description"] in("Production","Area Harvested","Area Planted","Exports","Fresh Dom. Consumption") and float(r["Value"] or 0):
-            k=(r["Commodity_Code"],r["Commodity_Description"]); a=r["Attribute_Description"]
-            if int(r["Market_Year"])>=g.get((k,a),(0,))[0]: g[k,a]=(int(r["Market_Year"]),r["Value"],r["Unit_Description"])
-    return ["OLC PSD %s %s"%(k,v) for k,v in sorted(g.items())]
-C="https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?freq=A&reporter=EU27_2020&partner=TR&flow=1&indicators=QUANTITY_IN_100KG"
-def comext():
-    o=[]
-    for q in ("&product=080550&time=2024","&product=080550&time=2024","&product=08055010&product=08055090&time=2024","&product=070960&time=2023&time=2024&time=2025","&product=080521&product=070200&product=080550&time=2024&time=2025","&product=080810&time=2024&time=2025"):
-        d,s,h=ham(C+q); j=json.loads(d) if d else {}
-        o.append("OLC COMEXT %s %ss %s %s %s"%(q,s,h,j.get("value"),{k:v["category"]["index"] for k,v in (j.get("dimension") or {}).items() if k in("product","time")}))
-    return o
-def comtrade():
-    o=[]; B="https://comtradeapi.un.org/public/v1/preview/C/A/HS?"
-    for q in ("period=2025&reporterCode=792&cmdCode=080222,080550,070200&flowCode=X","period=2025&partnerCode=792&cmdCode=080222,080550,070200,080620&flowCode=M","period=2024&reporterCode=792&cmdCode=080540,080929,080420&flowCode=X","period=2024&partnerCode=792&cmdCode=080540,080929,080420,071340&flowCode=M"):
-        d,s,h=ham(B+q); j=json.loads(d) if d else {}; rs=j.get("data") or []
-        o.append("OLC COMTRADE %s %ss %s satır=%d %s dünya=%s"%(q,s,h,len(rs),dict(collections.Counter(r["cmdCode"] for r in rs)),[(r["cmdCode"],r["netWgt"]) for r in rs if r["partnerCode"]==0]))
-        time.sleep(1)
-    return o
+    return [r for r in od.parse_psd(getir(od.PSD_URL),"2026-12-23") if r["measure"] in("Production","Area Harvested") and r["period"]>="2003"],[]
+def comext_hepsi():
+    o,h=[],[]
+    for k,(ad,kod) in ta.URUNLER.items():
+        try: o.append([k,ta.comext(getir,(2024,2025),kod)])
+        except Exception as e: h.append(ad+" "+repr(e)[:60])
+    return o,h
+def tic(): return ta.topla(getir,2026,"2026-12-23",konular=["wheat","orange","apple","hazelnut_shelled","tomato","raisin"])
+isler={"PSD":psd,"COMEXT":comext_hepsi,"TICARET":tic}
+def kos(x):
+    b=time.time(); v,h=isler[x](); return x,round(time.time()-b),v,h
 with ThreadPoolExecutor(3) as p:
-    for f in [p.submit(x) for x in (psd,comext,comtrade)]:
-        try: print("\n".join(f.result()),flush=True)
-        except Exception as e: print("OLC HATA",repr(e)[:200])
+    for f in [p.submit(kos,x) for x in isler]:
+        x,s,v,h=f.result(); print("OLC",x,s,"sn",len(v),h)
+        b=base64.b64encode(gzip.compress(json.dumps(v).encode())).decode()
+        for i in range(0,len(b),3000): print("VERI",x,b[i:i+3000])
