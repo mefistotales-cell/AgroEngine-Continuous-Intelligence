@@ -2,13 +2,13 @@
  "surum": 1,
  "veritabanlari": {
   "consistency": {
-   "guncelleme": "2026-12-23T09:47:04Z",
+   "guncelleme": "2026-12-23T11:57:58Z",
    "tablolar": {
     "consistency_checks": {
      "bayt": 1815483,
      "ddl": "CREATE TABLE consistency_checks(\"key\" VARCHAR PRIMARY KEY, \"source\" VARCHAR, province VARCHAR, product_code VARCHAR, product_name VARCHAR, product VARCHAR, \"year\" VARCHAR, metric VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, tests JSON, reason VARCHAR, file_sha VARCHAR, checked_at TIMESTAMP);",
      "dosya": "consistency/consistency_checks.parquet",
-     "ozet": "391c125e641b15c8cd02f52c3f8db97989056ab666ccac40a4e0e88023ee1119",
+     "ozet": "cdbd37c4039f477a323c1a417246622de70eacde6cfa68b3a1bb654d306516c6",
      "satir": 318289
     },
     "consistency_counts": {
@@ -35,7 +35,7 @@
    }
   },
   "research": {
-   "guncelleme": "2026-12-23T11:24:46Z",
+   "guncelleme": "2026-12-23T11:57:04Z",
    "tablolar": {
     "analysis_queue": {
      "bayt": 79671,
@@ -73,11 +73,11 @@
      "satir": 40
     },
     "comparisons": {
-     "bayt": 199687,
+     "bayt": 201432,
      "ddl": "CREATE TABLE comparisons(id VARCHAR, digest VARCHAR, \"type\" VARCHAR, title VARCHAR, metric VARCHAR, subjects JSON, period VARCHAR, turkey_value VARCHAR, world_value VARCHAR, world_region VARCHAR, unit VARCHAR, percent_difference VARCHAR, direction VARCHAR, status VARCHAR, confidence VARCHAR, evidence JSON, evidence_domains INTEGER, cukurova_priority BOOLEAN, first_seen VARCHAR, last_seen VARCHAR, payload JSON, recorded_at TIMESTAMP, PRIMARY KEY(id, digest));",
      "dosya": "research/comparisons.parquet",
-     "ozet": "5b92aa90efbe870d038440ab711386f7f4d66b28f576b1a682e50694256b3670",
-     "satir": 460
+     "ozet": "e0c949e3f1ad45853887577327f06ebef2e90b48d899b50898ddc8dd3ec6b525",
+     "satir": 464
     },
     "cost_doc_progress": {
      "bayt": 3843,
@@ -94,11 +94,11 @@
      "satir": 2565
     },
     "cross_verifications": {
-     "bayt": 26966,
+     "bayt": 29977,
      "ddl": "CREATE TABLE cross_verifications(\"key\" VARCHAR PRIMARY KEY, \"domain\" VARCHAR, metric VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, publishers JSON, sources JSON, spread_pct DOUBLE, \"method\" VARCHAR, checked_at TIMESTAMP, evidence_kind VARCHAR, origins JSON, tolerance_pct DOUBLE, notes JSON, neden VARCHAR, neden_kanit VARCHAR);",
      "dosya": "research/cross_verifications.parquet",
-     "ozet": "36de8b46d35b087aaff79af77ea9d0e2e8a6fc93519407c3dcf6c7a4e9541dcc",
-     "satir": 703
+     "ozet": "3f27533b28935bc2885882cc1aceefbeadb2c693861fd7bc34ca79b4c66e3c61",
+     "satir": 739
     },
     "decisions": {
      "bayt": 2288,
@@ -143,32 +143,32 @@
      "satir": 5
     },
     "intake_sightings": {
-     "bayt": 1599052,
+     "bayt": 1603524,
      "ddl": "CREATE TABLE intake_sightings(\"identity\" VARCHAR, digest VARCHAR, observed DATE, PRIMARY KEY(\"identity\", digest, observed));",
      "dosya": "research/intake_sightings.parquet",
-     "ozet": "81f5d6c45738a6e83f7769ed64f03154bce0813ece4841d25cba2f172cc63aa8",
-     "satir": 55971
+     "ozet": "933f28923017470c895fd17125213fb967d14f57559ae72aaba97ef97892bd04",
+     "satir": 56028
     },
     "intake_versions": {
-     "bayt": 3421208,
+     "bayt": 3429580,
      "ddl": "CREATE TABLE intake_versions(\"identity\" VARCHAR, digest VARCHAR, payload JSON, first_seen DATE, PRIMARY KEY(\"identity\", digest));",
      "dosya": "research/intake_versions.parquet",
-     "ozet": "78e27d8de0ebded232c50bf2c41b69261ee0f4e2ed64af04eb619168cfde7ccd",
-     "satir": 27793
+     "ozet": "1171a282112cc7ce880a36474e1068c2066ef54bb296d0e285d925c5c82c834a",
+     "satir": 27850
     },
     "kaynak_ortam_basari": {
-     "bayt": 36027,
+     "bayt": 35977,
      "ddl": "CREATE TABLE kaynak_ortam_basari(\"name\" VARCHAR, ortam VARCHAR, gun DATE, deneme INTEGER, basari INTEGER, son_hata VARCHAR, son_basari VARCHAR, PRIMARY KEY(\"name\", ortam, gun));",
      "dosya": "research/kaynak_ortam_basari.parquet",
-     "ozet": "d36371762ea5dd3d4c6e2e2439cbd6f8ac9af8220ee9689c2a3e5b0daaf8faaf",
+     "ozet": "a02ea97899513b9e2f45cc960ba72704e76dc34bfd96b571a355e1b54a4fccac",
      "satir": 9974
     },
     "knowledge_entries": {
-     "bayt": 6158279,
+     "bayt": 6347168,
      "ddl": "CREATE TABLE knowledge_entries(kind VARCHAR, \"key\" VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE, PRIMARY KEY(kind, \"key\", digest));",
      "dosya": "research/knowledge_entries.parquet",
-     "ozet": "4e3186177b3b2228590f9d3a2e6fb73a6b8331872e982bc4b61e45aacc537686",
-     "satir": 51099
+     "ozet": "b1fe8b84594d2739a5cdbea3ccdf4f41210891f2c29a47dc122eb1d5b5e74a46",
+     "satir": 51898
     },
     "livestock_identity": {
      "bayt": 604513,
@@ -192,25 +192,25 @@
      "satir": 30460
     },
     "model_usage": {
-     "bayt": 20014,
+     "bayt": 20733,
      "ddl": "CREATE TABLE model_usage(ts TIMESTAMP, \"day\" DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, \"error\" VARCHAR, PRIMARY KEY(ts, provider));",
      "dosya": "research/model_usage.parquet",
-     "ozet": "3d0d2e8fd19f93828d7e849c3c5d1c8c26ce27b99172c710e5e1b230249248d3",
-     "satir": 3177
+     "ozet": "ae54fc7a2e0d03cb356d1fee16b648d9d3b3af275da63b004cc3eb424081d5aa",
+     "satir": 3354
     },
     "motor_olcum": {
-     "bayt": 3328,
+     "bayt": 3466,
      "ddl": "CREATE TABLE motor_olcum(kosu VARCHAR PRIMARY KEY, olcum JSON);",
      "dosya": "research/motor_olcum.parquet",
-     "ozet": "721f8b14785249f6593451d24164bee2a054dc4848762b8a0182582f70ec7323",
-     "satir": 11
+     "ozet": "4c142f017e151958d3a08e929943294bd8aefa5c1fee6db679316d0d2da013e9",
+     "satir": 12
     },
     "open_data_records": {
-     "bayt": 76002,
+     "bayt": 79344,
      "ddl": "CREATE TABLE open_data_records(\"source\" VARCHAR, dataset VARCHAR, series VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, measure VARCHAR, \"value\" VARCHAR, unit VARCHAR, source_url VARCHAR, citation VARCHAR, first_seen VARCHAR, PRIMARY KEY(\"source\", series, period, \"value\"));",
      "dosya": "research/open_data_records.parquet",
-     "ozet": "368cdd017d1eaa08b845ebce0881a01a09600fbcc0e76408a65f9480fa30198b",
-     "satir": 15040
+     "ozet": "2c6727c02ad3c833567e9b8ff65e84142adb1a709b54c133c2a601d51c6d030a",
+     "satir": 15131
     },
     "review_queue_listings": {
      "bayt": 33427,
@@ -227,52 +227,52 @@
      "satir": 118
     },
     "search_engine_runs": {
-     "bayt": 4085,
+     "bayt": 4106,
      "ddl": "CREATE TABLE search_engine_runs(ts VARCHAR, engine VARCHAR, queries INTEGER, answered INTEGER, results INTEGER, unresponsive INTEGER, reasons JSON, PRIMARY KEY(ts, engine));",
      "dosya": "research/search_engine_runs.parquet",
-     "ozet": "6b19fc209bf150042c052839ad6a4051dae132da461e75b26163a70adfd04db2",
-     "satir": 337
+     "ozet": "5db8e235e589720cf0e452fc497ea4fc6b88951e3ecf79355a7320004efb2028",
+     "satir": 342
     },
     "server_packages": {
-     "bayt": 90779,
+     "bayt": 91425,
      "ddl": "CREATE TABLE server_packages(paket_id VARCHAR PRIMARY KEY, tur VARCHAR, kaynak VARCHAR, tarih VARCHAR, lisans VARCHAR, surum VARCHAR, sha256 VARCHAR, kayit_sayisi INTEGER, dogrulama VARCHAR, alindi TIMESTAMP, sonuc JSON);",
      "dosya": "research/server_packages.parquet",
-     "ozet": "ae2305e50c5f941cc42de8a825d4b3f93d990b224bc244e24fba5ef6a770b498",
-     "satir": 712
+     "ozet": "4df058175913b100535564ca2580ed06a64c656867ab579de9e27abdb6e5b9a8",
+     "satir": 720
     },
     "server_runs": {
-     "bayt": 7759,
+     "bayt": 7848,
      "ddl": "CREATE TABLE server_runs(ts VARCHAR PRIMARY KEY, status VARCHAR, failed JSON, news_items INTEGER, code_version VARCHAR, steps JSON, resources JSON, received_at TIMESTAMP);",
      "dosya": "research/server_runs.parquet",
-     "ozet": "c589676b94cd9288a809ba5b621c9e52895b8ba639ea234cac724b81a0db2cb0",
-     "satir": 199
+     "ozet": "33865173c4bbf21b475399f3dfc926a225357154327f35b061b1b2f5330e24d5",
+     "satir": 200
     },
     "server_source_status": {
-     "bayt": 75645,
+     "bayt": 75778,
      "ddl": "CREATE TABLE server_source_status(ts VARCHAR, \"name\" VARCHAR, status VARCHAR, \"error\" VARCHAR, items INTEGER, PRIMARY KEY(ts, \"name\"));",
      "dosya": "research/server_source_status.parquet",
-     "ozet": "1541c94baf0b3b79333e75d3bf0ba5ad15da5ef5bd0f528439d4f98de5f7af06",
-     "satir": 140068
+     "ozet": "a332671b888e275b5e402f4fc11945de0a4ec4abfb4de548f814fe2bd77365f8",
+     "satir": 141292
     },
     "source_files": {
      "bayt": 3857,
      "ddl": "CREATE TABLE source_files(url VARCHAR PRIMARY KEY, etag VARCHAR, last_modified VARCHAR, sha256 VARCHAR, size BIGINT, first_seen VARCHAR, last_seen VARCHAR, last_changed VARCHAR, status VARCHAR);",
      "dosya": "research/source_files.parquet",
-     "ozet": "3cdcccef41dddde5beb63bd5dd6ccdc5e70e718b018f3c3a217a8f16a279bc3d",
+     "ozet": "7eeb051e5022b9f4a18ddbad248b25ac339620b1cce76a6c2873bfba026543e5",
      "satir": 16
     },
     "source_yield": {
-     "bayt": 1706,
+     "bayt": 1774,
      "ddl": "CREATE TABLE source_yield(\"source\" VARCHAR, run_at VARCHAR, status VARCHAR, file_status VARCHAR, records INTEGER, new_records INTEGER, note VARCHAR, PRIMARY KEY(\"source\", run_at));",
      "dosya": "research/source_yield.parquet",
-     "ozet": "487b948bf8a3cfe7b269321a96ec4f4c75a1679fa1c7d0255080db67fefc3ac1",
-     "satir": 28
+     "ozet": "fd30c8b7969fca9146370f08f55620be14332a2963ddffc235cf721dd944e277",
+     "satir": 31
     },
     "target_progress": {
-     "bayt": 12338,
+     "bayt": 12243,
      "ddl": "CREATE TABLE target_progress(\"day\" DATE PRIMARY KEY, report JSON, recorded_at TIMESTAMP);",
      "dosya": "research/target_progress.parquet",
-     "ozet": "6f22080ece424e2f73e5fd208905eef78f43dd1b203e36ff79b9d552b528e950",
+     "ozet": "621aa2126787c75ffc733a88e8dcea642ad8f72dfefd0db3a5c3bd2f7e411606",
      "satir": 15
     },
     "temizlik_kaydi": {
@@ -283,11 +283,11 @@
      "satir": 6
     },
     "turkey_candidates": {
-     "bayt": 86893,
+     "bayt": 86957,
      "ddl": "CREATE TABLE turkey_candidates(gap_id VARCHAR, url VARCHAR, \"domain\" VARCHAR, title VARCHAR, query VARCHAR, turkish_domain BOOLEAN, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY(gap_id, url));",
      "dosya": "research/turkey_candidates.parquet",
-     "ozet": "87a517e2ca178f400c075a2dde2f6515a51997aca5daf118e75da8373b380e87",
-     "satir": 2096
+     "ozet": "aeab1f757d12a3d335cddbda4d75c47b5f9160d91d6ae617889ded38cd180659",
+     "satir": 2097
     },
     "world_candidates": {
      "bayt": 108307,
@@ -299,7 +299,7 @@
    }
   },
   "tuik": {
-   "guncelleme": "2026-12-23T09:46:42Z",
+   "guncelleme": "2026-12-23T11:57:36Z",
    "tablolar": {
     "regional_statistics": {
      "bayt": 1407776,
@@ -312,14 +312,14 @@
      "bayt": 6741,
      "ddl": "CREATE TABLE tuik_flows(flow VARCHAR PRIMARY KEY, \"label\" VARCHAR, kind VARCHAR, sha256 VARCHAR, \"rows\" INTEGER, status VARCHAR, last_seen VARCHAR, last_changed VARCHAR);",
      "dosya": "tuik/tuik_flows.parquet",
-     "ozet": "977dcb55f240fa0c2b45c45fe0d1a605052fb4a9c60be731caa3a60a52a0c22a",
+     "ozet": "5d3b975a602cf9df3f4919ea72058e3cc851a12795aeb3e0fe08ee8879853bb1",
      "satir": 56
     },
     "tuik_observations": {
      "bayt": 1378318,
      "ddl": "CREATE TABLE tuik_observations(flow VARCHAR, kind VARCHAR, series VARCHAR, dims JSON, period VARCHAR, \"value\" VARCHAR, unit VARCHAR, \"source\" VARCHAR, citation VARCHAR, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY(flow, series, period, \"value\"));",
      "dosya": "tuik/tuik_observations.parquet",
-     "ozet": "0fafa3b1491b7a0edd47ba5f50fcc134db99504f460f55389704b18ba3a55cd9",
+     "ozet": "2dc9d5512f0f1a7adcf913fbcaa120299a0ab8bce68dc1bc5a56a152e31bf9fa",
      "satir": 233115
     }
    }
