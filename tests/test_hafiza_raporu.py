@@ -64,6 +64,12 @@ def test_biten_hafta_bir_kez_saklanir(tmp_path):
     assert json.loads((tmp_path / "hafiza-raporu.json").read_text())["publish_enabled"] is False
 
 
+def test_bozuk_hafta_kaydi_raporu_dusurmez(tmp_path):
+    db, gecmis = _arsiv(tmp_path), tmp_path / "gecmis.json"
+    gecmis.write_text('[null, 1, "x", {"olculen_gun": 7}]', encoding="utf-8")
+    assert [h["bas"] for h in hr.yaz(db, tmp_path, gecmis, date(2026, 12, 23))["haftalar"]] == ["2026-12-14"]
+
+
 def test_panel_raporu_gosterir_bozuk_arsivde_dusmez(tmp_path, monkeypatch):
     db = _arsiv(tmp_path)
     monkeypatch.setattr(panel_backend, "_research_db_path", lambda: db)

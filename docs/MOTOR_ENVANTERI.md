@@ -286,7 +286,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.recommend` | aktif | sunucu GitHub betik | recommend | pilot_targets.json, scenario_assumptions.json, research.duckdb | comparison.decision, comparison.gaps, knowledge, policy | — | — | 0 | Kaynaklı varsayım yoksa senaryo 'belirlenmedi' | ölçülmedi | V9 PR D — Eksiklerden öneri kartları. Taslaktır; editör tamamlar ve onaylar. Yayın yoktur. |
 | `comparison.weekly_gaps` | yok | sunucu GitHub betik | — | — | comparison.gaps, review_queue | — | GH_TOKEN, GITHUB_EVENT_NAME, GITHUB_REF | 0 | kayıtta yok | ölçülmedi | V9 PR G — Haftalık "Türkiye eksikler raporu" issue'su. Yayın yoktur. |
 | `gun_izleme` | yok | sunucu | — | — | motor_sayim | — | — | 0 | kayıtta yok | ölçülmedi | Son 24 saatin birlikte izlenmesi: denetim, veri tutarlılığı ve panel kuyruğu aynı pencerede (editör isteği, 23 |
-| `hafiza_raporu` | yok | sunucu | (adım dışı çağrı) | — | consistency | — | — | 0 | kayıtta yok | ölçülmedi | Hafıza raporu: sistem gerçekten yeni bilgi üretiyor mu? (editör isteği, 22 Aralık 2026) |
+| `hafiza_raporu` | yok | sunucu | (adım dışı çağrı) | — | consistency, yanit | — | — | 0 | kayıtta yok | ölçülmedi | Hafıza raporu: sistem gerçekten yeni bilgi üretiyor mu? (editör isteği, 22 Aralık 2026) |
 | `motor_sayim` | yok | sunucu | motor_sayim | — | stres_yurutucu | — | — | 0 | kayıtta yok | ölçülmedi | Döngü adımlarından 23 motorun sayımı. Ölçülmeyen çıktı `olculemedi` kalır. |
 | `mza_read_api` | yok | otomatik çalıştırıcı yok | — | — | consistency, engine_registry, knowledge | — | MZA_ARCHIVE_SNAPSHOT, MZA_READ_TOKEN | 0 | kayıtta yok | ölçülmedi | Independent hardened read-only API for MZA. |
 | `olgunluk` | yok | sunucu | olgunluk | saha_denemeleri.json | consistency, gun_izleme, motor_sayim, saha_denemesi, server_sync | — | — | 0 | kayıtta yok | ölçülmedi | Olgunluk karnesi: çalışan prototip ürün olmaya ne kadar yakın? (editör isteği, 23 Aralık 2026) |
@@ -367,7 +367,7 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.
 
-MODULES.md'de adı hiç geçmeyen 14 app modülü: `document_pages`, `document_search`, `durum_bekcisi`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`, `yanit`.
+MODULES.md'de adı hiç geçmeyen 12 app modülü: `document_pages`, `document_search`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
 
 Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen 5 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `era5_land_saatlik`, `iklim_chirps`, `server_sync tablo aktarımı`.
 

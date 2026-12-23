@@ -62,3 +62,11 @@ def test_aylik_is_akisi():
     assert all(len(s["uses"].split("@")[1]) == 40 for s in wf["jobs"]["aylik"]["steps"] if "uses" in s)
     metin = yol.read_text(encoding="utf-8")
     assert "git push" not in metin and "secrets." not in metin and "--clobber" in metin
+
+
+def test_beklenmeyen_bicim_acik_hata_verir():
+    import pytest
+    for ham in (b"[]", b"null", b'{"properties": null}'):
+        with pytest.raises(ValueError):
+            n.ayristir(ham)
+    assert n.ayristir(json.dumps({"geometry": None, "properties": {"parameter": {}}}).encode()) == (None, {})
