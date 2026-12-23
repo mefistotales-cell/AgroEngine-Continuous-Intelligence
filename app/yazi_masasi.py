@@ -337,10 +337,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network", partial=k["ek"] or None)
             rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
-            sonuc = makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"], yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"])
+            sonuc = makale.sonuc_kaydi(cikti, kaynaklar, son_denetim={"plan": k.get("plan", "arastirma"), "notlar": k["notlar"]}, kategori="Araştırma yazısı", ulke=k["ulke"], yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"])
             if not k["istek"] and (ayni := _cakisan(k, sonuc["baslik"], sonuc["kaynaklar"], bitmis)):
                 # Aynı anda yazılan iki yazı aynı yayınlara dayanmış: ikincisi editöre gitmez, yeniden de yazılmaz.
-                kuyruk.done(TUR, k["anahtar"], girdi, {**sonuc, "status": "tekrar", "ayni_yazi": ayni})
+                kuyruk.done(TUR, k["anahtar"], girdi, {**{a: v for a, v in sonuc.items() if a != makale.SON_DENETIM}, "status": "tekrar", "ayni_yazi": ayni})
                 rapor["ayni_yazi"] += 1
                 kuyruk.save()
                 continue

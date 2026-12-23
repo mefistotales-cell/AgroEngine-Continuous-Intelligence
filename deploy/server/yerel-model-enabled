@@ -1,0 +1,3 @@
+Editör kararı, 23 Aralık 2026 ("Gemma'yı denetçi yap"): yerel model sunucuya kurulur (scripts/server/yerel_model_kur.sh).
+Kullanım: yazılmış yazıların son denetimi (app/son_denetci.py). Ücretli servis ve anahtar yok; yaklaşık 13 GB disk.
+Kaldırmak için bu dosya silinir ve sunucudaki /opt/agroengine/yerel-model klasörü kaldırılır.

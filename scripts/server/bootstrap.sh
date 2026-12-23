@@ -291,6 +291,13 @@ deploy() {
         || echo "ortam hatası: docling modelleri indirilemedi (docling-modeller.json)"
     fi
   fi
+  # Yerel denetçi modeli (app/yerel_model.py): 13 GB indirme kurulumu bekletmesin diye ayrı birimde sürer; hatası kurulumu durdurmaz.
+  if [ -f /opt/agroengine/app/deploy/server/yerel-model-enabled ] && ! systemctl is-active --quiet agroengine-yerel-model.service; then
+    apt-get -y -q install libgomp1 || true
+    systemctl reset-failed agroengine-yerel-model.service >/dev/null 2>&1 || true
+    systemd-run --unit=agroengine-yerel-model --property=Nice=15 --property=RuntimeMaxSec=3h \
+      bash /opt/agroengine/app/scripts/server/yerel_model_kur.sh || echo "yerel model kurulumu başlatılamadı; denetim adımı modelsiz geçer"
+  fi
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then
@@ -422,6 +429,10 @@ status() {
     journalctl -u "$BEKLEYEN_UNIT.service" --no-pager -n 5 -o cat 2>/dev/null || true
   fi
   cat "$KURULUM_DIR/son-kurulum" 2>/dev/null || true
+  say "Yerel denetçi modeli"
+  if [ -f /opt/agroengine/yerel-model/hazir ]; then echo "kurulu: $(cut -c1-24 /opt/agroengine/yerel-model/hazir)"
+  else echo "hazır değil ($(systemctl is-active agroengine-yerel-model.service 2>/dev/null || true))"; fi
+  journalctl -u agroengine-yerel-model.service --no-pager -n 3 -o cat 2>/dev/null || true
   say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"
   cat /var/lib/agroengine/service-start 2>/dev/null || echo "kurulmadı"
   say "Son kalp atışları"

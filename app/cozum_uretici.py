@@ -224,7 +224,7 @@ def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, 
 
 def sonuc_kaydi(sorun, cikti, ay) -> dict:
     y = cikti["cozumleme"]
-    return makale.sonuc_kaydi(cikti, cikti["kaynaklar"], kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, yil=ay[:4],
+    return makale.sonuc_kaydi(cikti, cikti["kaynaklar"], {"plan": "sorun", "notlar": notlar(sorun, y), "ek": {"cozumleme": y}}, kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, yil=ay[:4],
                               cozumler=[x["ad"] for x in y["cozumler"]], oneriler=[x["ad"] for k in LISTELER for x in y[k] if not x.get("kaynak")],
                               bilinmeyenler=y["bilinmeyenler"])
 
