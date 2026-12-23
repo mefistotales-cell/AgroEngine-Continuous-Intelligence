@@ -46,7 +46,8 @@ PY
   exit "$rc"
 }
 
-prop() { printf '%s\n' "$1" | awk -F= -v k="$2" '$1 == k {sub(/^[^=]*=/, ""); print; exit}'; }
+# awk erken çıkmaz: printf satırları tek tek yazar, okuyan kapanırsa SIGPIPE + pipefail betiği sessizce bitirir (kod 141).
+prop() { printf '%s\n' "$1" | awk -F= -v k="$2" '$1 == k && !n++ {sub(/^[^=]*=/, ""); print}'; }
 sha_of() { if [ -f "$1" ]; then sha256sum "$1" | awk '{print $1}'; else printf ''; fi; }
 size_of() { if [ -f "$1" ]; then stat -c '%s' "$1"; else printf '0'; fi; }
 inode_of() { if [ -f "$1" ]; then stat -c '%i' "$1"; else printf ''; fi; }
