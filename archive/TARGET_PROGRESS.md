@@ -2,7 +2,7 @@
 
 Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.
 
-Durumlara göre kayıtlar: aday 32395, künye 14146, doğrulandı 91, editör onaylı 15
+Durumlara göre kayıtlar: aday 32407, künye 14173, doğrulandı 91, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -22,20 +22,20 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 317
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 612036, tekil kayıt 610982, mükerrer 1054 (oran %0.17; eski ölçü %0.16); çelişkili anahtar 210 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 121 / 39078 (%0.31), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 612075, tekil kayıt 611021, mükerrer 1054 (oran %0.17; eski ölçü %0.16); çelişkili anahtar 210 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 121 / 39117 (%0.31), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 926 / 15229 (%6.08), çelişkili anahtar 210
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | cows | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | cows | 2026-12-07/2026-12-13 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-23/2026-11-29 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-12-07/2026-12-13 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young cattle | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-Eksik künye (sayılmaz): bilimsel yayın 12923, teknoloji 0; nedenler {'research': {'atıf': 12923, 'yıl': 188}, 'technology': {}}
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young cattle | 2026-11-23/2026-11-29 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+Eksik künye (sayılmaz): bilimsel yayın 12889, teknoloji 0; nedenler {'research': {'atıf': 12889, 'yıl': 188}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
 
@@ -50,10 +50,10 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 22 | 10 (2027-01-07) | — | yolunda |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 106 | 25000 (2027-03-07) | 4444 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 271 | 150 (2027-01-07) | 77 | yolunda |
-| Bilimsel yayın kaydı (künye) | 1251 | 1000 (2027-03-07) | 178 | yolunda |
+| Bilimsel yayın kaydı (künye) | 1324 | 1000 (2027-03-07) | 178 | yolunda |
 | Tarımsal teknoloji ve uygulama kaydı | 711 | 250 (2027-03-07) | 44 | yolunda |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 89 | yolunda |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 351 | 100 (2027-03-07) | 18 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 357 | 100 (2027-03-07) | 18 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 4 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 4 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 5 | yolunda |
