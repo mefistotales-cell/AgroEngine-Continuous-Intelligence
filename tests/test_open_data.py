@@ -8,6 +8,12 @@ import pytest
 from app import open_data as od
 from app import robots_gate
 
+
+@pytest.fixture(autouse=True)
+def _yerel_psd_kapali(monkeypatch, tmp_path):
+    """Birim testleri depodaki gerçek USDA kopyasına düşmesin; yerel yedek ayrı sınanır."""
+    monkeypatch.setattr(od, "YEREL_KLASOR", tmp_path / "yerel-yok")
+
 PSD_CSV = ("Commodity_Code,Commodity_Description,Country_Code,Country_Name,Market_Year,Calendar_Year,Month,Attribute_ID,"
            "Attribute_Description,Unit_ID,Unit_Description,Value\n"
            "0410000,Wheat,TU,Turkey,2023,2024,11,28,Production,8,(1000 MT),21000\n"
@@ -35,6 +41,22 @@ def test_parse_psd_turkey_selected_items():
         ("wheat", "Production", "2023/24", "21000", "(1000 MT)"), ("wheat", "Area Harvested", "2023/24", "6900", "(1000 HA)"),
         ("wheat", "Yield", "2023/24", "3.04", "(MT/HA)")}
     assert all("USDA FAS" in r["citation"] for r in rows)
+
+
+def test_parse_psd_canli_csv_bicimi():
+    """23 Aralık 2026 resmi dosya: CRLF, tırnaklı virgül, baştaki sıfırlı kod, ondalık değer."""
+    csv = ("Commodity_Code,Commodity_Description,Country_Code,Country_Name,Market_Year,Calendar_Year,Month,Attribute_ID,"
+           "Attribute_Description,Unit_ID,Unit_Description,Value\r\n"
+           '0410000,"Wheat, Durum",TU,"Turkey",2026,2026,12,028,Production,8,(1000 MT),23500.0000\r\n'
+           "0410000,Wheat,TU,Turkey,2026,2026,12,004,Area Harvested,4,(1000 HA),6900.0000\r\n"
+           "0410000,Wheat,TU,Turkey,2026,2026,12,184,Yield,26,(MT/HA),3.0400\r\n")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("psd_alldata.csv", csv)
+    rows = od.parse_psd(b.getvalue(), "2026-12-23")
+    assert {(r["subject"], r["measure"], r["period"], r["value"]) for r in rows} == {
+        ("wheat", "Production", "2026/27", "23500.0000"), ("wheat", "Area Harvested", "2026/27", "6900.0000"),
+        ("wheat", "Yield", "2026/27", "3.0400")}
 
 
 def test_parse_eurostat_turkey_rows():
@@ -371,3 +393,75 @@ def test_yedek_is_akisi_yalniz_mainden_yazar():
     assert "refs/heads/main" in koy["if"] and "pull_request" in koy["if"] and "--latest=false" in koy["run"]
     assert "git push" not in metin and "secrets." not in metin and all(len(a["uses"].split("@")[1].split()[0]) == 40 for a in adimlar if "uses" in a)
     assert all(ad in koy["run"] for _, ad in od.YEDEK.values()) and od.YEDEK_TABAN.endswith("/veri-acik/")
+
+
+def test_birincil_yol_dusunce_diger_resmi_adres_okunur():
+    """Asıl zip yolu cevap vermezse aynı dosyanın diğer resmi yolu denenir."""
+    robots_gate.clear()
+    govde = psd_zip()
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 200, {}, b"User-agent: *\nAllow: /\n"
+        if url == od.PSD_URL:
+            raise TimeoutError("timed out")
+        if url == od.PSD_URL_YEDEK:
+            return 200, {"ETag": '"e2"'}, govde
+        raise AssertionError(url)
+    rep = od.collect("psd", opener=opener)
+    robots_gate.clear()
+    assert rep["status"] == "ok" and len(rep["records"]) == 3 and not rep["note"]
+
+
+def test_release_yokken_depodaki_kopya_okunur(tmp_path, monkeypatch):
+    """23 Aralık 2026: sunucu USDA'ya ulaşamadı, veri-acik Release 404 verdi. Depodaki kopya o boşluğu kapatır."""
+    robots_gate.clear()
+    klasor = tmp_path / "usda"
+    kunye = od.yedekle("psd", klasor, opener=server(psd_zip()), now=datetime(2026, 12, 23, 9, tzinfo=timezone.utc))
+    monkeypatch.setattr(od, "YEREL_KLASOR", klasor)
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        err = OSError("HTTP Error 404: Not Found")
+        err.code = 404
+        raise err
+    rep = od.collect("psd", opener=opener, now=datetime(2026, 12, 23, 16, tzinfo=timezone.utc))
+    robots_gate.clear()
+    assert kunye["kayit"] == 3 and rep["status"] == "ok" and len(rep["records"]) == 3
+    assert "depodaki USDA kopyasından" in rep["note"] and "404" in rep["note"]
+    assert {r["source_url"] for r in rep["records"]} == {od.PSD_URL}
+
+
+def test_yedek_404_asil_hatayi_gizlemez(tmp_path):
+    """Release 404 ve depoda kopya yoksa not hem USDA hatasını hem yedek 404'ü yazar."""
+    robots_gate.clear()
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "usda.gov" in url:
+            raise TimeoutError("timed out")
+        err = OSError("Not Found")
+        err.code = 404
+        raise err
+    rep = od.collect("psd", opener=opener, now=datetime(2026, 12, 23, 16, tzinfo=timezone.utc))
+    robots_gate.clear()
+    assert rep["status"] == "erişilemedi" and not rep["records"]
+    assert "TimeoutError" in rep["note"] and "404" in rep["note"]
+
+
+def test_depodaki_psd_kopyasi_ayristirilir():
+    """Depodaki kopya resmi zip'tir; Türkiye kaydı çıkar, sayı uydurulmaz."""
+    from pathlib import Path
+    klasor = Path(__file__).resolve().parents[1] / "datasets" / "usda"
+    kunye = json.loads((klasor / "psd-kunye.json").read_text(encoding="utf-8"))
+    raw = (klasor / "psd_alldata_csv.zip").read_bytes()
+    import hashlib
+    assert hashlib.sha256(raw).hexdigest() == kunye["sha256"] and kunye["url"] == od.PSD_URL
+    assert kunye["publish_enabled"] is False
+    rows = od.parse_psd(raw, "2026-12-23")
+    assert len(rows) == kunye["kayit"] >= 3000
+    assert {r["subject"] for r in rows} == set(od.PSD_COMMODITIES.values())
