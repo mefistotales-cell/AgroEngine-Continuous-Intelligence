@@ -152,6 +152,75 @@ def test_derleme_konusu_yazi_olmaz_yapay_zeka_cagrilmaz(tmp_path):
         ym._ana_kaynaklar({"doi": [], "ana": [ana]}, None)
     with pytest.raises(ValueError, match="derleme"):
         ym._ana_kaynaklar({"doi": [], "ana": [{**ana, "baslik": "Review of cotton irrigation"}]}, None)
+    assert ym._ana_kaynaklar({"doi": [], "ana": [ana]}, None, editor=True)[0]["baslik"].startswith("A meta-analysis")
+
+
+def _istek(anahtar):
+    return {f"yazi|{anahtar}": {"kimlik": "d1", "gerekce": "Girişi sadeleştir", "metin": "Eski yazı metni burada duruyor."}}
+
+
+def _yenilik_anahtari(db):
+    return next(e["key"] for e in knowledge.latest(db, ["technology"]) if e["origin"] == yt.KAYNAK)
+
+
+def test_editor_duzeltmesi_derleme_ve_uymayan_elemeyi_asar(tmp_path):
+    """Düzeltme istenen yazı derleme ya da Türkiye'ye uymayan konu olsa da yeniden yazılır; istek yokken eleme durur."""
+    derleme = _kart(species="pamuk", name="Damla sulama derlemesi", field_trial="iki sezon tarla denemesi", sonuclar=[{"sayi": "38"}])
+    assert ym.haber_degeri(derleme) is None and ym.haber_degeri(derleme, derleme_izin=True) is not None
+    gdo = _kart(species="mısır", name="TELA GDO'lu mısır derlemesi", field_trial="tarla denemesi", sonuclar=[{"sayi": "40"}])
+    assert ym.haber_degeri(gdo, derleme_izin=True) is None, "GDO elemesi düzeltmede de durur"
+
+    db = _hazir(tmp_path, ad="Pamukta damla sulama derlemesi")
+    anahtar = _yenilik_anahtari(db)
+    assert _calis(db)[0]["konu"] == 0
+    r, cagri = _calis(db, istekler=_istek(anahtar))
+    assert (r["konu"], r["yazi"], r["duzeltme_istegi"], r["derleme"]) == (1, 1, 1, 0) and cagri[0]["editor_istegi"] == "Girişi sadeleştir"
+
+    (tmp_path / "u").mkdir()
+    db = _hazir(tmp_path / "u", ad="Moringa yaprağıyla pamukta tasarruf")
+    anahtar = _yenilik_anahtari(db)
+    assert _calis(db)[0]["uymayan"] == 1
+    r, cagri = _calis(db, istekler=_istek(anahtar))
+    assert (r["uymayan"], r["yazi"], r["duzeltme_istegi"]) == (0, 1, 1) and cagri
+    moringa = {"tur": "ana araştırma", "baslik": "Moringa oleifera leaf meal", "yil": 2025, "metin": "Yield rose by 12 percent.", "kaynak": "https://doi.org/10.1/m"}
+    with pytest.raises(ValueError, match="moringa"):
+        ym._ana_kaynaklar({"doi": [], "ana": [moringa]}, None)
+    assert ym._ana_kaynaklar({"doi": [], "ana": [moringa]}, None, editor=True)[0]["baslik"].startswith("Moringa")
+
+    (tmp_path / "t").mkdir()
+    db, inceleme = _hazine(tmp_path / "t"), tmp_path / "t" / "reviewed"
+    inceleme.mkdir()
+    q = Queue.load(db)
+    (inceleme / "r1.json").write_text(json.dumps({"review_status": "reviewed", "gap": "A systematic review of drip irrigation in cotton",
+                                                   "sources": [{"url": "https://doi.org/10.1234/r1", "excerpt": "cotton drip"}]}), encoding="utf-8")
+    q.done("draft", "r1", "g", {"status": "editor_review", "draft": "Hangi sorunu çözüyor?"})
+    q.save()
+    assert ym._taslak_konulari(Queue.load(db), inceleme) == []
+    assert ym._taslak_konulari(Queue.load(db), inceleme, _istek("taslak|r1"))[0]["anahtar"] == "taslak|r1"
+    r, cagri = _calis(db, incelenen=inceleme, istekler=_istek("taslak|r1"))
+    assert (r["konu"], r["yazi"], r["duzeltme_istegi"]) == (1, 1, 1) and cagri[0]["editor_istegi"] == "Girişi sadeleştir"
+
+    (tmp_path / "h").mkdir()
+    db = tmp_path / "h" / "research.duckdb"
+    for i in range(2):
+        knowledge.store(db, [knowledge.entry("research", f"doi:10.1234/h{i}",
+                                            {"title": f"Deficit irrigation maize {i}", "subjects": ["maize"], "finding": "Water use fell by 38 percent.",
+                                             "location": "Spain", "design": "field", "doi": f"10.1234/h{i}", "year": 2020,
+                                             "sentences": ["Water use fell by 38 percent."]},
+                                            [f"https://doi.org/10.1234/h{i}"], "test")], "2026-12-22")
+    knowledge.store(db, [knowledge.entry("synthesis", "s1", {
+        "title": "Mısır sulama", "subjects": ["maize"], "finding": "Verim korundu.", "evidence": "iki yayın",
+        "measures": {"yayin": 2}, "advice": [{"ne": "suyu ayır", "kim": "üretici", "nasil": "çizelge", "kazanc": "su"}],
+        "studies": [{"doi": "10.1234/h0"}, {"doi": "10.1234/h1"}], "result": "Kısıntılı sulama işe yaradı.",
+        "reasons": [{"metin": "Su kritik dönemde."}], "turkey": "Uygulanırsa su azalır.",
+        "material": [{"tur": "makale", "baslik": "Mısırda kısıntılı sulama derlemesi",
+                      "sources": ["https://doi.org/10.1234/h0", "https://doi.org/10.1234/h1"]}],
+        "query": "deficit irrigation maize"}, ["https://doi.org/10.1234/h0"], "test")], "2026-12-22")
+    kayitlar = knowledge.latest(db, kinds=["research", "synthesis"])
+    assert ym._havuz_konulari(kayitlar) == []
+    assert ym._havuz_konulari(kayitlar, _istek("havuz|s1|0"))[0]["anahtar"] == "havuz|s1|0"
+    r, cagri = _calis(db, yazi(kaynak=(1, 2)), istekler=_istek("havuz|s1|0"))
+    assert (r["konu"], r["yazi"], r["duzeltme_istegi"]) == (1, 1, 1) and cagri[0]["editor_istegi"] == "Girişi sadeleştir"
 
 
 def test_turkiyeye_uymayan_ve_sayisiz_arastirma_icin_yapay_zeka_cagrilmaz(tmp_path):
