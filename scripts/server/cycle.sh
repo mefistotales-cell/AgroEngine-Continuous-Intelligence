@@ -339,6 +339,11 @@ step auto_inventory "$PY" -m app.auto_inventory \
   --json-out "$STATE/auto-inventory.json" \
   --summary-out "$OUT/auto-inventory-summary.json"
 
+# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik. Yalnız okur.
+if [ -f "$OUT/research.duckdb" ]; then
+  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs"
+fi
+
 # Motor bekçisi (22 Aralık 2026, editör isteği): her döngünün sonunda motorların kusurunu arar; kopan hafıza satırını geri
 # taşır, kalanını kusur kaydına, panele ve sunucu paketiyle GitHub uyarısına yazar. Son adımdır, arşiv kopyasından önce
 # çalışır. Veri silmez, yayın yok.
