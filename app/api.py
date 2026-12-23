@@ -256,6 +256,13 @@ def duzeltme_istekleri(request: Request):
     return panel_besleme.duzeltme_istekleri()
 
 
+@app.get("/editor-kararlari")
+def editor_kararlari(request: Request):
+    """Yalnız sunucunun kendi döngüsü içindir (app/editor_hafizasi.py): editörün geçmiş kararları ve elle düzelttiği cümleler. Tünelden gelen istek 404 alır."""
+    _yalniz_sunucu(request)
+    return panel_besleme.editor_kararlari()
+
+
 # --- Kimlik Doğrulama & Oturum Yönetimi ---
 
 

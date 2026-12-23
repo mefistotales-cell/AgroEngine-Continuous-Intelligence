@@ -16,6 +16,7 @@ düzelttiği yazıya ve elle eklenen kayda ilişilmez; silinen metnin kopyası `
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
+import difflib
 from functools import lru_cache
 import hashlib
 import json
@@ -27,6 +28,7 @@ from urllib.parse import urlsplit
 
 from app import hafiza_raporu, makale, model_router, panel_backend, panel_rbac, yazi_suzgeci
 from app.arastirma_kuyrugu import SORUN_DOSYASI
+from app.comparison.draft import sentences
 from app.consistency import open_archive_db
 
 BOT = panel_rbac.Actor(user_id="sistem", username="agroengine-otomatik", full_name="AgroEngine (otomatik)",
@@ -255,6 +257,38 @@ def duzeltme_istekleri() -> list[dict]:
                                "GROUP BY c.id ORDER BY sira").fetchall()
     return list({r["konu"]: {"konu": r["konu"], "kimlik": f"{r['id']}-{r['sira']}", "gerekce": r["reason"],
                              "metin": r["summary"].partition("\n\nKaynaklar\n")[0]} for r in satirlar}.values())
+
+
+KARAR = {"content_approve": "onay", "content_request_revision": "duzeltme", "content_reject": "ret"}
+EN_COK_KARAR, EN_COK_ELLE = 1000, 20
+
+
+def editor_kararlari() -> dict:
+    """Editörün bütün kararları, eskiden yeniye (kullanıcı adı yok), ve elle değiştirdiği cümleler. Döngü okur (app/editor_hafizasi.py)."""
+    with panel_rbac.rbac_db() as con:
+        _hazirla(con)
+        satirlar = con.execute("SELECT a.action_type AS tur, a.reason, substr(a.created_at, 1, 10) AS gun, coalesce(c.title, '') AS baslik, "
+                               "coalesce(b.konu, '') AS konu FROM audit_log a LEFT JOIN contents c ON c.id = a.content_id "
+                               "LEFT JOIN otomatik_besleme b ON b.icerik_id = a.content_id WHERE a.actor_id != ? AND a.action_type IN "
+                               "('content_approve', 'content_reject', 'content_request_revision') ORDER BY a.seq DESC LIMIT ?", [BOT.user_id, EN_COK_KARAR]).fetchall()
+        surumler = con.execute("SELECT content_id, summary, changed_by FROM content_versions ORDER BY content_id, seq").fetchall()
+    return {"kararlar": [{"konu": r["konu"], "baslik": r["baslik"], "karar": KARAR[r["tur"]], "gun": r["gun"],
+                          "gerekce": "" if r["tur"] == "content_approve" else r["reason"]} for r in reversed(satirlar)],
+            "ornekler": _elle_duzeltmeler(surumler)[-EN_COK_ELLE:]}
+
+
+def _elle_duzeltmeler(surumler) -> list[dict]:
+    """Editörün değiştirdiği cümleler: önceki ve sonraki hâli. Baştan yazılan ya da yalnız noktalaması değişen cümle örnek sayılmaz."""
+    out = []
+    for a, b in zip(surumler, surumler[1:]):
+        if a["content_id"] != b["content_id"] or b["changed_by"] == BOT.username or a["summary"] == b["summary"]:
+            continue
+        once, sonra = (sentences(x["summary"].partition("\n\nKaynaklar\n")[0]) for x in (a, b))
+        for islem, i, i2, j, j2 in difflib.SequenceMatcher(None, once, sonra, autojunk=False).get_opcodes():
+            if islem == "replace" and i2 - i == j2 - j:
+                out += [{"once": x, "sonra": y} for x, y in zip(once[i:i2], sonra[j:j2])
+                        if 0.3 <= difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() <= 0.97]
+    return out
 
 
 @lru_cache(maxsize=1)
