@@ -198,7 +198,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     konular = _donusumlu(sorted(_havuz_konulari(kayitlar), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
     konular.sort(key=lambda k: f"{TUR}|{k['anahtar']}" not in istekler)
     rapor["konu"] = len(konular)
-    hafiza, basla = None, time.monotonic()
+    hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
                   if t["kind"] == TUR and (t.get("result") or {}).get("status") == "editor_review"}
     suren, dur = {}, False
@@ -259,8 +259,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                 dur = True  # sağlayıcı tanımlı değil
             else:
                 rapor["hata"] += 1
-        elif h:
-            raise h
+        elif h:  # beklenmedik hata yalnız bu yazıyı durdurur; öteki yazılar kaybolmaz
+            print(f"::warning::yazı masası, {k['anahtar']}: {type(h).__name__}: {str(h)[:200]}")
+            kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network", partial=k["ek"] or None)
+            rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
             kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı",
                                                                     ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "", yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"]))
@@ -272,6 +274,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out) / "yazi-masasi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    if beklenmedik and not rapor["yazi"]:
+        raise beklenmedik  # hiç yazı çıkmadıysa arıza geneldir: adım başarısız görünür
     return rapor
 
 

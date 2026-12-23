@@ -287,3 +287,17 @@ def test_denetci_once_baska_saglayici_yoksa_yazanin_ikinci_bakisi(monkeypatch, s
     assert r.denet(sor, {}, "yönerge", None, "deepseek") == beklenen
     assert "savunmuyorsun" in yonerge["deepseek"] if "deepseek" in yonerge else True
 
+
+
+def test_kullanim_kaydi_acilamazsa_cagri_durmaz(monkeypatch, tmp_path, capsys):
+    duckdb = pytest.importorskip("duckdb")
+    from app import consistency
+
+    def acilmaz(*a, **k):
+        raise duckdb.ConnectionException("başka bağlantı açık")
+    monkeypatch.setenv("MODEL_USAGE_DB", str(tmp_path / "a.duckdb"))
+    monkeypatch.setattr(consistency, "connect_archive_db", acilmaz)
+    monkeypatch.setattr(r.time, "sleep", lambda s: None)
+    assert r.record("groq", True)["ok"] and r.USAGE[-1]["provider"] == "groq"
+    assert r.used_today("groq", r.USAGE[-1]["day"]) == 1 and r.cooling("groq") is None
+    assert "kullanım kaydı açılamadı" in capsys.readouterr().out

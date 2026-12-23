@@ -8,11 +8,11 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 204 |
+| app modülü | 206 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
-| Sunucu döngüsünde doğrudan çağrılan | 61 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 159 |
-| GitHub iş akışında yüklü | 120 |
+| Sunucu döngüsünde doğrudan çağrılan | 63 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 161 |
+| GitHub iş akışında yüklü | 121 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 22 |
 | Birebir aynı gövdeli işlev grubu | 4 |
 | Kayıt ile kod çelişkisi | 0 |
@@ -22,7 +22,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Katman | Modül |
 |---|---|
 | Kaynak keşfi | 22 |
-| Veri toplama | 27 |
+| Veri toplama | 29 |
 | Veri temizleme ve doğrulama | 24 |
 | Ortak bilgi hazinesi | 19 |
 | Uzman araştırma motorları | 31 |
@@ -81,19 +81,21 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `hayvancilik_hazine` | yok | sunucu GitHub betik | — | — | consistency, hayvancilik, kayit | — | — | 4 | kayıtta yok | ölçülmedi | Offline livestock archive import. Existing archive only; no publishing. |
 | `istasyon_meteostat` | yok | otomatik çalıştırıcı yok | — | — | robots_gate | meteostat.net | — | 0 | kayıtta yok | ölçülmedi | Meteostat günlük istasyon dosyası. Lisans sayfası CC BY 4.0 (2026-12-09). |
 | `istasyon_noaa` | yok | otomatik çalıştırıcı yok | — | il_merkezleri.json | — | noaa-global-hourly-pds.s3.amazonaws.com, registry.opendata.aws, www.ncei.noaa.gov | — | 0 | kayıtta yok | ölçülmedi | İstasyon ölçümü: NOAA Global Hourly (ISD) saatlik kayıtlarından günlük sıcaklık ve yağış, AgERA5 ile karşılaşt |
+| `kaynak_nobeti` | yok | sunucu GitHub betik | kaynak_nobeti | — | — | doi.org, openalex.org | — | 0 | kayıtta yok | ölçülmedi | Kaynak nöbeti: hangi kaynak gerçekten okundu, hangisi okunup bilgi vermiyor, yeni bilgi gelince hangi motor ça |
 | `liste_okuyucu` | yok | sunucu GitHub betik | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | Liste sayfası okuyucusu (hedef 150/168): akışı ve haber site haritası olmayan yayıncılar için. |
 | `mgm_istasyon` | yok | otomatik çalıştırıcı yok | — | iklim_ham_veri.json | — | — | — | 0 | kayıtta yok | ölçülmedi | MGM istasyon listesi ve günlük dosya yükleyici. Veri bu depoda yok. |
 | `official_tables` | yok | sunucu GitHub betik | — | official_tables.json, research.duckdb, tuik.duckdb | consistency, pdf_tables, robots_gate, tls, tuik_sdmx | biruni.tuik.gov.tr, veriportali.tuik.gov.tr | GH_TOKEN, GITHUB_REPOSITORY | 2 | kayıtta yok | ölçülmedi | Resmî istatistik tablolarının (TÜİK veri portalı Excel dosyaları) içe aktarımı: değişiklik kontrollü, kaynaklı |
-| `open_data` | yok | sunucu GitHub | acik_veri, piyasa, uyari | kuresel_1000.json | consistency, cost_discovery, kaynak_kesfi, pdf_tables, robots_gate … | api.tech.ec.europa.eu, apps.fas.usda.gov, bulks-faostat.fao.org … | GH_TOKEN, GITHUB_REPOSITORY | 3 | kayıtta yok | ölçülmedi | Açık resmî toplu kaynaklar (salt okur): USDA PSD, Eurostat apro_cpsh1 (geo=TR), FAOSTAT toplu dosya denetimi. |
+| `open_data` | yok | sunucu GitHub | acik_veri, piyasa, uyari | kuresel_1000.json | consistency, cost_discovery, kaynak_kesfi, pdf_tables, robots_gate … | api.tech.ec.europa.eu, apps.fas.usda.gov, bulks-faostat.fao.org … | GH_TOKEN, GITHUB_REPOSITORY | 4 | kayıtta yok | ölçülmedi | Açık resmî toplu kaynaklar (salt okur): USDA PSD, Eurostat apro_cpsh1 (geo=TR), FAOSTAT toplu dosya denetimi. |
 | `pdf_tables` | aktif | sunucu GitHub betik | — | indicator_observations.json, pdf_sources.json | comparison.indicators, consistency, source_files | api.github.com | GH_TOKEN, GITHUB_EVENT_NAME, GITHUB_REF | 3 | Okunamayan rapor denetim issue'sunda; diğer raporlar sürer | ölçülmedi | Resmi PDF raporlarından tablo çıkarımı (Docling; yapay zekâ modeli çağırmaz, yayın yok). |
 | `robots_gate` | yok | sunucu GitHub betik | — | — | — | — | — | 1 | kayıtta yok | ölçülmedi | Tek robots.txt kapısı (RFC 9309). Bütün toplayıcılar buradan geçer; dağınık robots kodu yoktur. |
 | `soru_talimati` | yok | sunucu GitHub betik | (adım dışı çağrı) | sebep_sonuc.json, soru_talimati.json, research.duckdb | arastirma_dersleri, bulgu_kapisi, cozum_kesfi, knowledge, konu_kapisi … | doi.org | SORU_KOTASI | 0 | kayıtta yok | ölçülmedi | 5.000 soruluk araştırma talimatı (editör isteği, 22 Aralık 2026): geniş soru listesi, toplu arama ve hazineye  |
 | `source_files` | yok | sunucu GitHub betik | — | — | consistency, tls | — | — | 0 | kayıtta yok | ölçülmedi | Resmî veri dosyaları için değişiklik kontrollü indirme ve yerel arşiv (salt okur kaynaklardan). |
-| `source_intake` | aktif | sunucu GitHub betik | source_intake | — | api_kanallari, category_map, dis_kaynak_erisim, erisim_onarim, konu_kapisi … | raw.githubusercontent.com, www.fao.org, www.nass.usda.gov … | GITHUB_ACTIONS | 4 | Başarısız kaynak atlanır; devre kesici run_ledger'da | 52 sn (GitHub, source-intake 48707878959 adımı) | Bounded RSS/Atom discovery for registered public publishers. |
+| `source_intake` | aktif | sunucu GitHub betik | source_intake | — | api_kanallari, category_map, dis_kaynak_erisim, erisim_onarim, kaynak_nobeti … | raw.githubusercontent.com, www.fao.org, www.nass.usda.gov … | GITHUB_ACTIONS | 5 | Başarısız kaynak atlanır; devre kesici run_ledger'da | 52 sn (GitHub, source-intake 48707878959 adımı) | Bounded RSS/Atom discovery for registered public publishers. |
 | `ticaret_aynasi` | yok | sunucu GitHub betik | — | — | — | comtradeapi.un.org, ec.europa.eu | — | 2 | kayıtta yok | ölçülmedi | Dış ticaret aynası: Türkiye'nin bildirdiği ihracat ile alıcının gümrüğünde kaydedilen ithalat (miktar, ton). |
 | `tls` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | TLS bağlamı: sistem kökleri + eksik zincir gönderen resmî siteler için ara sertifika paketi (certs/intermediat |
 | `tuik_sdmx` | yok | sunucu GitHub betik | tuik_sdmx | tuik_sdmx.json, research.duckdb, tuik.duckdb | consistency, tls | giris.tuik.gov.tr, nsiws.tuik.gov.tr | — | 5 | kayıtta yok | ölçülmedi | TÜİK resmî SDMX servisi toplayıcısı (sunucuda; kullanıcının kendi API anahtarıyla, salt okur). |
 | `tum_kaynaklar` | yok | otomatik çalıştırıcı yok | — | — | alt_sistem_onarim, category_map, knowledge | — | — | 0 | kayıtta yok | ölçülmedi | Birleşik tüm tarım kaynakları tarama, sıkı veri sınırı ve öğrenme hattı köprüsü. |
+| `veri_tazele` | yok | sunucu betik | (adım dışı çağrı) | veri_takvimi.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Donmayan veri: depoyla gelen veri dosyalarını sunucuda tazeler, geciken veriyi bekçiye bildirir. |
 | `web_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | www.fao.org, www.nass.usda.gov, www.worldbank.org | — | 1 | kayıtta yok | ölçülmedi | Bounded read-only inspection of explicitly approved public institutional pages. |
 
 ### Veri temizleme ve doğrulama
@@ -158,7 +160,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `agtech_ip` | yok | sunucu betik | — | — | agtech_discovery, agtech_evidence, agtech_records, comparison.gaps, robots_gate | doi.org | — | 0 | kayıtta yok | ölçülmedi | Patent ve açık kaynak takibi. Anahtar isteyen servis çağrılmaz. Yayın yok. |
 | `agtech_watch` | yok | sunucu GitHub betik | — | — | agtech_records | — | — | 0 | kayıtta yok | ölçülmedi | Dokuz dil izleme ve dönem raporu. Haber, patent ve çalışma sürümü ayrı durur. |
 | `bes_soru` | yok | otomatik çalıştırıcı yok | — | — | agtech_records, agtech_turkiye | — | — | 0 | kayıtta yok | ölçülmedi | Beş soruluk teknoloji zinciri. Kaynaklı alan yazılır; yoksa kanıt gerekli. |
-| `bulgu_dogrulama` | yok | sunucu | (adım dışı çağrı) | research.duckdb, tuik.duckdb | consistency, kesif_motoru, knowledge | doi.org | — | 0 | kayıtta yok | ölçülmedi | Bulgu doğrulama: sistemin veriden çıkardığı her bulgu, onu bulan motordan ayrı dört sınavdan geçer (yapay zekâ |
+| `bulgu_dogrulama` | yok | sunucu | (adım dışı çağrı) | research.duckdb, tuik.duckdb | consistency, kesif_motoru, knowledge, veri_tazele | doi.org | — | 0 | kayıtta yok | ölçülmedi | Bulgu doğrulama: sistemin veriden çıkardığı her bulgu, onu bulan motordan ayrı dört sınavdan geçer (yapay zekâ |
 | `cause_groups` | yok | sunucu | — | cause.duckdb, consistency.duckdb | consistency, official_tables | — | — | 0 | kayıtta yok | ölçülmedi | 55 yaygın grubun kümesi ve hazine içi betimlemesi. |
 | `comparison.science` | aktif | sunucu GitHub betik | science | bilim_tam_metin.json, research.duckdb | analysis_queue, arastirma_dersleri, comparison.gaps, consistency, dis_kaynak_erisim … | api.crossref.org, api.openalex.org, doi.org | — | 8 | Model yoksa başlık sorgusu; ilgi denetimi yoksa yayın eklenmez, kuyrukta bekler | ölçülmedi | Bilimsel doğrulama motoru (V10 paket 7, 1. aşama): dünya gelişmelerini hakemli yayınlarla ilişkilendirir. |
 | `comparison.science_fulltext` | yok | sunucu GitHub betik | (adım dışı çağrı), science_fulltext | bilim_tam_metin.json, research.duckdb | arastirma_dersleri, consistency, knowledge, pdf_tables, robots_gate … | doi.org, europepmc.org | — | 5 | kayıtta yok | ölçülmedi | Bilimsel tam metin kanıt katmanı: Docling ile yöntem, koşul, sonuç ve sınırlılık çıkarımı (yapay zekâ yok, yay |
@@ -172,12 +174,12 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `iklim_gostergeler` | yok | sunucu GitHub betik | — | — | — | doi.org, www.droughtmanagement.info, www.fao.org | — | 0 | kayıtta yok | ölçülmedi | Türetilmiş iklim göstergeleri. Kaynaksız il sayısı üretmez. |
 | `iklim_katmani` | yok | GitHub betik | — | consistency_checks.json, il_merkezleri.json, source_inventory.json | robots_gate | cds.climate.copernicus.eu, doi.org | CDSAPI_KEY, CDSAPI_URL | 1 | kayıtta yok | ölçülmedi | İklim katmanı (Aşama 2): 81 il × 2015–2025 günlük tarımsal iklim serisi; model/yeniden analiz türevi veridir,  |
 | `iklim_thi` | yok | betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Sıcaklık-nem indeksi (THI), 81 il, aylık yaklaşım, 2015–2025. |
-| `kesif_motoru` | yok | sunucu betik | (adım dışı çağrı) | — | arastirma_kuyrugu, consistency, knowledge | data.tuik.gov.tr, power.larc.nasa.gov, www.chc.ucsb.edu | — | 0 | kayıtta yok | ölçülmedi | Keşif motoru: eldeki veriden, talimat beklemeden ilişki arar, sınar ve yeni araştırma sorusu üretir. |
+| `kesif_motoru` | yok | sunucu betik | (adım dışı çağrı) | — | arastirma_kuyrugu, consistency, knowledge, veri_tazele | data.tuik.gov.tr, power.larc.nasa.gov, www.chc.ucsb.edu | — | 0 | kayıtta yok | ölçülmedi | Keşif motoru: eldeki veriden, talimat beklemeden ilişki arar, sınar ve yeni araştırma sorusu üretir. |
 | `neden_motoru` | yok | sunucu | (adım dışı çağrı) | cause.duckdb, consistency.duckdb | cause_evidence, cause_groups, cause_sources, knowledge, resmi_kanit | — | — | 0 | kayıtta yok | ölçülmedi | Neden motoru: TÜİK verisindeki 55 toplu değişimi betimler ve kaynaklı kanıtı değerlendirir (haftada bir; ağ yo |
-| `ongoru_defteri` | yok | sunucu | (adım dışı çağrı) | research.duckdb, tuik.duckdb | kesif_motoru, knowledge | power.larc.nasa.gov | — | 0 | kayıtta yok | ölçülmedi | Öngörü defteri: motorun bulgusu, resmî veri yayımlanmadan yazılan ve tarihi dondurulan tahminle sınanır (editö |
+| `ongoru_defteri` | yok | sunucu | (adım dışı çağrı) | research.duckdb, tuik.duckdb | kesif_motoru, knowledge, veri_tazele | power.larc.nasa.gov | — | 0 | kayıtta yok | ölçülmedi | Öngörü defteri: motorun bulgusu, resmî veri yayımlanmadan yazılan ve tarihi dondurulan tahminle sınanır (editö |
 | `research_network` | yok | sunucu GitHub betik | — | global_sources.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Deterministic, read-only planning and evidence intake; no implicit web or publish calls. |
 | `research_synthesis` | yok | sunucu GitHub betik | — | — | visual_intelligence | — | — | 0 | kayıtta yok | ölçülmedi | Conservative comparison of structured, human-reviewed research observations. |
-| `resmi_kanit` | yok | sunucu | (adım dışı çağrı) | cause_evidence.json | cause_evidence, cause_groups, robots_gate, source_files, source_intake … | — | — | 1 | kayıtta yok | ölçülmedi | Resmî belge okuyucu: nedeni bilinmeyen toplu değişimler için kanıtı sunucu kendisi arar (haftada bir; yapay ze |
+| `resmi_kanit` | yok | sunucu | (adım dışı çağrı) | cause_evidence.json | cause_evidence, cause_groups, robots_gate, source_files, source_intake … | — | — | 2 | kayıtta yok | ölçülmedi | Resmî belge okuyucu: nedeni bilinmeyen toplu değişimler için kanıtı sunucu kendisi arar (haftada bir; yapay ze |
 | `su_toprak` | yok | sunucu GitHub | — | su_toprak.json | — | openknowledge.fao.org | — | 0 | kayıtta yok | ölçülmedi | Su ve toprak katmanı (Aşama 1'in devamı): il × yıl (ya da ülke × yıl) su ve toprak göstergeleri. |
 | `uygulanabilirlik` | yok | sunucu GitHub betik | — | cross_verify.json, sebep_sonuc.json | bulgu_kapisi, comparison.draft, consistency, cozum_kesfi, multilingual_pilot … | apps.fas.usda.gov, comtradeplus.un.org, data.tuik.gov.tr … | — | 2 | kayıtta yok | ölçülmedi | Uygulanabilirlik araştırması: yöntem başka nerede işe yaradı, Türkiye'de nerede uygulanabilir? |
 | `varsayim` | yok | sunucu | (adım dışı çağrı) | — | ai_kopru, analysis_queue, kesif_motoru, knowledge, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Varsayım motoru: fikri yapay zekâ verir, kanıtı veri motoru arar, sonuç yapay zekâya geri döner. |
@@ -204,7 +206,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `github_watch` | yok | sunucu | github_watch | — | oz_onarim, schedule_limits, sistem_denetci | api.github.com | — | 3 | kayıtta yok | ölçülmedi | GitHub zamanlanmış iş bekçisi (sunucuda, döngü sonunda). |
 | `kayit_kimligi` | yok | sunucu GitHub betik | — | sinif_sozlugu.json | ortak_sinif | — | — | 1 | kayıtta yok | ölçülmedi | Kayıt kimliği, sürüm 2: üç olayın ayrı kimlik ve ilişki kuralları (issue #511). |
 | `master_orchestrator` | pilot-arşivi | sunucu GitHub betik | — | — | — | — | — | 1 | Ana zincir GitHub Actions + systemd ile yönetilir | ölçülmedi | Persistent, fail-closed editorial task graph. No live engine execution or publishing. |
-| `motor_bekcisi` | yok | sunucu | motor_bekcisi | kusurlar.json, baseline.duckdb | ai_kopru, analysis_queue, consistency, dongu_hafizasi, hazine_temizligi … | — | — | 1 | kayıtta yok | ölçülmedi | Motor bekçisi: sistem kendi kusurunu her döngüde kendisi arar, güvenli olanı onarır, kalanını raporlar. |
+| `motor_bekcisi` | yok | sunucu | motor_bekcisi | kusurlar.json, veri_takvimi.json, baseline.duckdb | ai_kopru, analysis_queue, consistency, dongu_hafizasi, hazine_temizligi … | — | — | 1 | kayıtta yok | ölçülmedi | Motor bekçisi: sistem kendi kusurunu her döngüde kendisi arar, güvenli olanı onarır, kalanını raporlar. |
 | `motor_devir` | yok | sunucu GitHub | — | — | agroengine_orchestrator, db_kilit, eszaman_olcu, hazine_duzen | — | — | 0 | kayıtta yok | ölçülmedi | Beş motorun gerçek veri devri. |
 | `motor_hatti` | yok | sunucu GitHub | — | — | hazine_duzen | — | — | 1 | kayıtta yok | ölçülmedi | Beş motorun kuyruğu: her kayıt tek tek, sınırlı eşzamanlılık, açık devir sözleşmesi. |
 | `motor_zarfi` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Ortak motor zarfı. Ölçülmeyen alan null kalır; başarı kanıtsız yazılmaz. |
@@ -307,7 +309,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 - Bilgi: review_queue: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 - Bilgi: hayvancilik: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)
 
-Çalıştığı hâlde motor kaydında olmayan 66 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
+Çalıştığı hâlde motor kaydında olmayan 68 modül: `agris_pilot`, `agroengine_orchestrator`, `agtech`, `agtech_catalog`, `agtech_discovery`, `arastirma_havuzu`, `arastirma_kuyrugu`, `auto_inventory`, `bilgi_bekcisi`, `bulgu_dogrulama`, `category_map`, `comparison.draft_issues`, `comparison.science_fulltext`, `comparison.store`, `comparison.weekly_gaps`, `consistency`, `cozum_kesfi`, `cozum_uretici`, `cross_verify`, `derin_arastirma`, `dongu_hafizasi`, `ek_kanallar`, `erisim_onarim`, `feasibility`, `github_watch`, `hafiza_raporu`, `hayvancilik_hazine`, `hazine_duzen`, `hazine_store`, `hedef_tazeleme`, `iklim_et0`, `iklim_katmani`, `kaynak_kesfi`, `kaynak_nobeti`, `kesif_motoru`, `kunye_okuyucu`, `memory_restore`, `model_draft`, `motor_bekcisi`, `motor_sayim`, `neden_motoru`, `official_tables`, `ongoru_defteri`, `open_data`, `oz_onarim`, `patent_kanallari`, `resmi_kanit`, `robots_gate`, `sample_audit`, `site_memory`, `sitemap_intake`, `soru_talimati`, `sorun_avcisi`, `source_discovery`, `source_files`, `talep_masasi`, `target_progress`, `tls`, `tob_belge`, `tob_envanter`, `toplama_paketi`, `tuik_sdmx`, `v7_dogrulama`, `varsayim`, `veri_tazele`, `vps_pr_test`, `yazi_masasi`, `yenilik_takibi`. Kayda eklenmeleri için rol, kalıcı çıktı ve yedek yol modül sahibinin onayıyla yazılmalı; bu belge uydurmaz.
 
 ## Aynı işi yapan kod
 
@@ -353,7 +355,7 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.
 
-MODULES.md'de adı hiç geçmeyen 13 app modülü: `document_pages`, `document_search`, `duzeltme_istegi`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
+MODULES.md'de adı hiç geçmeyen 12 app modülü: `document_pages`, `document_search`, `eksik_dedektoru`, `kayit_kimligi`, `mza_core`, `mza_reasoning`, `mza_snapshot`, `mza_tasks`, `ortak_sinif`, `sekil_verisi`, `sinav_kanit`, `sinif_normal`.
 
 Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen 5 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `era5_land_saatlik`, `iklim_chirps`, `server_sync tablo aktarımı`.
 

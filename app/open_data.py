@@ -43,6 +43,7 @@ from app import ticaret_aynasi
 from app.consistency import open_archive_db
 import argparse
 import csv
+import hashlib
 import io
 import json
 import os
@@ -75,6 +76,12 @@ HOSTS["ticaret"] = list(ticaret_aynasi.SUNUCULAR)
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "mgm": "Meteoroloji Genel Müdürlüğü",
                 "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı",
                 "ticaret": ticaret_aynasi.KAYNAK}
+# Sunucudan okunamayan dosyanın yedeği: apps.fas.usda.gov sunucumuza cevap vermiyor (13-23 Aralık 2026, her denemede zaman aşımı), GitHub'a
+# veriyor. "Açık veri yedeği" iş akışı (acik-veri-yedek.yml) dosyayı günde bir kez kaynağından indirir ve hiç değiştirmeden bu Release ekine
+# koyar. Kayıt ve atıf her zaman asıl kaynağa aittir; özeti tutmayan ya da bayat kopya kullanılmaz.
+YEDEK_TABAN = "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-acik/"
+YEDEK = {"psd": (PSD_URL, "psd_alldata_csv.zip")}
+YEDEK_GUN = 3
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -365,6 +372,43 @@ def _fetch(url, hosts, meta, head_only=False, opener=None):
     return source_files.fetch(url, meta, opener=opener, agent=AGENT, max_bytes=300_000_000, timeout=300)
 
 
+def yedekle(kaynak, out, opener=None, now=None):
+    """GitHub işi: dosyayı kaynağından indirir (robots kapısı dahil), ayrıştırılabildiğini sınar, dosyayı ve künyesini `out` içine yazar."""
+    now = now or datetime.now(timezone.utc)
+    url, ad = YEDEK[kaynak]
+    got = _fetch(url, HOSTS[kaynak], None, opener=opener)
+    kayit = len({"psd": parse_psd}[kaynak](got["data"], now.date().isoformat()))
+    kunye = {"kaynak": kaynak, "url": url, "dosya": ad, "okundu": now.isoformat(timespec="minutes"), "kayit": kayit, "publish_enabled": False,
+             **{k: got["meta"].get(k) for k in ("sha256", "size", "etag", "last_modified")}}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / ad).write_bytes(got["data"])
+    (Path(out) / f"{kaynak}-kunye.json").write_text(json.dumps(kunye, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("ACIK_VERI_YEDEK " + json.dumps(kunye, ensure_ascii=False))
+    return kunye
+
+
+def _yedekten(kaynak, meta, now, opener=None):
+    """Kaynağın GitHub'daki günlük kopyası; _fetch ile aynı biçimde döner. Künye asıl adresin kaydını tazeler."""
+    from app import source_files
+    url, ad = YEDEK[kaynak]
+
+    def oku(dosya, sinir):
+        return source_files.fetch(YEDEK_TABAN + dosya, None, opener=opener, agent=AGENT, max_bytes=sinir, timeout=120)["data"]
+    kunye = json.loads(oku(f"{kaynak}-kunye.json", 100_000))
+    okundu = datetime.fromisoformat(kunye["okundu"])
+    if kunye.get("url") != url or now - okundu > timedelta(days=YEDEK_GUN):
+        raise ValueError(f"yedek kopya kullanılmadı: {kunye.get('url')}, okunduğu gün {okundu:%d.%m.%Y}")
+    meta = {**(meta or {})}
+    durum = "yeni" if not meta.get("sha256") else "değişmedi" if meta["sha256"] == kunye["sha256"] else "değişti"
+    veri = None if durum == "değişmedi" else oku(ad, 300_000_000)
+    if veri is not None and hashlib.sha256(veri).hexdigest() != kunye["sha256"]:
+        raise ValueError("yedek kopyanın özeti künyesiyle tutmuyor")
+    an = now.isoformat(timespec="minutes")
+    meta.update({k: kunye.get(k) for k in ("url", "sha256", "size", "etag", "last_modified")}, last_seen=an, status=durum,
+                first_seen=meta.get("first_seen") or an, last_changed=meta.get("last_changed") if durum == "değişmedi" else an)
+    return {"status": durum, "data": veri, "meta": meta}
+
+
 class _Bitti(Exception):
     """Çok adresli kaynak (ab_piyasa) okundu: tek dosyalı kaynakların akışına girmez."""
 
@@ -386,7 +430,13 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["records"], rep["files"], rep["note"] = _collect_ticaret(archive, opener, accessed, now)
             rep["file_status"] = "listenin bir bölümü"
             raise _Bitti
-        got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
+        try:
+            got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
+        except Exception as e:
+            if source not in YEDEK:
+                raise
+            got = _yedekten(source, meta, now, opener)
+            rep["note"] = f"kaynağın kendisi okunamadı ({type(e).__name__}); GitHub'daki günlük kopyadan okundu"
         rep["file"] = got["meta"]
         rep["file_status"] = got["status"]
         if got["status"] != "değişmedi" and source != "fao":
@@ -449,7 +499,8 @@ def _damga_yas_saat(dosya, now):
 
 def kuresel(archive, out=None, son_dizin=None, now=None, opener=None, aralik=None):
     """Sunucu döngüsü: KURESEL_ARALIK_SAAT'e göre zamanı gelen açık veri kaynaklarını toplar ve arşive yazar.
-    Damga kaynak başınadır ve yalnız okuma başarılıysa yazılır; erişilemeyen kaynak sonraki döngüde yeniden denenir."""
+    Damga kaynak başınadır ve yalnız okuma başarılıysa yazılır; erişilemeyen kaynak sonraki döngüde yeniden denenir.
+    Okunamayan kaynak da source_yield'a nedeniyle yazılır: 13-23 Aralık 2026'da USDA hiç okunamadı, adım her döngüde "ok" göründü."""
     from app.kaynak_kesfi import damgala
     now = now or datetime.now(timezone.utc)
     sonuc = {}
@@ -461,10 +512,9 @@ def kuresel(archive, out=None, son_dizin=None, now=None, opener=None, aralik=Non
             continue
         rep = collect(k, archive, out, opener=opener, now=now)
         sonuc[k] = {"durum": rep["status"], "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
-        if rep["status"] == "ok":
-            sonuc[k].update(persist(rep, archive))
-            if damga:
-                damgala(damga, now)
+        sonuc[k].update(persist(rep, archive))
+        if rep["status"] == "ok" and damga:
+            damgala(damga, now)
     print("KURESEL_ACIK_VERI " + json.dumps(sonuc, ensure_ascii=False))
     return sonuc
 
@@ -554,6 +604,9 @@ def main(argv=None):
     c.add_argument("source", choices=["psd", "eurostat", "fao", "mgm", "mgm_zirai", "ab_piyasa", "ticaret"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
+    y = sub.add_parser("yedekle", help="GitHub: sunucudan okunamayan dosyanın değiştirilmemiş kopyası ve künyesi (acik-veri-yedek.yml)")
+    y.add_argument("source", choices=sorted(YEDEK))
+    y.add_argument("--out", required=True)
     p = sub.add_parser("persist")
     p.add_argument("report")
     p.add_argument("--archive", required=True)
@@ -581,6 +634,8 @@ def main(argv=None):
         uyari(a.archive, a.out)
     elif a.cmd == "collect":
         collect(a.source, a.archive, a.out)
+    elif a.cmd == "yedekle":
+        yedekle(a.source, a.out)
     elif a.cmd == "persist":
         persist(json.loads(Path(a.report).read_text()), a.archive)
     else:

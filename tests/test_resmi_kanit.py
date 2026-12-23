@@ -79,6 +79,27 @@ def test_robots_yasagi_asilmaz(ortam):
     assert istek == [] and r["belge"] == {"robots yasağı": 1} and r["yeni_kanit"] == 0
 
 
+def test_yasakli_belge_parti_yeri_tutmaz(ortam, monkeypatch):
+    """22 Aralık 2026: sekiz yerin sekizi yasaklı belgeye gitti, motor boş döndü. Yasaklı atlanır, izinli okunur."""
+    kok, durum, _ = ortam
+    db = sqlite3.connect(durum)
+    for i in range(12):  # adında aranan yıl geçer; sıralamada izinli belgenin önüne düşer
+        db.execute("INSERT INTO belge VALUES (?,?,?,?,?,?,?)", (KOK + f"A/Kuru%20Baklagil%202025-{i:02d}.pdf", "tepge", None, "pdf", "", "2026-12-01", None))
+    db.commit()
+    db.close()
+
+    class Kural:
+        def can_fetch(self, ajan, url):
+            return "/A/" not in url
+    istek = []
+
+    def indir(url):
+        istek.append(url)
+        return {"data": b"%PDF-1.7"}
+    r = rk.calistir(kok / "out", durum, kok / "neden", gun=GUN, indir=indir, robots_for=lambda u: Kural(), uyku=lambda s: None)
+    assert r["belge"] == {"robots yasağı": 12, "okundu": 1} and r["yeni_kanit"] == 1 and len(istek) == 1 and "/A/" not in istek[0]
+
+
 @pytest.mark.parametrize("cumle", [
     "2025 yılında mercimek üretimi bir önceki yıla göre azalmıştır, kuraklık da görülmüştür.",  # neden bağı yok
     "2025 yılında kuraklık nedeniyle mercimek üretiminin azalması beklenmektedir.",

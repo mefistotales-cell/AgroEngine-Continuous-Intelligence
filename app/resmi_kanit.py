@@ -35,6 +35,7 @@ DOSYA = "resmi-kanit.json"
 KAYNAK_ID = ce.OTOMATIK_KAYNAK
 ALAN_SONEKI = ".tarimorman.gov.tr"
 PARTI, BUTCE_SN, ALAN_ARALIGI_SN, YENIDEN_GUN, HATA_GUN = 8, 540, 5, 180, 14
+IZIN_BAKILAN = 400  # izni bakılan aday üst sınırı; izin denetimi belge indirmez
 
 # Sıralamadaki ürün kodu → (cümlede aranan ad, belge adında aranan ek ad). Ad yazılmayan ürün için belge aranmaz.
 URUN = {
@@ -154,11 +155,16 @@ def birlestir(veri, oto) -> dict:
     return out
 
 
-def _oku(url, cfg, indir, robots_for, sure_sn):
+def _izinli(url, robots_for):
+    try:
+        return robots_for(url).can_fetch(tob_belge.AJAN, url)
+    except Exception:  # noqa: BLE001 — izin öğrenilemiyorsa yok sayılır, belge istenmez
+        return False
+
+
+def _oku(url, cfg, indir, sure_sn):
     """(durum, bloklar). İstisna fırlatmaz; engel aşılmaz."""
     try:
-        if not robots_for(url).can_fetch(tob_belge.AJAN, url):
-            return "robots yasağı", []
         data = indir(url)["data"] or b""
         if not data.startswith(b"%PDF"):
             return "PDF değil", []
@@ -177,7 +183,18 @@ def calistir(out, durum, klasor, gun=None, veri=None, indir=None, robots_for=Non
     indir = indir or (lambda u: source_files.fetch(u, None, agent=si.AGENT, max_bytes=b["en_buyuk_bayt"]))
     robots_for = robots_for or (lambda u: robots_gate.rules_for(f"https://{urllib.parse.urlsplit(u).hostname}/robots.txt", si.fetch_robots))
     aranan = gruplar(veri)
-    secilen, t0, say, yeni = adaylar(durum, aranan, oto["okunan"], gun), time.monotonic(), Counter(), 0
+    secilen, t0, say, yeni = [], time.monotonic(), Counter(), 0
+    # 22 Aralık 2026: partinin sekiz yeri de robots.txt'nin yasakladığı belgelere gitti, motor hiçbir şey okuyamadı. İzin partiden önce
+    # bakılır; yasaklı belge yer tutmaz, HATA_GUN sonra yeniden bakılır (kural değişmiş olabilir).
+    for url in adaylar(durum, aranan, oto["okunan"], gun, IZIN_BAKILAN):
+        if len(secilen) >= PARTI:
+            break
+        if _izinli(url, robots_for):
+            secilen.append(url)
+            continue
+        say["robots yasağı"] += 1
+        oto["okunan"][url] = {"gun": gun.isoformat(), "durum": "robots yasağı",
+                              "sonraki": date.fromordinal(gun.toordinal() + HATA_GUN).isoformat()}
     for i, url in enumerate(secilen):
         kalan = BUTCE_SN - (time.monotonic() - t0)
         if kalan < 30:
@@ -185,7 +202,7 @@ def calistir(out, durum, klasor, gun=None, veri=None, indir=None, robots_for=Non
             break
         if i:
             uyku(ALAN_ARALIGI_SN)
-        sonuc, bloklar = _oku(url, tob_belge._cfg(te.yapilandirma()), indir, robots_for, min(kalan, 180))
+        sonuc, bloklar = _oku(url, tob_belge._cfg(te.yapilandirma()), indir, min(kalan, 180))
         say[sonuc] += 1
         bekle = YENIDEN_GUN if sonuc == "okundu" else HATA_GUN
         oto["okunan"][url] = {"gun": gun.isoformat(), "durum": sonuc, "sonraki": date.fromordinal(gun.toordinal() + bekle).isoformat()}

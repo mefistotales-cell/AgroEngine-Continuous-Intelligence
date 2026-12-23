@@ -106,8 +106,15 @@ def sebep_sonuc_sorulari() -> list[dict]:
     return out
 
 
+def ek_sorular(ayar=None) -> list[dict]:
+    """Listeye sonradan giren sorunların elle yazılmış soruları. Numaraları sona eklenir: sorulmuş soruların kaydı numaraya bağlıdır."""
+    a = ayar or json.loads(AYAR.read_text(encoding="utf-8"))
+    return [{"no": q["no"], "tur": q["tur"], "soru": q["soru"], "arama": q["arama"], "grup": "sorun", "urun": "",
+             "sorun": q["sorun"], "capa": a["capalar"][q["sorun"]]} for q in a["cekirdek_ek"]]
+
+
 def tum_sorular() -> list[dict]:
-    return sorular() + sebep_sonuc_sorulari()
+    return sorular() + sebep_sonuc_sorulari() + ek_sorular()
 
 
 def ele(q, adaylar) -> list[dict]:
@@ -219,7 +226,7 @@ def derle(out, veri=VERI) -> dict:
         if d in ("zayıf", "yok"):
             cevapsiz.append(q["no"])
         _bulgu_ekle(bulgular, q, elenen)
-    ozet = {"soru": SORU_SAYISI + SEBEP_SONUC_SAYISI, "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
+    ozet = {"soru": len(tum_sorular()), "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
             "grup": {k: dict(v) for k, v in grup.items()}, "bulgu": len(bulgular), "yayin": len({k[1] for k in bulgular}),
             "cevapsiz": cevapsiz, "publish_enabled": False}
     veri = Path(veri)
