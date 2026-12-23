@@ -227,7 +227,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 
 | Modül | Kayıt | Yer | Sunucu adımı | Girdi | Bağımlı olduğu | Ağ | Ortam değişkeni | Hata | Yedek yol (kayıt) | Kaynak | Görev |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `ai_kopru` | yok | sunucu GitHub betik | — | ai_paylari.json | model_draft, model_router | — | — | 0 | kayıtta yok | ölçülmedi | Motorlarla yapay zekâ arasındaki tek kapı: kim ne kadar sordu, cevabın kaçı işe yaradı, hangi hatadan ders çık |
+| `ai_kopru` | yok | sunucu GitHub betik | — | ai_paylari.json | model_draft, model_router | — | — | 1 | kayıtta yok | ölçülmedi | Motorlarla yapay zekâ arasındaki tek kapı: kim ne kadar sordu, cevabın kaçı işe yaradı, hangi hatadan ders çık |
 | `arastirma_havuzu` | yok | sunucu betik | arastirma_havuzu | arastirma_havuzu.json, research.duckdb | ai_kopru, analysis_queue, arastirma_dersleri, arastirma_kuyrugu, bulgu_kapisi … | doi.org | — | 0 | kayıtta yok | ölçülmedi | Araştırma havuzu: yapay zekâ konu ister, motorlar yayın toplar, yapay zekâ okuyup nedenleriyle Türkiye için ön |
 | `comparison.draft` | aktif | sunucu GitHub betik | (adım dışı çağrı) | research.duckdb | ai_kopru, analysis_queue, comparison.decision, comparison.draft_issues, comparison.evidence_kinds … | — | DRAFT_TIME_BUDGET_S | 1 | Model yoksa kuyrukta bekler | ölçülmedi | V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı. |
 | `cozum_uretici` | yok | sunucu betik | (adım dışı çağrı) | sorunlar.json, targets.json | ai_kopru, analysis_queue, arastirma_kuyrugu, comparison.draft, hafiza … | — | — | 0 | kayıtta yok | ölçülmedi | Çözüm üretici: çiftçi sorununun nedenlerini ve çözümlerini üretir, bilmediğini yeniden araştırtır. |

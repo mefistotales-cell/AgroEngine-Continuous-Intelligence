@@ -213,13 +213,13 @@ YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
 step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
