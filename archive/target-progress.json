@@ -1,15 +1,15 @@
 {
   "day": "2026-12-23",
   "status_counts": {
-    "aday": 31084,
-    "künye": 10500,
+    "aday": 31240,
+    "künye": 11055,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 23737,
-      "künye": 10500,
+      "aday": 23877,
+      "künye": 11055,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2080
+      "aday": 2096
     }
   },
   "metrics": {
-    "scientific_publications": 857,
-    "technology_records": 322,
-    "scientific_publications_eksik_kunye": 9685,
+    "scientific_publications": 906,
+    "technology_records": 369,
+    "scientific_publications_eksik_kunye": 10191,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 9685,
-        "yıl": 73
+        "atıf": 10191,
+        "yıl": 100
       },
       "technology": {}
     },
@@ -157,18 +157,18 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 251,
-    "cycle_success_rate": 93.8,
-    "_cycles": 113,
+    "cycle_success_rate": 93.9,
+    "_cycles": 115,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.17,
-    "duplicate_rate_eski_yontem": 0.18,
+    "duplicate_rate_eski_yontem": 0.17,
     "duplicate_detail": {
-      "satır": 606950,
-      "tekil": 605915,
-      "mükerrer": 1035,
+      "satır": 607645,
+      "tekil": 606609,
+      "mükerrer": 1036,
       "çelişkili_anahtar": 210,
       "çelişkiler": [
         {
@@ -414,9 +414,9 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 34181,
-          "tekil": 34079,
-          "mükerrer": 102,
+          "satır": 34876,
+          "tekil": 34773,
+          "mükerrer": 103,
           "çelişkili anahtar": 0,
           "oran": 0.3
         },
@@ -627,20 +627,23 @@
     },
     "a2_tolerances": {
       "varsayılan": 1.0,
-      "usda.gov": 5.0
+      "usda.gov": 5.0,
+      "alıcı ülke gümrükleri": 5.0,
+      "AB gümrükleri": 5.0
     },
     "b_approved_drafts_week": 2,
-    "solved_problems": 22
+    "solved_problems": 31,
+    "panel_approved_articles": 0
   },
   "targets": [
     {
       "id": "solved_problems",
       "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan)",
-      "value": 22,
+      "value": 31,
       "target": 31,
       "due": "2027-01-07",
       "expected_by_now": 16,
-      "percent_of_target": 71.0,
+      "percent_of_target": 100.0,
       "status": "yolunda"
     },
     {
@@ -718,21 +721,21 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 857,
+      "value": 906,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 178,
-      "percent_of_target": 85.7,
+      "percent_of_target": 90.6,
       "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 322,
+      "value": 369,
       "target": 250,
       "due": "2027-03-07",
       "expected_by_now": 44,
-      "percent_of_target": 128.8,
+      "percent_of_target": 147.6,
       "status": "yolunda"
     },
     {
@@ -788,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 93.8,
+      "value": 93.9,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -838,8 +841,8 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 609,
-    "technology_records": 302,
+    "scientific_publications": 658,
+    "technology_records": 349,
     "active_sources": 74,
     "cost_products": 0
   },
