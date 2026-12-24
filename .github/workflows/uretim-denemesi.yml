@@ -102,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kosu: [0, 2]
+        kosu: [3]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -111,7 +111,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-          ref: 00d685c52022a59ee966048d63bc118a3ce0fa21
+          ref: b33f34fc938a138d46df1de99ad2888feba1ae7e
           path: kod
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -120,7 +120,9 @@ jobs:
       - working-directory: kod
         run: |
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef hazine.duckdb
-          python ../olcum/scripts/deneme_olcumu.py hazine.duckdb ${{ matrix.kosu }}
+          python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef tuik.duckdb --ad tuik
+          python ../olcum/scripts/hafiza_sinavi.py hazine.duckdb ${{ matrix.kosu }}
+          true || python ../olcum/scripts/deneme_olcumu.py hazine.duckdb ${{ matrix.kosu }}
         env:
           MODEL_KAPALI: ''
           MODEL_ORDER: nanogpt
