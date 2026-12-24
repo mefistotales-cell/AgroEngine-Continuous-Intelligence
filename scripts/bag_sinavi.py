@@ -9,6 +9,7 @@ from app import hipotez_kesfi as hk, hipotez_motoru as hm, kesif_motoru as km  #
 from app import art_arda_yil as aa, ogrenme_defteri as od  # noqa: E402
 
 hazine = sys.argv[1]
+os.environ["MODEL_USAGE_DB"] = hazine
 seri, _ = km.verim_oku("tuik.duckdb")
 o = aa.sina(seri, hk.iklim_oku()[0])
 print("ARTARDA", len(o), [h["hipotez"] for h in o if h["durum"] != hk.YETERSIZ], od.ekle("hip.sqlite3", od.kesif_kayitlari(o)), flush=True)
