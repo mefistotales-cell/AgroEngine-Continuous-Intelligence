@@ -1,0 +1,366 @@
+{
+ "note": "Gelecek motorunun gezdiği yönler (app/gelecek_motoru.py; editör, 24 Aralık 2026). Her senaryo bir gidiş × alan × ufuk hücresidir: dünya nereye gidiyor, tarımın neresine dokunuyor, kaç yıl sonra. Ad ve arama sözcüğüdür; bilgi, sayı ya da tahmin değildir. ornekler: editörün verdiği ihtiyaç ve senaryolar; motor bunlara benzer yenilerini kurar.",
+ "publish_enabled": false,
+ "ufuklar": [
+  5,
+  10,
+  20
+ ],
+ "gidisler": [
+  [
+   "kurak yılın olağanlaşması",
+   "drought"
+  ],
+  [
+   "sulama suyunun azalması ve paylaştırılması",
+   "water scarcity"
+  ],
+  [
+   "yeraltı suyunun tükenmesi",
+   "groundwater depletion"
+  ],
+  [
+   "kuyu ve sulama suyunun tuzlanması",
+   "salinity"
+  ],
+  [
+   "yazların ısınması ve sıcak dalgaları",
+   "heat stress"
+  ],
+  [
+   "gecelerin serinlememesi",
+   "night temperature"
+  ],
+  [
+   "kışın ılımanlaşması ve soğuklamanın azalması",
+   "winter chill"
+  ],
+  [
+   "ilkbahar geç donunun zaman değiştirmesi",
+   "spring frost"
+  ],
+  [
+   "yağış mevsiminin kayması",
+   "rainfall variability"
+  ],
+  [
+   "ani sel ve su basması",
+   "flooding"
+  ],
+  [
+   "dolu ve fırtınanın sıklaşması",
+   "hail"
+  ],
+  [
+   "kuraklık, sıcak ve selin aynı sezonda üst üste gelmesi",
+   "compound drought heat"
+  ],
+  [
+   "havadaki karbondioksitin artması ve besin değerinin düşmesi",
+   "elevated co2"
+  ],
+  [
+   "yeni zararlıların yerleşmesi",
+   "invasive pest"
+  ],
+  [
+   "yeni bitki hastalıklarının yayılması",
+   "emerging plant disease"
+  ],
+  [
+   "sıcak ve kurak yılda aflatoksin",
+   "aflatoxin"
+  ],
+  [
+   "sivrisinek ve kene ile taşınan hayvan hastalıkları",
+   "vector-borne disease"
+  ],
+  [
+   "arı ve öteki tozlaştırıcıların azalması",
+   "pollinator decline"
+  ],
+  [
+   "toprağın canlılığını ve organik maddesini yitirmesi",
+   "soil organic carbon"
+  ],
+  [
+   "verimli toprağın aşınması",
+   "soil erosion"
+  ],
+  [
+   "tarım arazisinin kente ve sanayiye gitmesi",
+   "land use change"
+  ],
+  [
+   "gübre hammaddesinin kıtlaşması",
+   "phosphorus recycling"
+  ],
+  [
+   "azotlu gübrenin pahalanması ve sınırlanması",
+   "nitrogen use efficiency"
+  ],
+  [
+   "ilaç etken maddelerinin yasaklanması",
+   "pesticide reduction"
+  ],
+  [
+   "zararlının ve otun ilaca direnç kazanması",
+   "resistance management"
+  ],
+  [
+   "antibiyotiksiz hayvancılık isteği",
+   "antibiotic alternatives"
+  ],
+  [
+   "ihracatta kalıntı sınırlarının sıkılaşması",
+   "pesticide residue"
+  ],
+  [
+   "ürünün karbon ve su ayak izinin sorulması",
+   "carbon footprint"
+  ],
+  [
+   "çiftçinin yaşlanması ve gencin köyden gitmesi",
+   "aging farmers"
+  ],
+  [
+   "tarım işçisi bulunamaması",
+   "labor shortage"
+  ],
+  [
+   "küçük işletmenin gelirinin yetmemesi",
+   "smallholder income"
+  ],
+  [
+   "enerji ve mazotun pahalanması",
+   "energy use"
+  ],
+  [
+   "tarımda güneş enerjisi ve arazinin iki işe birden kullanılması",
+   "agrivoltaic"
+  ],
+  [
+   "robot ve sürücüsüz makinenin yaygınlaşması",
+   "agricultural robot"
+  ],
+  [
+   "yapay zekâ ve algılayıcıyla tarla yönetimi",
+   "precision agriculture"
+  ],
+  [
+   "bitkisel ve hücre temelli et ve sütün yaygınlaşması",
+   "alternative protein"
+  ],
+  [
+   "baklagil ve bitkisel proteine yönelen sofra",
+   "plant protein"
+  ],
+  [
+   "böcek ve yosunun yem ve gıda olması",
+   "insect meal"
+  ],
+  [
+   "yem ithalatının güvensizleşmesi",
+   "feed self-sufficiency"
+  ],
+  [
+   "kaba yem ve mera açığı",
+   "forage quality"
+  ],
+  [
+   "atığın ve yan ürünün girdi olması",
+   "by-products"
+  ],
+  [
+   "arıtılmış atık suyun tarlaya dönmesi",
+   "treated wastewater"
+  ],
+  [
+   "gıda kaybının ve israfının kabul edilmemesi",
+   "postharvest losses"
+  ],
+  [
+   "soğuk zincirin sıcaklarda yetmemesi",
+   "cold storage"
+  ],
+  [
+   "tohum çeşitliliğinin ve yerel çeşidin kaybı",
+   "genetic diversity"
+  ],
+  [
+   "dünya ticaretinin ve deniz yollarının aksaması",
+   "food security"
+  ],
+  [
+   "fiyatların aşırı oynaması",
+   "price volatility"
+  ],
+  [
+   "tarım sigortasının yetmemesi",
+   "crop insurance"
+  ],
+  [
+   "denizin ve iç suların ısınması",
+   "aquaculture temperature"
+  ],
+  [
+   "kapalı ve dikey üretimin yaygınlaşması",
+   "vertical farming"
+  ]
+ ],
+ "alanlar": [
+  [
+   "buğday ve arpa",
+   "wheat"
+  ],
+  [
+   "mısır",
+   "maize"
+  ],
+  [
+   "pamuk",
+   "cotton"
+  ],
+  [
+   "ayçiçeği ve yağlı tohumlar",
+   "sunflower"
+  ],
+  [
+   "soya ve yer fıstığı",
+   "soybean"
+  ],
+  [
+   "çeltik",
+   "rice"
+  ],
+  [
+   "nohut, mercimek ve fasulye",
+   "legume"
+  ],
+  [
+   "patates ve soğan",
+   "potato"
+  ],
+  [
+   "domates ve biber",
+   "tomato"
+  ],
+  [
+   "kavun, karpuz ve hıyar",
+   "cucumber"
+  ],
+  [
+   "örtüaltı sebzecilik",
+   "greenhouse"
+  ],
+  [
+   "narenciye",
+   "citrus"
+  ],
+  [
+   "zeytin",
+   "olive"
+  ],
+  [
+   "bağ",
+   "grapevine"
+  ],
+  [
+   "elma, armut ve ayva",
+   "apple"
+  ],
+  [
+   "kayısı, kiraz ve şeftali",
+   "peach"
+  ],
+  [
+   "antep fıstığı, badem ve ceviz",
+   "almond"
+  ],
+  [
+   "nar, incir ve muz",
+   "pomegranate"
+  ],
+  [
+   "çilek ve üzümsü meyveler",
+   "strawberry"
+  ],
+  [
+   "tıbbi ve kokulu bitkiler",
+   "medicinal plants"
+  ],
+  [
+   "yem bitkileri",
+   "alfalfa"
+  ],
+  [
+   "mera ve otlak",
+   "grazing"
+  ],
+  [
+   "süt sığırı",
+   "dairy cow"
+  ],
+  [
+   "besi sığırı",
+   "beef cattle"
+  ],
+  [
+   "koyun ve keçi",
+   "sheep"
+  ],
+  [
+   "tavukçuluk",
+   "broiler"
+  ],
+  [
+   "arıcılık",
+   "honey bee"
+  ],
+  [
+   "balık yetiştiriciliği",
+   "aquaculture"
+  ],
+  [
+   "depolama ve taşıma",
+   "storage"
+  ],
+  [
+   "gıda işleme ve yan ürün",
+   "food processing"
+  ],
+  [
+   "fide ve tohum üretimi",
+   "seed"
+  ],
+  [
+   "sulama birlikleri ve ortak su",
+   "irrigation"
+  ],
+  [
+   "küçük aile işletmesi",
+   "smallholder"
+  ],
+  [
+   "kooperatif ve ortak makine",
+   "cooperative"
+  ]
+ ],
+ "ornekler": [
+  "Kurak ve sıcak sezonda hangi seçim verimi ve gideri birlikte korur?",
+  "Kıt su sezon içinde nasıl kullanılır, su kısmak hangi koşulda güvenlidir?",
+  "Sıcak stresine karşı alınan önlem işletme koşulunda gerçekten işe yarıyor mu?",
+  "Kaba yem ve mera açığında hangi yan ürün, hangi besin değeri ve maliyetle açığı kapatır?",
+  "İklimle değişen zararlı, hastalık ve aflatoksin çiftçiye neye mal olur, hangi önlem riski azaltır?",
+  "Don takvimi değişirken hangi koruma hangi don türünde ve bitki döneminde işe yarar?",
+  "Kurak ya da don yılından sonra hangi uygulama kaybı azaltır, bitki ve sürü nasıl toparlanır?",
+  "Uygulanan işin sonucu çiftçiye yük olmadan nasıl ölçülür ve kayda geçer?",
+  "Kurak yıl olağanlaşırsa kuru tarımda ekim zamanı, anız ve toprak işleme her sezon neye göre seçilir?",
+  "Sulama suyu herkese yetmezse sulama birliği hangi ürüne hangi dönemde ne kadar su verir?",
+  "Yaz sıcağı uzarsa süt sürüsünde hangi önlem hangi ahırda tutar?",
+  "Mera verimsizleşirse kurak yılın yem planı neyle kurulur?",
+  "Kış ılımanlaşır ve çiçeklenme kayarsa meyve bahçesi neye göre kurulur ve korunur?",
+  "Sıcak ve kurak sezonun ardından depoda ve yem zincirinde hangi önlem ürünü güvenli tutar?",
+  "Kuraklık, sıcak ve sel aynı sezonda gelirse işletme hangi riski önce karşılar?"
+ ]
+}

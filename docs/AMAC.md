@@ -62,6 +62,19 @@ bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması a
 3. **Sonuç:** sahada tutan ya da tutmayan sonuç kaydedilir (`config/saha_denemeleri.json`) ve yeni hipotezin malzemesi olur. Tutmayan sonuç silinmez:
    tek şey değiştirilip yeniden denenir. Ölçülmemiş sonuç yazılmaz.
 
+## Yarını kurmak (editör yönü, 24 Aralık 2026)
+
+> "Senaryolar yazmalı; 5, 10, 20 yıl ilerisinde oluşabilecek sorunlara çözümler bulmalı. Dünyanın nereye gideceğini, neye evrileceğini senaryolarla,
+> denemelerle. Sistemin ana amacı bu olmalı, denenmişleri bulmak değil; uygulanmasını sağlamak."
+
+1. **Senaryo ve ihtiyaç:** `gelecek_motoru` elli gidişi (kuraklık, işçi bulunamaması, hücre temelli et, gübre hammaddesinin kıtlaşması gibi) otuz dört tarım
+   alanı ve üç ufukla (5, 10, 20 yıl) karşılaştırır. Her senaryo sorunu, doğacak ihtiyacı, kendi fikrimizi ve bugün denenecek işi yazar. Senaryo
+   olasılıktır; tahmin ya da bulgu diye sunulmaz, rakam taşımaz.
+2. **Birleşim eleği:** `birlesim_elegi` her döngüde milyonlarca ürün × iş × iş × sorun birleşimini yapay zekâsız tarar; parçaları ölçülmüş, birlikte
+   denendiği görülmeyen birleşimi hipotez motoruna verir.
+3. **Uygulama:** senaryonun ihtiyacı ve eleğin birleşimi hipotez olur, hipotez deneme planına, plan sahaya iner. Geçmişte tutan iş değişen koşulda
+   tutmayabilir; tutmayan sonucun geri yazılması öğrenmenin kendisidir.
+
 ## Hibrit otonom ve az masraf
 
 - Arama, süzgeç ve hafıza yapay zekâsız ve ücretsiz çalışır. Yapay zekâ yalnız yeni bulgu varken çağrılır; aynı girdiyle

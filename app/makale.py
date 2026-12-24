@@ -81,7 +81,17 @@ PLANLAR["deneme"] = {  # sistemin kendi hipotezinden doğan saha denemesi (app/d
                 "tutmamış sayılacağı ve o zaman neyin değiştirileceği",
     "turkiye": "Fikir tarlada tutarsa Türkiye'de uygulanması hâlinde çiftçinin tarlasında ve kesesinde ne değişeceği" + _TURKIYE,
 }
-EK_KURAL = {"deneme": (
+PLANLAR["senaryo"] = {  # sistemin 5, 10 ve 20 yıl sonrası için yazdığı senaryo (app/gelecek_motoru.py; editör, 24 Aralık 2026)
+    "neden": "Dünya bu alanda nereye gidiyor (notlardaki senaryo.dunya): bugün ölçülen değişim, sürerse hangi değişimin ötekini doğurabileceği",
+    "turkiye": "Aynı gidiş Türkiye'de hangi bölgede kimin işini nasıl değiştirebilir, o gün hangi ihtiyaç doğabilir; nerede daha az, nerede daha çok duyulabilir",
+    "cozum": "Bugün bilinen parçalar: kaynaklarda ölçülmüş işler, nerede denendiği ve ne değiştirdiği; hangisinin yarının sorununa yetmeyeceği",
+    "fikir": "Bu parçalardan bizim çıkardığımız yeni düşünce (notlardaki yeni_fikir): neyi neyle birleştiriyoruz, neden iş görmesi beklenir, hangi koşulda tutmayabilir; bizim önerimiz olduğu açıkça söylenir",
+    "uygulama": "Bugünden denenecek küçük iş (notlardaki bugun_denenecek): kim, nerede, neyi neyle karşılaştırır, ne ölçer; hangi işaret izlenir ve hangi gelişme senaryoyu yanlış çıkarır",
+}
+EK_KURAL = {"senaryo": (
+    "\nBU YAZI BİR GELECEK SENARYOSUDUR. Girişte kaç yıl sonrasının anlatıldığını ve bunun bir olasılık olduğunu söyle. Geleceği olasılık kipiyle yaz: olabilir, "
+    "beklenebilir. Yanlış: \"On yıl sonra kuyular kuruyacak.\" Doğru: \"Çekiliş böyle sürerse on yıl sonra kuyuların bir bölümü yetmeyebilir.\" Kaynaklar yalnız bugün "
+    "ölçüleni gösterir; senaryoyu, ihtiyacı ve yeni düşünceyi bir kaynağa mal etme, yanına kaynak numarası koyma. Denemenin yapıldığını yazma.\n"), "deneme": (
     "\nBU YAZI BİZİM YENİ FİKRİMİZİ VE ONU SINAYACAK TARLA DENEMESİNİ ANLATIR. Kaynaklar yalnız fikrin bilinen parçalarını gösterir; fikrin kendisini bir "
     "kaynağa mal etme, yanına kaynak numarası koyma. Fikrin tuttuğunu ya da tutacağını söyleme: beklenti ve olasılık kipiyle yaz. Yanlış: \"İkisi birlikte verimi "
     "artırdı.\" Doğru: \"İkisinin birlikte suyu daha uzun tutması beklenir; bunu yan yana iki parsel gösterecek.\" Denemenin yapıldığını, birinin denediğini ya da "

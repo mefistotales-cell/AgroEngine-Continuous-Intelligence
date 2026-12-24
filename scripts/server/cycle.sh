@@ -223,6 +223,10 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 # (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
+# Gelecek motoru (24 Aralık 2026, editör yönü: "dünyanın nereye gideceğini, neye evrileceğini senaryolarla, denemelerle"): 5, 10 ve 20 yıl sonrası
+# için senaryo, doğacak ihtiyaç ve bugün denenecek iş. İhtiyaç hipotez motoruna malzeme olur. Senaryo olasılıktır, bulgu değildir. Yayın yok.
+step gelecek_motoru timeout 360 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb"
 # Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
 # hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
 step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \

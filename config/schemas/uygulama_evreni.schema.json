@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "note",
+  "publish_enabled",
+  "uygulama"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "note": {
+   "type": "string"
+  },
+  "publish_enabled": {
+   "const": false
+  },
+  "uygulama": {
+   "type": "array",
+   "minItems": 40,
+   "uniqueItems": true,
+   "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "type": "string",
+      "minLength": 3
+     },
+     {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z -]+$"
+     },
+     {
+      "type": "string",
+      "minLength": 3
+     }
+    ]
+   }
+  }
+ }
+}

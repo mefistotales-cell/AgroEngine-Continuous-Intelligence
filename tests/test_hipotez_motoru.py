@@ -243,7 +243,7 @@ def test_denetimden_gecemeyen_yazinin_konusu_malzeme_olur_iddiasi_olmaz(tmp_path
     m = hm.malzeme({}, [], {}, 1, GUN, e)
     assert [x["no"] for x in m] == ["E1"]
     m += [{"no": "K1", "kimlik": "konu:urun:kiraz", "metin": ""}, {"no": "B1", "kimlik": "10.1/1", "metin": ""}]
-    assert hm.suz(_hipotez(dayanak=["E1", "K1"]), m, {}) == (None, "konu ve elenen yazı tek başına dayanak olmaz")
+    assert hm.suz(_hipotez(dayanak=["E1", "K1"]), m, {}) == (None, "konu, elenen yazı, birleşim ve gelecek ihtiyacı tek başına dayanak olmaz")
     assert hm.suz(_hipotez(dayanak=["K1", "B1"]), m, {})[0]["dayanak"] == ["konu:urun:kiraz", "10.1/1"]
 
 
