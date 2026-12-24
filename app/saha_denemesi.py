@@ -75,7 +75,7 @@ def plan(kimlik, sorun, il, yeni, alisilmis, olcu, birim, tekrar=4, soru=None, e
 
 Deneme kodu: {kimlik}. İl: {il}.
 
-Şu soruya cevap arıyoruz: {s['sorun']}
+{'Çözmek istediğimiz sorun' if soru else 'Şu soruya cevap arıyoruz'}: {s['sorun']}
 
 Tarlanızın bir bölümünde "{alisilmis}", hemen yanında "{yeni}" uygulanacak ve {olcu} ({birim}) karşılaştırılacak. Aynı ikiliyi tarlanın {tekrar} ayrı yerinde tekrarlıyoruz, çünkü tek bir yerde görülen fark toprağın farkı olabilir.
 

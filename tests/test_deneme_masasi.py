@@ -142,3 +142,18 @@ def test_plan_yapan_model_en_yakin_yayinlari_gorur_denenmis_fikir_elenir(tmp_pat
     rota = _model({"uygun": False, "neden": "zaten denenmiş: Sap örtüsü"})
     assert dm.calistir(None, db, db, hip, rota=rota, denetci=onay)["elenme_nedenleri"] == ["zaten denenmiş: Sap örtüsü"]
     assert [y.split(":")[0] for y in rota.cagri[0]["yakin_yayinlar"]] == ["Sap örtüsü ve toprak nemi deneme sonucu 0"]
+
+
+def test_yeni_birlesimin_kendisi_olculmemis_olan_once_gelir_denetci_goremedigi_sayimi_gormez(tmp_path):
+    """24 Aralık 2026 gerçek model denemesi: sekiz adaydan ikisi, denetçi "10 yayın" sayısını doğrulayamadığı için elendi."""
+    ilk_halka = _hipotez((hm.YAYIN_YOK, hm.DESTEK, hm.DESTEK), bitti="2026-12-25")
+    assert [k for k, _ in dm.secilen({"hip-a": ilk_halka, "hip-b": _hipotez(bitti="2026-12-01")})] == ["hip-b", "hip-a"]
+    db, hip = _hazir(tmp_path, **{"hip-1": _hipotez()})
+    gorulen = []
+
+    def denetci(yuk, *a, **k):
+        gorulen.append(yuk if isinstance(yuk, str) else json.dumps(yuk, ensure_ascii=False))
+        return json.dumps(UYGUN)
+    dm.calistir(None, db, db, hip, rota=_model(PLAN), denetci=denetci)
+    assert "Halka A iddiası" in gorulen[0] and "(2 yayın)" not in gorulen[0]
+    assert "(2 yayın)" in Queue.load(db).get("deneme", "hip-1")["result"]["sayfa"] and "SON HALKA" in hm.KUR
