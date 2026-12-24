@@ -314,11 +314,12 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
     from app import ai_kopru, model_router
     sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
     writer = writer or model_router.LAST_PROVIDER.get("name")
-    bagimsiz = True
-    if reviewer is None:
+    bagimsiz, kendi = True, reviewer is None
+    if kendi:
         # Son denetim: önce denetçi (model_router.DENETCILER), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
         def reviewer(payload, system, validate):
             nonlocal bagimsiz
+            model_router._LAST_PROVIDER_LOCAL.name = None  # aynı anda denetlenen yazıların denetçisi karışmasın
             metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer)
             return metin
 
@@ -336,9 +337,17 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
         data = json.loads(reviewer(payload, system, valid))
     except Exception as e:
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
-    cumleler = data.get("sentences") if isinstance(data.get("sentences"), list) else []
-    return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,
-            "reviewer": model_router.LAST_PROVIDER.get("name"), **({} if bagimsiz else {"bagimsiz": False}), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
+    denetleyen = model_router.last_provider() if kendi else model_router.LAST_PROVIDER.get("name")
+    kararlar, ek = [data], {}
+    if kendi and denetleyen in model_router.PAKET_DENETCILERI:
+        iki = model_router.ikinci_denet(sor, payload, system, valid, denetleyen)
+        ek = {"ikinci_denetci": iki[1] if iki else None}
+        kararlar += [json.loads(iki[0])] if iki else []
+    # İki denetçiden biri bile hata bulduysa yazı düzeltilir; o zaman yalnız hata bulanların bildirdikleri taşınır.
+    kararlar = [k for k in kararlar if k["verdict"] == "düzeltilmeli"] or kararlar
+    cumleler = [str(x) for k in kararlar if isinstance(k.get("sentences"), list) for x in k["sentences"][:10]]
+    return {"verdict": kararlar[0]["verdict"], "issues": [str(x)[:300] for k in kararlar for x in k["issues"][:10]], "writer": writer,
+            "reviewer": denetleyen, **ek, **({} if bagimsiz else {"bagimsiz": False}), **({"cumleler": cumleler} if cumleler else {})}
 
 
 def draft(brief_doc, evidence, provider=None):

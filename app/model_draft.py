@@ -499,13 +499,18 @@ def deepseek(payload,system=None,get=None,post=None):
 NANOGPT_URL="https://nano-gpt.com/api/subscription/v1"
 NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
 
-# Denetçi (editör, 24 Aralık 2026: "en iyi modeli seç"): aynı pakette, yazandan farklı model. Denetçi sınavında 26 hatanın 26'sını buldu, 16 doğru
-# metnin hiçbirine haksız uyarı vermedi; yazan V4 Pro 18'ini bulmuştu. NANOGPT_DENETCI_MODEL ile değiştirilir.
-NANOGPT_DENETCI="z-ai/glm-5.3"
+# Denetçiler (editör, 24 Aralık 2026: "en iyi modeli seç", "denetse en iyi 2 sini"): aynı pakette, yazandan farklı iki model. Denetçi sınavında
+# GLM 5.3 dört koşuda 26 hatanın 23-26'sını buldu, ikisi birlikte eşleştirilen koşularda hepsini; yazan V4 Pro 18'ini bulmuştu.
+# NANOGPT_DENETCI_MODEL ve NANOGPT_DENETCI2_MODEL ile değiştirilir.
+NANOGPT_DENETCI,NANOGPT_DENETCI2="z-ai/glm-5.3","z-ai/glm-5.4"
 
 def nanogpt_denetci(payload,system=None,post=None):
-    """NanoGPT paketindeki denetçi model. Yazmaz; yalnız denetim sırasında çağrılır (app/model_router.py DENETCILER)."""
+    """NanoGPT paketindeki birinci denetçi. Yazmaz; yalnız denetim sırasında çağrılır (app/model_router.py DENETCILER)."""
     return nanogpt(payload,system,post,model=os.environ.get("NANOGPT_DENETCI_MODEL") or NANOGPT_DENETCI,ad="nanogpt_denetci")
+
+def nanogpt_denetci2(payload,system=None,post=None):
+    """İkinci denetçi: aynı metne birincinin kararını görmeden bakar."""
+    return nanogpt(payload,system,post,model=os.environ.get("NANOGPT_DENETCI2_MODEL") or NANOGPT_DENETCI2,ad="nanogpt_denetci2")
 
 def nanogpt(payload,system=None,post=None,model=None,ad="nanogpt"):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata

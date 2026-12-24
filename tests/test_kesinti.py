@@ -8,6 +8,7 @@ import urllib.request
 import pytest
 
 from app import ai_kopru, model_draft as md, model_router as r, panel_besleme, uygulanabilirlik, yazi_masasi as ym
+from app.comparison.draft import independent_review
 from tests.ornek_yazi import UYGUN, yazi
 from tests.test_yazi_masasi import _gorev, _hazir
 from tests.test_yenilik_takibi import _opener
@@ -181,7 +182,8 @@ def test_deepseek_calisirken_yedek_denetci_olmaz(ag, monkeypatch):
     monkeypatch.setenv("NANOGPT_DENETCI_MODEL", "denetci/m")
     assert r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")[1] is True and r.last_provider() == "nanogpt_denetci"
     ag.giden.clear()
-    monkeypatch.setitem(r.KEYS, "nanogpt_denetci", ("ANAHTAR_YOK",))  # asıl denetçi yokken eski kural geçerlidir
+    for ad in r.PAKET_DENETCILERI:  # asıl denetçiler yokken eski kural geçerlidir
+        monkeypatch.setitem(r.KEYS, ad, ("ANAHTAR_YOK",))
     assert r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")[1] is False and ag.say("nano-gpt") == 0
     ag.ariza["deepseek"] = _kod(503)
     r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")
@@ -240,9 +242,30 @@ def test_deepseek_susunca_paketteki_denetci_bagimsiz_denetler(ag, monkeypatch, t
     ag.bakiye = {"is_available": True, "balance_infos": [{"currency": "USD", "total_balance": "1.95"}]}
     assert _dongu(db)["yazi"] == 1 and ag.say("api.deepseek.com/chat") == 0
     d = _gorev(db)["result"]["denetim"]
-    assert (d["writer"], d["reviewer"]) == ("nanogpt", "nanogpt_denetci") and d.get("bagimsiz") is not False
+    assert (d["writer"], d["reviewer"], d["ikinci_denetci"]) == ("nanogpt", "nanogpt_denetci", "nanogpt_denetci2") and d.get("bagimsiz") is not False
     (k,) = _panelde(db)
-    assert "yedek model" not in k["source_verification_note"]
+    assert "yedek model" not in k["source_verification_note"] and "İki ayrı model denetledi" in k["source_verification_note"]
+
+
+def test_ikinci_denetci_susunca_yazi_beklemez_ve_editor_gorur(ag, monkeypatch, tmp_path):
+    _yedekli(monkeypatch)
+    db = _hazir(tmp_path)
+    ag.ariza |= {"deepseek": _kod(503), "glm-5.4": _kod(503)}
+    assert _dongu(db)["yazi"] == 1
+    d = _gorev(db)["result"]["denetim"]
+    assert d["reviewer"] == "nanogpt_denetci" and d["ikinci_denetci"] is None
+    assert "İkinci denetçi cevap vermedi" in _panelde(db)[0]["source_verification_note"]
+
+
+def test_iki_denetciden_biri_hata_bulursa_yazi_duzeltilir(ag, monkeypatch):
+    _yedekli(monkeypatch)
+    uygun, hatali = {"verdict": "uygun", "issues": ["üslup notu"]}, {"verdict": "düzeltilmeli", "issues": ["sayı yanlış"], "sentences": ["C."]}
+    kanit = {"sources": [{"url": "https://x", "excerpt": "a"}]}
+    for bir, iki in ((uygun, hatali), (hatali, uygun)):
+        monkeypatch.setattr(r, "providers", lambda bir=bir, iki=iki: {"nanogpt_denetci": lambda *a: json.dumps(bir), "nanogpt_denetci2": lambda *a: json.dumps(iki)})
+        d = independent_review({"draft": "C."}, {"facts": []}, kanit, writer="nanogpt")
+        assert (d["verdict"], d["issues"], d["cumleler"]) == ("düzeltilmeli", ["sayı yanlış"], ["C."])
+        assert (d["reviewer"], d["ikinci_denetci"]) == r.PAKET_DENETCILERI
 
 
 def test_deepseek_susunca_yedek_yazar_denetler_ve_editor_gorur(ag, monkeypatch, tmp_path):

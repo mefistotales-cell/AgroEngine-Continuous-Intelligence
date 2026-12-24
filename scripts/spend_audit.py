@@ -22,7 +22,7 @@ from app.model_router import BILLABLE  # noqa: E402
 
 REVIEWER = "claude"  # ücretli denetçi (22 Aralık 2026'dan beri kapalı; açılırsa ihlal sayılmaz)
 
-BUTCELI = {"deepseek", "nanogpt", "nanogpt_denetci"}  # editör izinli, ücretli sağlayıcılar (DeepSeek ön ödemeli, NanoGPT paketli); günlük çağrı sınırı yok (editör, 22 Aralık 2026)
+BUTCELI = {"deepseek", "nanogpt", "nanogpt_denetci", "nanogpt_denetci2"}  # editör izinli, ücretli sağlayıcılar (DeepSeek ön ödemeli, NanoGPT paketli); günlük çağrı sınırı yok (editör, 22 Aralık 2026)
 
 
 def audit(rows, since, review_limit=None):
