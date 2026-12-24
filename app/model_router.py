@@ -18,7 +18,7 @@ import time
 import re
 from datetime import datetime, timedelta, timezone
 
-from app import model_draft as md
+from app import model_draft as md, yerel_model
 
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
@@ -77,7 +77,8 @@ def zero_spend(env=None):
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",),
-        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",), **dict.fromkeys(PAKET_DENETCILERI, ("NANOGPT_API_KEY",))}
+        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",), **dict.fromkeys(PAKET_DENETCILERI, ("NANOGPT_API_KEY",)),
+        "yerel": ("YEREL_MODEL",)}  # anahtar değil, açma bayrağı: sunucudaki model (app/yerel_model.py)
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -95,7 +96,7 @@ EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar bekleni
 
 def providers():
     return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
-            "deepseek": md.deepseek, "nanogpt": md.nanogpt, "nanogpt_denetci": md.nanogpt_denetci, "nanogpt_denetci2": md.nanogpt_denetci2}
+            "deepseek": md.deepseek, "nanogpt": md.nanogpt, "nanogpt_denetci": md.nanogpt_denetci, "nanogpt_denetci2": md.nanogpt_denetci2, "yerel": yerel_model.sor}
 
 
 def autonomous_order(env=None):

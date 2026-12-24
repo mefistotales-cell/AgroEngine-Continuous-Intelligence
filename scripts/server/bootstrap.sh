@@ -291,6 +291,21 @@ deploy() {
         || echo "ortam hatası: docling modelleri indirilemedi (docling-modeller.json)"
     fi
   fi
+  # Yerel yapay zekâ modeli (app/yerel_model.py): 29 GB indirme kurulumu bekletmesin diye ayrı birimde sürer; hatası kurulumu durdurmaz.
+  # Kapatmak için depodaki deploy/server/yerel-model-enabled silinir: sonraki kurulumda servis durur, dosyalar elle kaldırılana dek kalır.
+  if [ -f /opt/agroengine/app/deploy/server/yerel-model-enabled ]; then
+    install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-yerel-model.service /etc/systemd/system/
+    systemctl daemon-reload
+    if ! systemctl is-active --quiet agroengine-yerel-kur.service; then
+      apt-get -y -q install libgomp1 || true
+      systemctl reset-failed agroengine-yerel-kur.service >/dev/null 2>&1 || true
+      systemd-run --unit=agroengine-yerel-kur --property=Nice=15 --property=RuntimeMaxSec=4h bash -c \
+        'bash /opt/agroengine/app/scripts/server/yerel_model_kur.sh && systemctl enable agroengine-yerel-model.service && systemctl restart agroengine-yerel-model.service' \
+        || echo "yerel model kurulumu başlatılamadı; döngü modelsiz sürer"
+    fi
+  elif [ -f /etc/systemd/system/agroengine-yerel-model.service ]; then
+    systemctl disable --now agroengine-yerel-model.service || true
+  fi
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then
@@ -450,6 +465,11 @@ status() {
     journalctl -u "$BEKLEYEN_UNIT.service" --no-pager -n 5 -o cat 2>/dev/null || true
   fi
   cat "$KURULUM_DIR/son-kurulum" 2>/dev/null || true
+  say "Yerel yapay zekâ modeli"
+  if [ -f /opt/agroengine/yerel-model/hazir ]; then echo "kurulu: $(cut -c1-24 /opt/agroengine/yerel-model/hazir); servis: $(systemctl is-active agroengine-yerel-model.service 2>/dev/null || true)"
+  else echo "hazır değil (kurulum: $(systemctl is-active agroengine-yerel-kur.service 2>/dev/null || true))"; fi
+  du -sh /opt/agroengine/yerel-model 2>/dev/null || true
+  journalctl -u agroengine-yerel-kur.service -u agroengine-yerel-model.service --no-pager -n 4 -o cat 2>/dev/null | cut -c1-200 || true
   say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"
   cat /var/lib/agroengine/service-start 2>/dev/null || echo "kurulmadı"
   say "Son kalp atışları"

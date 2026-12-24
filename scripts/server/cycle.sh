@@ -192,15 +192,21 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
 export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
 export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
+# Yerel model (24 Aralık 2026, editör kararı: "Sunucu kur"): DeepSeek ve NanoGPT ikisi de iş almıyorsa (bakiye, paket sınırı, erişim) yazı motorları
+# sunucudaki Qwen4 ile çalışır (app/yerel_model.py). Yavaştır ve tek istek alır: az yazı, uzun süre. Biri açılınca sıra ona döner. Kurulu değilse etkisizdir.
+YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
+yerel_gerek() { timeout 90 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.yerel_model --gerek >>"$RUN/log.txt" 2>&1; }
+KISA_SURE=300 KISA_ORTAM=()
+if yerel_gerek; then KISA_SURE=1800 KISA_ORTAM=(MODEL_ORDER=yerel YEREL_MODEL=1); fi
 # Talep masası (22 Aralık 2026; her döngüde): yapay zekâ bütün tabloya ve sistemin kendi ürettiklerine bakar, onları birleştirir, eksik olanı motorlardan ister; konu listesi kapalı değildir.
 # Aşağıdaki motorlar bu isteklere göre çalışır. Yayın yok.
-periyot talep_masasi 1 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
+periyot talep_masasi 1 timeout "$KISA_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
   --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
   --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
 # Kaynak nöbeti (23 Aralık 2026): yeni haber, yeni kanıt ya da çoğalan sessiz kaynak, saatini bekleyen motoru bu döngüde çalıştırır.
 step kaynak_nobeti "$PY" -m app.kaynak_nobeti "$OUT" --durum "$STATE/kaynak-nobeti.json" --talepler "$STATE/talepler" \
   --resmi-kanit "$STATE/neden/resmi-kanit.json"
-periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+periyot sorun_avcisi 6 timeout "$KISA_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
 # DOI'li yayın hazineye künye olarak girer, veri kümesi raporda aday kalır. Yapay zekâ ve yayın yok.
@@ -265,12 +271,17 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600 --isci 5
 # Yazar DeepSeek V4 Pro (NanoGPT paketi), denetçi DeepSeek (editör, 23 Aralık 2026). V4 Pro cevap vermezse DeepSeek yazar, V4 Pro denetler.
-YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
+# Yerel modelde sonradan verilen seçenek öncekinin yerine geçer (argparse): az yazı, uzun süre, tek işçi.
+COZUM_YEREL=() YAZI_YEREL=() COZUM_SURE=800 YAZI_SURE=800 YEREL_BAYRAK=
+if yerel_gerek; then
+  YAZI_SIRASI=yerel YEREL_BAYRAK=1 COZUM_SURE=2700 YAZI_SURE=5400
+  COZUM_YEREL=(--en-cok 1 --butce-sn 1500 --isci 1) YAZI_YEREL=(--en-cok 3 --butce-sn 3600 --isci 1)
+fi
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
-step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
+step cozum_uretici timeout "$COZUM_SURE" env MODEL_ORDER="$YAZI_SIRASI" YEREL_MODEL="$YEREL_BAYRAK" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5 --defter "$STATE/hipotezler.sqlite3"
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5 --defter "$STATE/hipotezler.sqlite3" "${COZUM_YEREL[@]}"
 # Deneme masası (24 Aralık 2026, editör yönü: "amacımız yeni şeyler bulmak bulunanlardan"): parçaları yayınla desteklenen, birleşimi ölçülmemiş
 # hipotezden Çukurova'da uygulanacak küçük tarla denemesi planı. Plan, yazı masasında deneme önerisi yazısına döner; başlatmak editörün işidir. Yayın yok.
 if [ "${HIPOTEZ:-0}" = 1 ]; then
@@ -283,9 +294,9 @@ fi
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 # Araştırma yazıları eski düzende, sayı sınırı olmadan yazılır (24 Aralık 2026, editör kararı). Sınır koymak için HAZIR_YAZI=2 gibi bir sayı verilir.
-step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
+step yazi_masasi timeout "$YAZI_SURE" env MODEL_ORDER="$YAZI_SIRASI" YEREL_MODEL="$YEREL_BAYRAK" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5 ${HAZIR_YAZI:+--hazir "$HAZIR_YAZI"}
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5 ${HAZIR_YAZI:+--hazir "$HAZIR_YAZI"} "${YAZI_YEREL[@]}"
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
