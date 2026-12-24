@@ -354,7 +354,8 @@ def test_biten_hipotezin_sonucu_arastirilir_yeni_fikre_dayanak_olur(kos):
 def test_tek_bozuk_cevap_dongunun_sinamasini_durdurmaz(kos, monkeypatch):
     """24 Aralık 2026 04.21: arama değiştirirken gelen tek "geçersiz JSON" yüzünden o döngüde hiçbir hipotez sınanmadı."""
     kos.bulunur = lambda sorgu: "mulch" in sorgu or "vine" in sorgu
-    ikinci = _hipotez(dayanak=["B2", "B1"], hipotez="Kuru budanan bağda külleme zararının azalması beklenir.", halkalar=[
+    knowledge.store(kos.db, [_bulgu(3, "Pruning in grape", "Pruning reduced mildew by 30%.")], "2026-11-01")
+    ikinci = _hipotez(dayanak=["B2", "B3"], hipotez="Kuru budanan bağda külleme zararının azalması beklenir.", halkalar=[
         {"iddia": "Budama bağın içindeki nemi azaltır.", "arama": "vine pruning canopy humidity"}, {"iddia": "Düşük nem küllemeyi azaltır.", "arama": "grapevine powdery mildew severity"}])
     z = Zeka([_hipotez(), ikinci])
     monkeypatch.setattr(hm.ah, "aramayi_degistir", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("nanogpt: geçersiz JSON")))
