@@ -39,6 +39,12 @@ def denemeler(yol=KAYIT) -> list[dict]:
     return json.loads(Path(yol).read_text(encoding="utf-8"))["denemeler"]
 
 
+def sonuclar(yol=KAYIT) -> list[dict]:
+    """Biten ve bırakılan denemeler: hipotez motorunun malzemesi (app/hipotez_motoru.py). Tutmayan sonuç da taşınır."""
+    return [{"kimlik": f"saha:{x['kimlik']}", "hipotez": x.get("hipotez"), "metin": f"{x['il']} ilinde denendi. Yeni: {x['yeni']}. Alışılmış: {x['alisilmis']}. Ölçü: {x['olcu']}. Sonuç: "
+             + (str((x.get("sonuc") or {}).get("cumle") or "yazılmadı") if x["durum"] == "bitti" else "deneme bırakıldı")} for x in denemeler(yol) if x["durum"] in ("bitti", "birakildi")]
+
+
 def ozet(yol=KAYIT) -> dict:
     """Olgunluk karnesi için sayılar (app/olgunluk.py)."""
     d = denemeler(yol)
@@ -58,9 +64,10 @@ def dizilis(kimlik: str, tekrar: int) -> list[dict]:
     return out
 
 
-def plan(kimlik, sorun, il, yeni, alisilmis, olcu, birim, tekrar=4) -> str:
-    """Çiftçiye verilecek sayfa. Doz, ilaç ve ürün önermez; önerinin ayrıntısını editörün onayladığı yazı anlatır."""
-    s = next((x for x in json.loads(SORUNLAR.read_text(encoding="utf-8"))["sorunlar"] if x["id"] == sorun), None)
+def plan(kimlik, sorun, il, yeni, alisilmis, olcu, birim, tekrar=4, soru=None, ek="") -> str:
+    """Çiftçiye verilecek sayfa. Doz, ilaç ve ürün önermez; önerinin ayrıntısını editörün onayladığı yazı anlatır.
+    soru: listedeki sorun yerine denemenin kendi sorusu; ek: hipotezden doğan denemenin bölümleri (app/deneme_masasi.py)."""
+    s = {"sorun": soru} if soru else next((x for x in json.loads(SORUNLAR.read_text(encoding="utf-8"))["sorunlar"] if x["id"] == sorun), None)
     if s is None:
         raise ValueError(f"config/sorunlar.json içinde '{sorun}' yok")
     satir = "\n".join(f"| {p['tekrar']} | {p['parsel']} | {p['uygulama']} | | | |" for p in dizilis(kimlik, tekrar))
@@ -68,11 +75,11 @@ def plan(kimlik, sorun, il, yeni, alisilmis, olcu, birim, tekrar=4) -> str:
 
 Deneme kodu: {kimlik}. İl: {il}.
 
-Şu soruya cevap arıyoruz: {s['sorun']}
+{'Çözmek istediğimiz sorun' if soru else 'Şu soruya cevap arıyoruz'}: {s['sorun']}
 
 Tarlanızın bir bölümünde "{alisilmis}", hemen yanında "{yeni}" uygulanacak ve {olcu} ({birim}) karşılaştırılacak. Aynı ikiliyi tarlanın {tekrar} ayrı yerinde tekrarlıyoruz, çünkü tek bir yerde görülen fark toprağın farkı olabilir.
 
-## Başlamadan önce
+{ek and ek + chr(10)}## Başlamadan önce
 
 - Deneme küçük tutulur. Tarlanın çoğunda bildiğiniz işi sürdürün.
 - İki parselin toprağı, ekim günü, çeşidi ve öteki bakımı aynı olmalı. Aralarındaki tek fark denenen iş olsun.

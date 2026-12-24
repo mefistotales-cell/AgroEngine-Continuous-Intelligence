@@ -206,7 +206,7 @@ def test_ikinci_calisma_hicbir_satiri_degistirmez(ortam):
     r = calis(gun=23)
     once = _satirlar(d / "d.sqlite3")
     assert calis(gun=24)["durum"] == r["durum"] and _satirlar(d / "d.sqlite3") == once
-    assert r["publish_enabled"] is False and r["tekrarlanan"] == 1 and "bulgu değildir" in r["etiket"]
+    assert r["publish_enabled"] is False and r["tekrarlanan"] - r["sonuctan_dogup_tekrarlanan"] == 1 and "bulgu değildir" in r["etiket"]
     assert json.loads((d / "hipotez-kesfi.json").read_text(encoding="utf-8")) == r
 
 
@@ -230,3 +230,46 @@ def test_yeni_yayin_yeni_konu_ekler_eskiler_durur(ortam):
     yeni = copy.deepcopy(yay) | {k.replace("1000", "1001"): v for k, v in _yaylar(("Biochar in pepper", "Biochar increased pepper yield.")).items()}
     calis(yeni, 24)
     assert once < {x[0] for x in _satirlar(d / "d.sqlite3")["kesif_konu"]}
+
+
+def test_yapay_zekasiz_sinamalar_ogrenme_defterine_girer(ortam):
+    from app import ogrenme_defteri as od
+    d, yay, _ = ortam
+    calis = lambda gun: hk.calistir(d, None, None, d / "d.sqlite3", karistirma=100, simdi=SIMDI.replace(day=gun), yay=yay, defter=d / "defter.sqlite3")
+    r = calis(23)
+    k = od.oku(d / "defter.sqlite3")
+    assert len(k) == r["defter"]["yeni"] == r["arastirmasi_tamamlanan"] > 0 and calis(24)["defter"]["yeni"] == 0
+    assert any(x["hukum"] == od.TUTTU and x["kosul"]["urun"] for x in k)
+    zayif = [x for x in k if x["hukum"] == od.ZAYIF]
+    assert zayif and not any(x["hukum"] == od.ZAYIF for x in od.ilgili(zayif[0]["hipotez"], k)) and od.ilgili(zayif[0]["hipotez"], k, zayif=True, n=50)
+
+
+def test_sinanan_her_iliskiden_yeni_hipotez_dogar_eski_hukum_degismez(ortam):
+    from app import ogrenme_defteri as od
+    d, yay, _ = ortam
+    r = hk.calistir(d, None, None, d / "d.sqlite3", karistirma=100, simdi=SIMDI, yay=yay, defter=d / "defter.sqlite3")
+    depo = hk.Depo(d / "d.sqlite3")
+    h = depo.oku("kesif_hipotez")
+    depo.kapat()
+    yeni = {k: x for k, x in h.items() if x.get("kusak")}
+    assert r["sonuctan_dogan"] == len(yeni) > 0 and not any(x["durum"] == hk.KUYRUK for x in yeni.values())
+    for x in yeni.values():
+        ata = h[x["ata"]]
+        assert x["yon"] == ata["yon"] and x["sinama"] != ata["sinama"] and x["kusak"] == ata.get("kusak", 0) + 1, "beklenen yön sınamadan önce bellidir"
+        assert x["kusak"] == 1 or ata["durum"] == hk.DOGRU, "ilk kuşaktan sonra yalnız tutandan inilir"
+    kok = [x for x in h.values() if x.get("sinama") and not x.get("kusak") and x["durum"] not in (hk.BEKLIYOR, hk.SINANAMAZ)]
+    assert all(x["sonuc"]["aile"] == len(kok) for x in kok), "yeni hipotezler eskilerin tesadüf sınırına karışmaz"
+    bagli = [x for x in od.oku(d / "defter.sqlite3") if x["onceki_kayitlar"]]
+    assert bagli and all(o.startswith("kesif:") for x in bagli for o in x["onceki_kayitlar"])
+
+
+def test_turetilen_donem_ve_yer():
+    h = {"a": {"kimlik": "a", "hipotez": "X.", "yon": -1, "durum": hk.YETERSIZ, "kaynaklar": [], "sinama": {"urun": "buğday", "olcu": "sıcaklık", "kayma": 0, "aylar": [5, 6]}}}
+    h["b"] = h["a"] | {"kimlik": "b", "durum": hk.DOGRU, "sinama": h["a"]["sinama"] | {"olcu": "yağış", "aylar": [4, 5]}}
+    y = hk.turet(h, 1)
+    ay = lambda olcu: sorted(x["sinama"]["aylar"] for x in y if "ayrac" not in x["sinama"] and x["sinama"]["olcu"] == olcu)
+    assert ay("sıcaklık") == [[4, 5, 6], [5], [6]], "hasattan sonraki ay eklenmez"
+    assert ay("yağış") == [[4], [5]], "tutan ilişkinin dönemi uzatılmaz; aynı sonuç yinelenir"
+    assert [(x["sinama"]["ayrac"], x["sinama"]["guclu"]) for x in y if "ayrac" in x["sinama"]] == [("uzun yıllar sıcaklığı", "yüksek"), ("uzun yıllar yağışı", "düşük")]
+    assert not hk.turet(h | {x["kimlik"]: x for x in y}, 1), "kurulan yeniden kurulmaz"
+    assert not hk.turet({x["kimlik"]: x | {"durum": hk.YETERSIZ} for x in y}, 2)

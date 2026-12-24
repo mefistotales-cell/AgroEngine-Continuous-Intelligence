@@ -5,7 +5,7 @@
   "urun": 3,
   "hayvan": 1,
   "teknoloji": 1,
-  "iklim": 1
+  "iklim": 1, "sorun": 1, "gelecek": 1
  },
  "hayvan": [
   ["süt sığırı", "dairy cow"],
@@ -139,5 +139,43 @@
   ["karbondioksit artışı", "elevated CO2"],
   ["mera kuruması", "rangeland drought"],
   ["hasat döneminde yağış", "preharvest sprouting rain"]
- ]
+ ],
+  "sorun": [
+    ["su ve besin kıtlığı", "water nutrient deficit"],
+    ["kimyasal gübreye bağımlılık", "mineral fertilizer reduction"],
+    ["azot kaybı", "nitrogen leaching"],
+    ["fosfor kıtlığı", "phosphorus use efficiency"],
+    ["bitkinin suyu verime çevirmesi", "water productivity"],
+    ["toprak organik maddesinin azalması", "soil organic carbon"],
+    ["toprak mikrobiyomu", "soil microbiome"],
+    ["hayvancılıkta metan", "enteric methane"],
+    ["yem maliyeti ve yan ürün yemi", "byproduct feed"],
+    ["zeytin posası", "olive pomace"],
+    ["narenciye posası", "citrus pulp"],
+    ["kaba yem açığı", "forage quality"],
+    ["antibiyotik direnci", "antimicrobial resistance"],
+    ["bağırsak mikrobiyomu", "gut microbiota"],
+    ["hayvandan insana geçen hastalık", "zoonotic"],
+    ["buzağı kaybı", "calf mortality"],
+    ["meme iltihabı", "mastitis"],
+    ["organik tarımda verim", "organic farming yield"],
+    ["ürün çeşitlendirme", "crop diversification"],
+    ["ekim nöbeti", "crop rotation"],
+    ["birlikte ekim", "intercropping"],
+    ["çiftçi kârlılığı", "farm profitability"],
+    ["kısa tedarik zinciri", "short food supply chain"],
+    ["hasat sonrası kayıp", "postharvest losses"],
+    ["aflatoksin", "aflatoxin"],
+    ["ilaç kalıntısı", "pesticide residue"],
+    ["üründe ağır metal", "heavy metal crop"],
+    ["yeni yöntemin benimsenmemesi", "technology adoption farmers"],
+    ["zararlının ilaca direnci", "insecticide resistance"],
+    ["yabancı otun ilaca direnci", "herbicide resistance"],
+    ["yerel çeşitlerin kaybı", "landrace"],
+    ["tarım işçisi açığı", "labor shortage"],
+    ["tozlaşma yetersizliği", "pollination deficit"],
+    ["verim açığı", "yield gap"],
+    ["küçük işletmenin geliri", "smallholder income"],
+    ["su kirliliği", "nitrate groundwater"]
+  ]
 }

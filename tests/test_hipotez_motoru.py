@@ -111,7 +111,9 @@ def test_yayini_bulunamayan_halkanin_aramasi_degisir_sonra_bosluk_diye_kalir(kos
     assert [x["sonuc"] for x in h["halkalar"]] == [hm.DESTEK, hm.YAYIN_YOK] and h["durum"] == hm.BOSLUK and "havuz" not in h
     n = len(kos.aranan)
     kos.calis(z)
-    assert len(kos.aranan) == n, "biten hipotez yeniden aranmaz"
+    assert kos.aranan[n:] == ["cherry orchard mulch frost"], "biten hipotezin halkası yeniden aranmaz; yalnız sonucu bir kez araştırılır"
+    kos.calis(z)
+    assert len(kos.aranan) == n + 1
 
 
 def test_yapay_zeka_kesikken_arastirma_surer_hipotez_kaybolmaz(kos, monkeypatch):
@@ -192,9 +194,9 @@ def test_dongude_havuzdan_once_calisir():
     assert dongu.index("-m app.hipotez_motoru") < dongu.index("-m app.arastirma_havuzu")
 
 
-def test_butun_urun_hayvan_teknoloji_ve_iklim_olaylarina_sirayla_ugranir():
+def test_butun_urun_hayvan_teknoloji_iklim_olayi_ve_buyuk_sorunlara_sirayla_ugranir():
     e = hm.evren()
-    assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim"))
+    assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim", "sorun", "gelecek"))
     pay = {k: sum(x[0] == k for x in hm.siradaki(1)) for k in e}
     for kol, liste in e.items():
         tur = -(-len(liste) // pay[kol])
@@ -241,7 +243,7 @@ def test_denetimden_gecemeyen_yazinin_konusu_malzeme_olur_iddiasi_olmaz(tmp_path
     m = hm.malzeme({}, [], {}, 1, GUN, e)
     assert [x["no"] for x in m] == ["E1"]
     m += [{"no": "K1", "kimlik": "konu:urun:kiraz", "metin": ""}, {"no": "B1", "kimlik": "10.1/1", "metin": ""}]
-    assert hm.suz(_hipotez(dayanak=["E1", "K1"]), m, {}) == (None, "konu ve elenen yazı tek başına dayanak olmaz")
+    assert hm.suz(_hipotez(dayanak=["E1", "K1"]), m, {}) == (None, "konu, elenen yazı, birleşim ve gelecek ihtiyacı tek başına dayanak olmaz")
     assert hm.suz(_hipotez(dayanak=["K1", "B1"]), m, {})[0]["dayanak"] == ["konu:urun:kiraz", "10.1/1"]
 
 
@@ -308,3 +310,59 @@ def test_ters_yonden_olculen_ayni_bag_desteklemedir_eski_kuralla_curutulen_bir_k
     h, = kos.hepsi()
     assert r["yeniden_acilan"] == 1 and h["durum"] == hm.DESTEKLI and h["gecmis"][0]["durum"] == hm.CURUTULDU
     assert r["sinanan"][0]["curuten_yayinlar"] == []
+
+
+def test_her_dongu_once_kendi_sonuclarindan_ogrenir_ayni_sonuctan_iki_kez_uretmez(kos):
+    """24 Aralık 2026: 167 hipotezin yalnız 1'i önceki bir sonuçtan doğmuştu; önceki sonuca dayanmak artık öğrenme turunda zorunludur."""
+    z = Zeka([_hipotez()])
+    assert kos.calis(z)["sonuctan_dogan"] == 0 and len(z.kurma) == 1, "sonucu alınmış hipotez yokken öğrenme turu yoktur"
+    kopuk = _hipotez(dayanak=["B1", "B2"], hipotez="Koyu renkli örtü serilen bağda toprağın gündüz daha çok ısınması beklenir.")
+    ileri = _hipotez(dayanak=["H1", "B1"], hipotez="Saman örtüsü ile gece sulaması birlikte uygulanan elma bahçesinde çiçeğin daha geç üşümesi beklenir.")
+    z = Zeka([kopuk, ileri], [])
+    r = kos.calis(z)
+    ogren = z.kurma[0]["malzeme"]
+    assert [m["no"][0] for m in ogren if m["no"][0] in "KEGS"] == [] and "yayınlar destekliyor" in ogren[0]["metin"]
+    assert r["sonuctan_dogan"] == 1 and r["elenen"] == {"öğrenme turunda en az bir kendi sonucumuza (H ya da T) dayanmalı": 1}
+    assert r["toplam"]["en_ileri_kusak"] == 2
+    ilk = next(k for k, h in hm.oku(kos.durum).items() if h["kusak"] == 1)
+    kos.calis(z := Zeka())
+    assert ilk not in [m.get("kimlik") for m in hm.ogrenme_malzemesi({}, hm.oku(kos.durum), 9)], "üstüne hipotez kurulan sonuç yeniden sorulmaz"
+
+
+def test_saha_sonucu_ogrenme_turuna_girer_ve_kusagi_surdurur():
+    h = {**_hipotez(), "kusak": 2, "durum": hm.OKUNAMADI, "dayanak": ["a", "b"], "halkalar": []}
+    saha = [{"kimlik": "saha:bir-1", "hipotez": "hip-x", "metin": "Adana ilinde denendi. Sonuç: fark görülmedi."}]
+    m = hm.ogrenme_malzemesi({}, {"hip-x": h}, 1, saha)
+    assert [x["no"] for x in m] == ["T1"], "hüküm verilememiş hipotezden ders çıkmaz"
+    m, r, hepsi = m + [{"no": "B1", "kimlik": "10.1/1", "metin": "x"}], {"yeni": [], "elenen": hm.Counter()}, {"hip-x": h}
+    assert hm.ekle(hepsi, [_hipotez(dayanak=["T1", "B1"], hipotez="Daha kalın örtü serilen zeytin bahçesinde nemin daha uzun kalması beklenir.")], m, GUN, r, True) == []
+    assert list(hepsi.values())[-1]["kusak"] == 3 and hm.ogrenme_malzemesi({}, hepsi, 1, saha) == []
+
+
+def test_biten_hipotezin_sonucu_arastirilir_yeni_fikre_dayanak_olur(kos):
+    kos.calis(Zeka([_hipotez()]))
+    assert kos.hepsi()[0]["deger"] == hm.DENEMEYE_DEGER
+    r = kos.calis(z := Zeka())
+    h, = kos.hepsi()
+    assert r["sonucu_aranan"] == 1 and kos.aranan[-1] == "cherry orchard mulch frost" and len(h["sonuc_yayin"]) >= hm.EN_AZ_YAYIN
+    assert h["deger"] is None, "uygulaması yayınlarda bulunan fikir artık denenmemiş sayılmaz"
+    kos.calis(z := Zeka())
+    ilk = next(m["metin"] for m in z.kurma[0]["malzeme"] if m["no"] == "B1")
+    assert "Cherry Orchard Mulch Frost" in ilk, "sonucun yayınları öğrenme turunda en öndedir"
+
+
+def test_tek_bozuk_cevap_dongunun_sinamasini_durdurmaz(kos, monkeypatch):
+    """24 Aralık 2026 04.21: arama değiştirirken gelen tek "geçersiz JSON" yüzünden o döngüde hiçbir hipotez sınanmadı."""
+    kos.bulunur = lambda sorgu: "mulch" in sorgu or "vine" in sorgu
+    knowledge.store(kos.db, [_bulgu(3, "Pruning in grape", "Pruning reduced mildew by 30%.")], "2026-11-01")
+    ikinci = _hipotez(dayanak=["B2", "B3"], hipotez="Kuru budanan bağda külleme zararının azalması beklenir.", halkalar=[
+        {"iddia": "Budama bağın içindeki nemi azaltır.", "arama": "vine pruning canopy humidity"}, {"iddia": "Düşük nem küllemeyi azaltır.", "arama": "grapevine powdery mildew severity"}])
+    z = Zeka([_hipotez(), ikinci])
+    monkeypatch.setattr(hm.ah, "aramayi_degistir", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("nanogpt: geçersiz JSON")))
+    r = kos.calis(z)
+    assert [s["durum"] for s in r["sinanan"]] == [hm.DESTEKLI] and any("arama değiştirme" in h for h in r["hatalar"])
+
+
+def test_kucuk_bicim_hatasi_hipotezi_dusurmez():
+    assert hm._arama("CO2 enrichment, tomato (yield) 2020") == "enrichment tomato yield" and hm._arama("domates ışığı ve verimi") is None
+    assert not hm.RAKAM.search("H2O2 ve CO2 verilen su") and hm.RAKAM.search("verim 20 artar") and hm.RAKAM.search("yüzde 5")

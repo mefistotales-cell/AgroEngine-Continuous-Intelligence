@@ -109,9 +109,12 @@ def retry_after_sn(deger, varsayilan):
 class Istemci:
     """Robots kapısı + sunucu başına aralık + 429/5xx için sınırlı yeniden deneme. `get(url)` bayt döndürür."""
 
-    def __init__(self, get=None, robots_get=None, sleep=_time.sleep, clock=_time.monotonic, ayrilan=AYRILAN_USD):
+    def __init__(self, get=None, robots_get=None, sleep=_time.sleep, clock=_time.monotonic, ayrilan=AYRILAN_USD, sabir=None):
         self.ayrilan = ayrilan  # OpenAlex'te dokunulmayacak günlük hak (USD); araştırma havuzu 0 verir
         self.get, self.robots_get = get or _ham_get, robots_get or (lambda u: _ham_get(u, max_bytes=500_000))
+        # Verilirse: kaynak bundan uzun bekletiyorsa (saniye) beklenmez, süresi dolana dek o kaynağa istek gitmez ve çağıran öteki dizine geçer.
+        # 24 Aralık 2026: OpenAlex'in otuz saniyelik beklemeleri döngünün süresini yedi, 38 hipotezin hiçbiri sınanamadı.
+        self.sabir = sabir
         self.sleep, self.clock, self.son = sleep, clock, {}
         self.hiz_reddi, self.kesik = {}, {}  # host → üst üste kalıcı 429 sayısı; host → kesicinin açılacağı an
 
@@ -159,7 +162,11 @@ class Istemci:
                                 self.kesik[host] = self.clock() + KESICI_SN
                         raise Erisilemedi(f"HTTP {e.code}: {YENIDEN} yeniden denemeden sonra sürdü") from e
                     ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
-                    self.sleep(min(retry_after_sn(ra, 2 ** (deneme + 1)), BEKLE_UST))
+                    bekle = min(retry_after_sn(ra, 2 ** (deneme + 1)), BEKLE_UST)
+                    if self.sabir is not None and bekle > self.sabir:
+                        self.kesik[host] = self.clock() + bekle
+                        raise Erisilemedi(f"HTTP {e.code}: {host} {bekle} saniye istedi, beklenmeden öteki dizine geçildi") from e
+                    self.sleep(bekle)
                     continue
                 raise Erisilemedi(f"HTTP {e.code}: kaynak isteği reddetti") from e
             except (_uerr.URLError, TimeoutError, OSError) as e:

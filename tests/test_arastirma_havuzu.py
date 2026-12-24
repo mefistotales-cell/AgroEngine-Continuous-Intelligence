@@ -25,7 +25,7 @@ def kur(tmp_path, monkeypatch):
     gercek = ah.ayar()
     monkeypatch.setattr(ah, "ayar", lambda yol=None: {**gercek, "konular": [["cozum", "iklim", "Mısırda kısıntılı sulama", "deficit irrigation maize yield"]]})
     monkeypatch.setattr(ah.mp, "openalex_ara", lambda ist, arama, n, yildan: aramalar.get(arama, []))
-    monkeypatch.setattr(ah.mp, "Istemci", lambda ayrilan=None: object())
+    monkeypatch.setattr(ah.mp, "Istemci", lambda **k: object())
     db, durum = tmp_path / "h.duckdb", tmp_path / "durum.json"
 
     def calis(rota, denetci=None, gun=GUN, **ek):

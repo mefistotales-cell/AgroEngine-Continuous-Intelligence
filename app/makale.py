@@ -48,7 +48,7 @@ DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden oku
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
 # Bölüm adları yazıya girmez; yalnız editör notunda, hangi bölümün hangi kaynağa dayandığını söylerken geçer.
-BASLIKLAR = {"bulgular": "Kayıtların gösterdiği", "neden": "Sorunun nedenleri", "cozum": "Çözüm", "turkiye": "Türkiye'de uygulanırsa", "uygulama": "Öneriler"}
+BASLIKLAR = {"bulgular": "Kayıtların gösterdiği", "neden": "Sorunun nedenleri", "cozum": "Çözüm", "fikir": "Kendi fikrimiz", "turkiye": "Türkiye'de uygulanırsa", "uygulama": "Öneriler"}
 _TURKIYE = "; faydası, üretimin hangi koşulda artacağı ve nerede etkisiz kalacağı ya da azalacağı (toprak, iklim, sulu ya da kuru tarım); ilk yıl, izleyen yıllar ve yaygınlaştıkça sonucun nasıl gelişeceği"
 # Yazı planı: bölüm türü → ne anlatılır. Bütün bölümler zorunludur ve bu sırayla yazılır.
 PLANLAR = {
@@ -72,7 +72,26 @@ PLANLAR = {
         "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar ve küçük bir başlangıç denemesi: kim, nerede başlar, ne yapar, ne kazanır; \"örnek proje\" deme",
     },
 }
-EK_KURAL = {"kesif": (
+PLANLAR["deneme"] = {  # sistemin kendi hipotezinden doğan saha denemesi (app/deneme_masasi.py; editör, 24 Aralık 2026)
+    "neden": "Çiftçinin sorunu neden doğuyor ve bugünkü yol onu neden tam çözmüyor: olayların zinciri",
+    "cozum": "Bilinen parçalar: her biri nerede ölçüldü, ne değiştirdi; hangisi zincirin hangi halkasına dokunuyor",
+    "fikir": "Bu parçalardan bizim çıkardığımız yeni düşünce (notlardaki yeni_fikir): neyi neyle birleştiriyoruz, neden birlikte daha iyi iş görmesi beklenir, "
+             "hangi koşulda tutmayabilir. Bunun bizim önerimiz olduğu ve tarlada sınanacağı açıkça söylenir",
+    "uygulama": "Tarlada sınama (notlardaki deneme): yan yana iki parselde ne yapılacağı, ne zaman, kimin ne ölçeceği; hangi sonuçta fikrin tutmuş, hangisinde "
+                "tutmamış sayılacağı ve o zaman neyin değiştirileceği",
+    "turkiye": "Fikir tarlada tutarsa Türkiye'de uygulanması hâlinde çiftçinin tarlasında ve kesesinde ne değişeceği" + _TURKIYE,
+}
+# Gelecek senaryosu (app/gelecek_motoru.py) yalnız malzemedir: yazının biçimi öteki yazılarla aynıdır (editör, 24 Aralık 2026: "yazı şeklimiz yine aynı olacak").
+PLANLAR["senaryo"] = PLANLAR["arastirma"]
+EK_KURAL = {"senaryo": (
+    "\nNOTLARDAKİ SENARYO, İHTİYAÇ VE YENİ FİKİR BU YAZININ MALZEMESİDİR; yazının biçimi değişmez, \"senaryo\" başlığı ya da listesi açılmaz. Sorunu ve nedenlerini "
+    "ihtiyaçtan kur, çözümde kaynaklarda ölçülmüş işleri anlat. Yeni fikri ve bugün denenecek küçük işi Türkiye ve öneri bölümlerinde bizim önerimiz olarak ver; bir "
+    "kaynağa mal etme, yanına kaynak numarası koyma, denendiğini yazma. Kaç yıl sonrasından söz edildiğini bir kez, akış içinde söyle ve geleceği olasılık kipiyle yaz. "
+    "Yanlış: \"On yıl sonra kuyular kuruyacak.\" Doğru: \"Çekiliş böyle sürerse on yıl sonra kuyuların bir bölümü yetmeyebilir.\"\n"), "deneme": (
+    "\nBU YAZI BİZİM YENİ FİKRİMİZİ VE ONU SINAYACAK TARLA DENEMESİNİ ANLATIR. Kaynaklar yalnız fikrin bilinen parçalarını gösterir; fikrin kendisini bir "
+    "kaynağa mal etme, yanına kaynak numarası koyma. Fikrin tuttuğunu ya da tutacağını söyleme: beklenti ve olasılık kipiyle yaz. Yanlış: \"İkisi birlikte verimi "
+    "artırdı.\" Doğru: \"İkisinin birlikte suyu daha uzun tutması beklenir; bunu yan yana iki parsel gösterecek.\" Denemenin yapıldığını, birinin denediğini ya da "
+    "sonuç alındığını yazma. Tutmama ihtimalini ve o zaman ne yapılacağını saklama.\n"), "kesif": (
     "\nBU YAZININ ANA BULGUSU (1 numaralı kaynak) bir deneme değil, il kayıtlarının birlikte çözümlenmesidir. Çözümlemenin hangi kurumların "
     "kayıtlarıyla yapıldığını söyle. İlişkiyi neden gibi yazma. Yanlış: \"Nisan yağmuru verimi artırdı.\" Doğru: \"Nisan ayının yağışlı geçtiği "
     "yıllarda verim de yüksek çıktı.\" İlişkinin neden olmadığını neden bölümünde bir cümleyle söyle; sulama, toprak ve çeşit gibi etkenlerin payı ayrıdır.\n")}
@@ -535,7 +554,7 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
         sorun.append("turkiye bölümünün ilk cümlesi beklenen sonucu söylemeli: \"Yöntemin Türkiye'de ... uygulanması hâlinde ... beklenir.\"")
     if "turkiye" in bolum and not GELISME.search(bolum["turkiye"]):
         sorun.append("turkiye bölümünde sonucun nasıl gelişeceğini de anlat: ilk yıl, izleyen yıllar ve yöntem yaygınlaştıkça")
-    az = [t for t in ("turkiye", "uygulama") if t in bolum and len(BEKLENTI.findall(bolum[t])) < 2]
+    az = [t for t in ("turkiye", "uygulama", "fikir") if t in bolum and len(BEKLENTI.findall(bolum[t])) < 2]
     if az:
         sorun.append(f"Koşul, beklenti ya da olasılık kipiyle yaz (uygulanması hâlinde, beklenir, -abilir): {', '.join(az)}")
     if not yazi_suzgeci.sayi_var(metin):

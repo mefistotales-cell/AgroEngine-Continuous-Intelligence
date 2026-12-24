@@ -15,6 +15,10 @@ Veri sınaması (ölçütler sonuçtan önce sabitlendi):
   3. Tekrar: 2015 ve sonrası tek başına aynı yönde ve anlamlı çıkmalı; ilk dönem ve ikinci iklim kaynağı da aynı yönü göstermelidir.
      2015 sonrası ilk sınamanın da içindedir; bu yüzden sonuç "tekrarlandı"dır, tam bağımsız doğrulama değildir (o, yeni yılların
      verisi ya da saha denemesiyle olur).
+Önceki sonuçtan yeni hipotez (turet): sınanan her ilişki için "yalnız belli illerde mi", "hangi ayda" ve "dönem kayınca" soruları yeni hipotezdir.
+İlk kuşağın adayları sonuçlara bakılmadan bellidir ve hepsi birden tek ailedir; sonraki kuşak yalnız tutandan iner, eşiği her kuşakta yarılanır.
+Aynı kayıtlarla sınandıkları için atalarından bağımsız kanıt sayılmazlar.
+
 Aşmayan ilişki "çürütüldü" değil "kanıt yetersiz" yazılır. Ters yönde aşan "çürütüldü" olur. İlişki neden değildir.
 """
 from __future__ import annotations
@@ -22,7 +26,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import csv
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import gzip
 import hashlib
 import json
@@ -40,6 +44,7 @@ P_ESIK, EN_AZ_IL, EN_COK_EKSIK, KARISTIRMA = 0.05, 5, 4, 2000
 EN_AZ_TUTARLI, TUTARLI_PAY = 3, 0.8   # aktarma ve Türkiye hipotezi için yayın sayısı ve aynı yön payı
 YENI_YAYIN = 3                        # yayınla sınamada, kurulduktan sonra gelen en az yayın
 TUR_EN_COK, NESNE_EN_COK = 45, 8
+KUSAK_EN_COK, UC_AY = 4, 3            # türetme derinliği; daha uzun dönem tek tek aylara bölünmez
 KUYRUK, BEKLIYOR, DESTEK, DOGRU, CURUK, YETERSIZ, SINANAMAZ = ("sırada", "beklemede", "veride destekleniyor", "ayrı sınamalarda tekrarlandı", "çürütüldü",
                                                                 "kanıt yetersiz", "veri yok, deneme gerekli")
 YAYIN_BEKLE = "yeni yayın bekliyor"
@@ -136,7 +141,7 @@ def olc(seri, iklim, h, yillar, kaydir=0, ayrac=None) -> dict | None:
     return {"m": m, "r": sum(m[i][i] for i in range(n)), **ek}
 
 
-def sina(hipotezler: list[dict], seri, iklim, iklim2, karistirma=KARISTIRMA) -> None:
+def sina(hipotezler: list[dict], seri, iklim, iklim2, karistirma=KARISTIRMA, esik=P_ESIK) -> None:
     """Veriyle sınanabilen bütün hipotezleri tek aile olarak sınar; durum ve ölçüleri yazar. Kaynak veri değişmez."""
     son = max((y for s in seri.values() for y in s), default=km.ILK_YIL)
     yillar = list(range(km.ILK_YIL, son + 1))
@@ -155,7 +160,7 @@ def sina(hipotezler: list[dict], seri, iklim, iklim2, karistirma=KARISTIRMA) -> 
     for h, s in aile:
         o = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items() if k not in ("m", "z")} | {"aile": len(aile), "yillar": [yillar[0], son]}
         yon = 1 if s["r"] > 0 else -1
-        if s["p"] > P_ESIK:
+        if s["p"] > esik:
             h.update(durum=YETERSIZ, sonuc=o | {"neden": "ilişki tesadüf sınırını aşmıyor"})
             continue
         # İkinci iklim yılı hasattan sonradır: önceki yıldan başlayan pencerede iki yıl kaydırılır.
@@ -288,6 +293,43 @@ def konu_hipotezleri(konular: list[dict], tum_konu: list[dict], k: dict, a: dict
                     f"{_buyuk(ad[m][0])} yapılan çalışmalar ters yönü gösterirse hipotez çürür", kaynak_nesne=n)
                 break
     return out
+
+
+# ---------------------------------------------------------------- önceki sonuçtan yeni hipotez
+def turet(hepsi: dict[str, dict], kusak: int) -> list[dict]:
+    """`kusak` kuşağının hipotezleri, bir önceki kuşağın sınanmış ilişkilerinden. Birinci kuşakta bütün atalar (tutan da tutmayan da), sonra yalnız tutanlar.
+    Beklenen yön atasınındır; sınamadan önce bellidir. Kurulmuş olan yeniden kurulmaz. Tutan ilişkinin dönemi uzatılmaz: arpada nisan–mayıs yağışı
+    tutunca nisan–haziran, mart–temmuz da "tutar" ve hafıza aynı sonucun tekrarıyla dolar. Dönem, ürünün araştırma kurallarındaki aylarının dışına çıkmaz."""
+    out, aylar = {}, defaultdict(set)
+    for h in hepsi.values():
+        if (s := h.get("sinama")) and not s["kayma"] and not h.get("kusak"):
+            aylar[s["urun"]] |= set(s["aylar"])
+    for h in sorted(hepsi.values(), key=lambda h: h["kimlik"]):
+        s = h.get("sinama")
+        if not s or s.get("ayrac") or h.get("kusak", 0) != kusak - 1 or h["durum"] not in ((DOGRU, DESTEK, CURUK, YETERSIZ) if kusak == 1 else (DOGRU,)):
+            continue
+        u, o, ay = s["urun"], s["olcu"], s["aylar"]
+        adaylar = [(s | {"aylar": [m]}, "etki dönemin hangi ayından geliyor") for m in ay if 1 < len(ay) <= UC_AY]
+        if not s["kayma"] and h["durum"] not in (DOGRU, DESTEK):
+            adaylar += [(s | {"aylar": sorted([*ay, m])}, "dönem bir ay uzayınca ilişki belirginleşiyor mu") for m in (ay[0] - 1, ay[-1] + 1) if min(aylar[u]) <= m <= max(aylar[u])]
+        su = o.startswith("yağış")
+        ayrac, guclu = ("uzun yıllar yağışı", "düşük") if su else ("uzun yıllar sıcaklığı", "düşük" if o == "don günü" or h["yon"] > 0 else "yüksek")
+        adaylar.append((s | {"ayrac": ayrac, "guclu": guclu}, "ilişki yalnız belli illerde mi görülüyor"))
+        for y, soru in adaylar:
+            d = donem(y["kayma"], y["aylar"])
+            if y.get("ayrac"):
+                k = _kimlik("bolge", u, o, y["aylar"], ayrac)
+                ek = {"tur": "bolgesel_sorun", "hipotez": f"{_buyuk(u)}: {d} {o} ile verim arasındaki bağ, {ayrac} {guclu} olan illerde daha güçlüdür.",
+                      "bagimsiz_degisken": f"{d} {o} ve ilin {ayrac}", "alternatif": ["İki il grubunda sulama payı farklıdır", "İki il grubunda çeşit farklıdır"]}
+            else:
+                k = _kimlik("veri", u, o, y["kayma"], y["aylar"])
+                ek = {"tur": "veri_iliskisi", "hipotez": f"{_buyuk(u)}: {d} döneminde {o} arttığında verim {YON_ADI[h['yon']]}.", "bagimsiz_degisken": f"{d} {o}"}
+            if k not in hepsi and k not in out:
+                out[k] = {**{a: v for a, v in h.items() if a != "sonuc"}, **ek, "kimlik": k, "kusak": kusak, "ata": h["kimlik"], "sinama": y, "durum": KUYRUK, "eksik": [],
+                          "gerekce": f"Önceki hipotezden doğdu ({h['hipotez'].rstrip('.')}): {soru}?",
+                          "yanlislama": "Tesadüf sınırını aşar ve beklenenin tersi yönde çıkarsa hipotez çürür; aşmazsa kanıt yetersiz sayılır"}
+                out[k]["oncelik"] = oncelik(out[k])
+    return list(out.values())
 
 
 # ---------------------------------------------------------------- kalite kapısı
@@ -425,12 +467,13 @@ def rapor(konular: dict, hipotezler: dict, bekleyen: int, sayac: dict, a: dict) 
             "tekrar_elenen": {k: v for k, v in sayac.items() if not k.startswith("alan:")}, "veri_kaynagi_bulunan": sum(h["veri"] == "elde var" for h in g.values()),
             "test_edilebilir": sum(bool(h.get("sinama")) and h["durum"] != SINANAMAZ for h in g.values()), "yetersiz_kanit": d[YETERSIZ],
             "arastirmasi_tamamlanan": sum(d[x] for x in (DESTEK, DOGRU, CURUK, YETERSIZ, "yeni yayınlar destekliyor")), "tekrarlanan": d[DOGRU],
+            "sonuctan_dogan": sum(bool(h.get("kusak")) for h in g.values()), "sonuctan_dogup_tekrarlanan": sum(bool(h.get("kusak")) and h["durum"] == DOGRU for h in g.values()),
             "durum": dict(d), "tur": dict(Counter(h["tur"] for h in g.values())), "etiket": ETIKET, "publish_enabled": False,
             "tekrarlananlar": [{"hipotez": h["hipotez"], **{k: h["sonuc"].get(k) for k in ("r", "p", "iller", "ayri_donem", "ikinci_kaynak")}} for h in g.values() if h["durum"] == DOGRU]}
 
 
-def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKLIM, karistirma=KARISTIRMA, simdi=None, yay=None) -> dict:
-    """Aynı veriyle ikinci çalışma hiçbir satırı değiştirmez. Kurulan konu ve hipotez silinmez; hedef dolana dek yenisi eklenir."""
+def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKLIM, karistirma=KARISTIRMA, simdi=None, yay=None, defter=None) -> dict:
+    """Aynı veriyle ikinci çalışma hiçbir satırı değiştirmez; biten her sınama öğrenme defterine eklenir. Kurulan konu ve hipotez silinmez; hedef dolana dek yenisi eklenir."""
     simdi = (simdi or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     a, k, depo = kk.ayar(), kurallar(), Depo(durum_yolu)
     try:
@@ -449,21 +492,30 @@ def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKL
             depo.yaz("kesif_konu", yeni, simdi)
             konular = depo.oku("kesif_konu")
         hepsi = depo.oku("kesif_hipotez")
-        gecen = [h for h in hepsi.values() if h["durum"] != BEKLIYOR]
+        gecen = [h for h in hepsi.values() if h["durum"] != BEKLIYOR and not h.get("kusak")]  # hedef, kuralla kurulanlar içindir
         if len(gecen) < k["hedef"]:
             g, b = kur(veri_hipotezleri(k, yay, ing), konu_hipotezleri(list(konular.values()), tum, k, a), k["hedef"], bilinen, gecen)
             depo.yaz("kesif_hipotez", [*g, *b], simdi)
             hepsi = depo.oku("kesif_hipotez")
         iklim, iklim2 = iklim_oku(iklim_dizin)
         ozet = hashlib.sha256((km.veri_ozeti(seri, {x: v for x, v in iklim.items() if x[0] in km.OLCU}) + Path(KURAL).read_text(encoding="utf-8")).encode()).hexdigest()[:16]
-        aile = [h for h in hepsi.values() if h.get("sinama") and h["durum"] != BEKLIYOR]
-        if aile and (depo.bilgi("veri_ozeti") != ozet or any(h["durum"] == KUYRUK for h in aile)):
-            sina(aile, seri, iklim, iklim2, karistirma)
-            depo.yaz("kesif_hipotez", aile, simdi)
-            depo.bilgi("veri_ozeti", ozet)
+        veri_yeni = depo.bilgi("veri_ozeti") != ozet
+        for kusak in range(KUSAK_EN_COK + 1):  # her kuşak ayrı ailedir: yeni hipotez eklenince eski hüküm değişmez
+            if kusak:
+                yeni = turet(hepsi, kusak)
+                depo.yaz("kesif_hipotez", yeni, simdi)
+                hepsi |= {h["kimlik"]: h for h in yeni}
+            aile = [h for h in hepsi.values() if h.get("sinama") and h["durum"] != BEKLIYOR and h.get("kusak", 0) == kusak]
+            if aile and (veri_yeni or any(h["durum"] == KUYRUK for h in aile)):
+                sina(aile, seri, iklim, iklim2, karistirma, P_ESIK / 2 ** max(0, kusak - 1))
+                depo.yaz("kesif_hipotez", aile, simdi)
+        depo.bilgi("veri_ozeti", ozet)
         ara = {(t["nesne"], t["etken"], t["sonuc"]): t for t in tum}
         depo.yaz("kesif_hipotez", [h for h in hepsi.values() if h.get("izle") and h["durum"] != BEKLIYOR and yayinla_sina(h, ara)], simdi)
         r = rapor(konular, hepsi, sum(h["durum"] == BEKLIYOR for h in hepsi.values()), sayac, a)
+        if defter:
+            from app import ogrenme_defteri as od  # defter bu modülün hükümlerini okur; döngüsel içe aktarma olmasın
+            r["defter"] = od.ekle(defter, od.kesif_kayitlari(list(hepsi.values())), date.fromisoformat(simdi[:10]))
     finally:
         depo.kapat()
     Path(out).mkdir(parents=True, exist_ok=True)
@@ -477,9 +529,10 @@ def main(argv=None):
     p.add_argument("--tuik", required=True)
     p.add_argument("--hazine", required=True)
     p.add_argument("--durum", required=True)
+    p.add_argument("--defter", help="öğrenme defteri (app/ogrenme_defteri.py)")
     n = p.parse_args(argv)
     from app import soru_talimati
-    r = calistir(n.out, n.tuik, n.hazine, n.durum, bilinen=[q.get("soru") or "" for q in soru_talimati.tum_sorular()])
+    r = calistir(n.out, n.tuik, n.hazine, n.durum, bilinen=[q.get("soru") or "" for q in soru_talimati.tum_sorular()], defter=n.defter)
     print(json.dumps({k: r[k] for k in ("konu", "hipotez", "durum", "tekrarlanan")}, ensure_ascii=False))
 
 

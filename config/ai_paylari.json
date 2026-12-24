@@ -2,9 +2,9 @@
   "note": "MODEL_DAILY_LIMITS ile günlük çağrı sınırı konursa ücretli çağrının motorlara dağılımı (app/ai_kopru.py). Varsayılan sınır yoktur (editör, 22 Aralık 2026); o durumda pay uygulanmaz. Pay güne yayılarak açılır; ortak_saat'ten (UTC) sonra kullanılmayan pay bütün motorlara açılır.",
   "publish_enabled": false,
   "gunluk_pay": {
-    "yazi_masasi": 50,
-    "cozum_uretici": 35,
-    "yenilik_takibi": 25,
+    "yazi_masasi": 45,
+    "cozum_uretici": 28,
+    "yenilik_takibi": 15,
     "arastirma_havuzu": 30,
     "denetim": 60,
     "bilgi_bekcisi": 20,
@@ -12,6 +12,8 @@
     "sorun_avcisi": 6,
     "talep_masasi": 9,
     "hipotez_motoru": 59,
+    "deneme_masasi": 10,
+    "gelecek_motoru": 12,
     "varsayim": 4
   },
   "tanimsiz_pay": 5,

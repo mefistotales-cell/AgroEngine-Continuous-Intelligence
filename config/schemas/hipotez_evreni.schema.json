@@ -7,7 +7,8 @@
   "dongudeki_pay",
   "hayvan",
   "teknoloji",
-  "iklim"
+  "iklim",
+  "sorun"
  ],
  "additionalProperties": false,
  "properties": {
@@ -23,7 +24,9 @@
     "urun",
     "hayvan",
     "teknoloji",
-    "iklim"
+    "iklim",
+    "sorun",
+    "gelecek"
    ],
    "additionalProperties": false,
    "properties": {
@@ -40,6 +43,14 @@
      "minimum": 1
     },
     "iklim": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "sorun": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "gelecek": {
      "type": "integer",
      "minimum": 1
     }
@@ -86,6 +97,26 @@
    }
   },
   "iklim": {
+   "type": "array",
+   "minItems": 10,
+   "uniqueItems": true,
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "prefixItems": [
+     {
+      "type": "string",
+      "minLength": 2
+     },
+     {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9 -]+$"
+     }
+    ]
+   }
+  },
+  "sorun": {
    "type": "array",
    "minItems": 10,
    "uniqueItems": true,

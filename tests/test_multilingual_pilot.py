@@ -59,3 +59,28 @@ def test_retry_after_http_tarihi_ve_devre_kesici():
     with pytest.raises(mp.Erisilemedi, match="devre kesici"):
         ist.json("https://api.example.org/b")
     assert len(istek) == n  # kesici açıkken hosta istek gitmez
+
+
+def test_uzun_bekletilen_dizin_beklenmez_dinlenince_donulur():
+    """24 Aralık 2026: otuz saniyelik beklemeler döngünün süresini yedi, 38 hipotezin hiçbiri sınanamadı."""
+    import io
+    import urllib.error as ue
+
+    import pytest
+    from app import multilingual_pilot as mp
+    from app import robots_gate
+    robots_gate.clear()
+    saat, uyku, istek = [0.0], [], []
+
+    def get(url):
+        istek.append(url)
+        if saat[0] < 30:
+            raise ue.HTTPError(url, 429, "Too Many", {"Retry-After": "30"}, io.BytesIO(b""))
+        return b"{}"
+    ist = mp.Istemci(get=get, robots_get=lambda u: b"User-agent: *\nAllow: /\n", sleep=uyku.append, clock=lambda: saat[0], sabir=4)
+    for _ in range(3):
+        with pytest.raises(mp.Erisilemedi):
+            ist.json("https://api.example.org/a")
+    assert len(istek) == 1 and not uyku, "bekletme süresince ne beklenir ne istek gider"
+    saat[0] = 31.0
+    assert ist.json("https://api.example.org/a") == {}

@@ -232,7 +232,7 @@ def test_arsive_yazan_her_tablo_siniflandi():
     BASKA_DOSYADA = {  # araştırma arşivi dışındaki veritabanları: kuyruk/erişim belleği (sqlite), panel, TÜİK, tutarlılık, eski pilotlar
         "ai_is", "ai_olcum", "ai_onbellek", "anahtar_eslesme", "approvals", "audit", "audit_log", "belge", "benchmarks",
         "cause_evidence", "cause_groups", "cause_hypotheses", "consistency_checks", "consistency_counts",
-        "consistency_untested_cells", "consistency_untested_reasons", "content_versions", "contents", "deneyim",
+        "consistency_untested_cells", "consistency_untested_reasons", "content_versions", "contents", "defter", "defter_bag", "defter_isaret", "deneyim",
         "discovery_versions", "docs", "dogrulama", "dosya", "editorial_archive", "engine_test_evidence", "engines",
         "eslesme_inceleme", "evidence", "feedback", "gelis_budanan", "gelis_gecmisi", "gelis_kosulari", "gelis_ozeti",
         "gorev_eslesme", "gorev_gecmisi", "gorevler", "gorulme_gecmisi", "hipotez", "hipotez_sayac", "inceleme_eslesme",

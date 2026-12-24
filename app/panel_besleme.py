@@ -34,6 +34,7 @@ from app.consistency import open_archive_db
 BOT = panel_rbac.Actor(user_id="sistem", username="agroengine-otomatik", full_name="AgroEngine (otomatik)",
                        role="sistem", auth_type="internal")
 ACIK_SINIR = 50
+DENEME, DENEME_SINIR = ("yazi|deneme|", "yazi|gelecek|"), 10  # kendi deneme önerilerimizin ayrı yeri: panel hazır araştırma yazılarıyla doluyken de editöre ulaşır
 ARALIK_SN = 300
 KAYNAK_SATIRI = re.compile(r"https?://\S+")
 log = logging.getLogger("agroengine.panel_besleme")
@@ -92,6 +93,10 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
     if sonuc.get("temel_girdi"):
         notlar.insert(0, "Düzeltme isteğiniz üzerine yeniden yazıldı.")
+    if sonuc.get("deneme_plani"):
+        notlar.insert(0, "Kendi hipotezimizden doğan deneme önerisidir; fikir henüz sınanmadı. Sahada uygulanacak plan Çukurova değerlendirmesi alanındadır.")
+    if sonuc.get("senaryo"):
+        notlar.insert(0, "Sistemin kendi yazdığı gelecek senaryosudur; olasılıktır, tahmin ya da bulgu değildir.")
     if sonuc.get("cikarilan_cumleler"):
         notlar.append(f"Denetimden geçmediği için çıkarılan cümle: {len(sonuc['cikarilan_cumleler'])}; geçişleri okurken kontrol edin.")
     notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []] + [f"{x.rstrip('.')}." for x in sonuc.get("editor_notlari") or []]
@@ -103,8 +108,13 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=yazi_suzgeci.ulke_adi(sonuc.get("ulke")),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
                    category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=_akici(sonuc["govde"]),
-                   tr_cukurova_eval=str(sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
+                   tr_cukurova_eval=str(sonuc.get("deneme_plani") or sonuc.get("senaryo") or sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
                    source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"], duzeltme=bool(sonuc.get("temel_girdi")))
+
+
+def _yer(konu) -> str:
+    """Kaydın panelde sayıldığı yer: deneme önerisi ve gelecek senaryosu ayrı ayrı, kalan her şey birlikte."""
+    return next((d for d in DENEME if str(konu or "").startswith(d)), "")
 
 
 def adaylar(arsiv) -> list[dict]:
@@ -195,11 +205,14 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
                 rapor["zaten_var"] += 1
                 continue
             # Editörün istediği düzeltme yeni iş değildir, eski sürümün yerine geçer: sınır doluyken de girer (24 Aralık 2026).
-            if c["konu"] in acik or (len(acik) >= acik_sinir and not c["duzeltme"]):
+            deneme = _yer(c["konu"])
+            dolu = sum(_yer(k) == deneme for k in acik) >= (DENEME_SINIR if deneme else acik_sinir)
+            if c["konu"] in acik or (dolu and not c["duzeltme"]):
                 rapor["sirada"] += 1
                 continue
             # Editörün istediği düzeltme kendi eski sürümüyle çakışmaz.
-            if yazi_suzgeci.cakisan(c["title"], KAYNAK_SATIRI.findall(c["summary"]), [y[:3] for y in yazilar if not (c["duzeltme"] and y[3] == c["konu"])]):
+            oteki = [y[:3] for y in yazilar if not (c["duzeltme"] and y[3] == c["konu"]) and _yer(y[3]) == deneme]
+            if yazi_suzgeci.cakisan(c["title"], KAYNAK_SATIRI.findall(c["summary"]), oteki):
                 rapor["tekrar"] += 1
                 continue
             simdi = panel_rbac._iso_utc()
