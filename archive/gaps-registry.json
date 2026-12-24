@@ -8654,7 +8654,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/4103406",
@@ -9730,28 +9730,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/bugday/",
           "domain": "abp.com.tr",
           "title": "Buğday – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz Cihazları",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261224T084449Z"
         },
         {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=69",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Buğday Tarımı (Yazar: Dr. Sami SÜZER)",
+          "url": "https://asosindex.com.tr/makaleler/469/694893/iklim-degisikligine-bagli-faktorlerle-yuksek-co2-yuksek-sicaklik-ve-kuraklik-deg",
+          "domain": "asosindex.com.tr",
+          "title": "İklim Değişikliğine Bağlı Faktörlerle (Yüksek CO2, Yüksek Sıcaklık ...",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261224T084449Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/tam-bugday-ekmegi-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Tam Buğday Ekmeği Nedir, Faydaları Nelerdir ve Kimler Tüketmeli?",
+          "url": "https://hektas.com.tr/blog/bugday-yetistiriciligine-dair-her-sey",
+          "domain": "hektas.com.tr",
+          "title": "Buğday Yetiştiriciliği: Ekimden Hasada Kapsamlı Rehber",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261224T084449Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -10809,6 +10809,69 @@
           "title": "Fındık Fiyatları 22 Aralık 2026 - FINDIK TV",
           "turkish_domain": false,
           "last_seen": "20261223T025143Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "16b76e4522107ed6",
+      "agrovoc": [
+        "c_12926"
+      ],
+      "type": "practice_absent",
+      "title": "Development and sensory-based optimization of gluten-free crackers with quinoa flour and a quinoa-containing beeswax–olive oil oleogel: compositional and quality evaluation — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "olive"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fnut.2026.2063545"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fnut.2026.2063545",
+      "development_title": "Development and sensory-based optimization of gluten-free crackers with quinoa flour and a quinoa-containing beeswax–olive oil oleogel: compositional and quality evaluation",
+      "development_region": "Asya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "Development and sensory-based optimization of gluten-free crackers with quinoa flour and a quinoa-containing beeswax–olive oil oleogel: compositional and quality evaluation"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.adtarim.com.tr/uretim",
+          "domain": "adtarim.com.tr",
+          "title": "Sofralık Zeytin Üretim Teknolojisi ve İşleme Prosesi - AD Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261224T101121Z"
+        },
+        {
+          "url": "https://www.kavlak.com.tr/",
+          "domain": "kavlak.com.tr",
+          "title": "Kavlak Zeytin - Kavlak Zeytinyağı | Taş Baskı Zeytinyağı Üretim Tesisleri",
+          "turkish_domain": true,
+          "last_seen": "20261224T101121Z"
+        },
+        {
+          "url": "https://www.tariszeytin.com.tr/",
+          "domain": "tariszeytin.com.tr",
+          "title": "Tariş Zeytinyağı, Zeytin ve Zeytin Ürünleri Online Satış",
+          "turkish_domain": true,
+          "last_seen": "20261224T101121Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -13603,7 +13666,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://forum.lowyat.net/topic/5580272",
@@ -18534,6 +18597,69 @@
       "last_seen": "2026-12-24"
     },
     {
+      "id": "672a06ca590b1a33",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Topo da soja tem cobertura 35 vezes maior que o baixeiro — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/topo-da-soja-tem-cobertura-35-vezes-maior-que-o-baixeiro_522760.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/topo-da-soja-tem-cobertura-35-vezes-maior-que-o-baixeiro_522760.html",
+      "development_title": "Topo da soja tem cobertura 35 vezes maior que o baixeiro",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-24",
+      "world_titles": [
+        "Topo da soja tem cobertura 35 vezes maior que o baixeiro"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/691990",
+          "domain": "dogadergi.ksu.edu.tr",
+          "title": "Ana Ürün Olarak Yetiştirilen Bazı Soya Fasulyesi (Glycine max. (L ...",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        },
+        {
+          "url": "https://search.trdizin.gov.tr/tr/yayin/detay/365019",
+          "domain": "search.trdizin.gov.tr",
+          "title": "Türkiye'de İkinci Ürün Soya (Glycine max L. Merrill) Yetiştirmeye…",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "69b56ca2056fc726",
       "agrovoc": [
         "c_14477"
@@ -22419,7 +22545,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.arpa.net.tr/",
@@ -23212,6 +23338,69 @@
           "title": "Bazı Gıda Örneklerinde Gama Spektrometresi İle Doğal 40K Aktivite ...",
           "turkish_domain": true,
           "last_seen": "20261218T031543Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "9dc1c279fba4dee2",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Behavioural pathways to sustainable viticulture: Farm-level drivers, barriers and policy implications — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jrurstud.2026.104584"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.jrurstud.2026.104584",
+      "development_title": "Behavioural pathways to sustainable viticulture: Farm-level drivers, barriers and policy implications",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Behavioural pathways to sustainable viticulture: Farm-level drivers, barriers and policy implications"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/cttad/article/698521",
+          "domain": "dergipark.org.tr",
+          "title": "CUMHURİYET DÖNEMİ'NDE TÜRKİYE'DE ÜZÜM YETİŞTİRİCİLİĞİ ...",
+          "turkish_domain": true,
+          "last_seen": "20261224T055235Z"
+        },
+        {
+          "url": "https://magaza.tarisuzum.com.tr/sayfa/tariz-uzum-birligi",
+          "domain": "magaza.tarisuzum.com.tr",
+          "title": "Hakkımızda - Tariş Üzüm Birliği",
+          "turkish_domain": true,
+          "last_seen": "20261224T055235Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/063b32d03c8d23e69641a7b0c643f0e9.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "çekirdeksiz kuru üzüm raporu - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261224T055235Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -24195,6 +24384,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "b15d0bff6164dec3",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Harvest maturity and postharvest freshness grading of citrus fruit based on sensory-defined physicochemical and metabolic indicators — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fochx.2026.105024"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.fochx.2026.105024",
+      "development_title": "Harvest maturity and postharvest freshness grading of citrus fruit based on sensory-defined physicochemical and metabolic indicators",
+      "development_region": "Asya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Harvest maturity and postharvest freshness grading of citrus fruit based on sensory-defined physicochemical and metabolic indicators"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://ticaret.gov.tr/urun-guvenligi/tarim-urunlerinin-dis-ticaret-denetimleri/hasat-donemi",
+          "domain": "ticaret.gov.tr",
+          "title": "Hasat Dönemi - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        },
+        {
+          "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/adanada-portakal-hasadi-basladi-670-bin-ton-rekolte-bekleniyor-7694697",
+          "domain": "uzmanpara.milliyet.com.tr",
+          "title": "Adana'da portakal hasadı başladı: 670 bin ton rekolte bekleniyor",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/ekonomi/cografi-isaret-tescilli-finike-portakalina-talep-yogun/3756483",
+          "domain": "aa.com.tr",
+          "title": "Coğrafi işaret tescilli Finike portakalına talep yoğun - Anadolu Ajansı",
+          "turkish_domain": true,
+          "last_seen": "20261224T084449Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b25126c12127df53",
@@ -27910,7 +28162,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2026.2020362",
@@ -30990,7 +31242,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://acikerisim.ege.edu.tr/items/b4c9e023-7378-46c2-9f4d-8ab80c1249db",
@@ -31217,7 +31469,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 346,
+    "practice_absent": 350,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
