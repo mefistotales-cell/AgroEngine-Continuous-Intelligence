@@ -46,6 +46,7 @@ PLAN = (
     "- uygun: deneme tarlada, bahçede ya da serada bitkiyle, bir ekim döneminde, çiftçinin alet ve parasıyla yapılabiliyor mu? Ürün Adana, Mersin, Osmaniye ya da "
     "Hatay'da yetişiyor mu? Hayvan, depo, yazılım, anket ve laboratuvar işi; ilaç, hormon ve genetiği değiştirilmiş ürün denemesi uygun değildir. Uygun değilse "
     "yalnız {\"uygun\": false, \"neden\": \"...\"} ver.\n"
+    "- yakin_yayinlar: fikrin uygulamasına en yakın bulunan yayınlar. Biri tam bu birleşimi zaten ölçmüşse fikir yeni değildir: {\"uygun\": false, \"neden\": \"zaten denenmiş: ...\"} ver.\n"
     "- yeni ve alisilmis: yan yana iki parselde yapılacak iki iş. Aralarında tek fark olsun: yeni fikir iki işin birleşimiyse alışılmış parselde bilinen iş tek başına "
     "yapılır, böylece farkı yeni eklenen iş doğurur.\n"
     "- sinanan_halka: denemenin ölçeceği halkanın numarası; yeni_halka verilmişse o.\n"
@@ -144,10 +145,15 @@ def sayfa(kimlik: str, h: dict, p: dict) -> str:
     return saha_denemesi.plan(kimlik, None, p["il"], p["yeni"], p["alisilmis"], p["olcu"], p["birim"], soru=p["sorun"], ek=ek)
 
 
-def planla(kimlik: str, h: dict, kaynak: list[dict], rota, denetci=None) -> dict:
+def yakinlar(h: dict, yayinlar: dict[str, dict]) -> list[str]:
+    """Hipotezin uygulamasına en yakın yayınlar (hipotez motorunun sonuç araması): fikir gerçekten yeni mi?"""
+    return [f"{p['title']}: {p['finding']}"[:400] for p in (yayinlar.get(d.lower()) for d in h.get("sonuc_yayin") or []) if p]
+
+
+def planla(kimlik: str, h: dict, kaynak: list[dict], rota, denetci=None, yakin=()) -> dict:
     """Denetimden geçmiş plan ya da {"uygun": False}. Geçmezse ValueError, sağlayıcı yoksa RuntimeError."""
     yuk = {"hipotez": h["hipotez"], "halkalar": [{"no": i, "iddia": x["iddia"], "sonuc": x.get("sonuc")} for i, x in enumerate(h["halkalar"], 1)],
-           "yeni_halka": yeni_halka(h), "uygulama": h["uygulama"], "curuten": h["curuten"], "kaynaklar": [{k: v for k, v in x.items() if k != "kaynak"} for x in kaynak]}
+           "yeni_halka": yeni_halka(h), "uygulama": h["uygulama"], "curuten": h["curuten"], "kaynaklar": [{k: v for k, v in x.items() if k != "kaynak"} for x in kaynak], "yakin_yayinlar": list(yakin)}
     sorunlar: list[str] = []
     for _ in range(EN_COK_TUR):
         p = coz(rota(json.dumps(yuk, ensure_ascii=False), system=PLAN, validate=lambda t: coz(t) is not None))
@@ -190,7 +196,7 @@ def calistir(out, hazine_db, kuyruk_db, hipotez_db, en_cok=8, butce_s=240, rota=
             continue
         rapor["aday"] += 1
         try:
-            p = planla(kimlik, h, kaynak, rota, denetci)
+            p = planla(kimlik, h, kaynak, rota, denetci, yakinlar(h, yayinlar))
         except ValueError as e:
             kuyruk.fail(TUR, kimlik, g, str(e)[:300], error_kind="quality")
             rapor["gecmedi"] += 1

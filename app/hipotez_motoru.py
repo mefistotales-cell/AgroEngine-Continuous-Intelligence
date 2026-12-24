@@ -40,6 +40,7 @@ from app.yenilik_takibi import _json
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR_BASINA, TUR_SAYISI, YIGIN = 6, 3, 300  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca döngüde tek istek
 YENI, ESKI, KENDI, ONCEKI, YENI_GUN = 12, 20, 8, 12, 14
+SONUC_ARAMA, ARIZA = 6, 3  # döngüde uygulaması araştırılan biten hipotez; art arda bu kadar cevapsız istekten sonra yapay zekâya sorulmaz
 OGRENME, OGRENME_YAYINI = 6, 24  # öğrenme turuna giren, sonucundan henüz yeni hipotez doğmamış hipotez; yanlarındaki yayın
 KONU_YAYINI, ELENEN = 2, 6  # sıradaki her konunun kullanılmamış yayını; denetimden geçemeyen yazı konusu
 EVREN = Path(__file__).resolve().parents[1] / "config" / "hipotez_evreni.json"
@@ -191,7 +192,8 @@ def ogrenme_malzemesi(yayinlar: dict, hipotezler: dict, tur: int, saha: list[dic
         return []
     out = [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"], "hipotez": x.get("hipotez")} for i, x in enumerate(t, 1)]
     out += [{"no": f"H{i}", "kimlik": k, "metin": f"{hipotezler[k]['hipotez']} Sonuç: {ozet(hipotezler[k])}"} for i, k in enumerate(h, 1)]
-    kaynak = [k["doi"] for a in [*h, *(x.get("hipotez") for x in t)] if a in hipotezler for x in hipotezler[a]["halkalar"] for k in x.get("kanit") or []]
+    ait = [hipotezler[a] for a in [*h, *(x.get("hipotez") for x in t)] if a in hipotezler]
+    kaynak = [y for x in ait for y in x.get("sonuc_yayin") or []] + [k["doi"] for x in ait for i in x["halkalar"] for k in i.get("kanit") or []]
     oteki = sorted((k for k, y in yayinlar.items() if y["olcum"] and k not in kaynak), key=lambda k: _sira(k, tur))
     secilen = [k for k in dict.fromkeys(kaynak) if k in yayinlar][:OGRENME_YAYINI // 2]
     secilen += oteki[:OGRENME_YAYINI - len(secilen)]
@@ -475,7 +477,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     yayinlar, ciktilar, elenen = dizin(kayitlar), talep_masasi.urettiklerimiz(kayitlar, kuyruk), elenenler(kuyruk)
     bitmis = kullanilan([u for t in kuyruk.tasks.values() for u in (t.get("result") or {}).get("kaynaklar") or []]
                         + [u for e in kayitlar if e["kind"] == "synthesis" for u in e.get("sources") or []], hepsi)
-    r = {"durum": "tamam", "yeni": [], "sonuctan_dogan": 0, "elenen": Counter(), "bosluk": 0, "hazinede_hazir": 0, "aranan": 0, "yeni_yayin": 0, "degisen_arama": 0, "yeniden_aranacak": 0, "konu_aranan": [], "sinanan": [], "hatalar": []}
+    r = {"durum": "tamam", "yeni": [], "sonuctan_dogan": 0, "sonucu_aranan": 0, "elenen": Counter(), "bosluk": 0, "hazinede_hazir": 0, "aranan": 0, "yeni_yayin": 0, "degisen_arama": 0, "yeniden_aranacak": 0, "konu_aranan": [], "sinanan": [], "hatalar": []}
     sure = lambda pay=1.0: time.monotonic() - basla < butce_s * pay
 
     def hata(h, nerede):
@@ -485,7 +487,14 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
             r["hatalar"].append(f"{nerede}: {str(h)[:200]}")
         return False
 
-    r["yeniden_acilan"], ai_var = yeniden_ac(hepsi, yayinlar, gun) + tazele(hepsi), True
+    r["yeniden_acilan"], ai_var, ariza = yeniden_ac(hepsi, yayinlar, gun) + tazele(hepsi), True, 0
+
+    def cevapsiz(h, nerede):
+        """Yapay zekâya sorulmaya devam edilsin mi? Tek bozuk ya da yarım cevap döngünün sınamasını durdurmaz (24 Aralık 2026: durduruyordu)."""
+        nonlocal ariza
+        ariza += 1
+        hata(h, nerede)
+        return ariza < ARIZA and not not_configured(str(h))
 
     def acik():
         """Sınanmayı bekleyenler; kanıtı tamamlanmaya en yakın olan önce, eşitse ileri kuşak önce."""
@@ -555,6 +564,27 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
         tum.update({e["key"]: False for e in gelen})
         yeni += gelen
         r["konu_aranan"].append(f"{tr}: {len(gelen)} yayın")
+    # Biten hipotezin sonucu da araştırılır: uygulamasına en yakın yayınlar öğrenme turunda yeni fikre dayanak, deneme masasında "bu zaten denenmiş mi" denetimi olur.
+    ustune = {k for h in hepsi.values() for k in h["dayanak"]}
+    bekleyen = [(k, h) for k, h in hepsi.items() if h["durum"] in BITEN and h["durum"] != OKUNAMADI and h["uygulama_arama"] and "sonuc_yayin" not in h]
+    for kimlik, h in sorted(bekleyen, key=lambda i: (not i[1].get("deger"), i[0] in ustune))[:SONUC_ARAMA]:
+        if ag_hatasi >= 3 or not sure(0.65):
+            break
+        konu = {"iddia": h["uygulama"], "aramalar": [h["uygulama_arama"]]}
+        try:
+            gelen = arastir(konu, f"{kimlik}-sonuc", ist, terim, tum)
+        except (mp.Erisilemedi, ValueError, KeyError, TypeError) as e:
+            ag_hatasi += 1
+            r["hatalar"].append(f"sonuç araması ({h['uygulama_arama']}): {str(e)[:160]}")
+            continue
+        yeni += [e for e in gelen if e["key"] not in tum]
+        tum.update({e["key"]: False for e in gelen if e["key"] not in tum})
+        for doi, y in dizin(gelen).items():
+            yayinlar.setdefault(doi, y)
+        h["sonuc_yayin"] = [y["doi"] for y in bul(konu, yayinlar) if y["doi"] in yayinlar][:EN_AZ_YAYIN * 2]
+        if h["durum"] == DESTEKLI:
+            h["deger"] = deger(h, yayinlar)  # uygulaması yayınlarda bulunduysa artık "denenmemiş" değildir
+        r["sonucu_aranan"] += 1
     if yeni:
         knowledge.store(hazine_db, yeni, gun.isoformat())
     r["yeni_yayin"] = len(yeni)
@@ -571,8 +601,9 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
                 try:
                     a = ah.aramayi_degistir({"ad": x["iddia"], "aramalar": x["aramalar"]}, x.get("basliklar") or [], rota)
                 except RuntimeError as e:
-                    ai_var = hata(e, "arama değiştirme")
+                    ai_var = cevapsiz(e, "arama değiştirme")
                     continue
+                ariza = 0
                 if a:
                     x["aramalar"].append(a)
                     r["degisen_arama"] += 1
@@ -605,11 +636,11 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
             if h["deneme"] >= OKUMA_HAKKI:
                 bitir(kimlik, h, OKUNAMADI)
         elif isinstance(e, RuntimeError):
-            ai_var = hata(e, "sınama")
+            ai_var = cevapsiz(e, "sınama")
         elif e:
             raise e
         else:
-            h["halkalar"] = halkalar
+            h["halkalar"], ariza = halkalar, 0
             if _bitti(h):
                 bitir(kimlik, h)
             else:

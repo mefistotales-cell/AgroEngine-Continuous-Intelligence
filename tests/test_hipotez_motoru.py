@@ -111,7 +111,9 @@ def test_yayini_bulunamayan_halkanin_aramasi_degisir_sonra_bosluk_diye_kalir(kos
     assert [x["sonuc"] for x in h["halkalar"]] == [hm.DESTEK, hm.YAYIN_YOK] and h["durum"] == hm.BOSLUK and "havuz" not in h
     n = len(kos.aranan)
     kos.calis(z)
-    assert len(kos.aranan) == n, "biten hipotez yeniden aranmaz"
+    assert kos.aranan[n:] == ["cherry orchard mulch frost"], "biten hipotezin halkası yeniden aranmaz; yalnız sonucu bir kez araştırılır"
+    kos.calis(z)
+    assert len(kos.aranan) == n + 1
 
 
 def test_yapay_zeka_kesikken_arastirma_surer_hipotez_kaybolmaz(kos, monkeypatch):
@@ -335,3 +337,26 @@ def test_saha_sonucu_ogrenme_turuna_girer_ve_kusagi_surdurur():
     m, r, hepsi = m + [{"no": "B1", "kimlik": "10.1/1", "metin": "x"}], {"yeni": [], "elenen": hm.Counter()}, {"hip-x": h}
     assert hm.ekle(hepsi, [_hipotez(dayanak=["T1", "B1"], hipotez="Daha kalın örtü serilen zeytin bahçesinde nemin daha uzun kalması beklenir.")], m, GUN, r, True) == []
     assert list(hepsi.values())[-1]["kusak"] == 3 and hm.ogrenme_malzemesi({}, hepsi, 1, saha) == []
+
+
+def test_biten_hipotezin_sonucu_arastirilir_yeni_fikre_dayanak_olur(kos):
+    kos.calis(Zeka([_hipotez()]))
+    assert kos.hepsi()[0]["deger"] == hm.DENEMEYE_DEGER
+    r = kos.calis(z := Zeka())
+    h, = kos.hepsi()
+    assert r["sonucu_aranan"] == 1 and kos.aranan[-1] == "cherry orchard mulch frost" and len(h["sonuc_yayin"]) >= hm.EN_AZ_YAYIN
+    assert h["deger"] is None, "uygulaması yayınlarda bulunan fikir artık denenmemiş sayılmaz"
+    kos.calis(z := Zeka())
+    ilk = next(m["metin"] for m in z.kurma[0]["malzeme"] if m["no"] == "B1")
+    assert "Cherry Orchard Mulch Frost" in ilk, "sonucun yayınları öğrenme turunda en öndedir"
+
+
+def test_tek_bozuk_cevap_dongunun_sinamasini_durdurmaz(kos, monkeypatch):
+    """24 Aralık 2026 04.21: arama değiştirirken gelen tek "geçersiz JSON" yüzünden o döngüde hiçbir hipotez sınanmadı."""
+    kos.bulunur = lambda sorgu: "mulch" in sorgu or "vine" in sorgu
+    ikinci = _hipotez(dayanak=["B2", "B1"], hipotez="Kuru budanan bağda külleme zararının azalması beklenir.", halkalar=[
+        {"iddia": "Budama bağın içindeki nemi azaltır.", "arama": "vine pruning canopy humidity"}, {"iddia": "Düşük nem küllemeyi azaltır.", "arama": "grapevine powdery mildew severity"}])
+    z = Zeka([_hipotez(), ikinci])
+    monkeypatch.setattr(hm.ah, "aramayi_degistir", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("nanogpt: geçersiz JSON")))
+    r = kos.calis(z)
+    assert [s["durum"] for s in r["sinanan"]] == [hm.DESTEKLI] and any("arama değiştirme" in h for h in r["hatalar"])

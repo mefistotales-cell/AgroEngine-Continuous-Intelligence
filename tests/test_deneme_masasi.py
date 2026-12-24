@@ -135,3 +135,10 @@ def test_hipotez_dosyasi_yalniz_okunur(tmp_path):
     assert dm.hm.oku(tmp_path / "yok.sqlite3") == {} and not (tmp_path / "yok.sqlite3").exists()
     _, hip = _hazir(tmp_path, **{"hip-1": _hipotez()})
     assert list(hm.oku(hip)) == ["hip-1"] and sqlite3.connect(hip).execute("SELECT count(*) FROM hipotez").fetchone() == (1,)
+
+
+def test_plan_yapan_model_en_yakin_yayinlari_gorur_denenmis_fikir_elenir(tmp_path):
+    db, hip = _hazir(tmp_path, **{"hip-1": _hipotez(sonuc_yayin=["10.5/b0", "10.5/yok"])})
+    rota = _model({"uygun": False, "neden": "zaten denenmiş: Sap örtüsü"})
+    assert dm.calistir(None, db, db, hip, rota=rota, denetci=onay)["elenme_nedenleri"] == ["zaten denenmiş: Sap örtüsü"]
+    assert [y.split(":")[0] for y in rota.cagri[0]["yakin_yayinlar"]] == ["Sap örtüsü ve toprak nemi deneme sonucu 0"]
