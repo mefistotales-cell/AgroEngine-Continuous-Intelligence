@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 225 |
+| app modülü | 226 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 69 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 179 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 180 |
 | GitHub iş akışında yüklü | 123 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -25,7 +25,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Veri toplama | 30 |
 | Veri temizleme ve doğrulama | 24 |
 | Ortak bilgi hazinesi | 21 |
-| Uzman araştırma motorları | 37 |
+| Uzman araştırma motorları | 38 |
 | Ortak orchestrator | 34 |
 | Yapay zekâ analiz katmanı | 23 |
 | Türkiye uyarlama katmanı | 7 |
@@ -192,6 +192,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `su_toprak` | yok | sunucu GitHub | — | su_toprak.json | — | openknowledge.fao.org | — | 0 | kayıtta yok | ölçülmedi | Su ve toprak katmanı (Aşama 1'in devamı): il × yıl (ya da ülke × yıl) su ve toprak göstergeleri. |
 | `uygulanabilirlik` | yok | sunucu GitHub betik | — | cross_verify.json, sebep_sonuc.json | bulgu_kapisi, comparison.draft, consistency, cozum_kesfi, multilingual_pilot … | apps.fas.usda.gov, comtradeplus.un.org, data.tuik.gov.tr … | — | 2 | kayıtta yok | ölçülmedi | Uygulanabilirlik araştırması: yöntem başka nerede işe yaradı, Türkiye'de nerede uygulanabilir? |
 | `varsayim` | yok | sunucu betik | (adım dışı çağrı) | — | ai_kopru, analysis_queue, kesif_motoru, knowledge, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Varsayım motoru: fikri yapay zekâ verir, kanıtı veri motoru arar, sonuç yapay zekâya geri döner. |
+| `yarinin_yeri` | yok | sunucu betik | — | — | consistency, hipotez_kesfi | — | — | 0 | kayıtta yok | ölçülmedi | Yarının yeri: bir ilin iklimi nereye gidiyor, o iklimi bugün hangi iller yaşıyor ve bu benzerlik geçmişte ürün |
 | `yem_besin` | yok | sunucu GitHub | — | — | hayvancilik_hesap | dergipark.org.tr | — | 0 | kayıtta yok | ölçülmedi | Yem besin değerleri (kaynaklı) ve besin başına maliyet örnek hesabı. |
 | `yem_eksik` | yok | sunucu GitHub | — | — | yem_besin | — | — | 0 | kayıtta yok | ölçülmedi | Türkiye yem besin değeri eksikleri: Türkiye ölçümleri uluslararası referans tablolarla değerlendirilir. |
 | `zirai_don` | yok | otomatik çalıştırıcı yok | — | — | consistency | — | — | 0 | kayıtta yok | ölçülmedi | 2025 zirai don (Karar 10396) için olayla uyumlu kanıt adayları (K2). |

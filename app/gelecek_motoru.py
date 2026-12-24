@@ -63,6 +63,8 @@ YAZ = (
     "koşulda (kosul) ortaya çıksın. Her yere uyan genel cümle yazma.\n"
     "- neden: bu sorun neden doğuyor, neden sürüyor ve bugünkü yol onu neden çözmüyor? Zincir hâlinde yaz: hangi neden ötekini doğuruyor. Belirtiyi neden diye yazma.\n"
     "- dunya: bu yön sürerse o yıllarda dünyada bu işte ne değişmiş olabilir? Zinciri kur: hangi değişim ötekini doğurur?\n"
+    "- Her konuda önce şunu sor: bu yarın BUGÜN dünyanın neresinde yaşanıyor (daha sıcak, daha kurak, işçisi az, kuralı sıkı bir yer)? dunya alanında o yeri ve orada ne tutup ne tutmadığını, "
+    "turkiye alanında buranın oradan neyle ayrıldığını yaz. Yayınlar o yeri göstermiyorsa bildiğini kanıt gibi sunma; halkalardan biri orada ölçüleni arasın, bugun alanı işi burada küçük ölçekte denesin.\n"
     "- turkiye: aynı gidiş Türkiye'de hangi bölgede, kimin işini nasıl değiştirebilir?\n"
     "- sistem: sistemimiz bu işte neyi neyle karşılaştırır, kuruma hangi seçimi çıkarır, sezon sonunda ölçülen hangi farkı (verim, su, yakıt, gübre, süt, yem, kayıp) geri yazar? "
     "Karar kurumundur.\n"

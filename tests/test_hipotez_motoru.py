@@ -34,18 +34,19 @@ def _hipotez(**degis):
 
 
 class Zeka:
-    """yon(iddia) → okuyucunun kararı; hipotezler sırayla verilir. bag: bağ turunun cevabı, ötekilerden ayrıdır."""
-    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None, bag=()):
-        self.bag, self.bag_istegi = list(bag), []
+    """yon(iddia) → okuyucunun kararı; hipotezler sırayla verilir. bag, ongoru: o turların cevabı, ötekilerden ayrıdır."""
+    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None, bag=(), ongoru=()):
+        self.bag, self.bag_istegi, self.ongoru, self.ongoru_istegi = list(bag), [], list(ongoru), []
         self.cevaplar, self.yon, self.hata, self.kurma, self.okuma = list(cevaplar), yon, hata, [], []
 
     def __call__(self, p, system=None, validate=None, **ek):
         p = json.loads(p) if isinstance(p, str) else p
         if self.hata:
             raise RuntimeError(self.hata)
-        if system.endswith(hm.BAG):
-            self.bag_istegi.append(p)
-            cevap = {"hipotezler": self.bag}
+        if system.endswith((hm.BAG, hm.ONGOR)):
+            bag = system.endswith(hm.BAG)
+            (self.bag_istegi if bag else self.ongoru_istegi).append(p)
+            cevap = {"hipotezler": self.bag if bag else self.ongoru}
         elif system.startswith(hm.KUR):
             self.kurma.append(p)
             cevap = {"hipotezler": self.cevaplar.pop(0) if self.cevaplar else []}
@@ -401,8 +402,19 @@ def test_okuyucu_aramalarin_bitmesini_beklemez(kos, monkeypatch):
     assert "ara" in sira[sira.index("oku"):], sira
 
 
+KOPUK = {"eksik_halka": {"halka": "Kayıt", "var_olan": "Örtünün etkisi bilinir, çiftçi uygular ama sonucu yazılmaz.", "tanim": "Birlik her bahçenin sonucunu aynı biçimde yazınca kapanır."},
+         "duzeltme": "Örtü tutmazsa ertesi yıl kalınlığı değiştirilir."}
+
+
 def _bag(**degis):
-    return _hipotez(**{"dayanak": ["Y1", "B1", "B2"], "olcum": ["tarlanın kazancı", "ahırın yem açığı"], **degis})
+    return _hipotez(**{"dayanak": ["Y1", "B1", "B2"], "olcum": ["tarlanın kazancı", "ahırın yem açığı"], **KOPUK, **degis})
+
+
+def _ongoru(**degis):
+    return _hipotez(**{"dayanak": ["K1", "B1"], "olcum": ["meyve tutumu", "su tüketimi"], "hedef": "Çukurova kiraz bahçeleri", "yer": "Güney İspanya", "yer_arama": "Spain",
+                       "benzerlik": "Kışı ılıman, yazı daha kurak geçiyor.", "ayrilan": "Toprağı daha hafif, su hakkı düzeni başka.",
+                       "halkalar": [{"iddia": "Saman örtüsü orada toprağın nemini artırdı.", "arama": "spain straw mulch orchard moisture"},
+                                    {"iddia": "Aynı örtü burada da çiçek tutumunu korur.", "arama": "irrigated orchard night cooling"}], **KOPUK, **degis})
 
 
 def test_bag_turu_dusunme_yolu_iki_kanit_ve_iki_ayri_olcum_ister():
@@ -418,13 +430,15 @@ def test_bag_turu_dusunme_yolu_iki_kanit_ve_iki_ayri_olcum_ister():
 
 
 def test_bag_malzemesi_hayvanla_bitkiyi_hafizayi_ve_siradaki_yolu_getirir():
-    y = {f"10.1/{i}": {"doi": f"10.1/{i}", "baslik": f"{'Dairy cow feed' if i < 3 else 'Wheat straw'} trial {i}", "cumleler": [CUMLE], "olcum": True, "gun": "2026-11-01"} for i in range(60)}
+    y = {f"10.1/{i}": {"doi": f"10.1/{i}", "baslik": f"{'Dairy cattle drought feed' if i < 3 else 'Wheat drought' if i < 9 else 'Wheat straw'} trial {i}", "cumleler": [CUMLE], "olcum": True, "gun": "2026-11-01"} for i in range(60)}
     from app import ogrenme_defteri as od
     kayit = lambda k, hukum: {"kimlik": k, "tur": "kayıt", "hukum": hukum, "hipotez": "Arpa: kurak kışta verim düşer", "neden": "n"}
     gecmis = [kayit("kesif:1", od.TUTTU), kayit("kesif:2", od.ZAYIF)]
     m = hm.bag_malzemesi(y, {}, gecmis, {}, 0)
     tur = lambda m, harf: [x for x in m if x["no"][0] == harf]
-    assert len(tur(m, "Y")) == hm.BAG_YOLU and len(tur(m, "B")) == hm.BAG_YAYINI and sum("Dairy" in x["metin"] for x in tur(m, "B")) == 3
+    assert len(tur(m, "Y")) == hm.BAG_YOLU and len(tur(m, "B")) == hm.BAG_YAYINI and len({x["kimlik"] for x in tur(m, "B")}) == hm.BAG_YAYINI
+    ortak = [x["metin"] for x in tur(m, "B") if x["metin"].startswith("Ortak sorun: ")]
+    assert len(ortak) == 8 and sum("Dairy" in x for x in ortak) == 3, "aynı sorunun ahırdaki ve tarladaki bulguları yan yana gelir"
     assert [x["kimlik"] for x in tur(m, "D")] == ["kesif:1"], "kanıtı yetersiz sonuç ders diye verilmez"
     gezilen = {x["kimlik"] for t in range(len(hm.yollar())) for x in tur(hm.bag_malzemesi(y, {}, [], {}, t), "Y")}
     assert len(gezilen) == len(hm.yollar()) and hm.bag_malzemesi({}, {}, gecmis, {}, 0) == []
@@ -448,3 +462,40 @@ def test_bag_turu_dongude_calisir_yeni_birlesim_raporda_ayri_gorunur(kos):
     assert r["toplam"]["yenilik"] == {hm.BIRLESIM_YENI: 1} and r["toplam"]["bagdan_dogan"] == 1
     assert r["yeni_birlesimler"][0]["olcum"] == ["tarlanın kazancı", "ahırın yem açığı"]
     assert hm.Depo(kos.durum).oku()["bag"] == 4, "her döngü sıradaki düşünme yollarıyla sorar"
+
+
+def test_eksik_halkayi_tanimlamayan_dusunce_gecmez():
+    m = [{"no": "Y1", "kimlik": "yol:x"}, {"no": "K1", "kimlik": "konu:urun:kiraz"}, {"no": "B1", "kimlik": "10.1/1"}, {"no": "B2", "kimlik": "10.1/2"}]
+    h, neden = hm.suz(_bag(), m, {}, bag=True)
+    assert neden == "" and h["eksik_halka"]["halka"] == "kayıt" and h["eksik_halka"]["duzeltme"]
+    for bozuk in ({"eksik_halka": None}, {"duzeltme": ""}, {"eksik_halka": {**KOPUK["eksik_halka"], "halka": "satış"}}, {"eksik_halka": {**KOPUK["eksik_halka"], "tanim": "kısa"}}):
+        assert "eksik halka tanımlanmamış" in hm.suz(_bag(**bozuk), m, {}, bag=True)[1]
+        assert "eksik halka tanımlanmamış" in hm.suz(_ongoru(**bozuk), m, {}, ongoru=True)[1]
+
+
+def test_ongoru_yarini_bugun_yasayan_yerde_olculeni_aramak_zorunda():
+    m = [{"no": "K1", "kimlik": "konu:urun:kiraz"}, {"no": "İ1", "kimlik": "ikiz:Adana"}, {"no": "B1", "kimlik": "10.1/1"}]
+    h, neden = hm.suz(_ongoru(), m, {}, ongoru=True)
+    assert neden == "" and h["ongoru"]["yer"] == "Güney İspanya" and h["olcum"] == ["meyve tutumu", "su tüketimi"]
+    assert "yarını bugün yaşayan yerde" in hm.suz(_ongoru(yer_arama="Tunisia"), m, {}, ongoru=True)[1]
+    assert "yarını bugün yaşayan yerde" in hm.suz(_ongoru(yer_arama=""), m, {}, ongoru=True)[1]
+    assert "hedefin kendisi" in hm.suz(_ongoru(yer="Çukurova"), m, {}, ongoru=True)[1]
+    assert "yazılmamış" in hm.suz(_ongoru(ayrilan=""), m, {}, ongoru=True)[1]
+    assert "en az iki sonuç" in hm.suz(_ongoru(olcum=["tek sonuç"]), m, {}, ongoru=True)[1]
+    assert hm.suz(_ongoru(dayanak=["K1", "İ1"]), m, {}, ongoru=True)[0] is None, "iklim ikizi kanıt değildir"
+
+
+def test_ongoru_malzemesi_konulari_ikizleri_ve_hafizayi_getirir():
+    from app import ogrenme_defteri as od
+    y = {f"10.1/{i}": {"doi": f"10.1/{i}", "baslik": f"Wheat trial {i}", "cumleler": [CUMLE], "olcum": True, "gun": "2026-11-01"} for i in range(20)}
+    gecmis = [{"kimlik": "kesif:yarin-1", "tur": "kayıt", "hukum": od.TUTMADI, "hipotez": "Fındık ikiz illere kayar", "neden": "n"}]
+    m = hm.ongoru_malzemesi(y, {}, gecmis, {"Adana": ["Hatay", "İzmir"]}, 0)
+    assert {x["no"][0] for x in m} == {"K", "B", "İ", "D"} and len({x["no"] for x in m}) == len(m)
+    assert next(x for x in m if x["no"] == "İ1")["metin"].endswith("Hatay, İzmir")
+
+
+def test_ongoru_turu_dongude_calisir(kos):
+    z = Zeka(ongoru=[_ongoru(dayanak=["B1", "B2"])])
+    r = kos.calis(z)
+    assert z.ongoru_istegi and r["ongoru"] == r["toplam"]["ongoru"] == 1 and r["toplam"]["eksik_halka"] == {"kayıt": 1}
+    assert hm.Depo(kos.durum).oku()["ongoru"] == 1 and any("spain" in a for a in kos.aranan), "o yerde ölçülen aranır"
