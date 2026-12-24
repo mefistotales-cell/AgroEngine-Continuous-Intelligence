@@ -1,15 +1,15 @@
 {
   "day": "2026-12-24",
   "status_counts": {
-    "aday": 33950,
-    "künye": 21702,
-    "doğrulandı": 115,
+    "aday": 34017,
+    "künye": 21831,
+    "doğrulandı": 127,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 26489,
-      "künye": 21702,
+      "aday": 26555,
+      "künye": 21831,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -31,22 +31,22 @@
     "cross_verifications": {
       "aday": 0,
       "künye": 0,
-      "doğrulandı": 113,
+      "doğrulandı": 125,
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2194
+      "aday": 2195
     }
   },
   "metrics": {
-    "scientific_publications": 2541,
+    "scientific_publications": 2642,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19150,
+    "scientific_publications_eksik_kunye": 19178,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19150,
-        "yıl": 305
+        "atıf": 19178,
+        "yıl": 307
       },
       "technology": {}
     },
@@ -151,14 +151,14 @@
       "Şanlıurfa": 6379,
       "Şırnak": 5049
     },
-    "conflicts": 369,
-    "cross_verified": 113,
+    "conflicts": 396,
+    "cross_verified": 125,
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 273,
-    "cycle_success_rate": 90.7,
-    "_cycles": 129,
+    "cycle_success_rate": 90.0,
+    "_cycles": 130,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,8 +166,8 @@
     "duplicate_rate": 0.18,
     "duplicate_rate_eski_yontem": 0.13,
     "duplicate_detail": {
-      "satır": 621294,
-      "tekil": 620182,
+      "satır": 621587,
+      "tekil": 620475,
       "mükerrer": 1112,
       "çelişkili_anahtar": 215,
       "çelişkiler": [
@@ -414,8 +414,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 48132,
-          "tekil": 47958,
+          "satır": 48327,
+          "tekil": 48153,
           "mükerrer": 174,
           "çelişkili anahtar": 0,
           "oran": 0.36
@@ -456,11 +456,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 15433,
-          "tekil": 14502,
+          "satır": 15531,
+          "tekil": 14600,
           "mükerrer": 931,
           "çelişkili anahtar": 215,
-          "oran": 6.03
+          "oran": 5.99
         }
       }
     },
@@ -468,8 +468,8 @@
     "feed_nutrient_records": 603,
     "feed_items": 28,
     "feed_sources": 5,
-    "verified_records": 130,
-    "a2_independent_verified": 113,
+    "verified_records": 142,
+    "a2_independent_verified": 125,
     "a1_consistent_records": 305119,
     "a1_review": {
       "tutarlılık testinden kaldı": 8,
@@ -659,11 +659,11 @@
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
-      "value": 113,
+      "value": 125,
       "target": 300,
       "due": "2027-01-07",
       "expected_by_now": 165,
-      "percent_of_target": 37.7,
+      "percent_of_target": 41.7,
       "status": "geride"
     },
     {
@@ -701,11 +701,11 @@
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
-      "value": 130,
+      "value": 142,
       "target": 25000,
       "due": "2027-03-07",
       "expected_by_now": 4722,
-      "percent_of_target": 0.5,
+      "percent_of_target": 0.6,
       "status": "geride"
     },
     {
@@ -721,11 +721,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 2541,
+      "value": 2642,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 189,
-      "percent_of_target": 254.1,
+      "percent_of_target": 264.2,
       "status": "yolunda"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 90.7,
+      "value": 90.0,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -840,8 +840,8 @@
     }
   ],
   "growth_7d": {
-    "verified_records": 47,
-    "scientific_publications": 2201,
+    "verified_records": 59,
+    "scientific_publications": 2302,
     "technology_records": 1323,
     "active_sources": 89,
     "cost_products": 0
