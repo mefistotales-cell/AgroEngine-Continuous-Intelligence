@@ -13,6 +13,8 @@ for i in range(tur):
     b = time.monotonic()
     r = hm.calistir(None, hazine, "hip.sqlite3", "havuz.json", butce_s=480)
     print(f"HIPOTEZ {i} {round(time.monotonic() - b)} sn", json.dumps({"yeni": len(r["yeni"]), "sonuctan_dogan": r["sonuctan_dogan"], "elenen": r["elenen"], "toplam": r["toplam"], "hatalar": r["hatalar"][:3]}, ensure_ascii=False), flush=True)
+for k, h in hm.oku("hip.sqlite3").items():
+    print("FIKIR", h["durum"], h.get("deger") or "-", h["kusak"], h["hipotez"], "||", " | ".join(f"{x['iddia']} ({x.get('sonuc') or '?'})" for x in h["halkalar"]), flush=True)
 r = dm.calistir("cikti", hazine, hazine, "hip.sqlite3", en_cok=12, butce_s=420)
 print("DENEME", json.dumps(r, ensure_ascii=False), flush=True)
 for t in Queue.load(hazine).tasks.values():
