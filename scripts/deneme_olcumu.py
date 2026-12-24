@@ -25,6 +25,8 @@ for k, h in hm.oku("hip.sqlite3").items():
 gelecek(tur)
 for x in Path("cikti/gelecek-listesi.md").read_text(encoding="utf-8").splitlines():
     print("LISTE", x, flush=True)
+if not tur:
+    sys.exit()  # kısa koşu: yalnız senaryolar
 r = dm.calistir("cikti", hazine, hazine, "hip.sqlite3", en_cok=12, butce_s=420)
 print("DENEME", json.dumps(r, ensure_ascii=False), flush=True)
 for t in Queue.load(hazine).tasks.values():
