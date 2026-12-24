@@ -98,7 +98,7 @@ jobs:
   deneme_olcumu:
     if: inputs.motorlar == 'deneme_olcumu'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -107,7 +107,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-          ref: 70099d47fe1ed862f4eeb6cb37b8a35a68633edc
+          ref: 9c015bb50492ee392ed75a5d3975ecf55b3d0bad
           path: kod
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -116,7 +116,7 @@ jobs:
       - working-directory: kod
         run: |
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef hazine.duckdb
-          python ../olcum/scripts/deneme_olcumu.py hazine.duckdb 3
+          python ../olcum/scripts/deneme_olcumu.py hazine.duckdb 4
         env:
           MODEL_KAPALI: ''
           MODEL_ORDER: nanogpt
