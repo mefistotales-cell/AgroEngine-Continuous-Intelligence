@@ -224,9 +224,11 @@ def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, 
 
 def sonuc_kaydi(sorun, cikti, ay) -> dict:
     y = cikti["cozumleme"]
-    return makale.sonuc_kaydi(cikti, cikti["kaynaklar"], kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, yil=ay[:4],
+    kayit = makale.sonuc_kaydi(cikti, cikti["kaynaklar"], kategori="Çözüm yazısı", sorun_id=sorun["id"], ay=ay, yil=ay[:4],
                               cozumler=[x["ad"] for x in y["cozumler"]], oneriler=[x["ad"] for k in LISTELER for x in y[k] if not x.get("kaynak")],
                               bilinmeyenler=y["bilinmeyenler"])
+    kayit["taslak"]["cozumleme"] = y  # editör düzeltme isterse yazı buradan yamalanır
+    return kayit
 
 
 def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
@@ -260,6 +262,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     sira = {s["id"]: i for i, s in enumerate(sorunlar)}
     sorunlar.sort(key=lambda s: (f"{TUR}|{s['id']}" not in istekler, s["id"] not in oncelik, str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
     dur, ek_, beklenmedik = False, {}, None
+    rapor["yeniden_acilan"] = makale.yeniden_ac(kuyruk, TUR)
 
     def adaylar():
         for s in sorunlar:
@@ -286,7 +289,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
             eski = {k: v for k, v in (gorev.get("result") or {}).items() if k not in ("kalan", "temel_girdi")}
             ek_[s["id"]] = ({"temel_girdi": temel} if istek else {},
                            {**editor_hafizasi.yazara(kararlar, f"{s['urun'] or ''} {s['sorun']}"), **(duzeltme_istegi.yazara(istek) or {})} or None)
-            yield s, girdi, bulgu, bu_ay, eski, makale.kalan_yazi(gorev, girdi)
+            yield s, girdi, bulgu, bu_ay, eski, makale.kalan_yazi(gorev, girdi) or makale.istekten_kalan(gorev, duzeltme_istegi.yazara(istek))
 
     def yaz(is_):
         s, _, bulgu, _, eski, kalan = is_

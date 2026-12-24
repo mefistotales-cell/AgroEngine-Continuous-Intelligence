@@ -164,13 +164,17 @@ def test_bagimsiz_denetim_ayri_sayilir_ve_suzgecten_gecen_yazi_yalniz_denetlenir
     assert makale.yaz("arastirma", KAYNAK, {}, _kopru(rota=yazamaz), kalan=h.value.kalan)["denetim"]["verdict"] == "uygun"
 
 
-def test_yarim_kalan_yazi_surer_iki_retten_sonra_bastan_yazilir():
+def test_yarim_kalan_yazi_surer_dort_retten_sonra_bir_kez_bastan_yazilir():
+    """Editör, 24 Aralık 2026: geri dönen yazı baştan yazılmaz, yamalanır; baştan yazma son çaredir."""
     q = Queue()
     kalan = {"yazi": makale.coz(json.dumps(yazi())), "duzeltmeler": ["Sayı yok"], "yazar": "groq", "kaynaklar": KAYNAK}
     q.fail("yazi", "k", "g", "geçmedi", error_kind="quality", partial={"kalan": kalan})
     assert makale.kalan_yazi(q.get("yazi", "k"), "g")["duzeltmeler"] == ["Sayı yok"]
     assert makale.kalan_yazi(q.get("yazi", "k"), "başka girdi") is None and makale.kalan_yazi(None, "g") is None
+    for _ in range(2):
+        q.fail("yazi", "k", "g", "geçmedi", error_kind="quality", partial={"kalan": kalan})
+        assert makale.kalan_yazi(q.get("yazi", "k"), "g"), "geri dönen yazı yamalanır"
     q.fail("yazi", "k", "g", "geçmedi", error_kind="quality", partial={"kalan": kalan})
-    assert makale.kalan_yazi(q.get("yazi", "k"), "g") is None, "iki kez geri çevrilen yazı bırakılır"
+    assert makale.kalan_yazi(q.get("yazi", "k"), "g") is None, "dört kez geri çevrilen yazı bir kez baştan yazılır"
     q.fail("yazi", "k", "g", "süre doldu", error_kind="time", partial={"kalan": kalan})
     assert makale.kalan_yazi(q.get("yazi", "k"), "g"), "süre yüzünden bekleyen yazı sürer"

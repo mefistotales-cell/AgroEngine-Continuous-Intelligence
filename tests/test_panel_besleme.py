@@ -269,3 +269,15 @@ def test_bekci_panel_onayi_kopunca_haber_verir(tmp_path, monkeypatch):
     assert [(x["kimlik"], x["oncelik"]) for x in mb.panel_onayi(None)] == [("M-panel_onayi", "P1")] and mb.panel_onayi in mb.KURALLAR
     monkeypatch.setattr(ss, "panel_onay", lambda: {"gunler": {}, "bekleyen": 0})
     assert mb.panel_onayi(None) == [], "onay sıfır olabilir; önemli olan sayının okunması"
+
+
+def test_editorun_istedigi_duzeltme_sinir_doluyken_de_girer(tmp_path, monkeypatch):
+    """24 Aralık 2026: panelde 58 kayıt bekliyordu; düzeltilen yazı sınır yüzünden geri dönemiyordu."""
+    aday = lambda no, duzeltme: {**pb.adaylar(db)[0], "id": f"oto_{no}", "konu": f"yazi|{no}", "title": f"Konu {no}", "summary": f"Metin\n\nKaynaklar\n1. https://doi.org/10.1/{no}", "duzeltme": duzeltme}
+    db = _arsiv(tmp_path, 1)
+    liste = [aday(1, False), aday(2, False)]
+    monkeypatch.setattr(pb, "adaylar", lambda arsiv: liste)
+    assert pb.besle(db, acik_sinir=1)["eklenen"] == 1
+    liste.append(aday(3, True))
+    r = pb.besle(db, acik_sinir=1)
+    assert (r["eklenen"], r["sirada"]) == (1, 1) and {c["id"] for c in panel_rbac.get_approval_queue(YONETICI)} == {"oto_1", "oto_3"}

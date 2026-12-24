@@ -260,7 +260,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "uymayan": 0, "derleme": 0, "duzeltme_istegi": 0,
-             "reddedilen": 0, "geriye_dusen": 0, "editor_hafizasi": editor_hafizasi.ozet(kararlar), "publish_enabled": False}
+             "reddedilen": 0, "geriye_dusen": 0, "yamalanan": 0, "editor_hafizasi": editor_hafizasi.ozet(kararlar), "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar, istekler) + _taslak_konulari(kuyruk, incelenen, istekler) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
@@ -269,7 +269,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     for k in konular:
         k["geri"] = editor_hafizasi.benzer_ret(k["urun_metni"], retler)
     rapor["geriye_dusen"] = sum(k["geri"] for k in konular)
-    konular.sort(key=lambda k: (f"{TUR}|{k['anahtar']}" not in istekler, k["geri"]))
+    rapor["yeniden_acilan"] = makale.yeniden_ac(kuyruk, TUR)
+    # Editörün istediği düzeltme, sonra geri dönmüş yazılar (yalnız cümleleri düzelecek), sonra yeni yazılar.
+    yarim = {t["subject"] for t in kuyruk.tasks.values() if t["kind"] == TUR and t["status"] == "pending" and (t.get("result") or {}).get("kalan")}
+    konular.sort(key=lambda k: (f"{TUR}|{k['anahtar']}" not in istekler, k["geri"], k["anahtar"] not in yarim))
     rapor["konu"] = len(konular)
     hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
@@ -306,7 +309,9 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                 rapor["bekleyen"] += 1
                 continue
             rapor["aday"] += 1
-            kalan = makale.kalan_yazi(kuyruk.get(TUR, k["anahtar"]), girdi)
+            gorev = kuyruk.get(TUR, k["anahtar"])
+            kalan = makale.kalan_yazi(gorev, girdi) or makale.istekten_kalan(gorev, k["istek"])
+            rapor["yamalanan"] += bool(kalan)
             if kalan:  # önceki döngüde yarım kalan yazı aynı kaynaklarla sürer
                 kaynaklar = kalan["kaynaklar"]
             else:
