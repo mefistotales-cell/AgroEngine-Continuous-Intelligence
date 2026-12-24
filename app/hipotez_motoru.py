@@ -38,7 +38,7 @@ from app.analysis_queue import Queue, not_configured
 from app.yenilik_takibi import _json
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
-TUR_BASINA, TUR_SAYISI, YIGIN = 6, 3, 300  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca döngüde tek istek
+TUR_BASINA, TUR_SAYISI, YIGIN = 7, 3, 300  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca döngüde tek istek
 YENI, ESKI, KENDI, ONCEKI, YENI_GUN = 12, 20, 8, 12, 14
 SONUC_ARAMA, ARIZA = 6, 3  # döngüde uygulaması araştırılan biten hipotez; art arda bu kadar cevapsız istekten sonra yapay zekâya sorulmaz
 OGRENME, OGRENME_YAYINI = 6, 24  # öğrenme turuna giren, sonucundan henüz yeni hipotez doğmamış hipotez; yanlarındaki yayın
@@ -64,6 +64,7 @@ KUR = (
     "K ve E bilgi değildir: dayanakta yanlarında en az bir B, G, S ya da H bulunsun. E'nin elenme nedeni yanındadır; aynı konuyu başka bir soruyla yeniden aç.\n"
     "- Amaç, bulunanlardan bulunmamış olanı çıkarmaktır: halkaların çoğu yayınla desteklensin, biri kimsenin ölçmediği yeni birleşim olsun. Hipotezlerin en az yarısı "
     "Çukurova'da yetişen bir ürün için, tarlada, bahçede ya da serada yan yana iki parselde bir dönemde ölçülebilsin.\n"
+    "- Büyük sorun konusunda sorunu anlatma; onu Türkiye'de ucuz ve uygulanabilir yoldan küçültecek, denenmişlerin birleşiminden doğan yeni işi kur.\n"
     "- Gözden kaçanı ara: iki alanda ayrı ayrı bilinen ama birlikte sorulmamış, küçük bir parselde ya da birkaç hayvanda denenebilecek bağı seç.\n"
     "- dayanak: hipotezin çıktığı en az iki malzemenin numarası. Aynı şeyi söyleyen iki bulguyu birleştirmek hipotez değildir; bir üründen, hayvandan, "
     "iklimden ya da işten ötekine taşınan, ya da iki ayrı etkiyi zincirleyen yeni bir bağ kur.\n"
@@ -117,9 +118,9 @@ def dizin(kayitlar: list[dict]) -> dict[str, dict]:
 
 @lru_cache(maxsize=1)
 def evren() -> dict[str, list[tuple[str, str]]]:
-    """{kol: [(Türkçe ad, İngilizce ad)]}: üretimi bilinen bütün ürünler ile hayvan, teknoloji ve iklim olayı listeleri."""
+    """{kol: [(Türkçe ad, İngilizce ad)]}: üretimi bilinen bütün ürünler ile hayvan, teknoloji, iklim olayı ve büyük sorun listeleri."""
     e = json.loads(EVREN.read_text(encoding="utf-8"))
-    return {"urun": [(tr, en) for tr, en, _ in uygulanabilirlik._urun_listesi()], **{k: [tuple(x) for x in e[k]] for k in ("hayvan", "teknoloji", "iklim")}}
+    return {"urun": [(tr, en) for tr, en, _ in uygulanabilirlik._urun_listesi()], **{k: [tuple(x) for x in e[k]] for k in ("hayvan", "teknoloji", "iklim", "sorun")}}
 
 
 def siradaki(tur: int) -> list[tuple[str, str, str]]:
@@ -200,7 +201,7 @@ def ogrenme_malzemesi(yayinlar: dict, hipotezler: dict, tur: int, saha: list[dic
     return out + [{"no": f"B{i}", "kimlik": k, "metin": f"{yayinlar[k]['baslik'][:140]}: {yayinlar[k]['cumleler'][0][:260]}"} for i, k in enumerate(secilen, 1)]
 
 
-KOLLAR = {"urun": "ürün", "hayvan": "hayvan", "teknoloji": "teknoloji ve yöntem", "iklim": "iklim olayı"}
+KOLLAR = {"urun": "ürün", "hayvan": "hayvan", "teknoloji": "teknoloji ve yöntem", "iklim": "iklim olayı", "sorun": "büyük sorun"}
 
 
 def ozet(h: dict) -> str:

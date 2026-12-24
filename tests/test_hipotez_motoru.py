@@ -194,9 +194,9 @@ def test_dongude_havuzdan_once_calisir():
     assert dongu.index("-m app.hipotez_motoru") < dongu.index("-m app.arastirma_havuzu")
 
 
-def test_butun_urun_hayvan_teknoloji_ve_iklim_olaylarina_sirayla_ugranir():
+def test_butun_urun_hayvan_teknoloji_iklim_olayi_ve_buyuk_sorunlara_sirayla_ugranir():
     e = hm.evren()
-    assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim"))
+    assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim", "sorun"))
     pay = {k: sum(x[0] == k for x in hm.siradaki(1)) for k in e}
     for kol, liste in e.items():
         tur = -(-len(liste) // pay[kol])
