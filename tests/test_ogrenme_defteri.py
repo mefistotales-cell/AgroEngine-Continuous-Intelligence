@@ -104,3 +104,13 @@ def test_dongude_defter_her_zaman_beslenir_ve_okunur():
     for ad in ("arastirma_havuzu", "cozum_uretici"):
         blok = dongu[dongu.index(f"step {ad} "):]
         assert '--defter "$STATE/hipotezler.sqlite3"' in blok[:blok.index("\n#")], ad
+
+
+def test_urun_adi_olmayan_sorun_da_hafizasini_bulur():
+    """v0.7.20'nin ilk iki döngüsünde denenen yedi çözümün hiçbiri defterde karşılık bulamadı: eşleme yalnız ürün ve hayvan adına bakıyordu."""
+    kayit = od.arastirma_kayitlari([_sentez("Küçük işletmelerin ortak makine kullanımı", "tutarlı", kimlik="hvz-1"), _sentez("Güneş enerjili soğuk depo", "tutarlı", kimlik="hvz-2"),
+                                    _sentez("Pamukta damla sulama", "faydasız", kimlik="hvz-3"), _sentez("Zeytinde makineli hasat", "tutarlı", kimlik="hvz-4")])
+    assert ["ortak makine" in x for x in od.hatirla("Makine pahalı, yılın çoğunda boş duruyor. Ortak makine kullanımı", kayit)] == [True]
+    assert ["soğuk depo" in x for x in od.hatirla("Soğuk hava deposuna giren meyve neden bozuluyor. Güneş enerjisiyle soğutma", kayit)] == [True]
+    assert od.hatirla("Bilgi neden dağınık", kayit) == [], "ilgisi olmayan kayıt gelmez"
+    assert not any("Pamukta" in x for x in od.hatirla("Mısırda damla sulama neden tıkanıyor", kayit)), "başka ürünün sonucu yalnız sözcük benzerliğiyle taşınmaz"
