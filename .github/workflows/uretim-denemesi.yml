@@ -111,7 +111,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-          ref: b53d44150ed8b234c67c1c0a978b36898e82655d
+          ref: b294efb329795bda0d758210c36bf18326458c69
           path: kod
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -119,6 +119,11 @@ jobs:
       - run: pip install -q -r kod/requirements.txt
       - working-directory: kod
         run: |
+          sudo install -d -m 777 /etc/agroengine/searxng
+          sed "s/__AGROENGINE_SECRET__/$(openssl rand -hex 32)/" deploy/searxng/settings.yml > /etc/agroengine/searxng/settings.yml
+          docker compose -f deploy/searxng/compose.yaml up -d --quiet-pull
+          for i in $(seq 20); do curl -fsS --max-time 20 "http://127.0.0.1:8888/search?q=wheat+yield&format=json" -o ara.json && break; sleep 3; done
+          python -c "import json;d=json.load(open('ara.json'));print('SEARX',len(d['results']),d.get('unresponsive_engines'))" || true
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef hazine.duckdb
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef tuik.duckdb --ad tuik
           python ../olcum/scripts/bag_sinavi.py hazine.duckdb
