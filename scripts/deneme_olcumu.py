@@ -12,7 +12,7 @@ from app.analysis_queue import Queue
 def gelecek(n):
     b = time.monotonic()
     r = gm.calistir("cikti", hazine, hazine, hipotezler="hip.sqlite3")
-    print(f"GELECEK {n} {round(time.monotonic() - b)} sn", json.dumps({k: r[k] for k in ("ders", "umut_veren", "atlanan", "elenen", "hatalar", "toplam")}, ensure_ascii=False), flush=True)
+    print(f"GELECEK {n} {round(time.monotonic() - b)} sn", json.dumps({k: r[k] for k in ("ders", "umut_veren", "aranan", "yeni_yayin", "bosluk", "atlanan", "elenen", "hatalar", "toplam")}, ensure_ascii=False), flush=True)
 
 
 for i in range(tur):
