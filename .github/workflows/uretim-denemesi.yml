@@ -91,5 +91,6 @@ jobs:
           EN_COK: ${{ inputs.en_cok }}
           MODEL_KAPALI: ''
           MODEL_ORDER: nanogpt
+          NANOGPT_MODEL: deepseek/deepseek-v4-pro-0813
           PAID_PROVIDERS: nanogpt
           NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
