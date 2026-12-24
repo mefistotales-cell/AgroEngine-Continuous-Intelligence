@@ -507,18 +507,20 @@ def nanogpt(payload,system=None,post=None):
     _announce("nanogpt",model)
     body={"model":model,"max_tokens":16000,"temperature":0.3,"response_format":{"type":"json_object"},
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
-    for bekle in (*NANOGPT_BEKLEME,None):
-        try:
-            data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
-            break
-        except RuntimeError as h:
-            if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
-            time.sleep(bekle)
+    def iste():
+        for bekle in (*NANOGPT_BEKLEME,None):
+            try:
+                data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+                return data["choices"][0]["message"]["content"] or "",data["choices"][0].get("finish_reason")=="length"
+            except RuntimeError as h:
+                if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
+                time.sleep(bekle)
     try:
-        text=data["choices"][0]["message"]["content"] or ""
-        if data["choices"][0].get("finish_reason")=="length":raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
+        text,kesik=iste()
+        if kesik:text,kesik=iste()  # model düşünürken sınıra takılıyor; bir kez daha sorulur (24 Aralık 2026: üç yazı denetimsiz bekledi)
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("NanoGPT yanıtında metin yok") from None
+    if kesik:raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
     return _json_object(text,"nanogpt",model)
 
 def ollama(payload,system=None):

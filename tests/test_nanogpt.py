@@ -69,10 +69,13 @@ def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch
     sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
     with pytest.raises(RuntimeError, match="402"):
         md.nanogpt({}, post=post)
-    sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
+    kesik = {"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}
+    sira[:] = [kesik, {"choices": [{"finish_reason": "stop", "message": {"content": '{"a": 2}'}}]}]
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 2} and sira == [], "yarıda kesilen cevap bir kez daha sorulur"
+    sira[:] = [kesik, kesik, {"choices": []}]
     with pytest.raises(RuntimeError, match="kesildi"):
         md.nanogpt({}, post=post)
-    assert uyku == [3, 6]
+    assert uyku == [3, 6] and len(sira) == 1, "ikinci kez de kesilirse üçüncü istek gitmez"
 
 
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):
