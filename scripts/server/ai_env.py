@@ -14,7 +14,8 @@ ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "NANOGPT
 # Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
 # 23 Aralık 2026: yazan ve ikinci bakışla denetleyen DeepSeek. Gemini çıkarıldı, anahtarı sunucuya taşınmaz; Claude, Groq ve OpenRouter kodda
 # kapalı (app/model_router.py KAPALI).
-# NanoGPT paketindeki DeepSeek V4 Pro (editör, 23 Aralık 2026) yalnız yazı ve çözüm adımlarında yazar (cycle.sh YAZI_SIRASI); denetçi ve öteki
+# 24 Aralık 2026: ilk iki denetçi aynı paketteki GLM 5.3 ve 5.4 (app/model_draft.py NANOGPT_DENETCI); ayrı ayar istemez. DeepSeek onlardan sonra denetler.
+# NanoGPT paketindeki DeepSeek V4 Pro (editör, 23 Aralık 2026) yalnız yazı ve çözüm adımlarında yazar (cycle.sh YAZI_SIRASI); öteki
 # adımlar DeepSeek'tedir: denetçi sınavında V4 Pro zor metinlerde 12 hatanın 7'sini yakaladı. DeepSeek cevap vermezse her adımda yedek
 # olarak o dener (app/model_router.py YEDEK). Anahtar yoksa ya da paket biterse DeepSeek yazar.
 # DeepSeek'in 2 USD bakiye tabanı kodda

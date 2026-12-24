@@ -60,6 +60,8 @@ def _denetim_notu(denetim) -> str:
     sorunlar = "; ".join(str(x) for x in d.get("issues") or [])
     ad = "Yapay zekâ denetimi (yazan sağlayıcının ikinci bakışı, bağımsız değil)" if d.get("bagimsiz") is False else "Bağımsız yapay zekâ denetimi"
     yedek = " Asıl denetçi cevap vermediği için yedek model denetledi; dikkatle okuyun." if d.get("reviewer") == model_router.YEDEK else ""
+    if "ikinci_denetci" in d:
+        yedek = " İki ayrı model denetledi." if d["ikinci_denetci"] else " İkinci denetçi cevap vermedi; bir model denetledi."
     return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "." + yedek
 
 

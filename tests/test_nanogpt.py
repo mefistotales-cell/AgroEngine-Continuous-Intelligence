@@ -1,4 +1,5 @@
-"""NanoGPT bağlantısı (DeepSeek V4 Pro, paket): yazar V4 Pro, denetçi DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
+"""NanoGPT bağlantısı (paket): yazar DeepSeek V4 Pro, denetçiler GLM 5.3 ve 5.4, ikisi de susarsa DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def _sunucu(monkeypatch, sira):
     monkeypatch.setattr(r, "USAGE", [])
 
 
-def test_paket_modeli_yazar_deepseek_denetler(monkeypatch):
+def test_paket_modeli_yazar_baska_model_denetler(monkeypatch):
     dongu = (Path(__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
     assert 'YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"' in dongu
     for adim in ("cozum_uretici", "yazi_masasi"):
@@ -35,7 +36,9 @@ def test_paket_modeli_yazar_deepseek_denetler(monkeypatch):
     monkeypatch.setattr(r, "providers", lambda: {ad: lambda *a, ad=ad: giden.append(ad) or '{"x": 1}' for ad in r.KEYS})
     r.route("{}", validate=lambda t: True)
     assert r.last_provider() == "nanogpt"
-    assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden == ["nanogpt", "deepseek"]
+    assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden == ["nanogpt", "nanogpt_denetci"]
+    monkeypatch.setattr(r, "cooling", lambda n, now=None: (datetime(2030, 1, 1), "x") if n in r.PAKET_DENETCILERI else None)
+    assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden[-1] == "deepseek", "iki denetçi de susarsa DeepSeek denetler"
 
 
 def test_paket_bitince_deepseek_surdurur(monkeypatch):
@@ -45,7 +48,7 @@ def test_paket_bitince_deepseek_surdurur(monkeypatch):
     def paket(*a):
         giden.append("nanogpt")
         raise RuntimeError("HTTP 402: insufficient balance")
-    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": paket, "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
+    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": paket, **dict.fromkeys(r.PAKET_DENETCILERI, paket), "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
     for _ in range(2):
         r.route("{}", validate=lambda t: True)
         assert r.last_provider() == "deepseek"
@@ -69,10 +72,37 @@ def test_eszamanli_istek_siniri_dolunca_bekler_baska_hatada_beklemez(monkeypatch
     sira[:] = [RuntimeError("HTTP 402 insufficient balance")]
     with pytest.raises(RuntimeError, match="402"):
         md.nanogpt({}, post=post)
-    sira[:] = [{"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}]
+    kesik = {"choices": [{"finish_reason": "length", "message": {"content": '{"a": 1'}}]}
+    sira[:] = [kesik, {"choices": [{"finish_reason": "stop", "message": {"content": '{"a": 2}'}}]}]
+    assert json.loads(md.nanogpt({}, post=post)) == {"a": 2} and sira == [], "yarıda kesilen cevap bir kez daha sorulur"
+    sira[:] = [kesik, kesik, {"choices": []}]
     with pytest.raises(RuntimeError, match="kesildi"):
         md.nanogpt({}, post=post)
-    assert uyku == [3, 6]
+    assert uyku == [3, 6] and len(sira) == 1, "ikinci kez de kesilirse üçüncü istek gitmez"
+
+
+def test_denetci_izni_ve_anahtari_paketle_ortaktir(monkeypatch):
+    monkeypatch.delenv("MODEL_KAPALI", raising=False)
+    izinli = ENV | {"PAID_PROVIDERS": "deepseek,nanogpt"}
+    assert r.review_order(izinli)[:2] == list(r.PAKET_DENETCILERI) and not set(r.PAKET_DENETCILERI) & set(r.order(izinli)), "denetler, yazmaz"
+    assert "nanogpt_denetci" not in r.review_order(ENV | {"PAID_PROVIDERS": "deepseek"})
+    assert "nanogpt_denetci" not in r.review_order(izinli | {"NANOGPT_API_KEY": ""})
+    monkeypatch.setenv("MODEL_KAPALI", "nanogpt")
+    assert r.review_order(izinli) == ["deepseek"], "paket kapatılınca denetçisi de kapanır"
+
+
+def test_denetci_yazandan_ayri_modeli_cagirir(monkeypatch):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.setenv("NANOGPT_MODEL", "x/y")
+    for ad in ("NANOGPT_DENETCI_MODEL", "NANOGPT_DENETCI2_MODEL"):
+        monkeypatch.delenv(ad, raising=False)
+    giden = []
+
+    def post(url, body, headers, timeout):
+        giden.append((url, body["model"]))
+        return {"choices": [{"message": {"content": '{"a": 1}'}}]}
+    md.nanogpt({}, post=post), md.nanogpt_denetci({}, post=post), md.nanogpt_denetci2({}, post=post)
+    assert [m for _, m in giden] == ["x/y", md.NANOGPT_DENETCI, md.NANOGPT_DENETCI2] and all("/subscription/" in u for u, _ in giden), "hepsi yalnız paketten"
 
 
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):

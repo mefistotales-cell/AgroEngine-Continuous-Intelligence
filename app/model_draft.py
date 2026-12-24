@@ -499,27 +499,42 @@ def deepseek(payload,system=None,get=None,post=None):
 NANOGPT_URL="https://nano-gpt.com/api/subscription/v1"
 NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
 
-def nanogpt(payload,system=None,post=None):
+# Denetçiler (editör, 24 Aralık 2026: "en iyi modeli seç", "denetse en iyi 2 sini"): aynı pakette, yazandan farklı iki model. Denetçi sınavında
+# GLM 5.3 dört koşuda 26 hatanın 23-26'sını buldu, ikisi birlikte eşleştirilen koşularda hepsini; yazan V4 Pro 18'ini bulmuştu.
+# NANOGPT_DENETCI_MODEL ve NANOGPT_DENETCI2_MODEL ile değiştirilir.
+NANOGPT_DENETCI,NANOGPT_DENETCI2="z-ai/glm-5.3","z-ai/glm-5.4"
+
+def nanogpt_denetci(payload,system=None,post=None):
+    """NanoGPT paketindeki birinci denetçi. Yazmaz; yalnız denetim sırasında çağrılır (app/model_router.py DENETCILER)."""
+    return nanogpt(payload,system,post,model=os.environ.get("NANOGPT_DENETCI_MODEL") or NANOGPT_DENETCI,ad="nanogpt_denetci")
+
+def nanogpt_denetci2(payload,system=None,post=None):
+    """İkinci denetçi: aynı metne birincinin kararını görmeden bakar."""
+    return nanogpt(payload,system,post,model=os.environ.get("NANOGPT_DENETCI2_MODEL") or NANOGPT_DENETCI2,ad="nanogpt_denetci2")
+
+def nanogpt(payload,system=None,post=None,model=None,ad="nanogpt"):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
     satar, varsayılan seçilmez; sunucuda DeepSeek V4 Pro (scripts/server/ai_env.py). Metinler aracıdan geçer."""
-    key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
+    key,model=os.environ.get("NANOGPT_API_KEY"),model or os.environ.get("NANOGPT_MODEL")
     if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
-    _announce("nanogpt",model)
+    _announce(ad,model)
     body={"model":model,"max_tokens":16000,"temperature":0.3,"response_format":{"type":"json_object"},
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
-    for bekle in (*NANOGPT_BEKLEME,None):
-        try:
-            data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
-            break
-        except RuntimeError as h:
-            if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
-            time.sleep(bekle)
+    def iste():
+        for bekle in (*NANOGPT_BEKLEME,None):
+            try:
+                data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+                return data["choices"][0]["message"]["content"] or "",data["choices"][0].get("finish_reason")=="length"
+            except RuntimeError as h:
+                if bekle is None or not re.search(r"HTTP 429 Too many (?:concurrent )?requests",str(h)):raise
+                time.sleep(bekle)
     try:
-        text=data["choices"][0]["message"]["content"] or ""
-        if data["choices"][0].get("finish_reason")=="length":raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
+        text,kesik=iste()
+        if kesik:text,kesik=iste()  # model düşünürken sınıra takılıyor; bir kez daha sorulur (24 Aralık 2026: üç yazı denetimsiz bekledi)
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("NanoGPT yanıtında metin yok") from None
-    return _json_object(text,"nanogpt",model)
+    if kesik:raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
+    return _json_object(text,ad,model)
 
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
