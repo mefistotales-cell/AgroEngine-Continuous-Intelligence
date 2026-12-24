@@ -38,6 +38,7 @@ import re
 from statistics import median
 from urllib.parse import urlsplit
 
+from app import yanit
 from app.consistency import open_archive_db
 
 V2_KATMAN = "Raporlama ve görselleştirme"
@@ -272,7 +273,7 @@ def yaz(arsiv, out, gecmis, bugun: date | None = None) -> dict:
     """Raporu yazar; biten haftayı bir kez geçmişe ekler (sonradan değişmez)."""
     r = rapor(arsiv, bugun)
     gecmis = Path(gecmis)
-    haftalar = json.loads(gecmis.read_text(encoding="utf-8")) if gecmis.exists() else []
+    haftalar = [h for h in yanit.kayitlar(json.loads(gecmis.read_text(encoding="utf-8"))) if h.get("bas")] if gecmis.exists() else []
     hafta = r.pop("biten_hafta")
     if hafta["olculen_gun"] and hafta["bas"] not in {h["bas"] for h in haftalar}:
         haftalar = [*haftalar, hafta][-SAKLANAN_HAFTA:]

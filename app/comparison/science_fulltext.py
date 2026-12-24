@@ -44,6 +44,7 @@ from urllib.parse import urlsplit
 from app import arastirma_dersleri as ad
 from app import robots_gate
 from app.knowledge import revision
+from app.yanit import kayitlar
 
 AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 CONFIG = "config/bilim_tam_metin.json"
@@ -154,7 +155,7 @@ def epmc_lookup(dois, cfg, get):
         q = " OR ".join(f'DOI:"{d}"' for d in dois[i:i + e["batch"]])
         url = e["base"] + "/search?" + urllib.parse.urlencode({"query": q, "resultType": "core", "format": "json",
                                                                "pageSize": "100"})
-        for x in json.loads(get(url)).get("resultList", {}).get("result", []):
+        for x in kayitlar(json.loads(get(url)), "resultList", "result"):
             if x.get("doi"):
                 out[x["doi"].lower()] = x
     return out
@@ -718,7 +719,7 @@ def epmc_search(query, cfg, get, n, from_year=2016, affiliation=None):
     q = f'(TITLE_ABS:({query})){aff} AND OPEN_ACCESS:y AND IN_PMC:y AND PUB_YEAR:[{from_year} TO 2100] AND ({EPMC_LICENSES})'
     url = cfg["europe_pmc"]["base"] + "/search?" + urllib.parse.urlencode(
         {"query": q, "resultType": "core", "format": "json", "pageSize": str(max(n * 2, 10))})
-    return [r for r in json.loads(get(url)).get("resultList", {}).get("result", []) if epmc_open(r) and r.get("doi")][:n]
+    return [r for r in kayitlar(json.loads(get(url)), "resultList", "result") if epmc_open(r) and r.get("doi")][:n]
 
 
 def seed(requests, cfg_path=CONFIG, get=None, robots=None, per_request=5, today=None, known=()):

@@ -1,12 +1,14 @@
 """Olgunluk karnesi: çalışan prototip ürün olmaya ne kadar yakın? (editör isteği, 23 Aralık 2026)
 
-Her döngüde dört eksik ölçülür. Tahmin yoktur; ölçülemeyen alan None kalır ve "ölçülemedi" diye görünür.
+Her döngüde üç eksik ölçülür; saha sonraki aşamadır. Tahmin yoktur; ölçülemeyen alan None kalır ve "ölçülemedi" diye görünür.
 
   kararlilik : son 7 ve 30 günde hatasız biten döngünün payı (hedef %99, docs/PILOT_30_GUN.md), en son hatasız geçen süre ve en çok
                düşen adımlar. Yayın kurulumu için duran süre döngü sayılmaz, `en_uzun_ara_saat` onu ayrıca gösterir.
   kalite     : son 7 günde yazılan yazıların kaçı kod denetiminde notsuz: çıkarılan cümle, üslup notu, editör notu yok. En sık notlar ve
                editörün paneldeki son kararları (onay, düzeltme, ret) ayrıca durur. Notsuz yazı onaylanmış yazı demek değildir.
-  saha       : config/saha_denemeleri.json içindeki gerçek denemeler (app/saha_denemesi.py).
+  saha       : config/saha_denemeleri.json içindeki gerçek denemeler (app/saha_denemesi.py). Editör kararı (23 Aralık 2026): sahaya proje
+               olgunlaşınca, hipotezleri denemek için çıkılır. Bugünkü eksik sayılmaz, `sonraki_asama` alanında durur; tarlada
+               sınanmamış öneri yine sınanmış gösterilmez.
   ogrenme    : sistemin kendi sonuçlarını birleştirerek kurduğu fikirlerin akıbeti: kurulan, yayınlarla sınanan, desteklenen, yazıya dönen
                ve yeni bir fikre dayanak olan (halkanın kapandığı yer). Fikrin metni rapora girmez.
   son_gun    : son 24 saatte denetim, veri tutarlılığı ve panel kuyruğu birlikte (app/gun_izleme.py).
@@ -88,7 +90,7 @@ def ogrenme(konular: dict | None, sonuclar: dict[str, dict], yazilar: set[str]) 
 
 def eksikler(r: dict) -> list[str]:
     """Editörün okuyacağı kısa cümleler: ürün demek için ne eksik."""
-    k, y, s, p = r["kararlilik"]["hafta"], r["kalite"], r["saha"], r["yayin"]
+    k, y, p = r["kararlilik"]["hafta"], r["kalite"], r["yayin"]
     tr = lambda v: f"{v:g}".replace(".", ",")
     out = []
     if k["yuzde"] is None:
@@ -99,13 +101,19 @@ def eksikler(r: dict) -> list[str]:
         out.append(f"Yazı kalitesi: yeni kurallarla yazılmış {y['yazi']} yazı var, oran için yetersiz.")
     elif y["notsuz_yuzde"] < HEDEF_NOTSUZ:
         out.append(f"Yazı kalitesi: son 7 günde yazıların yüzde {tr(y['notsuz_yuzde'])} kadarı notsuz; hedef yüzde {tr(HEDEF_NOTSUZ)}.")
-    if not s["biten"]:
-        out.append(f"Saha kanıtı: biten deneme yok ({s['suren']} sürüyor, {s['planlanan']} planlandı).")
     if p["onaylanan"] is None:
         out.append("Yayın: panel sayısı okunamadı.")
     elif p["bekleyen"]:
         out.append(f"Yayın: {p['onaylanan']} yazı onaylı, {p['bekleyen']} yazı onay bekliyor; siteye gönderimi editör yapar.")
     return out
+
+
+def sonraki_asama(r: dict) -> list[str]:
+    """Bugünün işi olmayan ama unutulmayacak adımlar; eksik listesine girmez."""
+    s = r["saha"]
+    if s["biten"]:
+        return []
+    return [f"Saha: proje olgunlaşınca hipotezler tarlada denenecek; bugüne kadar tarlada sınanmış öneri yok ({s['suren']} sürüyor, {s['planlanan']} planlandı)."]
 
 
 def _havuz(yol) -> dict | None:
@@ -141,14 +149,14 @@ def calistir(out, arsiv, kosu, kosular=None, simdi=None, panel=None, havuz=None,
          "ogrenme": ogrenme(_havuz(havuz), sentez, yazilar),
          "son_gun": gun_izleme.degerlendir(gun_izleme.guncelle(gecmis_yolu, kosu, kosular, panel["bekleyen"] if panel else None), datetime.strptime(kosu.name, "%Y%m%dT%H%M%SZ")),
          "publish_enabled": False}
-    r["eksikler"] = eksikler(r)
+    r["eksikler"], r["sonraki_asama"] = eksikler(r), sonraki_asama(r)
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "olgunluk.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return r
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Dört eksiğin ölçümü: kararlılık, yazı kalitesi, saha kanıtı, yayın (yayın yok)")
+    p = argparse.ArgumentParser(description="Üç eksiğin ölçümü: kararlılık, yazı kalitesi, yayın; saha sonraki aşama (yayın yok)")
     p.add_argument("cikti")
     p.add_argument("--arsiv", required=True)
     p.add_argument("--kosu", required=True)

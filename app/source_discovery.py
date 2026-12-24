@@ -22,6 +22,7 @@ from pathlib import Path
 from defusedxml import ElementTree as ET
 
 from app.source_intake import AGENT, Links, allowed, fetch
+from app.yanit import birlestir
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATHS = ("/feed", "/feed/", "/rss", "/rss.xml", "/feed.xml", "/atom.xml", "/index.xml", "/feeds/posts/default")
@@ -94,7 +95,7 @@ def verify(source, fetcher=fetch):
         raw, final = fetcher(home, hosts)
         parser = Links()
         parser.feed(raw.decode("utf-8", errors="replace"))
-        candidates += [urllib.parse.urljoin(final, x) for x in parser.feeds]
+        candidates += [u for u in (birlestir(final, x) for x in parser.feeds) if u]
     except Exception as e:
         out["homepage_error"] = str(e)[:120]
     root = "https://" + urllib.parse.urlsplit(home).hostname

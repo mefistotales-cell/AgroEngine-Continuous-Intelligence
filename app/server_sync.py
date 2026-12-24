@@ -151,7 +151,7 @@ RAPORLAR = {
     "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "bilgi_bekcisi": "bilgi-bekcisi.json", "ai_drafts": "drafts-report.json",
     "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
     "soru_taramasi": "soru-taramasi.json", "kunye_okuyucu": "kunye-okuma.json", "sorun_avcisi": "sorun-avcisi.json", "talep_masasi": "talep-masasi.json", "hipotez_motoru": "hipotez-motoru.json", "cozum_uretici": "cozum-uretici.json",
-    "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
+    "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json", "durum_bekcisi": "durum-bekcisi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json", "bulgu_dogrulama": "bulgu-dogrulama.json", "ongoru_defteri": "ongoru-defteri.json", "hipotez_kesfi": "hipotez-kesfi.json",
     "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "arastirma_havuzu": "arastirma-havuzu.json", "yenilik_takibi": "yenilik-takibi.json",
     "motor_sayim": "motor-sayim.json", "kaynak_nobeti": "kaynak-nobeti.json", "olgunluk": "olgunluk.json",

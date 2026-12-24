@@ -12,6 +12,7 @@ from app.site_memory import canonical,inspect,read_inventory
 from app.category_map import classify,classify_topic
 from app.konu_kapisi import tarim_basligi
 from app.sitemap_intake import discover as discover_sitemap
+from app.yanit import birlestir
 
 KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss",
        # TCMB resmî Atom akışı (Alt menü > RSS; 13 Ara 2026): veri yayın takvimi (enflasyon, ödemeler dengesi, anketler).
@@ -378,7 +379,7 @@ def read_once(source,day):
             if source.get("sitemap_url"):
                 return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
             raw,final=fetch(home,hosts,accept=ACCEPT_HTML,truncate=True);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
-            candidates=[urllib.parse.urljoin(final,x) for x in parser.feeds]
+            candidates=[u for u in (birlestir(final, x) for x in parser.feeds) if u]
             feed=next((x for x in candidates if allowed(x,hosts) and rp.can_fetch(AGENT,x)),None)
             if not feed:return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
         if source.get("_robots_kontrol"):

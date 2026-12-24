@@ -39,6 +39,7 @@ from pathlib import Path
 
 from app import robots_gate, tls
 from app.research_network import registry
+from app.yanit import birlestir
 
 AJAN = "AgroEngineResearch"
 UZUN = 30  # sn; boru hattı 7 sn kullanıyor (source_intake.fetch)
@@ -163,7 +164,7 @@ def _ilan_edilen(govde, taban):
         p.feed((govde or b"").decode("utf-8", errors="replace"))
     except Exception:  # noqa: BLE001
         return []
-    return [urllib.parse.urljoin(taban, x) for x in p.feeds]
+    return [u for u in (birlestir(taban, x) for x in p.feeds) if u]
 
 
 def mevcut_hat(kaynak, gun):

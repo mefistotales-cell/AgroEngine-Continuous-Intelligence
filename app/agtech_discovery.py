@@ -14,6 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from app import robots_gate
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = "AgroEngine-Technology/1.0"
@@ -155,7 +156,7 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
                 if kod:
                     break
                 continue
-            works = payload["results"]
+            works = kayitlar(payload, "results")
         except PermissionError as exc:
             errors.append([index, str(exc)])
             kota = kota + 1 if getattr(exc, "http", None) == 429 else ART_ARDA_429
@@ -177,8 +178,8 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
                 results[key] = dict(
                     title=work["title"],
                     doi=key,
-                    openalex=work["id"],
-                    publication_date=work["publication_date"],
+                    openalex=work.get("id"),
+                    publication_date=work.get("publication_date"),
                     venue=source.get("display_name"),
                     venue_id=source.get("id"),
                     work_type=work.get("type"),
@@ -186,8 +187,8 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
                     institutions=sorted(
                         {
                             inst["display_name"]
-                            for a in work["authorships"]
-                            for inst in a["institutions"]
+                            for a in kayitlar(work, "authorships")
+                            for inst in kayitlar(a, "institutions")
                             if inst.get("display_name")
                         }
                     ),
