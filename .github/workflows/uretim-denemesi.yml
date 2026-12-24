@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deneme:
+    if: ${{ !startsWith(inputs.motorlar, 'nanogpt') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -54,3 +55,42 @@ jobs:
           name: uretim-denemesi-${{ github.run_id }}
           retention-days: 14
           path: deneme/cikti
+
+  nanogpt_yokla:
+    # Abonelikteki modeller. Anahtar ve bakiye yazılmaz; hiçbir yere yazmaz.
+    if: inputs.motorlar == 'nanogpt_denetim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/nanogpt_yokla.py
+        env:
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
+
+  nanogpt_denetim:
+    # Hata yakalama sınavı: yeri bilinen hatalı metinler (scripts/denetci_kiyas.py). Yalnız abonelik adresi; hiçbir yere yazmaz.
+    if: inputs.motorlar == 'nanogpt_denetim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        model: [deepseek-chat, z-ai/glm-5.3-flash, z-ai/glm-5.3, openai/gpt-oss-120b, moonshotai/kimi-k2.6, moonshotai/kimi-k2.5, 'qwen/qwen3.8-27b', mistralai/mistral-small-4-119b-2603, minimax/minimax-m2.5, openai/gpt-6-luna]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - run: |
+          for k in kolay zor uzun; do python scripts/denetci_kiyas.py --saglayici nanogpt --ad "$NANOGPT_MODEL" --kume $k & done; wait
+        env:
+          MODEL_KAPALI: ''
+          PAID_PROVIDERS: nanogpt
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
+          NANOGPT_MODEL: ${{ matrix.model }}
