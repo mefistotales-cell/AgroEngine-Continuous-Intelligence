@@ -5,7 +5,7 @@ Bu depoda çalışan her yapay zekâ ajanı (Claude, Codex vb.) bu kurallara uya
 ## Ana amaç (editör yönü, 24 Aralık 2026)
 
 **Bulunanlardan yeni olanı bulmak, dünyanın nereye evrileceğini senaryolarla kurmak ve bulunanın sahada uygulanmasını sağlamak.** Denenmiş olanı bulup
-anlatmak amaç değildir; denenmiş araştırma yeni fikrin malzemesi ve dayanağıdır. Yol: senaryo ve ihtiyaç → hipotez → deneme → sonuç (tutan ya da tutmayan) →
+anlatmak amaç değildir; denenmiş araştırma yeni fikrin malzemesi ve dayanağıdır. Her iş öğrenme defteriyle başlar (`app/ogrenme_defteri.py`) ve sonucunu oraya yazar; defter silinmez, birikir. Yol: senaryo ve ihtiyaç → hipotez → deneme → sonuç (tutan ya da tutmayan) →
 yeni hipotez. Ayrıntı: `docs/AMAC.md`.
 
 - Aşağıdaki **içerik** kuralları (7, 11, 12) bu amaca hizmet eder. Bu amaçla çelişen eski bir içerik kuralı ya da süzgeç yeni fikri durdurmaz: fikir

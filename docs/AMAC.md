@@ -83,6 +83,13 @@ bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması a
    denendiği görülmeyen birleşimi hipotez motoruna verir.
 3. **Uygulama:** senaryonun ihtiyacı ve eleğin birleşimi hipotez olur, hipotez deneme planına, plan sahaya iner. Geçmişte tutan iş değişen koşulda
    tutmayabilir; tutmayan sonucun geri yazılması öğrenmenin kendisidir.
+4. **Biriken hafıza** (`app/ogrenme_defteri.py`; editör, 24 Aralık 2026: "Yeni iş, birikmiş hafızadan başlar"):
+   - Yeni iş taramadan değil defterden başlar: bu konuda ne denendi, ne tuttu, ne neden tutmadı. Tarama ancak hafızada olmayan ya da eskimiş kanıt içindir.
+   - Her deneme aynı biçimde yazılır: hipotez, koşul, kaynak, sonuç, neden. Tutmayan da yazılır.
+   - Kayıtlar sorun, ürün, il, iklim, kaynak ve önceki kayıtla bağlıdır; "kurak yılda buğdayda ne denedik" tek sorgudur.
+   - Yeni hipotez, aynı yerde tutanla tutmayanın farkından kurulur.
+   - Defter silinmez, üzerine yazılmaz. Yeni sonuç eklenir, eskisinin geçerli olup olmadığı işaretlenir.
+   - Öğrenme her döngüde ölçülür (`hafiza_sinavi`): ilgili sonucu olan yeni işlerin kaçı ona dayandı?
 
 ## Hibrit otonom ve az masraf
 

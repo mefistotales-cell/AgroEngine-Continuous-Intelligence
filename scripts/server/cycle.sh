@@ -224,9 +224,10 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Gelecek motoru (24 Aralık 2026, editör yönü: "dünyanın nereye gideceğini, neye evrileceğini senaryolarla, denemelerle"): 5, 10 ve 20 yıl sonrası
-# için senaryo, doğacak ihtiyaç ve bugün denenecek iş. İhtiyaç hipotez motoruna malzeme olur. Senaryo olasılıktır, bulgu değildir. Yayın yok.
+# için senaryo, doğacak ihtiyaç ve bugün denenecek iş. İş öğrenme defteriyle başlar, her senaryo sınanır, sonucu deftere ve senaryoya döner (app/ogrenme_defteri.py). İhtiyaç hipotez motoruna malzeme olur. Senaryo olasılıktır, bulgu değildir. Yayın yok.
 step gelecek_motoru timeout 480 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3"
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3" \
+  --tuik "$STATE/tuik.duckdb" --varsayim "$STATE/varsayimlar.json"
 # Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
 # hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
 step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \

@@ -27,6 +27,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
+from itertools import zip_longest
 import json
 from pathlib import Path
 import re
@@ -38,7 +39,7 @@ from app.analysis_queue import Queue, not_configured
 from app.yenilik_takibi import _json
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
-TUR_BASINA, TUR_SAYISI, YIGIN = 7, 3, 300  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca döngüde tek istek
+TUR_BASINA, TUR_SAYISI, YIGIN = 7, 3, 60  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca yalnız öğrenme turu kurulur, süre sınamaya kalır
 YENI, ESKI, KENDI, ONCEKI, YENI_GUN = 12, 20, 8, 12, 14
 SONUC_ARAMA, ARIZA = 6, 3  # döngüde uygulaması araştırılan biten hipotez; art arda bu kadar cevapsız istekten sonra yapay zekâya sorulmaz
 BIRLESIM, BIRLESIM_ARAMA = 14, 22  # birleşim turlarına giren aday (istekte TUR_BASINA); dünyada denenmiş mi diye döngüde aranan aday
@@ -182,7 +183,9 @@ def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gu
     out = [{"no": f"B{i}", "kimlik": y["doi"], "metin": f"{y['baslik'][:140]}: {y['cumleler'][0][:260]}"} for i, y in enumerate(yeni + eski, 1)]
     kendi = sorted(ciktilar, key=lambda c: _sira(c["kimlik"], tur))[:KENDI]
     out += [{"no": f"S{i}", "kimlik": c["kimlik"], "metin": f"{c['baslik']}: {c['oz'][:260]}"} for i, c in enumerate(kendi, 1)]
-    onceki = sorted((k for k, h in hipotezler.items() if h["durum"] in BITEN), key=lambda k: _sira(k, tur))[:ONCEKI]
+    # Yeni iş önce kendisiyle ilgili eski sonuca bakar: turun konularına en yakın bitmiş hipotezler, kalan yere karışık olanlar.
+    konusu = cozum_kesfi._kokler([tr for _, tr, _ in (siradaki(tur) if yayinlar else [])])
+    onceki = sorted((k for k, h in hipotezler.items() if h["durum"] in BITEN), key=lambda k: (-len(konusu & cozum_kesfi._kokler([hipotezler[k]["hipotez"]])), _sira(k, tur)))[:ONCEKI]
     out += [{"no": f"H{i}", "kimlik": k, "metin": f"{hipotezler[k]['hipotez']} Sonuç: {ozet(hipotezler[k])}"} for i, k in enumerate(onceki, 1)]
     out += [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"]} for i, x in enumerate(sorted(saha, key=lambda x: _sira(x["kimlik"], tur))[:ONCEKI], 1)]
     ustune = {k for h in hipotezler.values() for k in h["dayanak"]}
@@ -200,18 +203,24 @@ def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gu
     return out + [{"no": f"E{i}", **e} for i, e in enumerate(sorted(elenen, key=lambda e: _sira(e["kimlik"], tur))[:ELENEN], 1)]
 
 
-def ogrenme_malzemesi(yayinlar: dict, hipotezler: dict, tur: int, saha: list[dict] = ()) -> list[dict]:
+def ogrenme_malzemesi(yayinlar: dict, hipotezler: dict, tur: int, saha: list[dict] = (), karsit: list[tuple] = ()) -> list[dict]:
     """Öğrenme turunun malzemesi: sonucu alınmış ama üstüne henüz hipotez kurulmamış hipotezler (H) ve saha denemeleri (T), yanlarında kanıt yayınları.
     Böylesi yoksa boş: tur atlanır. Hüküm verilememiş (okunamadı) hipotezden ders çıkmaz.
     24 Aralık 2026: 167 hipotezin yalnız 1'i önceki bir sonuçtan doğmuştu; sonuçlar malzemede vardı ama kullanılması zorunlu değildi."""
     ustune = {k for h in hipotezler.values() for k in h["dayanak"]}
     t = [x for x in saha if x["kimlik"] not in ustune][:OGRENME]
     h = sorted((k for k, h in hipotezler.items() if h["durum"] in BITEN and h["durum"] != OKUNAMADI and k not in ustune), key=lambda k: _sira(k, tur))[:OGRENME]
-    if not t and not h:
+    # Aynı yerde ayrı sonuç veren çiftler (app/ogrenme_defteri.karsitlar) öne geçer: yeni hipotez, tutanla tutmayanın arasındaki farktan kurulur.
+    karsit = [(a, b, ortak) for a, b, ortak in karsit if not any({a["kimlik"], b["kimlik"]} <= set(x["dayanak"]) for x in hipotezler.values())]
+    cift = {x["kimlik"] for a, b, _ in karsit for x in (a, b)}
+    h, t = [k for k in h if k not in cift][:max(2, OGRENME - len(cift))] if cift else h, [x for x in t if x["kimlik"] not in cift]
+    if not t and not h and not karsit:
         return []
-    out = [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"], "hipotez": x.get("hipotez")} for i, x in enumerate(t, 1)]
+    from app import ogrenme_defteri as od
+    kars = [{"no": f"H{100 + 2 * i + j}", "kimlik": x["kimlik"], "metin": f"KARŞITLIK {i + 1} ({', '.join(ortak)}). {od.cumle(x)}"} for i, (a, b, ortak) in enumerate(karsit) for j, x in enumerate((a, b))]
+    out = kars + [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"], "hipotez": x.get("hipotez")} for i, x in enumerate(t, 1)]
     out += [{"no": f"H{i}", "kimlik": k, "metin": f"{hipotezler[k]['hipotez']} Sonuç: {ozet(hipotezler[k])}"} for i, k in enumerate(h, 1)]
-    ait = [hipotezler[a] for a in [*h, *(x.get("hipotez") for x in t)] if a in hipotezler]
+    ait = [hipotezler[a] for a in [*sorted(cift), *h, *(x.get("hipotez") for x in t)] if a in hipotezler]
     kaynak = [y for x in ait for y in x.get("sonuc_yayin") or []] + [k["doi"] for x in ait for i in x["halkalar"] for k in i.get("kanit") or []]
     oteki = sorted((k for k, y in yayinlar.items() if y["olcum"] and k not in kaynak), key=lambda k: _sira(k, tur))
     secilen = [k for k in dict.fromkeys(kaynak) if k in yayinlar][:OGRENME_YAYINI // 2]
@@ -252,13 +261,51 @@ def coz(metin):
     return v["hipotezler"] if v and isinstance(v.get("hipotezler"), list) else None
 
 
-RAKAM = re.compile(r"(?<![A-Za-z\d])\d")  # sayı; formüldeki rakam (CO2, H2O2) sayı değildir
+RAKAM = re.compile(r"(?<![A-Za-z\d])\d|\byüzde\s", re.I)  # sayı; formüldeki rakam (CO2, H2O2) sayı değildir
 
 
 def _arama(m) -> str | None:
     # Küçük biçim hatası fikri düşürmez: rakamlı sözcük ve noktalama atılır, fazlası kesilir. Türkçe harf kalırsa arama geçersizdir.
     a = " ".join([k for k in re.sub(r"[^\w\s-]", " ", _tek(m).lower()).split() if not re.search(r"\d", k) and k.strip("-")][:8])
     return a if ah.ARAMA.fullmatch(a) and 2 <= len(a.split()) <= 8 else None
+
+
+def hafizadan(hepsi: dict, yayinlar: dict) -> int:
+    """Daha önce hükmü verilmiş iddia yeniden aranmaz ve okunmaz: sonucu, kanıtıyla birlikte hafızadan gelir. Hükümden sonra okunmamış en az
+    EN_AZ_YAYIN yayın geldiyse kanıt eskimiştir, iddia baştan sınanır."""
+    bilinen: dict[str, list] = {}
+    for k, h in hepsi.items():
+        for x in h["halkalar"] if h["durum"] in BITEN else ():
+            if x.get("sonuc") in (DESTEK, CURUK, KARISIK) and not x.get("hafizadan"):
+                for w in cozum_kesfi._kokler([x["iddia"]]):
+                    bilinen.setdefault(w, []).append((k, x))
+    n = 0
+    for h in hepsi.values():
+        for x in h["halkalar"] if h["durum"] == ACIK else ():
+            if x["sonuc"] or x.get("aranan"):
+                continue
+            for k, y in {id(y): (k, y) for w in cozum_kesfi._kokler([x["iddia"]]) for k, y in bilinen.get(w, ())}.values():
+                if ah._benzer(x["iddia"], y["iddia"]) and _yonu(x["iddia"]) == _yonu(y["iddia"]) and sum(b["doi"] not in (y.get("okunan") or []) for b in bul(y, yayinlar)) < EN_AZ_YAYIN:
+                    x.update({a: y[a] for a in ("sonuc", "sayim", "okunan", "kanit") if a in y}, hafizadan=k)
+                    n += 1
+                    break
+    return n
+
+
+def _yonu(iddia: str) -> list[str]:
+    """İddianın yönü: "artırır" ile "azaltır", "korur" ile "korumaz" aynı iddia değildir."""
+    return sorted(set(re.findall(r"\b(art|çoğal|yüksel|azal|düş|kısal|uza|hızlan|yavaşla|geci|iyileş|kötüleş|boz)|(m[ae]z)\b", iddia.lower())))
+
+
+def halka_suz(liste) -> tuple[list[dict], str]:
+    """Sınanabilir halkalar ve ret nedeni. Bozuk halka atılır; geriye iki-dört ayrı iddia kalmalı."""
+    halkalar = [{"iddia": _tek(h.get("iddia"))[:300], "arama": _arama(h.get("arama"))} for h in liste or [] if isinstance(h, dict)] if isinstance(liste, list) else []
+    halkalar = [h for h in halkalar if len(h["iddia"]) >= 15 and h["arama"]]
+    if not 2 <= len(halkalar) <= 4:
+        return [], "iki-dört halka, her birinin iddiası ve rakamsız İngilizce araması olmalı"
+    if any(ah._benzer(a["arama"], b["arama"]) for i, a in enumerate(halkalar) for b in halkalar[:i]):
+        return [], "halkalar aynı şeyi arıyor"
+    return [{**h, "aramalar": [h.pop("arama")], "sonuc": None} for h in halkalar], ""
 
 
 def suz(v, malzemeler: list[dict], hipotezler: dict, ogren: bool = False) -> tuple[dict | None, str]:
@@ -272,22 +319,38 @@ def suz(v, malzemeler: list[dict], hipotezler: dict, ogren: bool = False) -> tup
         return None, "en az iki malzemeye dayanmalı"
     if all(k.startswith(("konu:", "elenen:", "birlesim:", f"{GELECEK}:")) for k in dayanak):
         return None, "konu, elenen yazı, birleşim ve gelecek ihtiyacı tek başına dayanak olmaz"
-    if ogren and not any(k in hipotezler or k.startswith("saha:") for k in dayanak):
+    if ogren and not any(k in hipotezler or k.startswith(("saha:", "kayit:", "varsayim:")) for k in dayanak):
         return None, "öğrenme turunda en az bir kendi sonucumuza (H ya da T) dayanmalı"
     if len(metin) < 40 or len(curuten) < 15 or len(uygulama) < 5:
         return None, "hipotez, çürüten sonuç ya da uygulama yazılmamış"
-    halkalar = [{"iddia": _tek(h.get("iddia"))[:300], "arama": _arama(h.get("arama"))} for h in v.get("halkalar") or [] if isinstance(h, dict)]
-    halkalar = [h for h in halkalar if len(h["iddia"]) >= 15 and h["arama"]]
-    if not 2 <= len(halkalar) <= 4:
-        return None, "iki-dört halka, her birinin iddiası ve rakamsız İngilizce araması olmalı"
-    if any(ah._benzer(a["arama"], b["arama"]) for i, a in enumerate(halkalar) for b in halkalar[:i]):
-        return None, "halkalar aynı şeyi arıyor"
+    halkalar, neden = halka_suz(v.get("halkalar"))
+    if neden:
+        return None, neden
     if RAKAM.search(" ".join([metin, *(h["iddia"] for h in halkalar)])):
         return None, "hipotezde rakam var"
     if any(set(dayanak) == set(h["dayanak"]) or ah._benzer(metin, h["hipotez"]) for h in hipotezler.values()):
         return None, "bu hipotez daha önce kuruldu"
     return {"hipotez": metin[:500], "dayanak": dayanak, "curuten": curuten[:300], "uygulama": uygulama[:120], "uygulama_arama": _arama(v.get("uygulama_arama")),
-            "halkalar": [{**h, "aramalar": [h.pop("arama")], "sonuc": None} for h in halkalar]}, ""
+            "halkalar": halkalar}, ""
+
+
+def senaryo_kimligi(ad: str) -> str:
+    return "hip-" + hashlib.sha256(f"{GELECEK}:{ad}".encode()).hexdigest()[:12]
+
+
+def senaryodan(hepsi: dict, gelecek: dict, gun: date) -> int:
+    """Her senaryo kendi iddialarıyla hipotez olur ve sınanır; yapay zekânın onu seçmesi beklenmez. Kuşağı, dayandığı önceki sonuçtan gelir.
+    24 Aralık 2026 ölçümü: senaryolardan yalnız turun malzemesine düşen birkaçı sınanıyordu, ötekiler yazıldığıyla kalıyordu."""
+    n = 0
+    for ad, s in gelecek.items():
+        k = senaryo_kimligi(ad)
+        if k in hepsi or not s.get("halkalar"):
+            continue
+        n += 1
+        hepsi[k] = {"hipotez": s["hipotez"], "dayanak": list(dict.fromkeys([f"{GELECEK}:{ad}", *s["dayanak"], *s.get("ogrenilen", [])])), "curuten": s["sinama"][:300], "uygulama": s["uygulama"][:120],
+                    "uygulama_arama": s["uygulama_arama"], "halkalar": [{"iddia": x["iddia"], "aramalar": list(x["aramalar"]), "sonuc": None} for x in s["halkalar"]],
+                    "kusak": 1 + max((hepsi[x]["kusak"] for x in s.get("ogrenilen", []) if x in hepsi), default=0), "kuruldu": gun.isoformat(), "durum": ACIK, "sinama": SINAMA_SURUMU, "senaryo": True}
+    return n
 
 
 def istek(d: dict, yayinlar: dict, ciktilar: list[dict], gun: date, elenen: list[dict] = (), bitmis: set = frozenset(), gelecek: dict = {}) -> list[dict]:
@@ -528,7 +591,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     gelecek = gelecekler(kuyruk)
     bitmis = kullanilan([u for t in kuyruk.tasks.values() for u in (t.get("result") or {}).get("kaynaklar") or []]
                         + [u for e in kayitlar if e["kind"] == "synthesis" for u in e.get("sources") or []], hepsi)
-    r = {"durum": "tamam", "yeni": [], "sonuctan_dogan": 0, "sonucu_aranan": 0, "birlesimden_dogan": 0, "gelecekten_dogan": 0, "taranan_birlesim": 0, "birlesim_adayi": 0, "denenmis_birlesim": 0, "elenen": Counter(), "bosluk": 0, "hazinede_hazir": 0, "aranan": 0, "yeni_yayin": 0, "degisen_arama": 0, "yeniden_aranacak": 0, "konu_aranan": [], "sinanan": [], "hatalar": []}
+    r = {"durum": "tamam", "yeni": [], "sonuctan_dogan": 0, "sonucu_aranan": 0, "birlesimden_dogan": 0, "gelecekten_dogan": 0, "senaryodan": 0, "taranan_birlesim": 0, "birlesim_adayi": 0, "denenmis_birlesim": 0, "elenen": Counter(), "bosluk": 0, "hazinede_hazir": 0, "aranan": 0, "yeni_yayin": 0, "degisen_arama": 0, "yeniden_aranacak": 0, "konu_aranan": [], "sinanan": [], "hatalar": []}
     sure = lambda pay=1.0: time.monotonic() - basla < butce_s * pay
 
     def hata(h, nerede):
@@ -550,13 +613,19 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     def acik():
         """Sınanmayı bekleyenler; kanıtı tamamlanmaya en yakın olan önce, eşitse ileri kuşak önce."""
         eksik = lambda h: sum(not x["sonuc"] and bosluk(x, yayinlar) for x in h["halkalar"])
-        return sorted(((k, h) for k, h in hepsi.items() if h["durum"] == ACIK), key=lambda i: (i[1].get("deneme", 0), eksik(i[1]), -i[1]["kusak"], i[1]["kuruldu"]))
+        sirali = sorted(((k, h) for k, h in hepsi.items() if h["durum"] == ACIK), key=lambda i: (i[1].get("deneme", 0), eksik(i[1]), -i[1]["kusak"], i[1]["kuruldu"]))
+        # Senaryodan gelenle öteki sırayla sınanır: biri yığılınca öbürü beklemez.
+        iki = [i for i in sirali if i[1].get("senaryo")], [i for i in sirali if not i[1].get("senaryo")]
+        return [i for cift in zip_longest(*iki) for i in cift if i]
 
-    ilk_tur = d["tur"] + 1
+    from app import ogrenme_defteri as od  # defter bu motoru tanır; içe aktarma burada, daire kurulmasın
+    gecmis, r["defter"] = od.biriktir(durum_yolu, gelecek, gun=gun)  # ilk iş: birikmiş hafıza
+    r["senaryodan"] = senaryodan(hepsi, gelecek, gun)
+    ilk_tur, yigildi = d["tur"] + 1, sum(h["durum"] == ACIK for h in hepsi.values()) > YIGIN
     ist, ag_hatasi = istemci or mp.Istemci(ayrilan=0), 0
     # Birleşim eleği: milyonlarca birleşim kodla taranır; dünyada denenmiş olan ayıklanır, kalanı yapay zekâya gider.
     e, birlesimler = evren(), []
-    elek = birlesim_elegi.ele(yayinlar, e["iklim"] + e["sorun"] + birlesim_elegi.gidisler(), BIRLESIM_ARAMA, set(d["birlesim"]), d["tur"]) if yayinlar else {"taranan": 0, "aday": 0, "secilen": []}
+    elek = birlesim_elegi.ele(yayinlar, e["iklim"] + e["sorun"] + birlesim_elegi.gidisler(), BIRLESIM_ARAMA, set(d["birlesim"]), d["tur"]) if yayinlar and not yigildi else {"taranan": 0, "aday": 0, "secilen": []}
     r.update(taranan_birlesim=elek["taranan"], birlesim_adayi=elek["aday"])
     for x in elek["secilen"]:
         if len(birlesimler) >= BIRLESIM or ag_hatasi >= 2 or not sure(0.15):
@@ -574,13 +643,13 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
 
     def turlar():
         kurulmus = [h["hipotez"] for h in list(hepsi.values())[-60:]]
-        m = ogrenme_malzemesi(yayinlar, hepsi, d["tur"], saha_denemesi.sonuclar())  # önce kendi sonuçlarımızdan öğren, sonra yeni konulara geç
+        m = ogrenme_malzemesi(yayinlar, hepsi, d["tur"], saha_denemesi.sonuclar(), od.karsitlar(gecmis))  # önce kendi sonuçlarımızdan öğren, sonra yeni konulara geç
         if len(m) >= 2 and sure(0.4) and rota.yeter():
             yield m, kurulmus, rota.kopya(), OGRENME_TURU
         for i in range(0, len(birlesimler), TUR_BASINA):
             if sure(0.4) and rota.yeter():
                 yield birlesim_malzemesi(yayinlar, birlesimler[i:i + TUR_BASINA]), kurulmus, rota.kopya(), BIRLESIM_TURU
-        for _ in range(1 if len(acik()) > YIGIN else TUR_SAYISI):
+        for _ in range(0 if yigildi else TUR_SAYISI):
             m = istek(d, yayinlar, ciktilar, gun, elenen, bitmis, gelecek)
             if len(m) >= 2 and sure(0.4) and rota.yeter():
                 yield m, kurulmus, rota.kopya(), ""
@@ -596,6 +665,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
             ai_kopru.bildir(k, *(lambda n: (len(r["yeni"]) > once, n))(ekle(hepsi, cevap, m, gun, r, tarz)))
     depo.yaz(d)
 
+    r["hafizadan_gelen_iddia"] = hafizadan(hepsi, yayinlar)  # bilinen iddia için ne arama ne okuma yapılır
     # Boşluk ve araştırma yapay zekâ istemez: sağlayıcı kesikken de sürer.
     terim = cozum_kesfi.terimler()
     tum = {e["key"]: bool(e["payload"].get("geri_cekildi")) for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else {}
@@ -724,6 +794,9 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     depo.yaz(d)
     ah.durum_yaz(havuz_yolu, havuz)
     depo.c.close()
+    gecmis, son = od.biriktir(durum_yolu, gelecek, gun=gun)  # son iş: bu döngünün sonuçları aynı hafızaya
+    r["defter"] = {**son, "yeni": r["defter"]["yeni"] + son["yeni"]}
+    r["hafiza_sinavi"] = od.sinav(hepsi, gecmis)
     r.update(elenen=dict(r["elenen"]), hatalar=r["hatalar"][:20], etiket=ETIKET, publish_enabled=False, toplam={
         "hipotez": len(hepsi), "durum": dict(Counter(h["durum"] for h in hepsi.values())), "en_ileri_kusak": max((h["kusak"] for h in hepsi.values()), default=0),
         "hipotezden_dogan": sum(h["kusak"] > 1 for h in hepsi.values()), "havuza_giden": sum(bool(h.get("havuz")) for h in hepsi.values()),

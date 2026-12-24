@@ -3,13 +3,15 @@ from datetime import date
 from itertools import islice
 import json
 from pathlib import Path
+import random
+import sqlite3
 import subprocess
 import sys
 import time
 
 import pytest
 
-from app import birlesim_elegi as be, gelecek_motoru as gm, hipotez_motoru as hm, knowledge, makale, panel_besleme, uygulanabilirlik, yazi_masasi
+from app import birlesim_elegi as be, gelecek_motoru as gm, hipotez_motoru as hm, knowledge, makale, ogrenme_defteri as od, panel_besleme, senaryo_sinama as ss, uygulanabilirlik, yazi_masasi
 from app.analysis_queue import Queue
 from tests.ornek_yazi import UYGUN, yazi
 
@@ -28,7 +30,10 @@ def _senaryo(i=0, **degis):
             "turkiye": "İç Anadolu'da kuyuya bağlı çiftçi daha az suyla üretmek zorunda kalabilir.", "kurum": "Kooperatif",
             "ihtiyac": f"{k.capitalize()} için sıra bilinmiyor, karar gecikiyor.", "neden": "Herkes suyu aynı gün istiyor; sıra yazılmadığı için güçlü pompa önce çekiyor, zayıf parsel kuruyor.", "sinama": "Kurak ve yağışlı yılların sulama kayıtları yan yana konur; fark çıkmazsa senaryo düşer.", "sistem": "Sırayla bırakılan su ile alışılmış düzen yan yana konur; hasatta ölçülen fark geri yazılır.", "fikir": "Köyün tarlaları tek bir su defterinde toplanır, dayanıklı parsel suyunu ötekine sırayla bırakabilir.",
             "bugun": "İki komşu parselde suyu sırayla bırakan düzen alışılmış düzenle karşılaştırılır, hasat tartılır.", "isaret": "Kuyuların yaz ortasında daha erken çekilmesi izlenir.",
-            "yanlislayan": "Kuyu düzeyi birkaç kurak yılda da düşmezse senaryo yanlış çıkar.", "dayanak": ["B1", "B2"], "arama": "groundwater irrigation sharing", **degis}
+            "yanlislayan": "Kuyu düzeyi birkaç kurak yılda da düşmezse senaryo yanlış çıkar.", "dayanak": ["B1", "B2"], "arama": "groundwater irrigation sharing",
+            "hipotez": f"Suyu {k} ile sırayla paylaşan komşu parsellerde toplam hasadın korunması beklenir.", "uygulama": f"Sırayla {k} suyu", "uygulama_arama": "alternate field irrigation",
+            "halkalar": [{"iddia": "Kısa susuzluk buğdayda hasadı az düşürür.", "arama": "short drought wheat yield"}, {"iddia": "Bırakılan su öteki parselde hasadı artırır.", "arama": "irrigation transfer maize response"}],
+            "kayit": None, "kullanilan_ders": [], "dersten": "", **degis}
 
 
 class Model:
@@ -41,7 +46,8 @@ class Model:
         out = []
         for h in p["yerler"]:
             no = [y.split(":")[0] for y in h["yayinlar"]][:2]
-            out.append({"no": h["no"], **self.uret(self.n), "dayanak": no})
+            bak = [y.split(":")[0] for y in h["denenenler"]][:1]
+            out.append({"no": h["no"], **self.uret(self.n), "dayanak": no, **({"kullanilan_ders": bak, "dersten": "Önceki sonuç tutmadığı için sıra değiştirildi."} if bak else {})})
             self.n += 1
         return json.dumps({"senaryolar": out}, ensure_ascii=False)
 
@@ -191,24 +197,176 @@ def test_yazilmis_ya_da_editoru_bekleyen_senaryo_siradaki_yeri_tutmaz():
     assert not yazi_masasi._bekler(q, "gelecek|a", {}) and yazi_masasi._bekler(q, "gelecek|a", {f"{yazi_masasi.TUR}|gelecek|a": {}})
 
 
-def _sonuc(ad, durum, deger=None):
-    return {"dayanak": [f"gelecek:{ad}", "10.1/1"], "hipotez": f"{durum} çıkan fikir.", "durum": durum, "deger": deger, "bitti": "2026-12-24", "halkalar": [], "kusak": 1, "uygulama": "u"}
+def _hipotezler(yol, senaryolar, durumlar):
+    """Senaryolar hipotez motorundaki yoldan hipotez olur; sonuçları elle yazılır."""
+    depo, hepsi = hm.Depo(yol), {}
+    hm.senaryodan(hepsi, senaryolar, GUN)
+    for ad, durum in durumlar.items():
+        h = hepsi[hm.senaryo_kimligi(ad)]
+        h.update(durum=durum, bitti="2026-12-24")
+        for x in h["halkalar"]:
+            x["sonuc"] = hm.CURUK if durum == hm.CURUTULDU else hm.DESTEK
+    depo.yaz({"tur": 1, "birlesim": {}, "hipotezler": hepsi})
+    depo.c.close()
+    return hepsi
 
 
-def test_kendi_sonucundan_ogrenir_tutanin_komsusuna_iner_tutmayani_ders_yapar(db, tmp_path, monkeypatch):
-    gm.calistir(tmp_path / "o", db, db, istek=1, rota=Model(_senaryo))
+def test_sinav_yeni_gorevde_onceki_sonuca_bakilir(db, tmp_path):
+    """Öğrenme sınavının 5. kaydı: "Motor hafızayı kullanmıyor. Yeni bir görevde önceki raporlara bakmıyor." Aynı görev hafızayla ve hafızasız verilir."""
+    yol = tmp_path / "h.sqlite3"
+    gm.calistir(tmp_path / "o", db, db, istek=1, rota=Model(_senaryo), hipotezler=yol, gun=GUN)
     g = hm.gelecekler(Queue.load(db))
     tutan, tutmayan = list(g)[:2]
-    hip = {"hip-1": _sonuc(tutan, hm.DESTEKLI), "hip-2": _sonuc(tutmayan, hm.CURUTULDU), "hip-3": {**_sonuc(tutan, hm.ACIK), "bitti": ""}}
-    ders, umut = gm.dersler(g, hip)
-    assert len(ders) == 2 and umut == {(g[tutan]["gidis"], g[tutan]["alan"]), (g[tutan]["alan"], g[tutan]["is"])}, "sonuçlanmamış hipotez ders olmaz"
-    monkeypatch.setattr(hm, "oku", lambda yol: hip)
-    z = Model(_senaryo)
-    r = gm.calistir(tmp_path / "o", db, db, istek=2, rota=z, hipotezler="h.sqlite3")
-    assert r["ders"] == 2 and any(hm.CURUTULDU in x for x in z.istek[0]["dersler"])
-    yer = [h for p in z.istek for h in p["yerler"]]
-    yakin = [h for h in yer if (h["gidis"], h["alan"]) in umut or (h["alan"], h["is"]) in umut]
-    assert len(yer) == 12 and 4 <= len(yakin) <= 6, "üçte biri derinleşir, kalanı yeni yere bakar"
+    hepsi = _hipotezler(yol, g, {tutan: hm.DESTEKLI, tutmayan: hm.CURUTULDU})
+    assert len(hepsi) == 6 and all(h["durum"] == hm.ACIK for k, h in hepsi.items() if k not in (hm.senaryo_kimligi(tutan), hm.senaryo_kimligi(tutmayan))), "her senaryo sınamaya girer, seçilmeyi beklemez"
+    yeni = "Gölgelik altında damlayan hat yalnız gece açılır; kök bölgesi serin kaldığı için bitki gündüzü daha az suyla geçirebilir."
+    bos = tmp_path / "bos.duckdb"
+    bos.write_bytes(db.read_bytes())
+    r = gm.calistir(tmp_path / "o", db, db, istek=3, rota=(z := Model(lambda n: _senaryo(n + 6, fikir=yeni))), hipotezler=yol, gun=GUN)
+    r0 = gm.calistir(tmp_path / "o0", bos, bos, istek=3, rota=(z0 := Model(lambda n: _senaryo(n + 6, fikir=yeni))), hipotezler=tmp_path / "yok.sqlite3", gun=GUN)
+    verilen = lambda z: [(h, d) for p in z.istek for h in p["yerler"] for d in h["denenenler"]]
+    assert r["defter"]["satir"] == r["defter"]["yeni"] == 2 and r["hafizasi_olan"] == r["hafizadan_ogrenen"] == len({id(h) for h, _ in verilen(z)}) >= 4
+    assert any("tutmadı" in d for _, d in verilen(z)) or any("tuttu" in d for _, d in verilen(z))
+    assert not verilen(z0) and r0["hafizasi_olan"] == r0["defter"]["satir"] == 0, "hafızasız kolda ders yoktur: fark hafızadan gelir"
+    g = hm.gelecekler(Queue.load(db))
+    assert g[tutan]["sonuc"]["hukum"] == od.TUTTU and g[tutmayan]["sonuc"]["hukum"] == od.TUTMADI, "sonuç senaryonun üstüne yazılır"
+    ogrenen = {ad: s for ad, s in g.items() if s["ogrenilen"]}
+    hm.senaryodan(hepsi, ogrenen, GUN)
+    assert all(hepsi[hm.senaryo_kimligi(ad)]["kusak"] == 2 for ad in ogrenen), "dersten doğan iş bir sonraki kuşaktır"
+    liste = (tmp_path / "o" / "gelecek-listesi.md").read_text(encoding="utf-8")
+    assert "Sonuç: tutmadı" in liste and "Önceki denemeden öğrenilen: " in liste
+
+
+def _ders(kimlik="hip-1", hukum=od.TUTMADI, tur="yayın", hipotez="Kurak yılda buğdayda sıralı sulama hasadı korur", neden="sıra tutmadı", yer=None, dayanak=(), fikir="", kaynak=("10.1/1",)):
+    return od._kayit(kimlik, tur, hukum, hukum == od.TUTTU, hipotez, neden, kaynak, yer, dayanak, fikir=fikir)
+
+
+def test_hafizaya_bakmayan_ve_tutmayan_cozumu_yineleyen_senaryo_gecmez():
+    d = {"D1": _ders()}
+    bak = {"kullanilan_ders": ["D1", "D9"], "dersten": "Önceki sonuç yüzünden sıra değişti."}
+    assert gm.suz(_senaryo(), {}, gm.Yazilmis(), d)[1].startswith("hafızaya bakmamış")
+    s, _ = gm.suz(_senaryo(**bak), {}, gm.Yazilmis(), d)
+    assert s["ogrenilen"] == ["hip-1"] and s["dersten"], "uydurma numara sayılmaz"
+    s, _ = gm.suz(_senaryo(dersten="O sonuç tarladan, bu iş ise depodan söz ediyor."), {}, gm.Yazilmis(), d)
+    assert s["ogrenilen"] == [], "bakıp uymadığını söyleyen, öğrenmiş sayılmaz"
+    assert gm.suz(_senaryo(**bak), {}, gm.Yazilmis(), {"D1": _ders(fikir=_senaryo()["fikir"])}) == (None, "tutmayan çözümü yineliyor")
+
+
+def test_her_kayit_ayni_bicimde_ve_bagli():
+    """2 ve 3: hipotez, koşul, kaynak, sonuç, neden; "kurak yılda buğdayda ne denedik" tek sorgudur."""
+    k = _ders(hipotez="Adana'da kurak yılda buğdayda azaltılmış toprak işleme nemi korur", dayanak=["hip-0"])
+    assert {"hipotez", "kosul", "kaynaklar", "hukum", "neden"} <= set(k) and k["kosul"]["urun"] == ["buğday"] and k["kosul"]["il"] == ["Adana"]
+    baska = [_ders(f"hip-{i}", hipotez="Sağım hijyeni süt sığırında meme iltihabını azaltır") for i in range(2, 50)]
+    assert [x["kimlik"] for x in od.ilgili("kurak yılda buğdayda ne denedik, ne çıktı", [*baska, k])] == ["hip-1"]
+    assert {x["kimlik"] for x in od.ilgili("süt sığırı", [*baska, k])} == {"hip-2", "hip-3", "hip-4"}
+
+
+def test_defter_yalniz_buyur_eski_sonuc_isaretlenir(tmp_path):
+    yol = tmp_path / "h.sqlite3"
+    d = od.Defter(yol)
+    assert d.ekle([_ders()], GUN) == 1 and d.ekle([_ders()], GUN) == 0
+    assert d.ekle([_ders(neden="yeni yayın da aynı yönde", kaynak=("10.1/1", "10.1/2"))], GUN) == 1
+    assert d.ekle([_ders(hukum=od.TUTTU)], GUN) == 1 and d.ekle([_ders()], GUN) == 1, "eski hükme dönüş de yeni satırdır"
+    for komut in ("DELETE FROM defter", "UPDATE defter SET hukum = 'x'", "DELETE FROM defter_bag", "UPDATE defter_isaret SET durum = 'x'"):
+        with pytest.raises(sqlite3.IntegrityError, match="yalnız eklenir"):
+            d.c.execute(komut)
+    assert [x[0] for x in d.c.execute("SELECT durum FROM defter_isaret ORDER BY yeni")] == [od.SURUYOR, od.GECERSIZ, od.GECERSIZ]
+    d.kapat()
+    son, = od.oku(yol)  # yeniden açılınca sıfırlanmaz
+    assert (son["hukum"], son["eski"], son["sira"]) == (od.TUTMADI, [od.TUTMADI, od.TUTTU], 4) and "önceki sonuç" in od.cumle(son)
+
+
+def test_yeni_hipotez_tutanla_tutmayanin_farkindan_kurulur():
+    """4: aynı yerde ayrı sonuç veren çift öğrenme turunda öne geçer; üstüne hipotez kurulunca yeri sıradakine kalır."""
+    tutan, tutmayan = _ders("hip-1", od.TUTTU, hipotez="Kurak yılda buğdayda malç nemi korur"), _ders("hip-2", hipotez="Kurak yılda buğdayda derin sürüm nemi korur")
+    uzak = _ders("hip-3", hipotez="Buzağıda erken ağız sütü ishali azaltır")
+    cift = od.karsitlar([uzak, tutmayan, tutan])
+    assert [(a["kimlik"], b["kimlik"]) for a, b, _ in cift] == [("hip-1", "hip-2")] and "buğday" in cift[0][2]
+    m = hm.ogrenme_malzemesi({}, {}, 1, karsit=cift)
+    assert [x["kimlik"] for x in m] == ["hip-1", "hip-2"] and all("KARŞITLIK 1" in x["metin"] for x in m)
+    assert not hm.ogrenme_malzemesi({}, {"hip-9": {"dayanak": ["hip-1", "hip-2"], "durum": hm.ACIK, "halkalar": []}}, 1, karsit=cift)
+
+
+def _halka(iddia, sonuc=None):
+    return {"iddia": iddia, "aramalar": ["mulch soil moisture wheat"], "sonuc": sonuc, **({"okunan": ["10.1/1"], "kanit": [{"doi": "10.1/1", "yon": "olumlu", "alinti": "a"}]} if sonuc else {})}
+
+
+def test_bilinen_iddia_yeniden_okunmaz_ters_iddia_ve_eskimis_kanit_okunur():
+    ortak = {"dayanak": [], "kusak": 1, "kuruldu": "2026-12-24"}
+    hepsi = {"hip-1": {**ortak, "durum": hm.DESTEKLI, "halkalar": [_halka("Malç örtüsü buğday tarlasında toprağın nemini artırır.", hm.DESTEK)]},
+             "hip-2": {**ortak, "durum": hm.ACIK, "halkalar": [_halka("Malç örtüsü buğday tarlasında toprağın nemini artırır."), _halka("Malç örtüsü buğday tarlasında toprağın nemini azaltır.")]}}
+    yeni = [{"doi": f"10.9/{i}", "baslik": "Mulch and soil moisture in wheat", "cumleler": ["Mulch increased soil moisture in wheat."], "metin": "", "olcum": True} for i in range(3)]
+    asil, hm_bul = json.dumps(hepsi), hm.bul
+    assert hm.hafizadan(hepsi, {}) == 1
+    bilinen, ters = hepsi["hip-2"]["halkalar"]
+    assert (bilinen["sonuc"], bilinen["hafizadan"], ters["sonuc"]) == (hm.DESTEK, "hip-1", None) and bilinen["kanit"]
+    try:
+        hm.bul = lambda x, y: yeni
+        assert hm.hafizadan(json.loads(asil), {}) == 0, "hükümden sonra yeterince yeni yayın geldiyse iddia baştan sınanır"
+    finally:
+        hm.bul = hm_bul
+
+
+def test_ogrenme_olculur():
+    """6: ilgili sonucu olan yeni işlerin kaçı ona dayandı? Sonradan gelen sonuca bakmamış olmak kusur sayılmaz."""
+    k = [_ders("hip-1") | {"gun": "2026-12-20"}]
+    h = lambda gun, *dayanak: {"hipotez": "Kurak yılda buğdayda gece sulaması nemi korur", "kuruldu": gun, "dayanak": list(dayanak), "halkalar": [{"sonuc": hm.DESTEK, "hafizadan": "hip-1"}, {"sonuc": hm.CURUK}]}
+    s = od.sinav({"a": h("2026-12-24", "hip-1"), "b": h("2026-12-24", "10.1/1"), "c": h("2026-12-19")}, k)
+    assert s == {"hafizasi_olan_is": 2, "hafizayi_kullanan": 1, "sinanan_iddia": 6, "hafizadan_gelen_iddia": 3}
+
+
+def test_sinanmayi_bekleyen_yigilinca_yeni_senaryo_yazilmaz(db, tmp_path, monkeypatch):
+    gm.calistir(tmp_path / "o", db, db, istek=1, rota=Model(_senaryo))
+    monkeypatch.setattr(gm, "SINANMAMIS", 6)
+    r = gm.calistir(tmp_path / "o", db, db, istek=5, rota=(z := Model(_senaryo)))
+    assert not z.istek and r["sinanmayi_bekleyen"] == 6
+    monkeypatch.setattr(gm, "SINANMAMIS", 12)
+    gm.calistir(tmp_path / "o", db, db, istek=5, rota=(z := Model(lambda n: _senaryo(n + 6))))
+    assert len(z.istek) == 1
+
+
+def _kayitli(yol, etki):
+    """On ilin yirmi iki yıllık buğday verimi: haziran sıcaklığı arttıkça verim `etki` kadar değişir."""
+    zar, seri, iklim = random.Random(3), {}, {}
+    yil = {y: zar.gauss(0, 1) for y in range(2003, 2027)}
+    for n in range(10):
+        for y in yil:
+            for ay in range(1, 13):
+                iklim["sıcaklık", f"İl{n}", y, ay] = 20 + (yil[y] if ay == 6 else 0) + zar.gauss(0, 0.2)
+            seri.setdefault(("buğday", f"İl{n}"), {})[y] = 300 + etki * iklim["sıcaklık", f"İl{n}", y, 6] + zar.gauss(0, 2)
+    return {k: {y: v for y, v in s.items() if 2004 <= y <= 2025} for k, s in seri.items()}, iklim
+
+
+@pytest.mark.parametrize("etki,hukum", [(-20, od.TUTTU), (20, od.TUTMADI), (0, od.ZAYIF)])
+def test_kayit_iddiasi_yazildigi_dongude_sinanir_sonucu_deftere_girer(db, tmp_path, monkeypatch, etki, hukum):
+    seri, iklim = _kayitli(tmp_path, etki)
+    monkeypatch.setattr(ss.km, "verim_oku", lambda *a, **k: (seri, {}))
+    monkeypatch.setattr(ss.hk, "iklim_oku", lambda *a, **k: (iklim, iklim))
+    (tmp_path / "tuik.duckdb").write_bytes(b"")
+    kayit = {"urun": "buğday", "olcu": "sıcaklık", "ilk_ay": 6, "son_ay": 6, "onceki_yil": False, "yon": "azalır"}
+    kos = lambda z: gm.calistir(tmp_path / "o", db, db, istek=1, rota=z, hipotezler=tmp_path / "h.sqlite3", tuik=tmp_path / "tuik.duckdb", gun=GUN)
+    r = kos(z := Model(lambda n: _senaryo(n, kayit=kayit)))
+    assert z.istek[0]["kayit_urunleri"] == ["buğday"] and (r["toplam"]["kayitla_sinanan"], r["defter"]["yeni"]) == (6, 6)
+    s = next(iter(hm.gelecekler(Queue.load(db)).values()))
+    assert hukum in s["sonuc"]["metin"] and (s["sonuc"]["hukum"] == od.TUTMADI) == (hukum == od.TUTMADI), "tutmayan kayıt senaryoyu düşürür; tutan tek başına çözümü kanıtlamaz"
+    r = kos(Model(lambda n: _senaryo(n + 6)))
+    assert (r["toplam"]["kayitla_sinanan"], r["defter"]["satir"], r["defter"]["yeni"]) == (6, 6, 0), "aynı sınav yinelenmez, ders kalır"
+
+
+def test_uymayan_kayit_iddiasi_senaryoyu_dusurmez():
+    s, _ = gm.suz(_senaryo(kayit={"urun": "moringa", "olcu": "sıcaklık", "ilk_ay": 6, "son_ay": 6, "yon": "artar"}), {}, gm.Yazilmis(), {}, ["buğday"])
+    assert s and s["kayit"] is None
+
+
+def test_sinamada_dusen_senaryo_yaziya_gitmez(db, tmp_path):
+    gm.calistir(tmp_path / "o", db, db, istek=1, rota=Model(lambda n: _senaryo(n)))
+    q = Queue.load(db)
+    g = hm.gelecekler(q)
+    ilk = next(iter(g))
+    for s in g.values():
+        s["dayanak"] = ["10.1/1", "10.1/2"]
+    g[ilk]["sonuc"] = {"hukum": od.TUTMADI, "metin": "x"}
+    assert {k["anahtar"] for k in gm.yazi_konulari(q, knowledge.latest(db))} == {f"gelecek|{ad}" for ad in g if ad != ilk}
 
 
 def test_eksigi_arar_bulduğunu_hazineye_koyar_bulunamayani_bosluk_sayar(db, tmp_path, monkeypatch):
@@ -229,8 +387,8 @@ def test_eksigi_arar_bulduğunu_hazineye_koyar_bulunamayani_bosluk_sayar(db, tmp
         return _senaryo(n, arama="groundwater irrigation sharing" if n % 2 else "unknown orchard idea")
     z = Model(uret)
     dayanaksiz = lambda p, **ek: json.dumps({"senaryolar": [{**v, "dayanak": []} for v in json.loads(z(p, **ek))["senaryolar"]]})
-    dizinler = iter([lambda en: 0b1111])  # ilk bakış: listenin adları hazinede var; yalnız dayanaksız senaryolar aranır
-    monkeypatch.setattr(gm, "Dizin", lambda y: next(dizinler, None) or be.Dizin(y))
+    dizinler = iter([be.Dizin, lambda y: lambda en: 0b1111])  # ikinci bakış: listenin adları hazinede var; yalnız dayanaksız senaryolar aranır
+    monkeypatch.setattr(gm, "Dizin", lambda y: next(dizinler)(y))
     r = gm.calistir(tmp_path / "o", db, db, istek=1, rota=dayanaksiz)
     assert 4 <= r["aranan"] <= 6 and r["yeni_yayin"] >= 4 and say() == once + r["yeni_yayin"], "bulunan yayın hazineye girer"
     g = hm.gelecekler(Queue.load(db))
@@ -247,7 +405,7 @@ def test_eski_suzgecler_kendi_fikrimizi_durdurmaz(monkeypatch):
     assert yazi_masasi._uymayan({**k, "plan": "arastirma"}) and not any(yazi_masasi._uymayan({**k, "plan": p}) for p in ("deneme", "senaryo"))
 
 
-@pytest.mark.parametrize("motor", ["gelecek_motoru", "hipotez_motoru", "deneme_masasi", "yazi_masasi", "birlesim_elegi", "talep_masasi"])
+@pytest.mark.parametrize("motor", ["gelecek_motoru", "hipotez_motoru", "deneme_masasi", "yazi_masasi", "birlesim_elegi", "talep_masasi", "senaryo_sinama", "ogrenme_defteri"])
 def test_motor_tek_basina_acilir(motor):
     """Sunucu her motoru ayrı başlatır; testler hepsini birlikte yüklediği için dairesel içe aktarma görünmüyordu."""
     r = subprocess.run([sys.executable, "-c", f"import app.{motor}"], cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
@@ -306,5 +464,6 @@ def test_elegin_sectigi_birlesim_hipotez_olur_ayni_birlesim_bir_daha_verilmez(tm
     kos = lambda: hm.calistir(None, db, durum, tmp_path / "havuz.json", rota=rota, denetci=rota, istemci=object(), gun=GUN)
     r = kos()
     assert r["birlesimden_dogan"] == 1 and r["taranan_birlesim"] > 50_000_000 and gorulen and gorulen[0].startswith("domates")
+    assert set(r["hafiza_sinavi"]) == {"hafizasi_olan_is", "hafizayi_kullanan", "sinanan_iddia", "hafizadan_gelen_iddia"} and r["defter"]["satir"] == r["toplam"]["durum"].get(hm.BOSLUK, 0), "biten sonuç aynı döngüde deftere girer"
     gorulen.clear()
     assert kos()["birlesimden_dogan"] == 0 and not gorulen
