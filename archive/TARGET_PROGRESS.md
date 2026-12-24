@@ -30,11 +30,11 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 931 / 15433 (%6.03), çelişkili anahtar 215
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young cattle | 2026-11-23/2026-11-29 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | cows | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-12-07/2026-12-13 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | germany | cows | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | germany | cows | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | germany | cows | 2026-12-07/2026-12-13 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 16884, teknoloji 0; nedenler {'research': {'atıf': 16884, 'yıl': 274}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
