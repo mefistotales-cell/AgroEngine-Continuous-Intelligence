@@ -12,7 +12,11 @@ hafızadan başlar … elle çalışmasın, otonom ve bitişik; hafıza sürekli
 
 Kayıt, sistemin kendi sınama sonucudur; yayın bulgusu değildir ve yazıya kaynak olmaz.
 
+Defter hipotez motorlarına bağlı değildir (editör, 24 Aralık 2026: hipotez işleri kapandı, hafıza sürer): her döngüde araştırma havuzunun, varsayım
+motorunun ve daha önce biten hipotezlerin sonuçlarıyla beslenir; araştırma konusu ve çözüm yazılmadan önce okunur.
+
 Kullanım: python -m app.ogrenme_defteri "$STATE/hipotezler.sqlite3" "kurak yılda buğdayda ne denedik"
+          python -m app.ogrenme_defteri "$STATE/hipotezler.sqlite3" --besle <çıktı> --hazine research.duckdb --varsayim varsayimlar.json
 """
 from __future__ import annotations
 
@@ -26,11 +30,13 @@ from pathlib import Path
 import re
 import sqlite3
 
-from app import hipotez_kesfi as hk, hipotez_motoru as hm, saha_denemesi, varsayim
+from app import hipotez_kesfi as hk, hipotez_motoru as hm, knowledge, saha_denemesi, varsayim
 from app.cozum_kesfi import _kokler, _kucuk
 
 V2_KATMAN = "Ortak bilgi hazinesi"
 ILLER = Path(__file__).resolve().parents[1] / "config" / "il_merkezleri.json"
+HAVUZ = "havuz:"  # araştırma havuzunun sonucu
+HIPOTEZLER = ("hip-", "kayit:", "kesif:")
 KENDI = ("hip-", "saha:", "kayit:", "varsayim:", "kesif:")  # sistemin kendi sonucunun kimliği
 TUTTU, TUTMADI, KOSULLU, OLCULMEMIS, ZAYIF, OLCULDU = "tuttu", "tutmadı", "koşula bağlı", "ölçülmemiş; deneme gerekli", "kanıt yetersiz", "tarlada ölçüldü"
 KAYIT_HUKMU = {hk.DOGRU: TUTTU, hk.DESTEK: ZAYIF, hk.CURUK: TUTMADI, hk.YETERSIZ: ZAYIF}
@@ -121,6 +127,42 @@ def kesif_kayitlari(hipotezler: list[dict]) -> list[dict]:
         elif hukum:
             out.append(_kayit(f"kesif:{h['kimlik']}", "yayın", hukum, hukum == TUTTU, h["hipotez"], f"sonradan çıkan {s['yeni_yayin']} yayının {s['ayni_yon']} tanesi beklenen yönde", s["doi"]))
     return out
+
+
+HAVUZ_HUKMU = {"tutarlı": TUTTU, "faydasız": TUTMADI, "koşula bağlı": KOSULLU}
+
+
+def arastirma_kayitlari(sentezler: list[dict]) -> list[dict]:
+    """Araştırma havuzunun sonuçları (app/arastirma_havuzu.py): konu, yayınların ortak hükmü ve nedeni."""
+    out = []
+    for e in sentezler:
+        p = e["payload"]
+        if hukum := HAVUZ_HUKMU.get((p.get("measures") or {}).get("karar")):
+            neden = " ".join(str(p.get("result") or p.get("finding") or "").split())[:400]
+            out.append(_kayit(f"{HAVUZ}{e['key']}", "yayın", hukum, hukum == TUTTU, str(p["title"]), neden, dict.fromkeys(s["doi"] for s in p.get("studies") or [] if s.get("doi"))))
+    return out
+
+
+def besle(yol, hazine_db, varsayim_yolu=None, out=None, gun: date | None = None) -> dict:
+    """Döngünün hafıza adımı: biten bütün sonuçlar deftere girer. Yapay zekâ ve ağ yok; satır silinmez, değişmez."""
+    _, ilk = biriktir(yol, {}, varsayim_yolu, gun)
+    son = ekle(yol, arastirma_kayitlari(knowledge.latest(hazine_db, kinds=["synthesis"])), gun)
+    kayitlar = oku(yol)
+    r = {**son, "yeni": ilk["yeni"] + son["yeni"], "gecerli": len(kayitlar), "hukum": dict(Counter(d["hukum"] for d in kayitlar)), "son": [cumle(d)[:300] for d in kayitlar[:5]], "publish_enabled": False}
+    if out:
+        Path(out).mkdir(parents=True, exist_ok=True)
+        (Path(out) / "ogrenme-defteri.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    return r
+
+
+def hatirla(metin: str, kayitlar: list[dict], n: int = EN_COK) -> list[str]:
+    """Yeni işin yazarına giden hafıza: bu konuda ne sınandı, ne çıktı, neden."""
+    return [cumle(d)[:500] for d in ilgili(metin, eski_duzen(kayitlar), n=n)]
+
+
+def eski_duzen(kayitlar: list[dict]) -> list[dict]:
+    """Hipotez kayıtları defterde durur ama araştırma ve çözüm yazılarına taşınmaz (editör kararı, 24 Aralık 2026)."""
+    return [d for d in kayitlar if not d["kimlik"].startswith(HIPOTEZLER)]
 
 
 def ekle(yol, kayitlar: list[dict], gun: date | None = None) -> dict:
@@ -290,9 +332,19 @@ def sinav(hipotezler: dict[str, dict], kayitlar: list[dict]) -> dict:
 def main(argv=None):
     a = argparse.ArgumentParser(description="Öğrenme defterine sor: bu konuda ne denedik, ne çıktı?")
     a.add_argument("defter")
-    a.add_argument("soru", nargs="+")
+    a.add_argument("soru", nargs="*")
     a.add_argument("--en-cok", type=int, default=20)
-    a = a.parse_args(argv)
+    a.add_argument("--besle", metavar="ÇIKTI", help="biten sonuçları deftere ekle, raporu bu klasöre yaz")
+    a.add_argument("--hazine")
+    a.add_argument("--varsayim")
+    p, a = a, a.parse_args(argv)
+    if a.besle:
+        if not a.hazine:
+            p.error("--besle için --hazine gerekir")
+        print(json.dumps(besle(a.defter, a.hazine, a.varsayim, a.besle), ensure_ascii=False))
+        return
+    if not a.soru:
+        p.error("soru ya da --besle gerekir")
     kayitlar = oku(a.defter)
     soru = " ".join(a.soru)
     canli = {b for b in baglar(soru) if b[0] in CANLI}  # ürün ya da hayvan sorulduysa yalnız onun kayıtları

@@ -194,6 +194,17 @@ def test_dongude_havuzdan_once_calisir():
     assert dongu.index("-m app.hipotez_motoru") < dongu.index("-m app.arastirma_havuzu")
 
 
+def test_hipotez_isleri_kapali_arastirma_yazilari_sinirsiz():
+    """Editör kararı, 24 Aralık 2026: yeni sürümde hipotez işleri yok, yazılar eski düzende."""
+    satirlar = (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8").splitlines()
+    for ad in ("gelecek_motoru", "hipotez_motoru", "deneme_masasi", "hipotez_kesfi"):
+        i = next(i for i, x in enumerate(satirlar) if x.strip().startswith((f"step {ad} ", f"periyot {ad} ")))
+        assert satirlar[i - 1].strip() == 'if [ "${HIPOTEZ:-0}" = 1 ]; then', ad
+        assert any(x.strip().startswith(f'echo "skip {ad} ') for x in satirlar[i:i + 8]), "atlanan adım kayda düşer"
+    dongu = "\n".join(satirlar)
+    assert '${HAZIR_YAZI:+--hazir "$HAZIR_YAZI"}' in dongu and "HAZIR_YAZI:-" not in dongu, "sınır verilmedikçe araştırma yazıları yazılır"
+
+
 def test_butun_urun_hayvan_teknoloji_iklim_olayi_ve_buyuk_sorunlara_sirayla_ugranir():
     e = hm.evren()
     assert len(e["urun"]) > 150 and all(len(e[k]) >= 25 for k in ("hayvan", "teknoloji", "iklim", "sorun", "gelecek"))

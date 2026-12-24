@@ -223,19 +223,34 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 # (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
+# Hipotez işleri kapalı (24 Aralık 2026, editör kararı: "yeni sürümde çıkaralım … eski düzen yazılar"): gelecek motoru, hipotez motoru, deneme
+# masası ve hipotez keşfi çalışmaz. Kod, kayıtlar ve durum dosyaları silinmez; açmak için HIPOTEZ=1.
 # Gelecek motoru (24 Aralık 2026, editör yönü: "dünyanın nereye gideceğini, neye evrileceğini senaryolarla, denemelerle"): 5, 10 ve 20 yıl sonrası
 # için senaryo, doğacak ihtiyaç ve bugün denenecek iş. İş öğrenme defteriyle başlar, her senaryo sınanır, sonucu deftere ve senaryoya döner (app/ogrenme_defteri.py). İhtiyaç hipotez motoruna malzeme olur. Senaryo olasılıktır, bulgu değildir. Yayın yok.
-step gelecek_motoru timeout 480 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3" \
-  --tuik "$STATE/tuik.duckdb" --varsayim "$STATE/varsayimlar.json"
+if [ "${HIPOTEZ:-0}" = 1 ]; then
+  step gelecek_motoru timeout 480 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
+    --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3" \
+    --tuik "$STATE/tuik.duckdb" --varsayim "$STATE/varsayimlar.json"
+else
+  echo "skip gelecek_motoru (kapalı: HIPOTEZ=0)" >>"$RUN/steps.txt"
+fi
 # Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
 # hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
-step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \
-  --hazine "$OUT/research.duckdb" --durum "$STATE/hipotezler.sqlite3" --havuz "$STATE/arastirma-havuzu.json" --butce-sn 480
+if [ "${HIPOTEZ:-0}" = 1 ]; then
+  step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \
+    --hazine "$OUT/research.duckdb" --durum "$STATE/hipotezler.sqlite3" --havuz "$STATE/arastirma-havuzu.json" --butce-sn 480
+else
+  echo "skip hipotez_motoru (kapalı: HIPOTEZ=0)" >>"$RUN/steps.txt"
+fi
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
 step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500 \
+  --defter "$STATE/hipotezler.sqlite3"
+# Öğrenme defteri (24 Aralık 2026, editör yönü: "hafıza tazelenmesin, birike birike gitsin"): araştırma havuzunun, varsayım motorunun ve daha önce
+# biten hipotezlerin sonuçları silinmeyen tek deftere girer. Havuz konu isterken, çözüm üretici yazarken buradan başlar. Yapay zekâ, ağ ve yayın yok.
+step ogrenme_defteri timeout 120 "$PY" -m app.ogrenme_defteri "$STATE/hipotezler.sqlite3" --besle "$OUT" \
+  --hazine "$OUT/research.duckdb" --varsayim "$STATE/varsayimlar.json"
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 # Kapalı (--kapali; 23 Aralık 2026): eski karar notu biçimi 7 günde 18 cevabın hiçbirini geçirmedi. Ölçülmüş verim eksiklerinin
@@ -255,19 +270,22 @@ YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
 step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5 --defter "$STATE/hipotezler.sqlite3"
 # Deneme masası (24 Aralık 2026, editör yönü: "amacımız yeni şeyler bulmak bulunanlardan"): parçaları yayınla desteklenen, birleşimi ölçülmemiş
 # hipotezden Çukurova'da uygulanacak küçük tarla denemesi planı. Plan, yazı masasında deneme önerisi yazısına döner; başlatmak editörün işidir. Yayın yok.
-step deneme_masasi timeout 360 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.deneme_masasi "$OUT" --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3"
+if [ "${HIPOTEZ:-0}" = 1 ]; then
+  step deneme_masasi timeout 360 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
+    "$PY" -m app.deneme_masasi "$OUT" --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3"
+else
+  echo "skip deneme_masasi (kapalı: HIPOTEZ=0)" >>"$RUN/steps.txt"
+fi
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
-# Başkasının denediğini anlatan yeni yazı yazılmaz (24 Aralık 2026, editör yönü: "denenmişleri bulmak değil"); hazır araştırma yeni fikrin malzemesidir.
-# Yeniden açmak için HAZIR_YAZI=2 gibi bir sayı verilir. Editörün istediği düzeltme her zaman yazılır.
+# Araştırma yazıları eski düzende, sayı sınırı olmadan yazılır (24 Aralık 2026, editör kararı). Sınır koymak için HAZIR_YAZI=2 gibi bir sayı verilir.
 step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5 --hazir "${HAZIR_YAZI:-0}"
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5 ${HAZIR_YAZI:+--hazir "$HAZIR_YAZI"}
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
@@ -319,8 +337,12 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot ongoru_defteri 24 timeout 120 "$PY" -m app.ongoru_defteri puanla "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
   # Konu ve hipotez keşfi (23 Aralık 2026, editör isteği; günde bir): hafızadaki yayınlardan kaynaklı konu ve hipotez kurar, veriyle
   # sınar. Hazineyi yalnız okur, kendi dosyasına yazar. Yapay zekâ, ağ ve yayın yok.
-  periyot hipotez_kesfi 24 timeout 600 "$PY" -m app.hipotez_kesfi "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb" \
-    --durum "$STATE/hipotez-kesfi.sqlite3" --defter "$STATE/hipotezler.sqlite3"
+  if [ "${HIPOTEZ:-0}" = 1 ]; then
+    periyot hipotez_kesfi 24 timeout 600 "$PY" -m app.hipotez_kesfi "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb" \
+      --durum "$STATE/hipotez-kesfi.sqlite3" --defter "$STATE/hipotezler.sqlite3"
+  else
+    echo "skip hipotez_kesfi (kapalı: HIPOTEZ=0)" >>"$RUN/steps.txt"
+  fi
 else  # sessiz atlama yok: motor bekçisi ve sunucu kaydı nedenini görür
   for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri hipotez_kesfi; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
 fi

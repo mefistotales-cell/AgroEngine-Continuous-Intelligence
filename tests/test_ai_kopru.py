@@ -115,7 +115,11 @@ def test_ders_yalniz_suzgecin_sabit_cumlesinden_cikar(db):
     _kopru(rota=lambda yuk, system=None, validate=None: gelen.append(system) or "{}")("yük", system="Yönerge.")
     assert gelen[0].startswith("Yönerge.") and "- Kaynaklarda geçmeyen sayı\n" in gelen[0] and "- Bölümdeki sayı kaynakta yok\n" in gelen[0]
     assert tuzak not in gelen[0] and "Başlık" not in gelen[0], "denetçi ve kaynak metni yönergeye girmez; iki kez görülen hata ders sayılmaz"
-    assert _kopru(gun=15).dersler() == [] and _kopru(motor="baska").dersler() == [], "hata kesilince ders de çıkar"
+    assert _kopru(motor="baska").dersler() == []
+    _kayit(db, n=3, sonuc="ret", ts=GUN + timedelta(days=20), nedenler=["Soru gibi başlık: X mi"])
+    sonra = _kopru(gun=20).dersler()
+    assert sonra[0] == "Soru gibi başlık" and "Kaynaklarda geçmeyen sayı" in sonra, "yeni hata öne geçer, kesilen hatanın dersi unutulmaz"
+    assert len(sonra) <= 2 * ak.DERS_EN_COK
 
 
 def test_veritabani_yoksa_kopru_yalniz_iletir(monkeypatch):
