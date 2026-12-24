@@ -111,7 +111,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-          ref: a741d15de05bffda3564d50f8e262edd2e1a5a47
+          ref: 39166a238addc23fbeef96c4552bf0235805d081
           path: kod
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -120,7 +120,7 @@ jobs:
       - working-directory: kod
         run: |
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef hazine.duckdb
-          python ../olcum/scripts/deneme_olcumu.py hazine.duckdb 4
+          python ../olcum/scripts/deneme_olcumu.py hazine.duckdb 3
         env:
           MODEL_KAPALI: ''
           MODEL_ORDER: nanogpt
