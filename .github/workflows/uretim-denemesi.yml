@@ -65,10 +65,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - kol: eski
-            surum: dc66a72e9b6c1e9bb8d44642940a24c7fca13f3a
-          - kol: yeni
-            surum: 183b16c8f27be1535cb76d8d889d972b68b2e810
+          - kol: numara-1
+            surum: b5be53839ef6c279ca8a9d6f30f02690c27a7530
+          - kol: numara-2
+            surum: b5be53839ef6c279ca8a9d6f30f02690c27a7530
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
