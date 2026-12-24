@@ -68,7 +68,7 @@ jobs:
           - kol: eski
             surum: dc66a72e9b6c1e9bb8d44642940a24c7fca13f3a
           - kol: yeni
-            surum: 704f0fa0f6983284640a8bbfcfb5044042a4bc2c
+            surum: 183b16c8f27be1535cb76d8d889d972b68b2e810
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
