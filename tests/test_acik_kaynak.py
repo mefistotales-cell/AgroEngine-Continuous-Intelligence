@@ -53,7 +53,7 @@ def test_arama_hizmeti_yoksa_benzeri_yok_denmez_sonucsuz_arama_ayridir():
 
 
 def test_ongorude_yarini_yasayan_yer_de_aranir():
-    assert ak.sorgular(DUSUNCE) == [("Kirazda örtü sonucu defteri", "tr"), ("orchard mulch record cooperative", "en")]
+    assert ak.sorgular(DUSUNCE) == [("Kirazda örtü sonucu defteri", "tr"), ("orchard mulch record cooperative", "en"), ("orchard mulch record cooperative farmers cooperative service programme", "en")]
     assert ak.sorgular({**DUSUNCE, "ongoru": {"yer": "İspanya"}})[-1] == ("spain orchard mulch", "en")
 
 

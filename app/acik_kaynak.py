@@ -46,8 +46,8 @@ def _duz(m) -> str:
 
 
 def sorgular(h: dict) -> list[tuple[str, str]]:
-    """(sorgu, dil): düşüncenin Türkçe ve İngilizce adı; öngörüde ayrıca yarını bugün yaşayan yerdeki uygulama."""
-    out = [(h["uygulama"], "tr")] + ([(h["uygulama_arama"], "en")] if h.get("uygulama_arama") else [])
+    """(sorgu, dil): düşüncenin Türkçe ve İngilizce adı, ayrıca işi yapan kurum ve hizmetler (yalnız ad aranınca makale geliyor); öngörüde ayrıca yarını bugün yaşayan yerdeki uygulama."""
+    out = [(h["uygulama"], "tr")] + ([(h["uygulama_arama"], "en"), (h["uygulama_arama"] + " farmers cooperative service programme", "en")] if h.get("uygulama_arama") else [])
     if h.get("ongoru"):
         out.append((h["halkalar"][0]["aramalar"][0], "en"))
     return out

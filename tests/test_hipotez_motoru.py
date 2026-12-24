@@ -35,7 +35,8 @@ def _hipotez(**degis):
 
 class Zeka:
     """yon(iddia) → okuyucunun kararı; hipotezler sırayla verilir. bag, ongoru: o turların cevabı, ötekilerden ayrıdır."""
-    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None, bag=(), ongoru=()):
+    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None, bag=(), ongoru=(), uymaz=lambda hipotez: ""):
+        self.uymaz, self.tartilan = uymaz, []  # uymaz(hipotez) → ret nedeni
         self.bag, self.bag_istegi, self.ongoru, self.ongoru_istegi = list(bag), [], list(ongoru), []
         self.cevaplar, self.yon, self.hata, self.kurma, self.okuma = list(cevaplar), yon, hata, [], []
 
@@ -50,6 +51,9 @@ class Zeka:
         elif system.startswith(hm.KUR):
             self.kurma.append(p)
             cevap = {"hipotezler": self.cevaplar.pop(0) if self.cevaplar else []}
+        elif system == hm.TART:
+            self.tartilan += [x["hipotez"] for x in p["dusunceler"]]
+            cevap = {"kararlar": [{"no": x["no"], "olur": not self.uymaz(x["hipotez"]), "neden": self.uymaz(x["hipotez"])} for x in p["dusunceler"]]}
         elif system.startswith(hm.SINA):
             self.okuma.append(p["konu"])
             cevap = {"yayinlar": [{"no": y["no"], "ilgili": True, "yon": self.yon(p["konu"]), "alinti": y["cumleler"][0][:60]} for y in p["yayinlar"]]}
@@ -108,7 +112,8 @@ def test_bir_halka_curukse_hipotez_curur_havuza_gitmez_ve_yenisine_malzeme_olur(
     assert (r["toplam"]["en_ileri_kusak"], r["toplam"]["hipotezden_dogan"]) == (2, 1)
 
 
-def test_yayini_bulunamayan_halkanin_aramasi_degisir_sonra_bosluk_diye_kalir(kos):
+def test_yayini_bulunamayan_halkanin_aramasi_degisir_sonra_bosluk_diye_kalir(kos, monkeypatch):
+    monkeypatch.setattr(hm, "TEKRAR", 1)  # adımlar tek tek görülsün
     kos.bulunur = lambda sorgu: "mulch" in sorgu
     z = Zeka([_hipotez()])
     r = kos.calis(z)
@@ -276,7 +281,8 @@ def test_okuyucuya_ozetin_iddiaya_yakin_cumleleri_gider():
     assert json.dumps(a), "aday listesi durum dosyasına yazılır"
 
 
-def test_yayinlar_iddiayi_olcmuyorsa_arama_degisir_olcen_yayin_kaybolmaz(kos):
+def test_yayinlar_iddiayi_olcmuyorsa_arama_degisir_olcen_yayin_kaybolmaz(kos, monkeypatch):
+    monkeypatch.setattr(hm, "TEKRAR", 1)  # adımlar tek tek görülsün
     ilk = {"n": 0}
 
     def yon(iddia):
@@ -480,8 +486,9 @@ def test_ongoru_yarini_bugun_yasayan_yerde_olculeni_aramak_zorunda():
     m = [{"no": "K1", "kimlik": "konu:urun:kiraz"}, {"no": "İ1", "kimlik": "ikiz:Adana"}, {"no": "B1", "kimlik": "10.1/1"}]
     h, neden = hm.suz(_ongoru(), m, {}, ongoru=True)
     assert neden == "" and h["ongoru"]["yer"] == "Güney İspanya" and h["olcum"] == ["meyve tutumu", "su tüketimi"]
-    assert "yarını bugün yaşayan yerde" in hm.suz(_ongoru(yer_arama="Tunisia"), m, {}, ongoru=True)[1]
-    assert "yarını bugün yaşayan yerde" in hm.suz(_ongoru(yer_arama=""), m, {}, ongoru=True)[1]
+    eklenen = hm.suz(_ongoru(yer_arama="Tunisia"), m, {}, ongoru=True)[0]
+    assert eklenen["halkalar"][0]["aramalar"][0].startswith("tunisia ") and len(eklenen["halkalar"][0]["aramalar"][0].split()) <= 8, "yazılmamış yer adını aramaya kod ekler"
+    assert "yarını bugün yaşayan yerin" in hm.suz(_ongoru(yer_arama=""), m, {}, ongoru=True)[1]
     assert "hedefin kendisi" in hm.suz(_ongoru(yer="Çukurova"), m, {}, ongoru=True)[1]
     assert "yazılmamış" in hm.suz(_ongoru(ayrilan=""), m, {}, ongoru=True)[1]
     assert "en az iki sonuç" in hm.suz(_ongoru(olcum=["tek sonuç"]), m, {}, ongoru=True)[1]
@@ -525,3 +532,33 @@ def test_acik_kaynak_basliklari_malzemeye_girer_ama_kanit_sayilmaz():
     w = hm.haber_satirlari(hm.basliklar(k), [("kuraklık", "drought")], 1)
     assert [x["kimlik"] for x in w] == ["haber:a"] and w[0]["metin"].startswith("Agrarheute, Avrupa: ")
     assert hm.suz(_bag(dayanak=["Y1", "B1", "W1"]), [{"no": "Y1", "kimlik": "yol:x"}, {"no": "B1", "kimlik": "10.1/1"}, *w], {}, bag=True)[0] is None
+
+
+def test_aramasi_degisen_hipotez_ayni_dongude_biter(kos):
+    kos.bulunur = lambda sorgu: "floor" in sorgu.lower()  # ilk aramalar boş, değişen arama dolu
+    r = kos.calis(Zeka([_hipotez()]))
+    assert r["degisen_arama"] >= 1 and len(r["sinanan"]) == 1 and kos.hepsi()[0]["durum"] in hm.BITEN
+    assert list(r["sure_sn"]) == ["kurma", "tartma", "arastirma", "sinama"]
+
+
+def test_akla_uymayan_dusunce_arastirilmaz_nedeniyle_hafizada_kalir_ve_kurucuya_gosterilir(kos):
+    z = Zeka([_hipotez()], uymaz=lambda h: "Bir ürünün meyvesi başka ürünün çiçeğini dondan koruyamaz.")
+    r = kos.calis(z)
+    h = kos.hepsi()[0]
+    assert h["durum"] == hm.AKLA_UYMADI and r["akla_uymayan"][0]["neden"] == h["akla_uymama"] and r["aranan"] == 0 and z.okuma == []
+    z = Zeka([_hipotez()])
+    kos.calis(z, GUN + hm.timedelta(days=1))
+    assert "dondan koruyamaz" in z.kurma[0]["akla_uymayanlar"][0]["neden"] and len(kos.hepsi()) == 1, "aynı düşünce yeniden kurulmaz"
+    assert z.tartilan == [], "geri çevrilen yeniden tartılmaz"
+
+
+def test_nedeni_yazilmamis_ret_sayilmaz_tartilamayan_dusunce_engellenmez(kos):
+    assert hm.tart([_hipotez()], None, lambda p, system, validate: '{"kararlar": [{"no": 1, "olur": false, "neden": "yok"}, {"no": 7, "olur": false, "neden": "listede olmayan bir düşünce"}, "bozuk"]}') == {}
+
+    class Kesik(Zeka):
+        def __call__(self, p, system=None, validate=None, **ek):
+            if system == hm.TART:
+                raise RuntimeError("zaman aşımı")
+            return super().__call__(p, system, validate, **ek)
+    r = kos.calis(Kesik([_hipotez()]))
+    assert any("akla uygunluk" in x for x in r["hatalar"]) and len(r["sinanan"]) == 1
