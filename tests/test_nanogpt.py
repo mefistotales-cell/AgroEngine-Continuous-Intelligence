@@ -29,8 +29,9 @@ def _sunucu(monkeypatch, sira):
 def test_paket_modeli_yazar_baska_model_denetler(monkeypatch):
     dongu = (Path(__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
     assert 'YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"' in dongu
-    for adim in ("cozum_uretici", "yazi_masasi"):
-        assert f'step {adim} timeout 800 env MODEL_ORDER="$YAZI_SIRASI"' in dongu
+    assert "COZUM_SURE=800 YAZI_SURE=800" in dongu, "süre yalnız yerel model yazarken uzar"
+    for adim, sure in (("cozum_uretici", "COZUM_SURE"), ("yazi_masasi", "YAZI_SURE")):
+        assert f'step {adim} timeout "${sure}" env MODEL_ORDER="$YAZI_SIRASI"' in dongu
     _sunucu(monkeypatch, "nanogpt,deepseek")
     giden = []
     monkeypatch.setattr(r, "providers", lambda: {ad: lambda *a, ad=ad: giden.append(ad) or '{"x": 1}' for ad in r.KEYS})

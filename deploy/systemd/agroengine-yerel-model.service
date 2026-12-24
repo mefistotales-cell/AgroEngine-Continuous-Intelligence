@@ -1,0 +1,28 @@
+[Unit]
+Description=AgroEngine yerel yapay zekâ modeli (Qwen4, yalnız 127.0.0.1:8099; anahtar ve dış bağlantı yok)
+ConditionPathExists=/opt/agroengine/yerel-model/hazir
+
+[Service]
+Type=exec
+User=agroengine
+Group=agroengine
+Environment=LD_LIBRARY_PATH=/opt/agroengine/yerel-model/llama
+ExecStart=/opt/agroengine/yerel-model/llama/llama-server -m /opt/agroengine/yerel-model/model-00001-of-00002.gguf -c 24576 -np 1 -t 10 --jinja --host 127.0.0.1 --port 8099
+Restart=on-failure
+RestartSec=60
+Nice=15
+# Bellek dolarsa önce model kapanır, döngü değil.
+OOMScoreAdjust=800
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/etc/agroengine -/var/lib/agroengine
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

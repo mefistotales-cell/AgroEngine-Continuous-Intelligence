@@ -1,0 +1,3 @@
+Editör kararı, 24 Aralık 2026 ("Sunucu kur"): yerel model (Qwen4 35B) sunucuya kurulur (scripts/server/yerel_model_kur.sh).
+Kullanım: DeepSeek ve NanoGPT kapalıyken yazı motorları bununla çalışır (app/yerel_model.py). Ücret ve anahtar yok; yaklaşık 29 GB disk.
+Kaldırmak için bu dosya silinir; servis sonraki kurulumda durur. Dosyalar: /opt/agroengine/yerel-model.
