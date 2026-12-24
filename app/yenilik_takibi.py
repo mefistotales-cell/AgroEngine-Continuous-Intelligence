@@ -310,12 +310,12 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
     hafiza = Hafiza.ac(hazine_db) if secilen else None  # bir kez kurulur (~1 sn), her adayda çağrılır
     basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0,
                                                      "ozet_yok": 0, "hata": 0, "bekleyen": 0, "sure_doldu": 0}
-    dur, beklenmedik = False, None
+    dur, beklenmedik, ust_uste = False, None, 0
 
     def hazir():
         for aday in secilen:
             if dur:
-                return  # sağlayıcı tanımlı değil: bu çalışmada model yok
+                return  # sağlayıcı tanımlı değil ya da kesintide: kalan adaylara dokunulmaz
             if time.monotonic() - basla > butce_s:
                 rapor["sure_doldu"] += 1
                 continue
@@ -344,6 +344,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
         return isle(aday, ozet, rota.kopya() if isci > 1 else rota, onceki=onceki)
 
     for (aday, girdi, _, _), sonuc, h in ai_kopru.es_zamanli(hazir(), degerlendir, isci):
+        ust_uste = ust_uste + 1 if isinstance(h, RuntimeError) else 0
+        dur = dur or ust_uste >= ai_kopru.KESINTI
         if isinstance(h, ValueError):  # kaynak bağı ya da şema: kalite hatası
             kuyruk.fail("yenilik", aday["key"], girdi, str(h)[:300], error_kind="quality")
             rapor["hata"] += 1

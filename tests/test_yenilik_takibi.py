@@ -292,3 +292,15 @@ def test_hepsi_beklenmedik_hatayla_biterse_adim_basarisiz_gorunur(tmp_path):
     with pytest.raises(KeyError):
         yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener(), isci=2)
     assert {t["status"] for t in Queue.load(db).tasks.values()} == {"pending"}  # görev kaybolmaz
+
+
+def test_kesintide_kalan_adaylara_dokunulmaz(tmp_path):
+    """24 Aralık 2026: iki sağlayıcı da kapalıyken bir döngüde 72 aday boşuna denenip bekletme cezası aldı."""
+    from app.ai_kopru import KESINTI
+    db = _hazine(tmp_path, n=KESINTI + 4)
+
+    def kapali(*a, **k):
+        raise RuntimeError("Tüm sağlayıcılar başarısız")
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=kapali, opener=_opener())
+    assert rapor["hata"] == KESINTI
+    assert sum(t["kind"] == "yenilik" for t in Queue.load(db).tasks.values()) == KESINTI
