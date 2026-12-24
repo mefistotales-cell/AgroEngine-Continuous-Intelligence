@@ -30,6 +30,11 @@ def sunucu(monkeypatch):
 
         def do_POST(self):
             istekler.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            if cevap.get("kod"):
+                self.send_response(cevap["kod"])
+                self.end_headers()
+                self.wfile.write(b'{"error": {"message": "request exceeds the available context size"}}')
+                return
             self._yaz({"choices": [{"message": {"content": cevap["metin"]}, "finish_reason": cevap["bitis"]}]})
 
         def log_message(self, *a):
@@ -58,6 +63,9 @@ def test_yonlendirici_yerel_modeli_yalniz_istenince_cagirir(sunucu, monkeypatch)
         ym.sor("{}")
     cevap.update(bitis="stop", metin="düz yazı")
     with pytest.raises(RuntimeError, match="geçersiz JSON"):
+        ym.sor("{}")
+    cevap["kod"] = 400
+    with pytest.raises(RuntimeError, match="HTTP 400.*context size"):
         ym.sor("{}")
 
 

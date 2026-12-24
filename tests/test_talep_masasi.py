@@ -127,6 +127,23 @@ def test_butun_kaynaklari_ve_alanlarin_durumunu_gorur(ortam):
     assert finans["talep"] == 1, "önceki talep hangi alana yapıldıysa orada sayılır"
 
 
+def test_yerel_modelde_istek_baglama_sigar(ortam, monkeypatch):
+    """24 Aralık 2026: 1.265 kaynak ve 80 çıktı yaklaşık 28 bin birim tuttu, 24.576'lık yerel model isteği 400 ile geri çevirdi."""
+    adlar = [k["name"] for k in json.loads(tm.KAYNAKLAR.read_text(encoding="utf-8"))]
+    adlar = list(dict.fromkeys(adlar))[:tm.YEREL_KAYNAK + 30]
+    kayitlar = [{"payload": {"publisher": a}} for i, a in enumerate(adlar) for _ in range(2 if i >= 30 else 1)]
+    monkeypatch.setenv("MODEL_ORDER", "deepseek,nanogpt")
+    assert sum(len(v.split("; ")) for v in tm.bagli_kaynaklar(kayitlar).values()) >= 1224
+    monkeypatch.setenv("MODEL_ORDER", "yerel")
+    kisa = tm.bagli_kaynaklar(kayitlar)
+    gorulen = " ; ".join(kisa.values())
+    assert gorulen.count(" (2)") >= tm.YEREL_KAYNAK and " (1)" not in gorulen, "en çok kayıt verenler kalır"
+    sentez = [{"kind": "synthesis", "key": f"s{i}", "recorded": f"2026-12-{i % 28 + 1:02d}", "payload": {"title": f"b{i}", "result": "x" * 900}} for i in range(90)]
+    assert len(tm.urettiklerimiz(sentez, Queue([]))) == tm.YEREL_CIKTI
+    monkeypatch.delenv("MODEL_ORDER")
+    assert len(tm.urettiklerimiz(sentez, Queue([]))) == tm.EN_COK_CIKTI
+
+
 def _ciktilar(db):
     q = Queue.load(db)
     q.done("yazi", "y1", "g", {"status": "editor_review", "baslik": "Az suyla mısır", "govde": "Giriş.\n\nÇözüm\nSu çiçeklenmeye ayrıldı.\n\nÖneriler\nBaşla."})
@@ -174,4 +191,6 @@ def test_birlestirme_iki_gercek_ciktiya_dayanir(ortam, degis, neden):
 
 
 def test_talep_masasi_her_dongude_calisir():
-    assert re.search(r"^periyot talep_masasi 1 ", (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8"), re.M)
+    metin = (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    assert re.search(r'^periyot talep_masasi "\$TALEP_SAAT" timeout "\$TALEP_SURE" ', metin, re.M) and re.search(r"^KISA_SURE=300 TALEP_SURE=300 TALEP_SAAT=1 ", metin, re.M)
+    assert re.findall(r"TALEP_SAAT=(\d+)", metin) == ["1", "6"] and "if yerel_gerek; then KISA_SURE=1800 TALEP_SURE=3000 TALEP_SAAT=6 " in metin, "yalnız yavaş yerel modelde seyrekleşir"

@@ -261,7 +261,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `yazi_suzgeci` | yok | sunucu GitHub betik | — | ulkeler.json, yazi_suzgeci.json | comparison.draft, cozum_kesfi, uygulanabilirlik | — | — | 0 | kayıtta yok | ölçülmedi | Yazı süzgeci: panel kuyruğundaki son yazılarda yinelenen yapısal hatalar, kod denetimi olarak (editör, 23 Aral |
 | `yazi_yamasi` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Yazı yaması: geri dönen yazı baştan yazılmaz, yalnız kusurlu cümleleri düzelir (editör, 24 Aralık 2026). |
 | `yenilik_takibi` | yok | sunucu betik | (adım dışı çağrı) | — | agtech_records, ai_kopru, analysis_queue, comparison.draft, hafiza … | api.openalex.org, doi.org | — | 1 | kayıtta yok | ölçülmedi | Yenilik takibi: bilgi hazinesindeki araştırmalardan yenilik (teknoloji/uygulama) kaydı. |
-| `yerel_model` | yok | sunucu GitHub betik | (adım dışı çağrı) | — | model_draft, model_router | — | DEEPSEEK_API_KEY, DEEPSEEK_MIN_BALANCE_USD | 0 | kayıtta yok | ölçülmedi | Sunucudaki yerel yapay zekâ modeli (Qwen4 35B, llama-server): anahtar, ücret ve dış bağlantı yoktur. |
+| `yerel_model` | yok | sunucu GitHub betik | (adım dışı çağrı) | — | model_draft, model_router | — | DEEPSEEK_API_KEY, DEEPSEEK_MIN_BALANCE_USD, MODEL_ORDER | 0 | kayıtta yok | ölçülmedi | Sunucudaki yerel yapay zekâ modeli (Qwen4 35B, llama-server): anahtar, ücret ve dış bağlantı yoktur. |
 
 ### Türkiye uyarlama katmanı
 
