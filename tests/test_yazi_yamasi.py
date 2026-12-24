@@ -153,3 +153,27 @@ def test_editorun_istegi_saklanan_yaziyi_yamalar(tmp_path):
     assert r["duzeltme_istegi"] == 1 and len(yamaci.cagri) == 1 and "Düğüm cümlesini" in yamaci.cagri[0][0]["duzeltmeler"][0]
     assert son["govde"] == ilk["result"]["govde"].replace("Düğüm toprağın üstünde atılıyor.", "Kayıp toprağın üstünde başlıyor."), "istenmeyen yer değişmez"
     assert m.istekten_kalan({"result": {"govde": "eski kayıt"}}, duzeltme_istegi.yazara(istek[f"yazi|{ilk['subject']}"])) is None
+
+
+def test_iki_denetcinin_gosterdigi_ayni_cumle_bir_kez_sayilir():
+    """24 Aralık 2026 ölçümü: iki denetçi aynı cümleyi gösterince "biri yazıda bulunamadı" sanılıyor, tek cümlelik kusur yazıyı geri çeviriyordu."""
+    cumle = "Kuyudaki su yüzde 38 yükseldi [1]."
+    cift = {"verdict": "düzeltilmeli", "issues": ["yön ters", "artış değil azalış"], "sentences": [cumle, "Kuyudaki su yüzde 38 yükseldi."]}
+    rota = _yamaci(yazi(ek=cumle))
+    c = m._yaz("arastirma", KAYNAK, {}, rota, _denetci(cift))
+    assert c["tur"] == 1 and c["denetim"]["verdict"] == "uygun" and c["cikan"] and "yükseldi" not in m.govde(c["yazi"])
+    bulunmayan = {**cift, "sentences": [cumle, "Yazıda hiç geçmeyen uzunca bir cümle."]}
+    with pytest.raises(m.YaziReddi):
+        m._yaz("arastirma", KAYNAK, {}, _yamaci(yazi(ek=cumle)), _denetci(bulunmayan), turlar=1)
+
+
+def test_bolumu_eksik_yazi_yamalanmaz_bastan_istenir():
+    """Yama var olan cümleleri değiştirir, eksik bölümü ekleyemez."""
+    eksik, cagri = yazi(), []
+    eksik["bolumler"] = eksik["bolumler"][:-1]
+
+    def rota(yuk, system=None, validate=None):
+        cagri.append(system)
+        return json.dumps(yazi() if "duzeltmeler" in json.loads(yuk) else eksik)
+    assert m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))["tur"] == 2
+    assert len(cagri) == 2 and '"degisen"' not in cagri[1]

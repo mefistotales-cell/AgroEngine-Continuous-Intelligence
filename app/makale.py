@@ -453,11 +453,14 @@ def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "", son: bool 
     return _cikar(y, islem)
 
 
+def _duz_cumle(c: str) -> str:
+    return re.sub(r"\W+", " ", _kucuk(atifsiz(c))).strip()
+
+
 def _cumle_at(y: dict, cumleler: list[str]) -> tuple[dict, list[str]]:
     """Denetçinin birebir gösterdiği hatalı cümleleri çıkarır."""
-    duz = lambda c: re.sub(r"\W+", " ", _kucuk(atifsiz(c))).strip()
-    hatali = {duz(c) for c in cumleler if len(duz(c)) > 20}
-    return _cikar(y, lambda alan, c: "" if duz(c) in hatali else c)
+    hatali = {_duz_cumle(c) for c in cumleler if len(_duz_cumle(c)) > 20}
+    return _cikar(y, lambda alan, c: "" if _duz_cumle(c) in hatali else c)
 
 
 def _kaynak_metni(k) -> str:
@@ -801,7 +804,8 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
         if y is None or sorunlar:  # süzgeçten geçmiş yazının yalnız denetimi kaldıysa yeniden yazılmaz
             try:
                 yeni = None
-                if y:  # geri dönen yazı baştan yazılmaz: yalnız kusurlu cümleler düzelir
+                # Geri dönen yazı baştan yazılmaz: yalnız kusurlu cümleler düzelir. Yama eksik bölümü ekleyemez; bölümü eksik yazı baştan istenir.
+                if y and sorted(b["tur"] for b in y["bolumler"]) == sorted(PLANLAR[plan]):
                     ham = sor({**yuk, "onceki_yazi": yazi_yamasi.numarali(y), "duzeltmeler": sorunlar}, yama_sistemi(plan),
                               lambda t: t if yazi_yamasi.coz(t) or coz(t) else None)
                     yeni = yamali(ham)
@@ -828,7 +832,8 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             if denetim["verdict"] == "düzeltilmeli" and gosterilen:
                 # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
                 yeni, atilan = _cumle_at(y, gosterilen)
-                if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
+                ayri = {_duz_cumle(c) for c in gosterilen}  # iki denetçi aynı cümleyi gösterebilir
+                if len(atilan) >= len(ayri) and len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
                     denetim = {**denetim, "verdict": "uygun", "issues": [], "giderilen": denetim["issues"]}
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
                 return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "yinelenen": yinelenen, "uslup": uslup}
