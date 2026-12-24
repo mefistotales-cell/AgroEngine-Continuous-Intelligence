@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, duzeltme_istegi, kesif_motoru, knowledge, makale, uygulanabilirlik, yazi_suzgeci
+from app import ai_kopru, duzeltme_istegi, editor_hafizasi, kesif_motoru, knowledge, makale, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.cozum_kesfi import _kucuk
 from app.hafiza import Hafiza
@@ -253,17 +253,23 @@ def _ana_kaynaklar(konu: dict, opener, editor: bool = False) -> list[dict]:
 
 
 def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None,
-             isci=1, istekler=None) -> dict:
-    """istekler: editörün panelden istediği düzeltmeler (app/duzeltme_istegi.py); bu yazılar öne geçer."""
+             isci=1, istekler=None, kararlar=None) -> dict:
+    """istekler: editörün panelden istediği düzeltmeler (app/duzeltme_istegi.py); bu yazılar öne geçer.
+    kararlar: editörün geçmiş kararları (app/editor_hafizasi.py); yazar önceki uyarıları görür, reddedilen konu yeniden yazılmaz."""
     istekler = istekler or {}
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
-    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "uymayan": 0, "derleme": 0, "duzeltme_istegi": 0, "publish_enabled": False}
+    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "uymayan": 0, "derleme": 0, "duzeltme_istegi": 0,
+             "reddedilen": 0, "geriye_dusen": 0, "editor_hafizasi": editor_hafizasi.ozet(kararlar), "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar, istekler) + _taslak_konulari(kuyruk, incelenen, istekler) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
     konular = _donusumlu(sorted(_havuz_konulari(kayitlar, istekler), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
-    konular.sort(key=lambda k: f"{TUR}|{k['anahtar']}" not in istekler)
+    reddedilen, retler = editor_hafizasi.reddedilen(kararlar), editor_hafizasi.konu_retleri(kararlar)
+    for k in konular:
+        k["geri"] = editor_hafizasi.benzer_ret(k["urun_metni"], retler)
+    rapor["geriye_dusen"] = sum(k["geri"] for k in konular)
+    konular.sort(key=lambda k: (f"{TUR}|{k['anahtar']}" not in istekler, k["geri"]))
     rapor["konu"] = len(konular)
     hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
@@ -282,6 +288,9 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                 continue
             k["istek"], k["ek"] = duzeltme_istegi.yazara(istek), {"temel_girdi": temel} if istek else {}
             if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
+                continue
+            if not istek and f"{TUR}|{k['anahtar']}" in reddedilen:
+                rapor["reddedilen"] += 1
                 continue
             if not istek and _uymayan(k):
                 rapor["uymayan"] += 1
@@ -315,7 +324,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
 
     def yaz(is_):
         k, _, kaynaklar, kalan = is_
-        return makale.yaz(k.get("plan", "arastirma"), kaynaklar, k["notlar"], rota.kopya() if isci > 1 else rota, denetci, basla + butce_s, kalan, *([k["istek"]] if k["istek"] else []))
+        editor = {**editor_hafizasi.yazara(kararlar, k["urun_metni"]), **(k["istek"] or {})}
+        return makale.yaz(k.get("plan", "arastirma"), kaynaklar, k["notlar"], rota.kopya() if isci > 1 else rota, denetci, basla + butce_s, kalan, *([editor] if editor else []))
 
     for (k, girdi, kaynaklar, _), cikti, h in ai_kopru.es_zamanli(adaylar(), yaz, isci):
         adresler = suren.pop(k["anahtar"])
@@ -369,7 +379,8 @@ def main(argv=None):
     p.add_argument("--butce-sn", type=int, default=500)
     p.add_argument("--isci", type=int, default=1, help="aynı anda yazılan yazı")
     a = p.parse_args(argv)
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.en_cok, a.butce_sn, incelenen=a.incelenen, isci=a.isci, istekler=duzeltme_istegi.istekler()), ensure_ascii=False))
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.en_cok, a.butce_sn, incelenen=a.incelenen, isci=a.isci, istekler=duzeltme_istegi.istekler(),
+                                kararlar=editor_hafizasi.kararlar()), ensure_ascii=False))
 
 
 if __name__ == "__main__":

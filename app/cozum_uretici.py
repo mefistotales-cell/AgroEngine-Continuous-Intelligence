@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, knowledge, makale, uygulanabilirlik, yazi_suzgeci
+from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, editor_hafizasi, knowledge, makale, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.comparison.draft import foreign_script
 from app.hafiza import Hafiza
@@ -184,7 +184,7 @@ def cozumle(sorun, bulgu, rota, onceki=None, istek=None) -> dict:
     kaynak_metin = json.dumps([sorun, [b["metin"] for b in bulgu]], ensure_ascii=False)
     yuk = {"sorun": sorun["sorun"], "neden_sorulari": sorun["neden_sorulari"], "cozum_yonleri": sorun["cozum_yonleri"],
            "bulgular": [{"no": i, "metin": b["metin"]} for i, b in enumerate(bulgu, 1)], "onceki_cozum": onceki or "",
-           **({"editor_istegi": istek["editor_istegi"]} if istek else {})}
+           **({"editor_istegi": istek["editor_istegi"]} if (istek or {}).get("editor_istegi") else {})}
     sorunlar: list[str] = []
     for _ in range(2):
         y = coz(rota(json.dumps(yuk, ensure_ascii=False), system=SISTEM, validate=lambda t: coz(t) is not None))
@@ -242,9 +242,10 @@ def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
     return out
 
 
-def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=(), isci=1, istekler=None) -> dict:
+def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=(), isci=1, istekler=None,
+             kararlar=None) -> dict:
     """oncelik: talep masasının öne aldığı sorunlar (app/talep_masasi.py). istekler: editörün panelden istediği düzeltmeler
-    (app/duzeltme_istegi.py); en öne geçer."""
+    (app/duzeltme_istegi.py); en öne geçer. kararlar: editörün geçmiş kararları (app/editor_hafizasi.py); yazar önceki uyarıları görür."""
     istekler = istekler or {}
     rota = ai_kopru.ac("cozum_uretici", rota)
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
@@ -283,7 +284,8 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
             rapor["aday"] += 1
             gorev = kuyruk.get(TUR, s["id"]) or {}
             eski = {k: v for k, v in (gorev.get("result") or {}).items() if k not in ("kalan", "temel_girdi")}
-            ek_[s["id"]] = ({"temel_girdi": temel} if istek else {}, duzeltme_istegi.yazara(istek))
+            ek_[s["id"]] = ({"temel_girdi": temel} if istek else {},
+                           {**editor_hafizasi.yazara(kararlar, f"{s['urun'] or ''} {s['sorun']}"), **(duzeltme_istegi.yazara(istek) or {})} or None)
             yield s, girdi, bulgu, bu_ay, eski, makale.kalan_yazi(gorev, girdi)
 
     def yaz(is_):
@@ -344,7 +346,8 @@ def main(argv=None):
     p.add_argument("--talepler", help="talep masasının durum dosyası")
     a = p.parse_args(argv)
     oncelik = json.loads(Path(a.talepler).read_text(encoding="utf-8"))["oncelik"] if a.talepler and Path(a.talepler).exists() else ()
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik, isci=a.isci, istekler=duzeltme_istegi.istekler()), ensure_ascii=False))
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik, isci=a.isci, istekler=duzeltme_istegi.istekler(),
+                                kararlar=editor_hafizasi.kararlar()), ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -148,6 +148,8 @@ SISTEM = (
     + yazi_kurallari.YONERGE +
     "editor_istegi verilmişse editör, editorun_okudugu_yazi metnini okumuş ve bunu istemiştir. Yazıyı isteğin her maddesini karşılayacak biçimde yeniden yaz, istenmeyen yerlerin düşüncesini koru. "
     "Sayı ve bilgi yine yalnız numaralı kaynaklardan gelir; o metinde olup kaynakta olmayanı taşıma. İstekten yazıda söz etme.\n"
+    "editor_kurallari verilmişse bunlar editörün önceki yazılarda en sık yaptığı uyarılardır; aynı hatayı bu yazıda yapma. editorun_sozu başka bir yazı için söylenmiştir: içindeki ürün, yer, sayı "
+    "ve bilgiyi bu yazıya taşıma, yalnız uyarının anlamına uy. editor_ornekleri editörün elle değiştirdiği cümlelerdir (once, sonra); anlatışını örnek al, bilgisini alma. Bunlardan yazıda söz etme.\n"
     "duzeltmeler verilmişse onceki_yazi metnini bunların hepsine göre düzelt, sorunsuz bölümleri koru.\n"
     "BÖLÜM TÜRLERİ (hepsi zorunlu, bu sırayla)\n%s\n"
     "Bölüm başına bir ile üç paragraf, yazının tamamı 3.500 ile 7.000 karakter olsun. Bağlantılı araştırmalardan konuyla gerçekten ilgisi "
@@ -741,7 +743,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
          turlar: int = EN_COK_TUR) -> dict:
     """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
     bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla).
-    editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara); sayı iznine katılmaz.
+    editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara) ve önceki uyarılar (app/editor_hafizasi.py yazara); sayı iznine katılmaz.
     turlar: en çok kaç yazma turu; az boşluğu dolduran tamamlama tek turdur."""
     not_metni = _sayi_metni(notlar)
     yuk = {"kaynaklar": yazar_kaynaklari(kaynaklar), "notlar": notlar, **(editor or {})}
