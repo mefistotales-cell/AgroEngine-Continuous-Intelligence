@@ -4,10 +4,11 @@ import json
 import os
 import sqlite3
 from contextlib import closing
+from types import SimpleNamespace
 
 import pytest
 
-from app import durum_bekcisi as db
+from app import durum_bekcisi as db, motor_bekcisi
 
 T = datetime(2026, 12, 23, 21, 0, tzinfo=timezone.utc)
 
@@ -107,6 +108,38 @@ def test_kopya_alinamazsa_dongu_surer(state, monkeypatch):
     monkeypatch.setattr(db, "_kopyala", lambda *a: (_ for _ in ()).throw(OSError(28, "No space left on device")))
     r = db.calistir(state, T)
     assert len(r["kopya_hatasi"]) == 3 and r["onarilan"] == []
+
+
+def test_disk_doluyken_hicbir_dosyaya_dokunulmaz(state, monkeypatch):
+    db.calistir(state, T)
+    (state / "havuz.json").write_bytes(b"")
+    once = {y: y.read_bytes() for y in state.rglob("*") if y.is_file()}
+    monkeypatch.setattr(db.shutil, "disk_usage", lambda y: SimpleNamespace(total=10**9, used=10**9, free=4 * 1024 * 1024))
+    r = db.calistir(state, T + timedelta(hours=1))
+    assert r["disk_dolu"] is True and r["bakilan"] == 0
+    assert {y: y.read_bytes() for y in state.rglob("*") if y.is_file()} == once
+    monkeypatch.undo()
+    assert db.calistir(state, T + timedelta(hours=2))["onarilan"][0]["dosya"] == "havuz.json"  # yer açılınca kendiliğinden onarılır
+
+
+def test_saglam_kopya_sigmiyorsa_bozuk_dosya_yerinden_alinmaz(state, monkeypatch):
+    """Dosya önce alınıp kopya konamasaydı motor boş hafızayla başlar, boş dosya sonra son sağlam kopyanın üstüne yazılırdı."""
+    db.calistir(state, T)
+    yol, kopya = state / "kuyruk.sqlite3", state / db.KOPYA / "kuyruk.sqlite3"
+    yol.write_bytes(yol.read_bytes()[:5000])
+    bozuk, n = yol.read_bytes(), _say(kopya)
+    monkeypatch.setattr(db.os, "fsync", lambda f: (_ for _ in ()).throw(OSError(28, "No space left on device")))
+    r = db.calistir(state, T + timedelta(hours=1))
+    assert r["kopya_hatasi"][0]["dosya"] == "kuyruk.sqlite3" and r["onarilan"] == [] and yol.read_bytes() == bozuk
+    assert not (state / db.KENAR).exists() and not list(state.rglob("*.gecici"))
+    monkeypatch.undo()
+    assert db.calistir(state, T + timedelta(hours=2))["onarilan"] and _say(yol) == n
+
+
+def test_dolu_disk_motor_bekcisinde_uyari_olur(tmp_path):
+    (tmp_path / db.RAPOR).write_text(json.dumps({"disk_dolu": True}), encoding="utf-8")
+    x = motor_bekcisi.bozuk_durum(SimpleNamespace(out=tmp_path))
+    assert len(x) == 1 and x[0]["oncelik"] == "P1" and "diski dolu" in x[0]["ne"]
 
 
 def test_komut_raporu_yazar(state, tmp_path):

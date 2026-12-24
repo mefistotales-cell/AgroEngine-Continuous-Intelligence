@@ -395,6 +395,9 @@ def bozuk_durum(b):
     """Bir motorun kalıcı hafıza dosyası bozulmuştu (app/durum_bekcisi.py). Onarıldıysa bilgi, kopyası yoksa uyarı."""
     r = _oku(b.out / "durum-bekcisi.json") or {}
     out = []
+    if r.get("disk_dolu"):
+        out.append(bulgu("bozuk_durum", "disk", "P1", "Sunucunun diski dolu; motorlar hafızalarına yazamıyor.",
+                         "boş yer 32 MB'ın altında, hafıza dosyalarına dokunulmadı", "Sunucuda yer açılmalı; yer açılınca döngü kendiliğinden toparlanır."))
     for alan, oncelik, cumle, ne in (
             ("onarilan", "P2", "Bozulan hafıza dosyası son sağlam kopyayla değiştirildi.", "Tekrarlarsa sunucunun diski ve ani kapanmalar incelenmeli."),
             ("yedeksiz", "P1", "Bozulan hafıza dosyasının sağlam kopyası yoktu; motor baştan kuruyor.",
