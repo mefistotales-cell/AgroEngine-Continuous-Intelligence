@@ -262,6 +262,25 @@ def test_her_kayit_ayni_bicimde_ve_bagli():
 
 
 
+def test_yalniz_kurak_sozcugu_ortak_diye_barbunya_sonucu_sut_sigirina_gelmez():
+    """24 Aralık 2026, gerçek kayıtlarla: süt sığırının kurak yıl senaryosuna barbunyada örtü sonucu "ilgili" diye geliyordu."""
+    k = _ders(hipotez="Barbunyada su tutan polimer ile organik malç kuraklık stresinde baklayı korur")
+    assert not od.ilgili("süt sığırı arka arkaya kurak yıllar", [k])
+    assert not od.ilgili("nohut kurak yıl", [k]) and od.ilgili("nohutta kuraklıkta damla sulama", [_ders(hipotez="Barbunyada damla sulama kuraklık stresinde baklayı korur")]), "başka ürüne ders, iki ayrı bağla taşınır"
+    assert not od.karsitlar([_ders("hip-1", od.TUTTU, hipotez="Mısırda ekim sıklığı koçanı artırır"), _ders("hip-2", hipotez="Mısırda gece hasadı kaybı azaltır")])
+
+
+def test_her_urun_ve_hayvan_ekiyle_ve_buyuk_harfle_taninir():
+    """24 Aralık 2026: "arpada yağış" sorusu boş dönüyordu, "İncir:" kaydı incire bağlanmıyordu."""
+    ad = lambda metin: {a for t, a in od.baglar(metin) if t in od.CANLI}
+    for t, a, *_ in od.sozluk():
+        if t in od.CANLI:
+            buyuk = a[0].replace("i", "İ").replace("ı", "I").upper() + a[1:]
+            assert a in ad(f"{buyuk}: kurak yıl"), a
+            assert any(a in ad(f"{a}{ek} kurak yıl") for ek in ("da", "de", "ta", "te", "nda", "nde")), a
+    assert "arpa" in ad("arpanın verimi") and "nar" not in ad("narenciye bahçesi") and "arpa" not in ad("arpacık soğan") and "üzüm" not in ad("çözüm")
+
+
 def test_deftere_sorulan_soru_tek_sorguda_cevaplanir(tmp_path, capsys):
     d = od.Defter(yol := tmp_path / "h.sqlite3")
     d.ekle([_ders(), _ders("hip-2", hipotez="Kurak yılda nohutta erken ekim verimi korur")], GUN)

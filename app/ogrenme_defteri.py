@@ -31,33 +31,39 @@ from app.cozum_kesfi import _kokler, _kucuk
 
 V2_KATMAN = "Ortak bilgi hazinesi"
 ILLER = Path(__file__).resolve().parents[1] / "config" / "il_merkezleri.json"
-KENDI = ("hip-", "saha:", "kayit:", "varsayim:")  # sistemin kendi sonucunun kimliği
+KENDI = ("hip-", "saha:", "kayit:", "varsayim:", "kesif:")  # sistemin kendi sonucunun kimliği
 TUTTU, TUTMADI, KOSULLU, OLCULMEMIS, ZAYIF, OLCULDU = "tuttu", "tutmadı", "koşula bağlı", "ölçülmemiş; deneme gerekli", "kanıt yetersiz", "tarlada ölçüldü"
 KAYIT_HUKMU = {hk.DOGRU: TUTTU, hk.DESTEK: ZAYIF, hk.CURUK: TUTMADI, hk.YETERSIZ: ZAYIF}
+YENI_YAYIN_DESTEK = "yeni yayınlar destekliyor"  # hipotez_kesfi.yayinla_sina
 VARSAYIM_HUKMU = {varsayim.DESTEK: TUTTU, varsayim.TERS: TUTMADI, varsayim.DESTEK_YOK: ZAYIF}
 SURUYOR, GECERSIZ = "sürüyor", "geçersiz: yeni sonuç farklı"
+EK = r"[ıiuü]|[ıiuü]n|n[ıiuü]n?|y[ıiuüae]|n?[dt][ae]n?|s[ıiuü]n?|l[ae]r\w*"  # kısa adın alabileceği ekler
 CANLI, KAYNAK, ONCEKI = ("urun", "hayvan"), "kaynak", "onceki"  # ürün ya da hayvan bağı ötekilerden ağırdır
 PUAN = {"urun": 3, "hayvan": 3, "il": 1, "iklim": 2, "sorun": 2, "teknoloji": 2, "gidis": 1, "is": 2, "kosul": 1}
-EN_AZ_PUAN, EN_COK = 3, 3
+EN_AZ_PUAN, TASIMA, EN_COK = 3, 4, 3  # aynı ürün ya da hayvan yeter; ürünü ayrı kayıtta en az iki ayrı türden bağ ortak olmalı
 
 
 # --- 3 bağ ------------------------------------------------------------------------------------------------------------------------
 @lru_cache(maxsize=1)
-def sozluk() -> list[tuple[str, str, frozenset, re.Pattern | None]]:
-    """(tür, ad, kökler, kısa ad deseni): kayıtları birbirine bağlayan adlar. Kökü çıkmayan kısa ad (nar, dut) sözcük olarak aranır."""
+def sozluk() -> list[tuple[str, str, frozenset, list[re.Pattern]]]:
+    """(tür, ad, kökler, kısa sözcük desenleri): kayıtları birbirine bağlayan adlar. Beş harften kısa sözcük kökle bulunmaz ("arpa", "arpada"
+    başka kök verir); ekiyle birlikte aranır. Uzun adın üç harften kısa parçasına bakılmaz."""
     e = hm.evren()
     adlar = [(tur, ad) for tur in ("urun", "hayvan", "teknoloji", "iklim", "sorun") for ad, _ in e[tur]] + [("il", x["ad"]) for x in json.loads(ILLER.read_text(encoding="utf-8"))["iller"]]
     out = []
     for tur, ad in adlar:
-        k = frozenset(_kokler([ad]))
-        out.append((tur, ad, k, None if k else re.compile(rf"(?<!\w){re.escape(_kucuk(ad))}(?:[ıiuü]|[dt][ae]n?|l[ae]r\w*)?(?!\w)")))
+        soz = re.findall(r"[^\W\d_]+", _kucuk(ad))
+        k = frozenset(_kokler([w for w in soz if len(w) >= 5]))
+        kisa = [w for w in soz if len(w) == 4 or len(w) < 4 and max(map(len, soz)) < 4]
+        out.append((tur, ad, k, [re.compile(rf"(?<!\w){re.escape(w)}(?:{EK})?(?!\w)") for w in kisa]))
     return out
 
 
 def baglar(metin: str) -> set[tuple[str, str]]:
     """Metnin bağlandığı adlar: ürün, hayvan, teknoloji, iklim olayı, sorun ve il."""
-    kok, kucuk = _kokler([metin]), _kucuk(metin)
-    return {(tur, ad) for tur, ad, k, desen in sozluk() if (k <= kok if k else desen.search(kucuk))}
+    kucuk = _kucuk(metin)
+    kok = _kokler([kucuk])
+    return {(tur, ad) for tur, ad, k, desen in sozluk() if k <= kok and all(x.search(kucuk) for x in desen)}
 
 
 # --- 2 tek biçim ------------------------------------------------------------------------------------------------------------------
@@ -101,6 +107,29 @@ def bitenler(senaryolar: dict[str, dict], hipotezler: dict[str, dict], varsayiml
     for x in saha:
         out.append(_kayit(x["kimlik"], "saha", OLCULDU, True, x["metin"], "tarlada ölçüldü", ["saha denemesi"], dayanak=[x["hipotez"]] if x.get("hipotez") else []))
     return out
+
+
+def kesif_kayitlari(hipotezler: list[dict]) -> list[dict]:
+    """Yapay zekâsız hipotez keşfinin (app/hipotez_kesfi.py) biten sınamaları. Bekleyen, verisi olmayan ve yeni yayın bekleyen yazılmaz."""
+    out = []
+    for h in hipotezler:
+        hukum, s = {**KAYIT_HUKMU, YENI_YAYIN_DESTEK: TUTTU}.get(h["durum"]), h.get("sonuc") or {}
+        if hukum and h.get("sinama"):
+            neden = s.get("neden") or "ilişki ayrı dönemde ve ikinci iklim kaynağında tekrarlandı"
+            out.append(_kayit(f"kesif:{h['kimlik']}", "kayıt", hukum, hukum == TUTTU, h["hipotez"], neden, ["TÜİK il verimi", "il iklim kayıtları"], yillar=s.get("yillar")))
+        elif hukum:
+            out.append(_kayit(f"kesif:{h['kimlik']}", "yayın", hukum, hukum == TUTTU, h["hipotez"], f"sonradan çıkan {s['yeni_yayin']} yayının {s['ayni_yon']} tanesi beklenen yönde", s["doi"]))
+    return out
+
+
+def ekle(yol, kayitlar: list[dict], gun: date | None = None) -> dict:
+    """Başka bir motorun biten sonuçlarını deftere ekler; dönüş: {"satir", "bag", "gecersiz", "yeni"}."""
+    d = Defter(yol)
+    try:
+        yeni = d.ekle(kayitlar, gun or date.today())
+        return {**d.sayi(), "yeni": yeni}
+    finally:
+        d.kapat()
 
 
 def iddia_cumlesi(k: dict) -> str:
@@ -190,13 +219,26 @@ def oku(yol) -> list[dict]:
         d.kapat()
 
 
+def yakinlik(a: set[tuple[str, str]], b: set[tuple[str, str]]) -> int:
+    """İki işin yakınlığı; ilgisizse 0. Her bağ türü bir kez sayılır: "kurak" sözcüğünün iki adı birden tutması iki ayrı bağ değildir.
+    Bitki sonucu hayvana, hayvan sonucu bitkiye taşınmaz."""
+    turler = {t for t, _ in a & b}
+    puan = sum(PUAN[t] for t in turler)
+    if turler & set(CANLI):
+        return puan
+    x, y = ({t for t, _ in k} & set(CANLI) for k in (a, b))
+    return puan if puan >= TASIMA and not (x and y and not x & y) else 0
+
+
 # --- 1 başlangıç ------------------------------------------------------------------------------------------------------------------
-def ilgili(metin: str, kayitlar: list[dict], yer: dict | None = None, n: int = EN_COK) -> list[dict]:
-    """Yeni işle aynı bağları taşıyan sonuçlar, en yakını önce. Ürünü ya da hayvanı ayrı olan kayıt, başka bağı güçlüyse yine gelir: ders taşınabilir."""
+def ilgili(metin: str, kayitlar: list[dict], yer: dict | None = None, n: int = EN_COK, zayif: bool = False) -> list[dict]:
+    """Yeni işle aynı bağları taşıyan sonuçlar, en yakını önce. "Kanıt yetersiz" bir ders değildir; yalnız sorulunca (zayif) gelir. Ürünü ayrı olan kayıt, iki ayrı türden bağı ortaksa yine gelir (yakinlik): ders taşınabilir."""
     b = baglar(metin) | {(a, yer[a]) for a in ("gidis", "is", "kosul") if yer and yer.get(a)}
     puanli = []
     for i, d in enumerate(kayitlar):
-        puan = sum(PUAN[t] for t, ad in d["bag"] if (t, ad) in b)
+        if d["hukum"] == ZAYIF and not zayif:
+            continue
+        puan = yakinlik(b, {tuple(x) for x in d["bag"]})
         if puan >= EN_AZ_PUAN:
             puanli.append((-puan, d["tur"] != "saha", d["hukum"] == ZAYIF, i, d))
     return [x[-1] for x in sorted(puanli, key=lambda x: x[:4])[:n]]
@@ -211,9 +253,9 @@ def karsitlar(kayitlar: list[dict], n: int = 3) -> list[tuple[dict, dict, list[s
     for a in tutan:
         ab = {tuple(x) for x in a["bag"]}
         for b in oteki:
-            ortak = ab & {tuple(x) for x in b["bag"]}
-            puan = sum(PUAN[t] for t, _ in ortak)
-            if puan >= EN_AZ_PUAN:
+            bb = {tuple(x) for x in b["bag"]}
+            ortak, puan = ab & bb, yakinlik(ab, bb)
+            if puan >= TASIMA:  # yalnız ürünün aynı olması karşıtlık kurmaya yetmez
                 out.append((-puan, b["hukum"] != TUTMADI, a["kimlik"], b["kimlik"], a, b, sorted(ad for _, ad in ortak)))
     secilen, gorulen = [], set()
     for *_, a, b, ortak in sorted(out, key=lambda x: x[:4]):
@@ -253,7 +295,7 @@ def main(argv=None):
     kayitlar = oku(a.defter)
     soru = " ".join(a.soru)
     canli = {b for b in baglar(soru) if b[0] in CANLI}  # ürün ya da hayvan sorulduysa yalnız onun kayıtları
-    bulunan = ilgili(soru, [d for d in kayitlar if not canli or canli & {tuple(b) for b in d["bag"]}], n=a.en_cok)
+    bulunan = ilgili(soru, [d for d in kayitlar if not canli or canli & {tuple(b) for b in d["bag"]}], n=a.en_cok, zayif=True)
     print(f"{len(kayitlar)} kayıttan {len(bulunan)} ilgili sonuç: {dict(Counter(d['hukum'] for d in bulunan))}")
     for d in bulunan:
         print(f"- [{d['gun']}] {cumle(d)}")

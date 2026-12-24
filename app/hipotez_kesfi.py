@@ -22,7 +22,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import csv
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import gzip
 import hashlib
 import json
@@ -429,8 +429,8 @@ def rapor(konular: dict, hipotezler: dict, bekleyen: int, sayac: dict, a: dict) 
             "tekrarlananlar": [{"hipotez": h["hipotez"], **{k: h["sonuc"].get(k) for k in ("r", "p", "iller", "ayri_donem", "ikinci_kaynak")}} for h in g.values() if h["durum"] == DOGRU]}
 
 
-def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKLIM, karistirma=KARISTIRMA, simdi=None, yay=None) -> dict:
-    """Aynı veriyle ikinci çalışma hiçbir satırı değiştirmez. Kurulan konu ve hipotez silinmez; hedef dolana dek yenisi eklenir."""
+def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKLIM, karistirma=KARISTIRMA, simdi=None, yay=None, defter=None) -> dict:
+    """Aynı veriyle ikinci çalışma hiçbir satırı değiştirmez; biten her sınama öğrenme defterine eklenir. Kurulan konu ve hipotez silinmez; hedef dolana dek yenisi eklenir."""
     simdi = (simdi or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     a, k, depo = kk.ayar(), kurallar(), Depo(durum_yolu)
     try:
@@ -464,6 +464,9 @@ def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKL
         ara = {(t["nesne"], t["etken"], t["sonuc"]): t for t in tum}
         depo.yaz("kesif_hipotez", [h for h in hepsi.values() if h.get("izle") and h["durum"] != BEKLIYOR and yayinla_sina(h, ara)], simdi)
         r = rapor(konular, hepsi, sum(h["durum"] == BEKLIYOR for h in hepsi.values()), sayac, a)
+        if defter:
+            from app import ogrenme_defteri as od  # defter bu modülün hükümlerini okur; döngüsel içe aktarma olmasın
+            r["defter"] = od.ekle(defter, od.kesif_kayitlari(list(hepsi.values())), date.fromisoformat(simdi[:10]))
     finally:
         depo.kapat()
     Path(out).mkdir(parents=True, exist_ok=True)
@@ -477,9 +480,10 @@ def main(argv=None):
     p.add_argument("--tuik", required=True)
     p.add_argument("--hazine", required=True)
     p.add_argument("--durum", required=True)
+    p.add_argument("--defter", help="öğrenme defteri (app/ogrenme_defteri.py)")
     n = p.parse_args(argv)
     from app import soru_talimati
-    r = calistir(n.out, n.tuik, n.hazine, n.durum, bilinen=[q.get("soru") or "" for q in soru_talimati.tum_sorular()])
+    r = calistir(n.out, n.tuik, n.hazine, n.durum, bilinen=[q.get("soru") or "" for q in soru_talimati.tum_sorular()], defter=n.defter)
     print(json.dumps({k: r[k] for k in ("konu", "hipotez", "durum", "tekrarlanan")}, ensure_ascii=False))
 
 

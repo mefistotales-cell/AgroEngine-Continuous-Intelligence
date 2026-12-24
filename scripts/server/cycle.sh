@@ -320,7 +320,7 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   # Konu ve hipotez keşfi (23 Aralık 2026, editör isteği; günde bir): hafızadaki yayınlardan kaynaklı konu ve hipotez kurar, veriyle
   # sınar. Hazineyi yalnız okur, kendi dosyasına yazar. Yapay zekâ, ağ ve yayın yok.
   periyot hipotez_kesfi 24 timeout 600 "$PY" -m app.hipotez_kesfi "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb" \
-    --durum "$STATE/hipotez-kesfi.sqlite3"
+    --durum "$STATE/hipotez-kesfi.sqlite3" --defter "$STATE/hipotezler.sqlite3"
 else  # sessiz atlama yok: motor bekçisi ve sunucu kaydı nedenini görür
   for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri hipotez_kesfi; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
 fi

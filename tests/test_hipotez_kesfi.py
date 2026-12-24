@@ -230,3 +230,15 @@ def test_yeni_yayin_yeni_konu_ekler_eskiler_durur(ortam):
     yeni = copy.deepcopy(yay) | {k.replace("1000", "1001"): v for k, v in _yaylar(("Biochar in pepper", "Biochar increased pepper yield.")).items()}
     calis(yeni, 24)
     assert once < {x[0] for x in _satirlar(d / "d.sqlite3")["kesif_konu"]}
+
+
+def test_yapay_zekasiz_sinamalar_ogrenme_defterine_girer(ortam):
+    from app import ogrenme_defteri as od
+    d, yay, _ = ortam
+    calis = lambda gun: hk.calistir(d, None, None, d / "d.sqlite3", karistirma=100, simdi=SIMDI.replace(day=gun), yay=yay, defter=d / "defter.sqlite3")
+    r = calis(23)
+    k = od.oku(d / "defter.sqlite3")
+    assert len(k) == r["defter"]["yeni"] == r["arastirmasi_tamamlanan"] > 0 and calis(24)["defter"]["yeni"] == 0
+    assert any(x["hukum"] == od.TUTTU and x["kosul"]["urun"] for x in k)
+    zayif = [x for x in k if x["hukum"] == od.ZAYIF]
+    assert zayif and not any(x["hukum"] == od.ZAYIF for x in od.ilgili(zayif[0]["hipotez"], k)) and od.ilgili(zayif[0]["hipotez"], k, zayif=True, n=50)
