@@ -512,10 +512,13 @@ def calistir(out, tuik_db, hazine_db, durum_yolu, bilinen=(), iklim_dizin=km.IKL
         depo.bilgi("veri_ozeti", ozet)
         ara = {(t["nesne"], t["etken"], t["sonuc"]): t for t in tum}
         depo.yaz("kesif_hipotez", [h for h in hepsi.values() if h.get("izle") and h["durum"] != BEKLIYOR and yayinla_sina(h, ara)], simdi)
+        from app import art_arda_yil  # bu modülün iklim okuyucusunu kullanır; döngüsel içe aktarma olmasın
+        art_arda = art_arda_yil.sina(seri, iklim)
         r = rapor(konular, hepsi, sum(h["durum"] == BEKLIYOR for h in hepsi.values()), sayac, a)
+        r["art_arda_yil"] = {"sinanan": len(art_arda), "durum": dict(Counter(h["durum"] for h in art_arda)), "tutan": [h["hipotez"] for h in art_arda if h["durum"] == DOGRU]}
         if defter:
             from app import ogrenme_defteri as od  # defter bu modülün hükümlerini okur; döngüsel içe aktarma olmasın
-            r["defter"] = od.ekle(defter, od.kesif_kayitlari(list(hepsi.values())), date.fromisoformat(simdi[:10]))
+            r["defter"] = od.ekle(defter, od.kesif_kayitlari([*hepsi.values(), *art_arda]), date.fromisoformat(simdi[:10]))
     finally:
         depo.kapat()
     Path(out).mkdir(parents=True, exist_ok=True)

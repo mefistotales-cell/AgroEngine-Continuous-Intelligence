@@ -34,15 +34,19 @@ def _hipotez(**degis):
 
 
 class Zeka:
-    """yon(iddia) → okuyucunun kararı; hipotezler sırayla verilir."""
-    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None):
+    """yon(iddia) → okuyucunun kararı; hipotezler sırayla verilir. bag: bağ turunun cevabı, ötekilerden ayrıdır."""
+    def __init__(self, *cevaplar, yon=lambda iddia: "olumlu", hata=None, bag=()):
+        self.bag, self.bag_istegi = list(bag), []
         self.cevaplar, self.yon, self.hata, self.kurma, self.okuma = list(cevaplar), yon, hata, [], []
 
     def __call__(self, p, system=None, validate=None, **ek):
         p = json.loads(p) if isinstance(p, str) else p
         if self.hata:
             raise RuntimeError(self.hata)
-        if system.startswith(hm.KUR):
+        if system.endswith(hm.BAG):
+            self.bag_istegi.append(p)
+            cevap = {"hipotezler": self.bag}
+        elif system.startswith(hm.KUR):
             self.kurma.append(p)
             cevap = {"hipotezler": self.cevaplar.pop(0) if self.cevaplar else []}
         elif system.startswith(hm.SINA):
@@ -395,3 +399,52 @@ def test_okuyucu_aramalarin_bitmesini_beklemez(kos, monkeypatch):
         {"iddia": "Budama bağın içindeki nemi azaltır.", "arama": "vine pruning canopy humidity"}, {"iddia": "Düşük nem küllemeyi azaltır.", "arama": "grapevine powdery mildew severity"}])
     kos.calis(Zeka([_hipotez(), ikinci]))
     assert "ara" in sira[sira.index("oku"):], sira
+
+
+def _bag(**degis):
+    return _hipotez(**{"dayanak": ["Y1", "B1", "B2"], "olcum": ["tarlanın kazancı", "ahırın yem açığı"], **degis})
+
+
+def test_bag_turu_dusunme_yolu_iki_kanit_ve_iki_ayri_olcum_ister():
+    m = [{"no": "Y1", "kimlik": "yol:iki ayrı hesabı birlikte ölçmek"}, {"no": "N1", "kimlik": "gelecek:x"}, {"no": "B1", "kimlik": "10.1/1"}, {"no": "B2", "kimlik": "10.1/2"}]
+    h, neden = hm.suz(_bag(), m, {}, bag=True)
+    assert h["yol"] == "iki ayrı hesabı birlikte ölçmek" and h["olcum"] == ["tarlanın kazancı", "ahırın yem açığı"] and neden == ""
+    for bozuk in ({"dayanak": ["B1", "B2"]}, {"dayanak": ["Y1", "N1", "B1"]}):
+        assert "düşünme yolu ve iki ayrı kanıt" in hm.suz(_bag(**bozuk), m, {}, bag=True)[1]
+    for olcum in (None, ["tek sonuç"], ["aynı sonuç", "aynı sonuç"], ["yüzde 5 artış", "ahırın yem açığı"], [{"a": 1}, 3]):
+        assert "en az iki sonuç" in hm.suz(_bag(olcum=olcum), m, {}, bag=True)[1]
+    assert hm.suz(_bag(dayanak=["Y1", "N1"]), m, {})[0] is None, "düşünme yolu ve ihtiyaç kanıt değildir"
+    assert "yol" not in hm.suz(_hipotez(), m, {})[0]
+
+
+def test_bag_malzemesi_hayvanla_bitkiyi_hafizayi_ve_siradaki_yolu_getirir():
+    y = {f"10.1/{i}": {"doi": f"10.1/{i}", "baslik": f"{'Dairy cow feed' if i < 3 else 'Wheat straw'} trial {i}", "cumleler": [CUMLE], "olcum": True, "gun": "2026-11-01"} for i in range(60)}
+    from app import ogrenme_defteri as od
+    kayit = lambda k, hukum: {"kimlik": k, "tur": "kayıt", "hukum": hukum, "hipotez": "Arpa: kurak kışta verim düşer", "neden": "n"}
+    gecmis = [kayit("kesif:1", od.TUTTU), kayit("kesif:2", od.ZAYIF)]
+    m = hm.bag_malzemesi(y, {}, gecmis, {}, 0)
+    tur = lambda m, harf: [x for x in m if x["no"][0] == harf]
+    assert len(tur(m, "Y")) == hm.BAG_YOLU and len(tur(m, "B")) == hm.BAG_YAYINI and sum("Dairy" in x["metin"] for x in tur(m, "B")) == 3
+    assert [x["kimlik"] for x in tur(m, "D")] == ["kesif:1"], "kanıtı yetersiz sonuç ders diye verilmez"
+    gezilen = {x["kimlik"] for t in range(len(hm.yollar())) for x in tur(hm.bag_malzemesi(y, {}, [], {}, t), "Y")}
+    assert len(gezilen) == len(hm.yollar()) and hm.bag_malzemesi({}, {}, gecmis, {}, 0) == []
+
+
+def test_son_halkasi_olculmus_hipotez_yeni_sayilmaz():
+    h = lambda *s, durum=hm.BOSLUK: {"durum": durum, "halkalar": [{"iddia": "x", "sonuc": a} for a in s]}
+    assert hm.yenilik(h(hm.DESTEK, hm.DESTEK, hm.YAYIN_YOK)) == hm.BIRLESIM_YENI
+    assert hm.yenilik(h(hm.DESTEK, hm.DESTEK, durum=hm.DESTEKLI)) == hm.BIRLESIM_VAR
+    assert hm.yenilik(h(hm.YAYIN_YOK, hm.YAYIN_YOK)) == hm.yenilik(h(hm.CURUK, None, durum=hm.CURUTULDU)) == hm.PARCASI_EKSIK
+    assert hm.yenilik(h(None, None, durum=hm.ACIK)) is None and hm.yenilik(h(None, durum=hm.OKUNAMADI)) is None
+
+
+def test_bag_turu_dongude_calisir_yeni_birlesim_raporda_ayri_gorunur(kos):
+    kos.bulunur = lambda sorgu: "straw" in sorgu.lower()  # son halkanın kendisini ölçen yayın yok, değiştirilen aramada da yok
+    z = Zeka(bag=[_bag()])
+    r = kos.calis(z)
+    assert any(x["no"] == "Y1" for x in z.bag_istegi[0]["malzeme"]) and r["bagdan_dogan"] == 1
+    for g in range(1, 4):
+        r = kos.calis(Zeka(), GUN + hm.timedelta(days=g))
+    assert r["toplam"]["yenilik"] == {hm.BIRLESIM_YENI: 1} and r["toplam"]["bagdan_dogan"] == 1
+    assert r["yeni_birlesimler"][0]["olcum"] == ["tarlanın kazancı", "ahırın yem açığı"]
+    assert hm.Depo(kos.durum).oku()["bag"] == 4, "her döngü sıradaki düşünme yollarıyla sorar"

@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 224 |
+| app modülü | 225 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 69 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 178 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 179 |
 | GitHub iş akışında yüklü | 123 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -25,7 +25,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Veri toplama | 30 |
 | Veri temizleme ve doğrulama | 24 |
 | Ortak bilgi hazinesi | 21 |
-| Uzman araştırma motorları | 36 |
+| Uzman araştırma motorları | 37 |
 | Ortak orchestrator | 34 |
 | Yapay zekâ analiz katmanı | 23 |
 | Türkiye uyarlama katmanı | 7 |
@@ -162,6 +162,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `agtech_catalog` | yok | sunucu GitHub betik | (adım dışı çağrı) | — | agtech, agtech_discovery, agtech_watch | — | — | 0 | kayıtta yok | ölçülmedi | Kanıt inceleme kuyruğu ve izleme raporları. |
 | `agtech_ip` | yok | sunucu betik | — | — | agtech_discovery, agtech_evidence, agtech_records, comparison.gaps, robots_gate … | doi.org | — | 0 | kayıtta yok | ölçülmedi | Patent ve açık kaynak takibi. Anahtar isteyen servis çağrılmaz. Yayın yok. |
 | `agtech_watch` | yok | sunucu GitHub betik | — | — | agtech_records | — | — | 0 | kayıtta yok | ölçülmedi | Dokuz dil izleme ve dönem raporu. Haber, patent ve çalışma sürümü ayrı durur. |
+| `art_arda_yil` | yok | sunucu betik | — | dusunme_yollari.json | hipotez_kesfi, kesif_motoru | — | — | 0 | kayıtta yok | ölçülmedi | Art arda gelen kötü yıl: ikinci kurak ya da sıcak yıl, tek başına gelen kötü yıldan daha mı ağırdır? Yapay zek |
 | `bes_soru` | yok | otomatik çalıştırıcı yok | — | — | agtech_records, agtech_turkiye | — | — | 0 | kayıtta yok | ölçülmedi | Beş soruluk teknoloji zinciri. Kaynaklı alan yazılır; yoksa kanıt gerekli. |
 | `birlesim_elegi` | yok | sunucu betik | — | gelecek_evreni.json | uygulanabilirlik | — | — | 0 | kayıtta yok | ölçülmedi | Birleşim eleği: milyonlarca ürün × iş × iş × sorun birleşimini yapay zekâsız tarar, hiç birlikte denenmemiş um |
 | `bulgu_dogrulama` | yok | sunucu | (adım dışı çağrı) | research.duckdb, tuik.duckdb | consistency, kesif_motoru, knowledge, veri_tazele | doi.org | — | 0 | kayıtta yok | ölçülmedi | Bulgu doğrulama: sistemin veriden çıkardığı her bulgu, onu bulan motordan ayrı dört sınavdan geçer (yapay zekâ |
@@ -174,7 +175,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `ekim_dikim` | yok | GitHub | — | il_merkezleri.json | iklim_gostergeler | — | — | 0 | kayıtta yok | ölçülmedi | Kaynaklı ekim ve dikim takvimi. Kayıtlar 81 il adıyla durur. |
 | `fairs` | yok | sunucu GitHub betik | — | fairs.json | category_map | — | — | 0 | kayıtta yok | ölçülmedi | Tarım fuarları: haber tespiti ve yaklaşan fuar takvimi. Yayın yoktur. |
 | `hayvancilik_akil` | yok | sunucu GitHub betik | — | — | hayvancilik_hesap | — | — | 0 | kayıtta yok | ölçülmedi | Soru, alt soru, kanıt. Aynı köken bağımsız sayılmaz. Çelişki ve belirsizlik açık yazılır. |
-| `hipotez_kesfi` | yok | sunucu betik | (adım dışı çağrı) | kesif_hipotezleri.json | kesif_motoru, konu_kesfi, ogrenme_defteri, soru_talimati, veri_tazele | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez keşfi: keşfedilen konulardan ve eldeki veriden sınanabilir hipotez kurar, kaliteden geçirir, sırayla s |
+| `hipotez_kesfi` | yok | sunucu betik | (adım dışı çağrı) | kesif_hipotezleri.json | art_arda_yil, kesif_motoru, konu_kesfi, ogrenme_defteri, soru_talimati … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez keşfi: keşfedilen konulardan ve eldeki veriden sınanabilir hipotez kurar, kaliteden geçirir, sırayla s |
 | `iklim_et0` | yok | GitHub | — | il_merkezleri.json | — | doi.org | — | 0 | kayıtta yok | ölçülmedi | AgERA5 v2 FAO-56 referans evapotranspirasyon (ET₀): 81 il, 2015–2025, aylık ve yıllık toplamlar. |
 | `iklim_gostergeler` | yok | sunucu GitHub betik | — | — | — | doi.org, www.droughtmanagement.info, www.fao.org | — | 0 | kayıtta yok | ölçülmedi | Türetilmiş iklim göstergeleri. Kaynaksız il sayısı üretmez. |
 | `iklim_katmani` | yok | GitHub betik | — | consistency_checks.json, il_merkezleri.json, source_inventory.json | robots_gate | cds.climate.copernicus.eu, doi.org | CDSAPI_KEY, CDSAPI_URL | 1 | kayıtta yok | ölçülmedi | İklim katmanı (Aşama 2): 81 il × 2015–2025 günlük tarımsal iklim serisi; model/yeniden analiz türevi veridir,  |

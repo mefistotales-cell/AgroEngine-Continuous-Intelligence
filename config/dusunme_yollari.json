@@ -1,0 +1,56 @@
+{
+ "note": "Hipotez motorunun bağ turunda gezdiği düşünme yolları (app/hipotez_motoru.py): ayrı ayrı bilinenlerden, tek tek denemelerde bulunmayan yeni bir seçim nasıl çıkar? Bilgi ya da sayı içermez; dikkat satırı kurulan hipotezin sınanırken gözden kaçırmaması gerekeni söyler.",
+ "publish_enabled": false,
+ "yollar": [
+  {
+   "ad": "geçen yılı bu yılın seçimine katmak",
+   "soru": "Geçen dönemin sonucu, elde kalan stok ya da yorulan toprak, ağaç ve hayvan bu yılın seçimini nasıl değiştirir?",
+   "dikkat": "Geçen yılın etkisinin gerçekten sürdüğü ayrıca ölçülmeli; art arda gelen kötü yıl her üründe daha ağır değildir."
+  },
+  {
+   "ad": "iki ayrı hesabı birlikte ölçmek",
+   "soru": "Ayrı ayrı ölçülen iki iş (tarla ile ahır, su ile gübre, hasat ile depo) aynı seçimle birlikte değişiyorsa hangi seçim ikisine birden yarar?",
+   "dikkat": "İki sonuç ayrı yazılmalı; toplam iyi görünürken biri kötüleşebilir."
+  },
+  {
+   "ad": "bir yerin kaybını başka yerin açığına bağlamak",
+   "soru": "Bir üreticinin elinde kalan zarar görmüş ya da fazla ürün, aynı günlerde başka bir üreticinin hangi eksiğini kapatır?",
+   "dikkat": "Zarardan sonra elde gerçekten ürün kaldığı, bozulmadan yetiştiği ve kalıntı ya da küf taşımadığı denetlenmeli."
+  },
+  {
+   "ad": "başka amaçla tutulan kaydı yeni seçimde kullanmak",
+   "soru": "Zaten tutulan bir kayıt (sulama, süt, depo, hasat, hava) başka hangi seçimin vaktini ya da yerini gösterir?",
+   "dikkat": "Kaydın o seçimden önce elde olması gerekir."
+  },
+  {
+   "ad": "bir tehlikenin hazırlığını ikinci tehlikede kullanmak",
+   "soru": "Bir tehlike için kurulan düzen (örtü, gölge, su, depo) yılın başka döneminde hangi ikinci sorunu küçültür?",
+   "dikkat": "Birinci işi bozmadan ikinciye yaradığı ayrıca ölçülmeli."
+  },
+  {
+   "ad": "boş duran zamanı ya da aleti paylaşmak",
+   "soru": "Biri kullanırken ötekinin boş bıraktığı alet, depo, su ya da işgücü hangi iki üretimin takvimini tamamlar?",
+   "dikkat": "İki işin en sıkışık günleri çakışırsa düzen işlemez."
+  },
+  {
+   "ad": "işin sırasını ya da vaktini değiştirmek",
+   "soru": "Yararı bilinen iki iş ters sırayla ya da başka vakitte yapılırsa hangisi ötekinin eksik kalan yanını tamamlar?",
+   "dikkat": "Yalnız vakti değişen parsel de karşılaştırmada bulunmalı."
+  },
+  {
+   "ad": "küçük parçada sınayıp büyüğüne karar vermek",
+   "soru": "Tarlanın, bahçenin ya da sürünün küçük bir parçası, asıl karar verilmeden önce sonucu gösterebilir mi?",
+   "dikkat": "Küçük parçanın bütünü temsil ettiği gösterilmeli."
+  },
+  {
+   "ad": "bir işten vazgeçmeyi denemek",
+   "soru": "Alışkanlıkla yapılan hangi iş, yanındaki başka bir iş yapıldığında gereksiz kalır?",
+   "dikkat": "Vazgeçilen işin koruduğu şey ayrıca ölçülmeli."
+  },
+  {
+   "ad": "artanı aynı işletmeye girdi yapmak",
+   "soru": "Bir işin artığı ya da yan ürünü, aynı işletmede satın alınan hangi girdinin yerini kısmen tutar?",
+   "dikkat": "Yerine geçtiği girdiyle yan yana ölçülmeli; zararlı madde taşımadığı denetlenmeli."
+  }
+ ]
+}

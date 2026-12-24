@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "note",
+  "publish_enabled",
+  "yollar"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "note": {
+   "type": "string"
+  },
+  "publish_enabled": {
+   "const": false
+  },
+  "yollar": {
+   "type": "array",
+   "minItems": 6,
+   "uniqueItems": true,
+   "items": {
+    "type": "object",
+    "required": [
+     "ad",
+     "soru",
+     "dikkat"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "ad": {
+      "type": "string",
+      "minLength": 10,
+      "pattern": "^[^0-9]+$"
+     },
+     "soru": {
+      "type": "string",
+      "minLength": 10,
+      "pattern": "^[^0-9]+$"
+     },
+     "dikkat": {
+      "type": "string",
+      "minLength": 10,
+      "pattern": "^[^0-9]+$"
+     }
+    }
+   }
+  }
+ }
+}
