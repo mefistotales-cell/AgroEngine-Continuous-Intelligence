@@ -41,6 +41,7 @@ from app.yenilik_takibi import _json
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR_BASINA, TUR_SAYISI, YIGIN = 7, 3, 60  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca yalnız öğrenme turu kurulur, süre sınamaya kalır
 YENI, ESKI, KENDI, ONCEKI, YENI_GUN = 12, 20, 8, 12, 14
+SABIR = 4  # dizin bundan uzun bekletirse (saniye) öteki dizine geçilir
 SONUC_ARAMA, ARIZA = 6, 3  # döngüde uygulaması araştırılan biten hipotez; art arda bu kadar cevapsız istekten sonra yapay zekâya sorulmaz
 BIRLESIM, BIRLESIM_ARAMA = 14, 22  # birleşim turlarına giren aday (istekte TUR_BASINA); dünyada denenmiş mi diye döngüde aranan aday
 GELECEK, IHTIYAC = "gelecek", 4  # senaryo kaydının türü (app/gelecek_motoru.py); her tura giren gelecek ihtiyacı
@@ -242,7 +243,7 @@ def birlesim_malzemesi(yayinlar: dict, birlesimler: list[dict]) -> list[dict]:
 def denenmis(x: dict, ist) -> bool:
     """Birleşim dünyada zaten denenmiş mi? Dizinden gelen yayınların EN_AZ_YAYIN'ı üç adı birden taşıyorsa evet."""
     adlar = x["adlar"]
-    gelen = mp.openalex_ara(ist, x["arama"], n=25)
+    gelen, _ = ah._ara(ist, x["arama"])  # biri geri çevirirse öteki dizinler
     metin = [f"{y.get('baslik') or ''} {y.get('ozet') or ''}" for y in gelen]
     return sum(all(geciyor(a, {"baslik": m, "cumleler": []}) for a in adlar) for m in metin) >= EN_AZ_YAYIN
 
@@ -622,7 +623,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     gecmis, r["defter"] = od.biriktir(durum_yolu, gelecek, gun=gun)  # ilk iş: birikmiş hafıza
     r["senaryodan"] = senaryodan(hepsi, gelecek, gun)
     ilk_tur, yigildi = d["tur"] + 1, sum(h["durum"] == ACIK for h in hepsi.values()) > YIGIN
-    ist, ag_hatasi = istemci or mp.Istemci(ayrilan=0), 0
+    ist, ag_hatasi = istemci or mp.Istemci(ayrilan=0, sabir=SABIR), 0
     # Birleşim eleği: milyonlarca birleşim kodla taranır; dünyada denenmiş olan ayıklanır, kalanı yapay zekâya gider.
     e, birlesimler = evren(), []
     elek = birlesim_elegi.ele(yayinlar, e["iklim"] + e["sorun"] + birlesim_elegi.gidisler(), BIRLESIM_ARAMA, set(d["birlesim"]), d["tur"]) if yayinlar and not yigildi else {"taranan": 0, "aday": 0, "secilen": []}

@@ -109,8 +109,8 @@ def iddia_cumlesi(k: dict) -> str:
 
 def cumle(d: dict) -> str:
     """Kaydın yapay zekâya ve editöre görünen hâli."""
-    nasil = {"yayın": "yayınlarla sınandı", "kayıt": "il kayıtlarıyla sınandı", "saha": "tarlada denendi"}[d["tur"]]
-    return f"{d['hipotez'].rstrip('.')}. {nasil[0].upper()}{nasil[1:]}, sonuç: {d['hukum']}. Neden: {d['neden']}" + (f" (önceki sonuç: {', '.join(d['eski'])})" if d.get("eski") else "")
+    nasil = {"yayın": "Yayınlarla sınandı", "kayıt": "İl kayıtlarıyla sınandı", "saha": "Tarlada denendi"}[d["tur"]]
+    return f"{d['hipotez'].rstrip('.')}. {nasil}, sonuç: {d['hukum']}. Neden: {d['neden']}" + (f" (önceki sonuç: {', '.join(d['eski'])})" if d.get("eski") else "")
 
 
 # --- 5 birikim --------------------------------------------------------------------------------------------------------------------
@@ -251,7 +251,9 @@ def main(argv=None):
     a.add_argument("--en-cok", type=int, default=20)
     a = a.parse_args(argv)
     kayitlar = oku(a.defter)
-    bulunan = ilgili(" ".join(a.soru), kayitlar, n=a.en_cok)
+    soru = " ".join(a.soru)
+    canli = {b for b in baglar(soru) if b[0] in CANLI}  # ürün ya da hayvan sorulduysa yalnız onun kayıtları
+    bulunan = ilgili(soru, [d for d in kayitlar if not canli or canli & {tuple(b) for b in d["bag"]}], n=a.en_cok)
     print(f"{len(kayitlar)} kayıttan {len(bulunan)} ilgili sonuç: {dict(Counter(d['hukum'] for d in bulunan))}")
     for d in bulunan:
         print(f"- [{d['gun']}] {cumle(d)}")

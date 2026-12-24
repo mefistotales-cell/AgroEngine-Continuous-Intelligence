@@ -303,7 +303,7 @@ def geri_yaz(kuyruk: Queue, senaryolar: dict[str, dict], defter_yolu, tuik=None,
 def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None, hipotezler=None, istemci=None, tuik=None, varsayim=None, gun: date | None = None) -> dict:
     basla, rota, kuyruk = time.monotonic(), ai_kopru.ac("gelecek_motoru", rota), Queue.load(kuyruk_db)
     yayinlar = hm.dizin(knowledge.latest(hazine_db, kinds=["research"])) if Path(hazine_db).exists() else {}
-    eski, ist, sure = hm.gelecekler(kuyruk), istemci or mp.Istemci(ayrilan=0), lambda pay: time.monotonic() - basla < butce_s * pay
+    eski, ist, sure = hm.gelecekler(kuyruk), istemci or mp.Istemci(ayrilan=0, sabir=hm.SABIR), lambda pay: time.monotonic() - basla < butce_s * pay
     defter, durum = geri_yaz(kuyruk, eski, hipotezler, tuik, varsayim, gun)  # ilk iş: önceki döngünün senaryoları sınanır, sonuçlar deftere ve senaryoya yazılır
     umut, kayit_urunleri = od.umut_veren(defter), senaryo_sinama.urunler(tuik)
     bekleyen = sum(s["sonuc"]["hukum"] == senaryo_sinama.SINANIYOR for s in eski.values())

@@ -211,7 +211,7 @@ def iste(durum: dict, kayitlar: list[dict], rota, gun: date) -> int:
 # --- 2 toplama ------------------------------------------------------------------------------------------------------------------
 
 def _ara(ist, arama: str) -> tuple[list[dict], str]:
-    """Aramanın yayınları ve geldikleri dizin. OpenAlex geri çevirirse (günlük hak, hız sınırı) Europe PMC ve Crossref birlikte aranır;
+    """Aramanın yayınları ve geldikleri dizin. OpenAlex geri çevirirse (günlük hak, hız sınırı) Europe PMC, az getirirse Crossref de aranır;
     ikisi de cevap vermezse OpenAlex'in hatası döner. Ön baskı ve geri çekilmiş yayın alınmaz (OpenAlex süzgeciyle aynı)."""
     try:
         return mp.openalex_ara(ist, arama, n=ARANAN, yildan=YILDAN), "openalex"
@@ -224,6 +224,8 @@ def _ara(ist, arama: str) -> tuple[list[dict], str]:
             cevap.append(ad)
         except (mp.Erisilemedi, ValueError, KeyError, TypeError):
             continue
+        if len(out) >= ARANAN // 4:  # ilk yedek yeterince getirdiyse yavaş olan (Crossref, 24 Aralık 2026: istek başına 9-14 sn) beklenmez
+            break
     if not cevap:
         raise ilk
     return [a for a in out if not GERI_CEKILDI.match(a["baslik"])], "+".join(cevap)
@@ -564,7 +566,7 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
         ai_hatasi(h, "konu isteme")
 
     # Toplama yapay zekâ istemez: sağlayıcı kesikken de havuz dolar. Amaçlar sırayla ilerler.
-    ist, terim, yeni, dizin = istemci or mp.Istemci(ayrilan=0), cozum_kesfi.terimler(), [], Counter()
+    ist, terim, yeni, dizin = istemci or mp.Istemci(ayrilan=0, sabir=4), cozum_kesfi.terimler(), [], Counter()
     basliklar: dict[str, list[str]] = {}
 
     def sirali(kosul):

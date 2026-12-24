@@ -261,6 +261,16 @@ def test_her_kayit_ayni_bicimde_ve_bagli():
     assert {x["kimlik"] for x in od.ilgili("süt sığırı", [*baska, k])} == {"hip-2", "hip-3", "hip-4"}
 
 
+
+def test_deftere_sorulan_soru_tek_sorguda_cevaplanir(tmp_path, capsys):
+    d = od.Defter(yol := tmp_path / "h.sqlite3")
+    d.ekle([_ders(), _ders("hip-2", hipotez="Kurak yılda nohutta erken ekim verimi korur")], GUN)
+    d.kapat()
+    od.main([str(yol), "kurak", "yılda", "buğdayda", "ne", "denedik"])
+    cikti = capsys.readouterr().out
+    assert "2 kayıttan 1 ilgili sonuç" in cikti and "sıralı sulama" in cikti and "nohut" not in cikti
+
+
 def test_defter_yalniz_buyur_eski_sonuc_isaretlenir(tmp_path):
     yol = tmp_path / "h.sqlite3"
     d = od.Defter(yol)
