@@ -9,7 +9,7 @@ veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız güncel biçimd
 Kurallar: kayıt her zaman "onay_bekliyor" ve kaynak doğrulaması "bekliyor" (çelişki varsa "uyari") girer; hiçbir kayıt
 kendiliğinden onaylanmaz ya da yayımlanmaz. Aynı kayıt bir kez girer: editör reddetse ya da silse de geri gelmez.
 Bekleyen, onaylanan ya da yayımlanan bir yazıyla aynı konuda en az iki ortak yayını olan yazı girmez (23 Aralık 2026).
-Onay bekleyen otomatik kayıt sayısı sınırlıdır; kalanlar editör kuyruğu boşalttıkça girer (kayıt kaybolmaz).
+Onay bekleyen otomatik kayıt sayısı sınırlıdır; kalanlar editör kuyruğu boşalttıkça girer (kayıt kaybolmaz). Editörün istediği düzeltme beklemez.
 Eski soru-cevap biçimindeki otomatik yazılar panelden silinir (editör isteği, 22 Aralık 2026). Onaylanan, yayımlanan ya da editörün
 düzelttiği yazıya ve elle eklenen kayda ilişilmez; silinen metnin kopyası `silinen_yazilar` tablosunda kalır, panelde görünmez.
 """
@@ -194,7 +194,8 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
             if c["id"] in gorulen:
                 rapor["zaten_var"] += 1
                 continue
-            if c["konu"] in acik or len(acik) >= acik_sinir:
+            # Editörün istediği düzeltme yeni iş değildir, eski sürümün yerine geçer: sınır doluyken de girer (24 Aralık 2026).
+            if c["konu"] in acik or (len(acik) >= acik_sinir and not c["duzeltme"]):
                 rapor["sirada"] += 1
                 continue
             # Editörün istediği düzeltme kendi eski sürümüyle çakışmaz.

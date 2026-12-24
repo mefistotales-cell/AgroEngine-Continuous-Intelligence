@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from app import cozum_uretici as cu, duzeltme_istegi as di, panel_besleme as pb, panel_rbac, uygulanabilirlik, yazi_masasi as ym
+from app import cozum_uretici as cu, duzeltme_istegi as di, makale, panel_besleme as pb, panel_rbac, uygulanabilirlik, yazi_masasi as ym
 from app.analysis_queue import Queue
 from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 from tests.test_cozum_uretici import T0, _cevap
@@ -102,7 +102,8 @@ def test_elle_duzeltilen_yazi_istekten_cikar(tmp_path):
     assert _istekler() == {}
 
 
-def test_cozum_yazisinda_istek_cozumlemeye_ve_yazara_gider(tmp_path):
+def test_cozum_yazisinda_istek_yaziyi_yamalar_cozumleme_bastan_yapilmaz(tmp_path):
+    """Editör, 24 Aralık 2026: "sistem baştan okumasın". Yapısı saklanmamış eski yazıda çözümleme isteğe göre yeniden yapılır."""
     db, gelen = _sorun_hazinesi(tmp_path), []
 
     def calis(istekler=None):
@@ -114,8 +115,17 @@ def test_cozum_yazisinda_istek_cozumlemeye_ve_yazara_gider(tmp_path):
         return cu.calistir(None, db, db, str(tmp_path / "k.sqlite"), rota=rota, simdi=T0, denetci=lambda *a, **k: json.dumps(UYGUN), istekler=istekler)
     assert calis()["cozum"] == 1 and pb.besle(db)["eklenen"] == 1
     panel_rbac.request_revision(YONETICI, _bekleyen()[0]["id"], GEREKCE)
+    q = Queue.load(db)
+    gorev = next(t for t in q.tasks.values() if t["kind"] == "cozum")
+    saklanan = gorev["result"].pop("taslak")
+    assert saklanan["cozumleme"]["cozumler"]
+    q.touched.add(gorev["task_id"])
+    q.save()
     r = calis(_istekler())
     assert r["duzeltme_istegi"] == r["cozum"] == 1 and [g["editor_istegi"] for g in gelen] == [GEREKCE] * 2
+    q = Queue.load(db)
+    gorev = next(t for t in q.tasks.values() if t["kind"] == "cozum")
+    assert makale.istekten_kalan(gorev, {"editor_istegi": GEREKCE})["cozumleme"] == gorev["result"]["taslak"]["cozumleme"]
     assert calis(_istekler())["guncel"] == 1 and calis()["guncel"] == 1 and gelen == []
 
 

@@ -27,7 +27,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
-from app import ai_kopru, kaynak_eslesme, model_router, yazi_kurallari, yazi_suzgeci
+from app import ai_kopru, kaynak_eslesme, model_router, yazi_kurallari, yazi_suzgeci, yazi_yamasi
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -35,6 +35,7 @@ from app.yenilik_takibi import _json, kaynaksiz_sayilar
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 BICIM = "anlati-1"  # yazı biçimi kuyruk anahtarına girer: biçim değişince eski biçimdeki yazılar yeniden yazılır
 EN_AZ_YAZI, EN_COK_YAZI, EN_AZ_BOLUM, EN_COK_TUR = 2400, 9000, 200, 3
+SON_CARE = 4  # bu kadar kez geri çevrilen yazı yamayla düzelmiyordur
 BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
@@ -240,8 +241,16 @@ INGILIZCE = re.compile(r"(?<!\w)(?:the|and|with|from|of|study|results)(?!\w)")
 YAZAR_TUR = {"ana araştırma": "ana deneme", "bağlantılı araştırma": "bağlantılı deneme", "araştırma bulgusu": "tarla bulgusu"}
 
 
+CEVAP_BICIMI = "Cevabı yalnız JSON olarak ver: "
+
+
 def sistem(plan: str) -> str:
     return SISTEM % "\n".join(f"- {t}: {a}." for t, a in PLANLAR[plan].items()) + EK_KURAL.get(plan, "")
+
+
+def yama_sistemi(plan: str) -> str:
+    """Yazım kuralları aynı, cevap biçimi farklı: yalnız değişen cümleler (app/yazi_yamasi.py)."""
+    return sistem(plan).replace(SISTEM[SISTEM.index(CEVAP_BICIMI):], yazi_yamasi.YONERGE)
 
 
 def yazar_kaynaklari(kaynaklar: list[dict]) -> list[dict]:
@@ -613,10 +622,20 @@ def _denetim_parcalari(y, kaynaklar) -> list[tuple[str, dict]]:
     return [*parcalar, parca(grup)]
 
 
-def _denetle(y, kaynaklar, notlar, denetci, yazar, rota) -> dict:
-    """Bağımsız denetim; parçalı yazıda bütün parçaların ortak kararı."""
+def _kismi_denetim(y, kaynaklar, temiz) -> list[tuple[str, dict]] | None:
+    """Yalnız değişen paragraflar ve kaynakları; ötekileri denetçi önceki turda okumuştur. Yazının tamamı okunacaksa None."""
+    acik = yazi_yamasi.kalan_paragraflar(y, temiz)
+    if not acik:
+        return None
+    metin = "\n\n".join(p for p in (y["baslik"], acik["giris"], *(b["metin"] for b in acik["bolumler"]), acik["sonuc"]) if p)
+    kanit = _kanit(y if acik["giris"] or acik["sonuc"] else acik, kaynaklar)
+    return [(metin, kanit)] if len(metin) + sum(len(s["excerpt"]) + 60 for s in kanit["sources"]) <= DENETIM_BOYU else None
+
+
+def _denetle(y, kaynaklar, notlar, denetci, yazar, rota, temiz=()) -> dict:
+    """Bağımsız denetim; parçalı yazıda bütün parçaların ortak kararı. temiz: önceki turda okunup hatasız bulunan paragraflar (yazi_yamasi.temiz)."""
     out = {}
-    for metin, kanit in _denetim_parcalari(y, kaynaklar):
+    for metin, kanit in _kismi_denetim(y, kaynaklar, temiz) or _denetim_parcalari(y, kaynaklar):
         d = independent_review({"draft": metin}, {"facts": notlar}, kanit, reviewer=denetci, writer=yazar, system=DENETIM,
                                en_cok_kaynak=20, rota=rota, cikti=DENETIM_CIKTI)
         if d["verdict"] == "yapılamadı":
@@ -651,11 +670,11 @@ class YaziBekliyor(RuntimeError):
 
 
 def kalan_yazi(gorev: dict | None, girdi: str) -> dict | None:
-    """Kuyruktaki görevin yarım kalan yazısı. İki kez üst üste geri çevrilen yazı bırakılır, sonraki deneme baştan yazar."""
+    """Kuyruktaki görevin yarım kalan yazısı; sonraki deneme onu yamalar. Dört kez geri çevrilen yazı bir kez baştan yazılır (son çare)."""
     if not gorev or gorev["input_key"] != girdi or gorev["status"] != "pending":
         return None
     kalan = (gorev.get("result") or {}).get("kalan")
-    if not kalan or (gorev["error_kind"] == "quality" and gorev["quality_failures"] % 2 == 0):
+    if not kalan or (gorev["error_kind"] == "quality" and gorev["quality_failures"] == SON_CARE):
         return None
     return kalan if coz(json.dumps(kalan["yazi"])) else None
 
@@ -703,7 +722,7 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
     eksik = bosluk(ilk["yazi"], ilk["cikan"])
     if eksik and not (bitis and time.monotonic() > bitis):
         try:
-            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")}, editor,
+            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer"), "temiz": yazi_yamasi.temiz(ilk["yazi"])}, editor,
                         1 if len(eksik) == 1 and 0 < len(ilk["cikan"]) <= AZ_BOSLUK else EN_COK_TUR)
             if _daha_dolu(yeni, ilk):
                 ilk = {**yeni, "tamamlandi": True}
@@ -723,7 +742,7 @@ def teslim(cikti: dict, bitis: float | None = None) -> dict:
     if not yazi_suzgeci.sayi_var(atifsiz(govde(y))):
         kusur.append("Yazıda ölçülmüş hiçbir sayı kalmadı; kaynaktaki somut sonucu sayısıyla ver")
     if kusur:
-        kalan = {"yazi": y, "duzeltmeler": kusur, "yazar": cikti["denetim"].get("writer"), "cikan": [], "yinelenen": []}
+        kalan = {"yazi": y, "duzeltmeler": kusur, "yazar": cikti["denetim"].get("writer"), "cikan": [], "yinelenen": [], "temiz": yazi_yamasi.temiz(y)}
         if bitis and time.monotonic() > bitis:
             raise YaziBekliyor("süre doldu; akışı kopan yazı sonraki döngüde tamamlanır", kalan, "time")
         raise YaziReddi(kalan)
@@ -751,9 +770,18 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
 
     cikan: list[str] = list(kalan.get("cikan") or []) if kalan else []
     yinelenen: list[str] = list(kalan.get("yinelenen") or []) if kalan else []
+    temiz: list[str] = list(kalan.get("temiz") or []) if kalan else []
 
     def simdiki():
-        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen}
+        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen, "temiz": temiz}
+
+    def sor(istek, yonerge, oku):
+        return oku(rota(json.dumps(istek, ensure_ascii=False), system=yonerge, validate=lambda t: oku(t) is not None))
+
+    def yamali(metin):
+        """Değişen cümleler yerine konmuş yazı; model yazının tamamını verdiyse o."""
+        degisen = yazi_yamasi.coz(metin)
+        return coz(yazi_yamasi.uygula(y, degisen)) if degisen else coz(metin)
 
     def azsa(yeni, atilan, tur):
         """Onarılmış yazı, çıkarılan cümle azsa kabul edilir: iki cümleye kadar hemen, son turda yazının beşte birine kadar. Son turdan önce,
@@ -771,9 +799,14 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
         if tur > 1 and bitis and time.monotonic() > bitis:
             raise YaziBekliyor("süre doldu; yazı sonraki döngüde sürer", simdiki(), "time")
         if y is None or sorunlar:  # süzgeçten geçmiş yazının yalnız denetimi kaldıysa yeniden yazılmaz
-            istek = {**yuk, "onceki_yazi": y, "duzeltmeler": sorunlar} if y else yuk
             try:
-                yeni = coz(rota(json.dumps(istek, ensure_ascii=False), system=sistem(plan), validate=lambda t: coz(t) is not None))
+                yeni = None
+                if y:  # geri dönen yazı baştan yazılmaz: yalnız kusurlu cümleler düzelir
+                    ham = sor({**yuk, "onceki_yazi": yazi_yamasi.numarali(y), "duzeltmeler": sorunlar}, yama_sistemi(plan),
+                              lambda t: t if yazi_yamasi.coz(t) or coz(t) else None)
+                    yeni = yamali(ham)
+                if yeni is None:
+                    yeni = sor({**yuk, "onceki_yazi": y, "duzeltmeler": sorunlar} if y else yuk, sistem(plan), coz)
             except RuntimeError as h:
                 raise (YaziBekliyor(str(h), simdiki()) if y else h) from None
             if yeni is None:
@@ -788,7 +821,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             uslup, sorunlar = sorunlar, []
         ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
-            denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota)
+            denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota, temiz)
             if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
                 raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
             gosterilen = denetim.pop("cumleler", [])
@@ -800,6 +833,8 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
                 return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "yinelenen": yinelenen, "uslup": uslup}
             sorunlar = denetim["issues"]
+            # Hata tek tek gösterildiyse öteki paragraflar okunmuş ve geçmiştir; sonraki denetim yalnız değişeni okur.
+            temiz = yazi_yamasi.temiz(y, gosterilen) if len(gosterilen) >= len(sorunlar) else []
             ai_kopru.bildir(rota, False, sorunlar, ai_kopru.DENETCI)
     raise YaziReddi(simdiki())
 
@@ -812,6 +847,27 @@ def kunye(k: dict) -> str:
     """Kaynakça satırı."""
     parca = [baslik_bicimi(yazi_kurallari.temiz_ad(str(k.get("kunye") or k["baslik"]))).rstrip("."), *(baslik_bicimi(str(k[a])) for a in ("dergi", "yil") if k.get(a))]
     return ", ".join(parca) + (f" ({yazi_kurallari.ON_BASKI_NOTU})" if yazi_kurallari.on_baski(k["kaynak"]) else "") + f". {k['kaynak']}"
+
+
+def yeniden_ac(kuyruk, tur: str) -> int:
+    """Eski yöntemle (baştan yazarak) altı kez dönüp editöre bırakılan yazılar yamayla yeniden denenir. Yama görmüş yazıda "temiz" alanı
+    vardır; o bir daha açılmaz."""
+    n = 0
+    for t in kuyruk.tasks.values():
+        kalan = (t.get("result") or {}).get("kalan")
+        if t["kind"] == tur and t["status"] == "needs_editor" and kalan and "temiz" not in kalan:
+            t.update(status="pending", quality_failures=0)
+            kuyruk.touched.add(t["task_id"])
+            n += 1
+    return n
+
+
+def istekten_kalan(gorev: dict | None, istek: dict | None) -> dict | None:
+    """Editörün düzeltme istediği yazı, isteğiyle birlikte yamaya hazır. Yapısı saklanmamış eski yazıda None: yazı isteğe göre bir kez baştan yazılır."""
+    taslak = ((gorev or {}).get("result") or {}).get("taslak")
+    if not istek or not taslak or not coz(json.dumps(taslak["yazi"])):
+        return None
+    return {**taslak, "duzeltmeler": ["Editörün isteği; her maddesini karşıla: " + istek["editor_istegi"]], "temiz": yazi_yamasi.temiz(taslak["yazi"])}
 
 
 def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
@@ -834,5 +890,6 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
             "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
             "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [],
             "yinelenen_cumleler": cikti.get("yinelenen") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [],
-            "editor_notlari": yazi_kurallari.editor_notlari(y, atifsiz(govde(y)), list(kullanilan.values())), "publish_enabled": False, **ek,
+            "editor_notlari": yazi_kurallari.editor_notlari(y, atifsiz(govde(y)), list(kullanilan.values())), "publish_enabled": False,
+            "taslak": {"yazi": y, "kaynaklar": kaynaklar, "yazar": cikti["denetim"].get("writer")}, **ek,
             "suzgec": yazi_suzgeci.SURUM, "ulke": yazi_suzgeci.yazi_ulkesi(list(kullanilan.values()), str(ek.get("ulke") or ""))}

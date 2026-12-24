@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 218 |
+| app modülü | 219 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 67 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 172 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 173 |
 | GitHub iş akışında yüklü | 123 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -27,7 +27,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Ortak bilgi hazinesi | 20 |
 | Uzman araştırma motorları | 34 |
 | Ortak orchestrator | 34 |
-| Yapay zekâ analiz katmanı | 20 |
+| Yapay zekâ analiz katmanı | 21 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
 | Raporlama ve görselleştirme | 20 |
@@ -254,6 +254,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `yazi_kurallari` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, yazi_suzgeci | — | — | 0 | kayıtta yok | ölçülmedi | Yazı kuralları: editörün 44 yazılık incelemesinde yinelenen kusurlar, kod denetimi olarak. |
 | `yazi_masasi` | yok | sunucu betik | (adım dışı çağrı) | — | ai_kopru, analysis_queue, cozum_kesfi, duzeltme_istegi, editor_hafizasi … | doi.org | — | 1 | kayıtta yok | ölçülmedi | Yazı masası: hazinedeki araştırmalardan yayımlanabilir, bilimsel Türkçe makale. |
 | `yazi_suzgeci` | yok | sunucu GitHub betik | — | ulkeler.json, yazi_suzgeci.json | comparison.draft, cozum_kesfi, uygulanabilirlik | — | — | 0 | kayıtta yok | ölçülmedi | Yazı süzgeci: panel kuyruğundaki son yazılarda yinelenen yapısal hatalar, kod denetimi olarak (editör, 23 Aral |
+| `yazi_yamasi` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Yazı yaması: geri dönen yazı baştan yazılmaz, yalnız kusurlu cümleleri düzelir (editör, 24 Aralık 2026). |
 | `yenilik_takibi` | yok | sunucu betik | (adım dışı çağrı) | — | agtech_records, ai_kopru, analysis_queue, comparison.draft, hafiza … | api.openalex.org, doi.org | — | 1 | kayıtta yok | ölçülmedi | Yenilik takibi: bilgi hazinesindeki araştırmalardan yenilik (teknoloji/uygulama) kaydı. |
 
 ### Türkiye uyarlama katmanı
