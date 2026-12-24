@@ -774,9 +774,10 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
     cikan: list[str] = list(kalan.get("cikan") or []) if kalan else []
     yinelenen: list[str] = list(kalan.get("yinelenen") or []) if kalan else []
     temiz: list[str] = list(kalan.get("temiz") or []) if kalan else []
+    gosterilen: list[str] = list(kalan.get("gosterilen") or []) if kalan else []  # denetçinin birebir gösterdiği hatalı cümleler
 
     def simdiki():
-        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen, "temiz": temiz}
+        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen, "temiz": temiz, "gosterilen": gosterilen}
 
     def sor(istek, yonerge, oku):
         return oku(rota(json.dumps(istek, ensure_ascii=False), system=yonerge, validate=lambda t: oku(t) is not None))
@@ -806,7 +807,8 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
                 yeni = None
                 # Geri dönen yazı baştan yazılmaz: yalnız kusurlu cümleler düzelir. Yama eksik bölümü ekleyemez; bölümü eksik yazı baştan istenir.
                 if y and sorted(b["tur"] for b in y["bolumler"]) == sorted(PLANLAR[plan]):
-                    ham = sor({**yuk, "onceki_yazi": yazi_yamasi.numarali(y), "duzeltmeler": sorunlar}, yama_sistemi(plan),
+                    hatali = yazi_yamasi.numaralar(y, gosterilen)
+                    ham = sor({**yuk, "onceki_yazi": yazi_yamasi.numarali(y), "duzeltmeler": sorunlar, **({"hatali_cumleler": hatali} if hatali else {})}, yama_sistemi(plan),
                               lambda t: t if yazi_yamasi.coz(t) or coz(t) else None)
                     yeni = yamali(ham)
                 if yeni is None:
@@ -817,6 +819,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
                 raise RuntimeError("model yazı JSON'u vermedi")
             y, yazar, cikan = _ayrac_kisaltmasiz(yeni), model_router.last_provider(), []
             y, yinelenen = tekrarsiz(y)
+            gosterilen = []
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
         uslup = []
         if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni, tur == turlar), tur):

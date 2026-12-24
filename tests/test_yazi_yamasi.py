@@ -177,3 +177,17 @@ def test_bolumu_eksik_yazi_yamalanmaz_bastan_istenir():
         return json.dumps(yazi() if "duzeltmeler" in json.loads(yuk) else eksik)
     assert m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))["tur"] == 2
     assert len(cagri) == 2 and '"degisen"' not in cagri[1]
+
+
+def test_denetcinin_gosterdigi_cumlenin_numarasi_yazara_gider():
+    """24 Aralık 2026 ölçümü: yazara yalnız "bu cümle öncekini yineliyor" deniyordu, hangi cümle olduğu gitmiyordu."""
+    kotu = ["Kuyudaki su yüzde 38 yükseldi [1].", "Düğüm toprağın üstünde atılıyor.", "Yöntem, suyun kıymetli olduğu yerde parlıyor."]
+    karar = {"verdict": "düzeltilmeli", "issues": ["yön ters", "yineleme", "yineleme"], "sentences": kotu}
+    rota = _yamaci(yazi(ek=kotu[0]), {"Kuyudaki su": "Sulama suyu yüzde 38 azaldı [1].", "Düğüm toprağın": "Kayıp yüzeyde başlıyor.", "Yöntem, suyun": ""})
+    m.yaz("arastirma", KAYNAK, {}, rota, _denetci(karar, UYGUN))
+    istek = rota.cagri[1][0]
+    metin = {c["no"]: c["metin"] for b in istek["onceki_yazi"]["bolumler"] for c in b["cumleler"]}
+    assert sorted(metin[n] for n in istek["hatali_cumleler"]) == sorted(kotu) and "hatali_cumleler" in rota.cagri[1][1]
+    with pytest.raises(m.YaziBekliyor) as h:  # süre ilk turda doldu
+        m._yaz("arastirma", KAYNAK, {}, _yamaci(yazi(ek=kotu[0])), _denetci(karar), bitis=1e-9)
+    assert h.value.kalan["gosterilen"] == kotu, "sonraki döngü de cümleyi bilir"

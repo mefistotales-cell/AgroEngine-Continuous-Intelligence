@@ -25,7 +25,8 @@ ATIF = re.compile(r"\s*\[\d{1,2}(?:\s*[,;–-]\s*\d{1,2})*\]")
 
 YONERGE = (
     "Yazının tamamını yeniden yazma. onceki_yazi cümle numaralarıyla verildi. Yalnız duzeltmeler listesindeki kusurları gidermek için değişmesi gereken cümleleri ver; "
-    "öteki cümlelere dokunma, onları cevaba yazma. Değişen cümle önceki ve sonraki cümleyle akmalı, yukarıdaki kurallara uymalı, kaynak numarasını [n] korumalı. "
+    "öteki cümlelere dokunma, onları cevaba yazma. hatali_cumleler verilmişse denetçinin hatalı bulduğu cümlelerin numaralarıdır: her birini düzelt ya da sil, hiçbirini olduğu gibi bırakma; "
+    "öncekini yineleyen cümleyi sil. Değişen cümle önceki ve sonraki cümleyle akmalı, yukarıdaki kurallara uymalı, kaynak numarasını [n] korumalı. "
     "Sayıyı kaynaktan al; kaynakta olmayan bilgiyi ekleme. Kusurlu cümlenin kaynakta karşılığı yoksa onu sil: yeni alanını boş bırak. "
     "Eksik bilgi isteniyorsa en uygun cümlenin yerine o cümleyi ve ardından yeni cümleyi yaz. 0 numara başlıktır.\n"
     "Cevabı yalnız JSON olarak ver: {\"degisen\": [{\"no\": 12, \"yeni\": \"düzeltilmiş cümle [1].\"}]}"
@@ -91,6 +92,13 @@ def uygula(y: dict, degisen: dict[int, str]) -> str | None:
 
 def _duz(metin: str) -> str:
     return re.sub(r"\W+", " ", _kucuk(ATIF.sub("", metin))).strip()
+
+
+def numaralar(y: dict, cumleler: list[str]) -> list[int]:
+    """Denetçinin birebir gösterdiği cümlelerin yazıdaki numaraları; bulunamayan atlanır."""
+    aranan = {_duz(c) for c in cumleler} - {""}
+    satir = [(0, y["baslik"]), *((c["no"], c["metin"]) for b in numarali(y)["bolumler"] for c in b["cumleler"])]
+    return [no for no, metin in satir if _duz(metin) in aranan]
 
 
 def _iz(paragraf: str) -> str:
