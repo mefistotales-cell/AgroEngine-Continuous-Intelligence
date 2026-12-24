@@ -192,5 +192,5 @@ def test_birlestirme_iki_gercek_ciktiya_dayanir(ortam, degis, neden):
 
 def test_talep_masasi_her_dongude_calisir():
     metin = (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8")
-    assert re.search(r'^periyot talep_masasi "\$TALEP_SAAT" timeout "\$TALEP_SURE" ', metin, re.M) and re.search(r"^KISA_SURE=300 TALEP_SURE=300 TALEP_SAAT=1 ", metin, re.M)
-    assert re.findall(r"TALEP_SAAT=(\d+)", metin) == ["1", "6"] and "if yerel_gerek; then KISA_SURE=1800 TALEP_SURE=3000 TALEP_SAAT=6 " in metin, "yalnız yavaş yerel modelde seyrekleşir"
+    assert re.search(r'^periyot talep_masasi 1 timeout "\$TALEP_SURE" ', metin, re.M)
+    assert re.search(r"^KISA_SURE=300 TALEP_SURE=300 ", metin, re.M) and "if yerel_gerek; then KISA_SURE=1800 TALEP_SURE=3000 " in metin
