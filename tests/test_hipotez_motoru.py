@@ -366,3 +366,32 @@ def test_tek_bozuk_cevap_dongunun_sinamasini_durdurmaz(kos, monkeypatch):
 def test_kucuk_bicim_hatasi_hipotezi_dusurmez():
     assert hm._arama("CO2 enrichment, tomato (yield) 2020") == "enrichment tomato yield" and hm._arama("domates ışığı ve verimi") is None
     assert not hm.RAKAM.search("H2O2 ve CO2 verilen su") and hm.RAKAM.search("verim 20 artar") and hm.RAKAM.search("yüzde 5")
+
+
+def test_yarida_kesilen_sinamada_okunan_iddia_kaybolmaz(kos, monkeypatch):
+    """24 Aralık 2026: süre bitince hipotezin okunmuş halkaları da siliniyor, 86 hipotezin 83'ü sırada bekliyordu."""
+    asil, n = hm.ah.oku, []
+
+    def oku(*a, **k):
+        n.append(1)
+        if len(n) == 2:
+            raise RuntimeError("adımın süresi doldu")
+        return asil(*a, **k)
+    monkeypatch.setattr(hm.ah, "oku", oku)
+    kos.calis(Zeka([_hipotez()]))
+    assert kos.hepsi()[0]["durum"] == hm.ACIK and [bool(x["sonuc"]) for x in kos.hepsi()[0]["halkalar"]].count(True) == 1
+    kos.calis(Zeka([]))
+    assert kos.hepsi()[0]["durum"] == hm.DESTEKLI and len(n) == 1 + len(kos.hepsi()[0]["halkalar"]), "okunan halka yeniden okunmaz"
+
+
+def test_okuyucu_aramalarin_bitmesini_beklemez(kos, monkeypatch):
+    """Yayını hazır hipotez okunurken sıradaki aranır; önceden bütün aramalar bitmeden okuma başlamıyordu."""
+    sira, asil_oku, asil_ara = [], hm.ah.oku, hm.arastir
+    monkeypatch.setattr(hm, "SINAMA_ISCI", 1)
+    monkeypatch.setattr(hm.ah, "oku", lambda *a, **k: sira.append("oku") or asil_oku(*a, **k))
+    monkeypatch.setattr(hm, "arastir", lambda x, kimlik, *a: (sira.append("ara") if kimlik.startswith("hip-") else None) or asil_ara(x, kimlik, *a))
+    knowledge.store(kos.db, [_bulgu(3, "Pruning in grape", "Pruning reduced mildew by 30%.")], "2026-11-01")
+    ikinci = _hipotez(dayanak=["B2", "B3"], hipotez="Kuru budanan bağda külleme zararının azalması beklenir.", halkalar=[
+        {"iddia": "Budama bağın içindeki nemi azaltır.", "arama": "vine pruning canopy humidity"}, {"iddia": "Düşük nem küllemeyi azaltır.", "arama": "grapevine powdery mildew severity"}])
+    kos.calis(Zeka([_hipotez(), ikinci]))
+    assert "ara" in sira[sira.index("oku"):], sira

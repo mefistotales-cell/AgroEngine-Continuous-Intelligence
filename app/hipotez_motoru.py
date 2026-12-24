@@ -49,7 +49,7 @@ OGRENME, OGRENME_YAYINI = 6, 24  # öğrenme turuna giren, sonucundan henüz yen
 KONU_YAYINI, ELENEN = 2, 6  # sıradaki her konunun kullanılmamış yayını; denetimden geçemeyen yazı konusu
 EVREN = Path(__file__).resolve().parents[1] / "config" / "hipotez_evreni.json"
 EN_AZ_YAYIN, EN_COK_OKUNAN, EN_COK_DENEME, YENIDEN_GUN = 3, 10, 2, 30
-EN_COK_ARAMA_DONGU, EN_COK_SINAMA, ISCI, OKUMA_HAKKI = 60, 18, 4, 3  # bir döngünün kurduğu hipotezler aynı döngüde araştırılıp sınanabilsin; süreyi bütçe sınırlar
+EN_COK_ARAMA_DONGU, EN_COK_SINAMA, ISCI, SINAMA_ISCI, OKUMA_HAKKI = 90, 40, 4, 8, 3  # bir döngünün kurduğu hipotezler aynı döngüde araştırılıp sınanabilsin; süreyi bütçe sınırlar
 YON_KURALI = 2  # 2: ters yönden ölçülen aynı bağ desteklemedir (SINA); eski kuralla çürütülen halka bir kez daha okunur (tazele)
 CUMLE_OKUMA, YAKIN, SINAMA_SURUMU = 5, 0.5, 2  # okuyucuya giden özet cümlesi; aramanın sözcüklerinden bir cümlede geçmesi gereken pay
 DESTEK, CURUK, KARISIK, YAYIN_YOK = "destekleniyor", "çürütülüyor", "karışık", "yayın yok"
@@ -391,7 +391,7 @@ def bul(h: dict, yayinlar: dict) -> list[dict]:
     """Halkanın yayınları, iddiaya yakından uzağa: aramadan gelen adaylar, sonra hazinede aramanın bütün sözcük köklerini taşıyanlar."""
     aday, kokler = h.get("adaylar") or [], [cozum_kesfi._kokler([a]) for a in h["aramalar"]]
     ozel = {y["doi"] for y in aday} | set(h.get("olcmeyen") or [])
-    out = [y for k, y in yayinlar.items() if k not in ozel and any(kok and kok <= y["kok"] for kok in kokler)]
+    out = [y for k, y in list(yayinlar.items()) if k not in ozel and any(kok and kok <= y["kok"] for kok in kokler)]
     return aday + sorted(out, key=lambda y: (-yakinlik(y, h), y["doi"]))
 
 
@@ -465,16 +465,32 @@ def kapsam(hepsi: dict) -> dict:
     return {kol: [sum(f"konu:{kol}:{tr}" in gelen for tr, _ in liste), len(liste)] for kol, liste in evren().items()}
 
 
-def sina(halkalar: list[dict], yayinlar: dict, rota, denetci=None) -> list[dict]:
-    """Halkaların sonuçlu kopyası. Verilen liste değişmez: sınamalar aynı anda çalışır, durumu yalnız ana iş yazar."""
-    out = [dict(x) for x in halkalar]
+def sina(halkalar: list[dict], yayinlar: dict, rota, denetci=None) -> tuple[list[dict], Exception | None]:
+    """(halkaların sonuçlu kopyası, hata). Verilen liste değişmez: sınamalar aynı anda çalışır, durumu yalnız ana iş yazar. Yayını hazır halka okunur,
+    araması boşa giden halkaya yeni arama istenir. Yarıda kesilirse okunmuş halkalar kaybolmaz (24 Aralık 2026: 83 hipotez sırada bekliyordu)."""
+    out, hata = [dict(x) for x in halkalar], None
     for x in out:
         if x["sonuc"]:
             continue
-        y = bul(x, yayinlar)[:EN_COK_OKUNAN]
-        okunan = ah.oku({"ad": x["iddia"], "aramalar": x["aramalar"]}, y, rota, denetci, sistem=SINA) if len(y) >= EN_AZ_YAYIN else []
+        try:
+            if bosluk(x, yayinlar):
+                if x.get("aranan") == len(x["aramalar"]):
+                    try:
+                        a = ah.aramayi_degistir({"ad": x["iddia"], "aramalar": x["aramalar"]}, x.get("basliklar") or [], rota)
+                    except RuntimeError as h:  # yayını hazır olan öteki halkalar yine okunur
+                        hata = RuntimeError(f"arama değiştirme: {h}")
+                        continue
+                    x.update(aramalar=[*x["aramalar"], a]) if a else x.update(degismedi=x.get("degismedi", 0) + 1)
+                continue
+            y = bul(x, yayinlar)[:EN_COK_OKUNAN]
+            okunan = ah.oku({"ad": x["iddia"], "aramalar": x["aramalar"]}, y, rota, denetci, sistem=SINA)
+        except ValueError as h:  # okunamayan cevap: öteki halkalar yine okunur
+            hata = h
+            continue
+        except RuntimeError as h:
+            return out, h
         olcen = {k["doi"] for k in okunan if k["yon"] != ah.BELIRSIZ}
-        if okunan and halka_sonucu(okunan) == YAYIN_YOK and len(x["aramalar"]) < EN_COK_DENEME:
+        if halka_sonucu(okunan) == YAYIN_YOK and len(x["aramalar"]) < EN_COK_DENEME:
             # Okunanlar iddiayı ölçmüyor: hüküm verilmez, arama değişir. Ölçenler kalır, ötekiler yeniden okunmaz.
             x.update(yeniden=True, adaylar=[{a: k[a] for a in ("doi", "baslik", "cumleler")} for k in y if k["doi"] in olcen],
                      olcmeyen=[*(x.get("olcmeyen") or []), *(k["doi"] for k in y if k["doi"] not in olcen)])
@@ -483,7 +499,7 @@ def sina(halkalar: list[dict], yayinlar: dict, rota, denetci=None) -> list[dict]
                  kanit=[{"doi": k["doi"], "yon": k["yon"], "alinti": k["alinti"]} for k in okunan if k["alinti"]])
         if x["sonuc"] == CURUK:  # öteki halkaları okumak sonucu değiştirmez
             break
-    return out
+    return out, hata
 
 
 def _bitti(h: dict) -> bool:
@@ -614,7 +630,8 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     def acik():
         """Sınanmayı bekleyenler; kanıtı tamamlanmaya en yakın olan önce, eşitse ileri kuşak önce."""
         eksik = lambda h: sum(not x["sonuc"] and bosluk(x, yayinlar) for x in h["halkalar"])
-        sirali = sorted(((k, h) for k, h in hepsi.items() if h["durum"] == ACIK), key=lambda i: (i[1].get("deneme", 0), eksik(i[1]), -i[1]["kusak"], i[1]["kuruldu"]))
+        baslanan = lambda h: any(x["sonuc"] or x.get("olcmeyen") or len(x["aramalar"]) > 1 for x in h["halkalar"])  # yarım kalan önce biter; yoksa sıra uzadıkça hiçbiri bitmez
+        sirali = sorted(((k, h) for k, h in hepsi.items() if h["durum"] == ACIK), key=lambda i: (i[1].get("deneme", 0), not baslanan(i[1]), eksik(i[1]), -i[1]["kusak"], i[1]["kuruldu"]))
         # Senaryodan gelenle öteki sırayla sınanır: biri yığılınca öbürü beklemez.
         iki = [i for i in sirali if i[1].get("senaryo")], [i for i in sirali if not i[1].get("senaryo")]
         return [i for cift in zip_longest(*iki) for i in cift if i]
@@ -671,28 +688,6 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
     terim = cozum_kesfi.terimler()
     tum = {e["key"]: bool(e["payload"].get("geri_cekildi")) for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else {}
     yeni, ag_hatasi = [], 0
-    for kimlik, h in acik():
-        for i, x in enumerate(h["halkalar"]):
-            if x["sonuc"]:
-                continue
-            if not bosluk(x, yayinlar):
-                r["hazinede_hazir"] += not x.get("aranan")
-                continue
-            r["bosluk"] += 1
-            if x.get("aranan") == len(x["aramalar"]) or r["aranan"] >= EN_COK_ARAMA_DONGU or ag_hatasi >= 3 or not sure(0.6):
-                continue
-            try:
-                gelen = arastir(x, f"{kimlik}-{i}", ist, terim, tum)
-            except (mp.Erisilemedi, ValueError, KeyError, TypeError) as e:
-                ag_hatasi += 1
-                r["hatalar"].append(f"arama ({x['aramalar'][-1]}): {str(e)[:160]}")
-                continue
-            r["aranan"] += 1
-            gelen = [e for e in gelen if e["key"] not in tum]
-            tum.update({e["key"]: False for e in gelen})
-            yeni += gelen
-            for doi, y in dizin(gelen).items():
-                yayinlar.setdefault(doi, y)
     # Bu döngünün konularından hazinede yayını az olan da aranır: konu bir sonraki gelişinde malzemesiz kalmaz. Sayısı döngünün konu sayısıyla sınırlıdır.
     for kol, tr, en in (x for t in range(ilk_tur, d["tur"] + 1) for x in siradaki(t)):
         if ag_hatasi >= 3 or not sure(0.65) or sum(geciyor(en, y) for y in yayinlar.values()) >= EN_AZ_YAYIN:
@@ -728,37 +723,43 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
         if h["durum"] == DESTEKLI:
             h["deger"] = deger(h, yayinlar)  # uygulaması yayınlarda bulunduysa artık "denenmemiş" değildir
         r["sonucu_aranan"] += 1
-    if yeni:
-        knowledge.store(hazine_db, yeni, gun.isoformat())
-    r["yeni_yayin"] = len(yeni)
     depo.yaz(d)
 
-    # Boş dönen arama değiştirilir; EN_COK_DENEME sonra halka gerçekten boşluktur ve öyle raporlanır.
-    for _, h in acik():
-        for x in h["halkalar"]:
-            if x["sonuc"] or not x.get("aranan") or x["aranan"] < len(x["aramalar"]) or not bosluk(x, yayinlar):
+    def ara_hazirla(kimlik, h):
+        """Hipotezin yayını eksik halkalarını araştırır; arama hakkı bitmiş halka gerçekten boşluktur ve öyle raporlanır."""
+        nonlocal ag_hatasi, yeni
+        for i, x in enumerate(h["halkalar"]):
+            if x["sonuc"]:
                 continue
-            if len(x["aramalar"]) >= EN_COK_DENEME or x.get("degismedi", 0) >= EN_COK_DENEME:
-                x.update(sonuc=YAYIN_YOK, okunan=[y["doi"] for y in bul(x, yayinlar)])
-            elif ai_var and sure(0.7) and rota.yeter():
+            if not bosluk(x, yayinlar):
+                r["hazinede_hazir"] += not x.get("aranan")
+                continue
+            r["bosluk"] += 1
+            if x.get("aranan") != len(x["aramalar"]) and r["aranan"] < EN_COK_ARAMA_DONGU and ag_hatasi < 3:
                 try:
-                    a = ah.aramayi_degistir({"ad": x["iddia"], "aramalar": x["aramalar"]}, x.get("basliklar") or [], rota)
-                except RuntimeError as e:
-                    ai_var = cevapsiz(e, "arama değiştirme")
+                    gelen = arastir(x, f"{kimlik}-{i}", ist, terim, tum)
+                except (mp.Erisilemedi, ValueError, KeyError, TypeError) as e:
+                    ag_hatasi += 1
+                    r["hatalar"].append(f"arama ({x['aramalar'][-1]}): {str(e)[:160]}")
                     continue
-                ariza = 0
-                if a:
-                    x["aramalar"].append(a)
-                    r["degisen_arama"] += 1
-                else:
-                    x["degismedi"] = x.get("degismedi", 0) + 1
+                r["aranan"] += 1
+                gelen = [e for e in gelen if e["key"] not in tum]
+                tum.update({e["key"]: False for e in gelen})
+                yeni += gelen
+                for doi, y in dizin(gelen).items():
+                    yayinlar.setdefault(doi, y)
+            if x.get("aranan") == len(x["aramalar"]) and bosluk(x, yayinlar) and (len(x["aramalar"]) >= EN_COK_DENEME or x.get("degismedi", 0) >= EN_COK_DENEME):
+                x.update(sonuc=YAYIN_YOK, okunan=[y["doi"] for y in bul(x, yayinlar)])
 
     def sinanacak():
+        """Arama ve okuma birlikte yürür: hipotezin yayınları aranır aranmaz okuyucuya gider, okuyucu beklerken sıradaki aranır. Yapay zekâ kesikken arama sürer."""
         n = 0
         for kimlik, h in acik():
-            if n >= EN_COK_SINAMA or not ai_var or not sure(0.8) or not rota.yeter(2 * len(h["halkalar"])):
+            if not sure(0.85):
                 return
-            if not _bitti(h) and not any(not x["sonuc"] and bosluk(x, yayinlar) for x in h["halkalar"]):
+            ara_hazirla(kimlik, h)
+            is_var = any(not x["sonuc"] and (not bosluk(x, yayinlar) or x.get("aranan") == len(x["aramalar"])) for x in h["halkalar"])
+            if is_var and not _bitti(h) and ai_var and n < EN_COK_SINAMA and rota.yeter(2 * len(h["halkalar"])):
                 n += 1
                 yield kimlik, h, rota.kopya()
 
@@ -772,27 +773,33 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
                              "curuten_yayinlar": [{"doi": k["doi"], "yon": k["yon"], "alinti": k["alinti"]} for x in h["halkalar"] if x["sonuc"] == CURUK for k in x.get("kanit") or []][:5]})
         havuza(h, kimlik, havuz, gun)
 
-    for (kimlik, h, _), halkalar, e in ai_kopru.es_zamanli(sinanacak(), lambda i: sina(i[1]["halkalar"], yayinlar, i[2], denetci), ISCI):
+    for (kimlik, h, _), sonuc, e in ai_kopru.es_zamanli(sinanacak(), lambda i: sina(i[1]["halkalar"], yayinlar, i[2], denetci), SINAMA_ISCI):
+        if e:
+            raise e
+        halkalar, e = sonuc
+        r["degisen_arama"] += sum(len(a["aramalar"]) > len(b["aramalar"]) for a, b in zip(halkalar, h["halkalar"]))
+        if halkalar != h["halkalar"] or not e:
+            h["halkalar"], ariza = halkalar, 0
         if isinstance(e, ValueError):
             r["hatalar"].append(f"sınama: {str(e)[:200]}")
             h["deneme"] = h.get("deneme", 0) + 1
-            if h["deneme"] >= OKUMA_HAKKI:
+            if h["deneme"] >= OKUMA_HAKKI and not _bitti(h):
                 bitir(kimlik, h, OKUNAMADI)
-        elif isinstance(e, RuntimeError):
-            ai_var = cevapsiz(e, "sınama")
         elif e:
-            raise e
-        else:
-            h["halkalar"], ariza = halkalar, 0
+            ai_var = cevapsiz(e, "sınama")
+        if h["durum"] == ACIK:
             if _bitti(h):
                 bitir(kimlik, h)
             else:
-                r["yeniden_aranacak"] += 1
+                r["yeniden_aranacak"] += any(x.get("yeniden") for x in h["halkalar"])
         depo.yaz(d)
     for kimlik, h in acik():  # bütün halkaları yayınsız kalan hipotez okuyucuya gitmeden biter
         if _bitti(h):
             bitir(kimlik, h)
     depo.yaz(d)
+    if yeni:
+        knowledge.store(hazine_db, yeni, gun.isoformat())
+    r["yeni_yayin"] = len(yeni)
     ah.durum_yaz(havuz_yolu, havuz)
     depo.c.close()
     gecmis, son = od.biriktir(durum_yolu, gelecek, gun=gun)  # son iş: bu döngünün sonuçları aynı hafızaya
