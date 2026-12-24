@@ -1829,6 +1829,92 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "39abe53b4ef83c3f",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10% — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/s0021859626100914",
+        "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "freshplaza.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/",
+      "development_title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%",
+      "development_region": "Dünya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/3698712",
+          "domain": "dergipark.org.tr",
+          "title": "Sözleşmeli patates yetiştiriciliği sisteminin üreticiler açısından ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        },
+        {
+          "url": "https://www.atakey.com.tr/uretim/",
+          "domain": "atakey.com.tr",
+          "title": "Üretim - Atakey",
+          "turkish_domain": true,
+          "last_seen": "20261223T150200Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/s0021859626100914",
+          "url": "https://doi.org/10.1017/s0021859626100914",
+          "title": "Decoding the climate–potato link: six decades of teleconnection-driven European potato yield variability revealed by explainable machine learning",
+          "year": 2026,
+          "venue": "The Journal of Agricultural Science",
+          "authors": [
+            "Naghdyzadegan Jahromi, Mojtaba",
+            "Gohari, Alireza",
+            "Torabi Haghighi, Ali"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/696BCE33271BF5C4748A79115DB6681A/S0021859626100914a.pdf/div-class-title-decoding-the-climate-potato-link-six-decades-of-teleconnection-driven-european-potato-yield-variability-revealed-by-explainable-machine-learning-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7223112406"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "3c3c4d37321fce87",
       "agrovoc": [
         "c_7805"
@@ -3195,7 +3281,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
@@ -5239,7 +5325,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://celtik.com.tr/",
@@ -11734,7 +11820,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/3077839",
@@ -13613,92 +13699,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3128169832"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "39abe53b4ef83c3f",
-      "agrovoc": [
-        "c_13551"
-      ],
-      "type": "practice_absent",
-      "title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10% — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1017/s0021859626100914",
-        "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "freshplaza.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/",
-      "development_title": "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%",
-      "development_region": "Dünya",
-      "development_published": "2026-12-23",
-      "world_titles": [
-        "El Niño raises global potato crop concerns as Brazil cuts forecast by 10%"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/3698712",
-          "domain": "dergipark.org.tr",
-          "title": "Sözleşmeli patates yetiştiriciliği sisteminin üreticiler açısından ...",
-          "turkish_domain": true,
-          "last_seen": "20261223T150200Z"
-        },
-        {
-          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
-          "domain": "hektas.com.tr",
-          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
-          "turkish_domain": true,
-          "last_seen": "20261223T150200Z"
-        },
-        {
-          "url": "https://www.atakey.com.tr/uretim/",
-          "domain": "atakey.com.tr",
-          "title": "Üretim - Atakey",
-          "turkish_domain": true,
-          "last_seen": "20261223T150200Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1017/s0021859626100914",
-          "url": "https://doi.org/10.1017/s0021859626100914",
-          "title": "Decoding the climate–potato link: six decades of teleconnection-driven European potato yield variability revealed by explainable machine learning",
-          "year": 2026,
-          "venue": "The Journal of Agricultural Science",
-          "authors": [
-            "Naghdyzadegan Jahromi, Mojtaba",
-            "Gohari, Alireza",
-            "Torabi Haghighi, Ali"
-          ],
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/696BCE33271BF5C4748A79115DB6681A/S0021859626100914a.pdf/div-class-title-decoding-the-climate-potato-link-six-decades-of-teleconnection-driven-european-potato-yield-variability-revealed-by-explainable-machine-learning-div.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7223112406"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -17167,7 +17167,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/26692",
@@ -21332,7 +21332,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://agrova.com.tr/c-92",
@@ -21603,7 +21603,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://veriportali.tuik.gov.tr/tr/press/58076/metadata",
@@ -24700,7 +24700,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/2348989",
@@ -28067,7 +28067,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://uzmanpara.milliyet.com.tr/doviz-kurlari/",
