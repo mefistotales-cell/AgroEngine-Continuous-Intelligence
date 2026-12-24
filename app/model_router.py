@@ -32,7 +32,7 @@ from app import model_draft as md
 DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
 # Otonom sunucu döngüsü sırası (editör kararı, 23 Aralık 2026): DeepSeek, ardından açılırsa ötekiler. Gemini hiçbir sırada yok.
 AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
-PAID = {"claude", "deepseek", "nanogpt"}
+PAID = {"claude", "deepseek", "nanogpt", "nanogpt_denetci"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
@@ -43,7 +43,9 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 # Denetçiler yazandan önce denenir, sırayla. Editör kararı (23 Aralık 2026): "Gemini'yi tamamen çıkar" (kredisi bitti, HTTP 402). Açık denetçi yoksa
 # DeepSeek yazıyı görmemiş yeni oturumda ikinci kez okur (denet) ve karara "bagimsiz: false" yazılır. Claude'un kredisi yüklenirse MODEL_KAPALI'dan
 # çıkarmak yeter: denetler, yazmaz.
-DENETCILER = ("claude",)
+# İlk denetçi NanoGPT paketindeki GLM 5.3 (editör, 24 Aralık 2026): DeepSeek bakiyesi 2 USD tabanının altına inince yazıyı yazan model denetliyordu.
+# Cevap vermezse DeepSeek, o da vermezse eskisi gibi yazan modelin ikinci bakışı.
+DENETCILER = ("nanogpt_denetci", "claude")
 # Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
 # beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
 # NanoGPT açık (editör, 23 Aralık 2026): sunucuda yalnız yazı adımlarında, yazar olarak (scripts/server/ai_env.py, cycle.sh).
@@ -54,14 +56,17 @@ YEDEK = "nanogpt"
 
 
 def kapali() -> set[str]:
-    return {n.strip().lower() for n in os.environ.get("MODEL_KAPALI", KAPALI).split(",") if n.strip()}
+    adlar = {n.strip().lower() for n in os.environ.get("MODEL_KAPALI", KAPALI).split(",") if n.strip()}
+    return adlar | ({"nanogpt_denetci"} if "nanogpt" in adlar else set())
 
 
 def review_order(env=None):
     """Son denetim sırası: anahtarı olan ve kapalı olmayan denetçiler, sonra ötekiler. CLAUDE_REVIEW=0 Claude'u ayrıca kapatır."""
     env = os.environ if env is None else env
     claude_olur = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
-    once = [n for n in DENETCILER if env.get(KEYS[n][0]) and n not in kapali() and (n != "claude" or claude_olur)]
+    paket_olur = not zero_spend(env) or "nanogpt" in paid_allowed(env)  # aynı anahtar ve aynı izin
+    olur = {"claude": claude_olur, "nanogpt_denetci": paket_olur}
+    once = [n for n in DENETCILER if env.get(KEYS[n][0]) and n not in kapali() and olur[n]]
     return once + [n for n in order(env) if n not in once]
 
 
@@ -71,7 +76,7 @@ def zero_spend(env=None):
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",),
-        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",)}
+        "deepseek": ("DEEPSEEK_API_KEY",), "nanogpt": ("NANOGPT_API_KEY",), "nanogpt_denetci": ("NANOGPT_API_KEY",)}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -89,7 +94,7 @@ EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar bekleni
 
 def providers():
     return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
-            "deepseek": md.deepseek, "nanogpt": md.nanogpt}
+            "deepseek": md.deepseek, "nanogpt": md.nanogpt, "nanogpt_denetci": md.nanogpt_denetci}
 
 
 def autonomous_order(env=None):

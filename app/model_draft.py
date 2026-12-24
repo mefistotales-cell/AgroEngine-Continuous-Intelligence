@@ -499,12 +499,20 @@ def deepseek(payload,system=None,get=None,post=None):
 NANOGPT_URL="https://nano-gpt.com/api/subscription/v1"
 NANOGPT_BEKLEME=(3,6,12,20)  # saniye: hesabın istek sınırı dolduysa ("Too many concurrent requests", "Too many requests") yeniden denemeden önce
 
-def nanogpt(payload,system=None,post=None):
+# Denetçi (editör, 24 Aralık 2026: "en iyi modeli seç"): aynı pakette, yazandan farklı model. Denetçi sınavında 26 hatanın 26'sını buldu, 16 doğru
+# metnin hiçbirine haksız uyarı vermedi; yazan V4 Pro 18'ini bulmuştu. NANOGPT_DENETCI_MODEL ile değiştirilir.
+NANOGPT_DENETCI="z-ai/glm-5.3"
+
+def nanogpt_denetci(payload,system=None,post=None):
+    """NanoGPT paketindeki denetçi model. Yazmaz; yalnız denetim sırasında çağrılır (app/model_router.py DENETCILER)."""
+    return nanogpt(payload,system,post,model=os.environ.get("NANOGPT_DENETCI_MODEL") or NANOGPT_DENETCI,ad="nanogpt_denetci")
+
+def nanogpt(payload,system=None,post=None,model=None,ad="nanogpt"):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
     satar, varsayılan seçilmez; sunucuda DeepSeek V4 Pro (scripts/server/ai_env.py). Metinler aracıdan geçer."""
-    key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
+    key,model=os.environ.get("NANOGPT_API_KEY"),model or os.environ.get("NANOGPT_MODEL")
     if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
-    _announce("nanogpt",model)
+    _announce(ad,model)
     body={"model":model,"max_tokens":16000,"temperature":0.3,"response_format":{"type":"json_object"},
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
     def iste():
@@ -521,7 +529,7 @@ def nanogpt(payload,system=None,post=None):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("NanoGPT yanıtında metin yok") from None
     if kesik:raise RuntimeError(f"nanogpt {model}: yanıt çıktı sınırında kesildi")
-    return _json_object(text,"nanogpt",model)
+    return _json_object(text,ad,model)
 
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.

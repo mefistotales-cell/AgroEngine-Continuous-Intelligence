@@ -25,7 +25,7 @@ def _kod(kod):
 
 
 class Ag:
-    """Bütün sağlayıcıların arkasındaki ağ. ariza: {sunucu adının parçası: hata üreten işlev}; arızasız olan yazıyı yazar ya da denetler."""
+    """Bütün sağlayıcıların arkasındaki ağ. ariza: {sunucu ya da model adının parçası: hata üreten işlev}; arızasız olan yazıyı yazar ya da denetler."""
 
     def __init__(self):
         self.giden, self.ariza, self.bakiye = [], {}, BAKIYE
@@ -33,8 +33,9 @@ class Ag:
     def __call__(self, istek, timeout=0):
         url = istek.full_url
         self.giden.append(url)
+        model = json.loads(istek.data).get("model", "") if istek.data else ""
         for parca, hata in self.ariza.items():
-            if parca in url:
+            if parca in url or parca in model:
                 h = hata()
                 if isinstance(h, http.client.HTTPException):
                     y = _Yanit()
@@ -177,6 +178,10 @@ def test_deepseek_calisirken_yedek_denetci_olmaz(ag, monkeypatch):
     """Yedek model zor metinlerde hataların yarısını kaçırdı: DeepSeek'in yazısına önce DeepSeek'in ikinci bakışı bakar."""
     _yedekli(monkeypatch)
     monkeypatch.setenv("MODEL_ORDER", "nanogpt,deepseek")
+    monkeypatch.setenv("NANOGPT_DENETCI_MODEL", "denetci/m")
+    assert r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")[1] is True and r.last_provider() == "nanogpt_denetci"
+    ag.giden.clear()
+    monkeypatch.setitem(r.KEYS, "nanogpt_denetci", ("ANAHTAR_YOK",))  # asıl denetçi yokken eski kural geçerlidir
     assert r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")[1] is False and ag.say("nano-gpt") == 0
     ag.ariza["deepseek"] = _kod(503)
     r.denet(r.route, {"a": 1}, "verdict", lambda t: True, "deepseek")
@@ -228,10 +233,22 @@ def test_denetci_susarsa_denetimsiz_yazi_panele_girmez(ag, monkeypatch, tmp_path
     assert len(_panelde(db)) == 1
 
 
+def test_deepseek_susunca_paketteki_denetci_bagimsiz_denetler(ag, monkeypatch, tmp_path):
+    """24 Aralık 2026: DeepSeek bakiyesi tabanın altına inince yazıyı yazan model denetliyordu."""
+    _yedekli(monkeypatch)
+    db = _hazir(tmp_path)
+    ag.bakiye = {"is_available": True, "balance_infos": [{"currency": "USD", "total_balance": "1.95"}]}
+    assert _dongu(db)["yazi"] == 1 and ag.say("api.deepseek.com/chat") == 0
+    d = _gorev(db)["result"]["denetim"]
+    assert (d["writer"], d["reviewer"]) == ("nanogpt", "nanogpt_denetci") and d.get("bagimsiz") is not False
+    (k,) = _panelde(db)
+    assert "yedek model" not in k["source_verification_note"]
+
+
 def test_deepseek_susunca_yedek_yazar_denetler_ve_editor_gorur(ag, monkeypatch, tmp_path):
     _yedekli(monkeypatch)
     db = _hazir(tmp_path)
-    ag.ariza["deepseek"] = _kod(503)
+    ag.ariza |= {"deepseek": _kod(503), "glm": _kod(503)}
     assert _dongu(db)["yazi"] == 1
     d = _gorev(db)["result"]["denetim"]
     assert (d["writer"], d["reviewer"], d["bagimsiz"]) == ("nanogpt", "nanogpt", False)
