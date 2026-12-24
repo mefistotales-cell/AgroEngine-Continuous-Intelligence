@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deneme:
+    if: inputs.motorlar != 'yama_kiyas'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -54,3 +55,41 @@ jobs:
           name: uretim-denemesi-${{ github.run_id }}
           retention-days: 14
           path: deneme/cikti
+
+  yama_kiyas:
+    # Aynı hazine kopyası, aynı konular: eski kod (baştan yazma) ve yeni kod (cümle yaması). Hiçbir yere yazmaz.
+    if: inputs.motorlar == 'yama_kiyas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kol: eski
+            surum: dc66a72e9b6c1e9bb8d44642940a24c7fca13f3a
+          - kol: yeni
+            surum: 704f0fa0f6983284640a8bbfcfb5044042a4bc2c
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: olcum
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.surum }}
+          path: kod
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r kod/requirements.txt
+      - working-directory: kod
+        run: |
+          python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef hazine.duckdb
+          python ../olcum/scripts/yama_kiyas.py hazine.duckdb 3 "$EN_COK"
+        env:
+          EN_COK: ${{ inputs.en_cok }}
+          MODEL_KAPALI: ''
+          MODEL_ORDER: nanogpt
+          PAID_PROVIDERS: nanogpt
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
