@@ -296,7 +296,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
                   if t["kind"] == TUR and (t.get("result") or {}).get("status") == "editor_review"}
-    suren, dur, bitmis = {}, False, _bitmis_yazilar(kuyruk)
+    suren, dur, bitmis, ust_uste = {}, False, _bitmis_yazilar(kuyruk), 0
 
     def adaylar():
         """Sıradaki yazılar, kaynağıyla. Süre, adet ve aynı yazı denetimi iş alınırken yapılır."""
@@ -353,6 +353,9 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
 
     for (k, girdi, kaynaklar, _), cikti, h in ai_kopru.es_zamanli(adaylar(), yaz, isci):
         adresler = suren.pop(k["anahtar"])
+        # Sağlayıcı kesintisinde kalan yazılara dokunulmaz (24 Aralık 2026: 50 yazı aynı kesintide denenip bekletme cezası aldı).
+        ust_uste = ust_uste + 1 if isinstance(h, RuntimeError) and getattr(h, "tur", "ai") == "ai" else 0
+        dur = dur or ust_uste >= ai_kopru.KESINTI
         if isinstance(h, makale.YaziReddi):
             kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="quality", partial={**k["ek"], "kalan": {**h.kalan, "kaynaklar": kaynaklar}})
             rapor["denetimden_gecmedi"] += 1

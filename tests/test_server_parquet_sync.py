@@ -334,15 +334,17 @@ def test_haber_disi_veritabanlari_da_iner(ortam):
             hazine_indir.tazele(f"{s.url}/archive", tmp / f"yeni-{ad}.duckdb", ad)
 
 
-@pytest.mark.parametrize("dosya_var", [True, False])
-def test_tuik_dosyasi_motorlardan_once_iner_yoksa_atlama_kayda_duser(tmp_path, dosya_var):
+@pytest.mark.parametrize("dosya_var,hipotez", [(True, 0), (True, 1), (False, 0)])
+def test_tuik_dosyasi_motorlardan_once_iner_yoksa_atlama_kayda_duser(tmp_path, dosya_var, hipotez):
     """Dört motor $STATE/tuik.duckdb okuyordu, dosyayı sunucuya getiren adım yoktu ve atlandıkları hiçbir yerde görünmüyordu."""
     cycle = CYCLE.read_text(encoding="utf-8")
     blok = cycle[cycle.index("periyot tuik_tazele"):cycle.index("# Resmî belge okuyucu")]
     indirme = 'touch "$STATE/tuik.duckdb"' if dosya_var else "false"
-    script = (f'set -uo pipefail; STATE="{tmp_path}"; RUN="{tmp_path}"; OUT="{tmp_path}"; PY=python; HAZINE_INDIR=x; ARCHIVE_BASE_URL=y\n'
+    script = (f'set -uo pipefail; STATE="{tmp_path}"; RUN="{tmp_path}"; OUT="{tmp_path}"; PY=python; HAZINE_INDIR=x; ARCHIVE_BASE_URL=y; HIPOTEZ={hipotez}\n'
               f'periyot() {{ echo "kos $1" >>"$RUN/steps.txt"; if [ "$1" = tuik_tazele ]; then {indirme}; fi; }}\n' + blok)
     subprocess.run(["bash", "-c", script], check=False)
     motorlar = ["kesif_motoru", "varsayim", "bulgu_dogrulama", "ongoru_defteri", "hipotez_kesfi"]
     beklenen = [f"kos {m}" for m in motorlar] if dosya_var else [f"skip {m} (tuik.duckdb yok)" for m in motorlar]
+    if dosya_var and not hipotez:  # editör kararı, 24 Aralık 2026: hipotez işleri kapalı, atlama kayda düşer
+        beklenen[-1] = "skip hipotez_kesfi (kapalı: HIPOTEZ=0)"
     assert (tmp_path / "steps.txt").read_text(encoding="utf-8").splitlines() == ["kos tuik_tazele", *beklenen]

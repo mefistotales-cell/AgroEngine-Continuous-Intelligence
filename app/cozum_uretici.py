@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, editor_hafizasi, knowledge, makale, uygulanabilirlik, yazi_suzgeci
+from app import ai_kopru, arastirma_kuyrugu, duzeltme_istegi, editor_hafizasi, knowledge, makale, ogrenme_defteri, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.comparison.draft import foreign_script
 from app.hafiza import Hafiza
@@ -44,7 +44,8 @@ SISTEM = (
     "boş bırak. Bulgu bir konuyu göstermiyorsa göstermiş gibi yazma. Bulgularda geçmeyen hiçbir sayı yazma; süreleri "
     "ve miktarları rakamsız anlat. Fiyatın kaç lira olduğu konu değildir: neden pahalı, neden ucuz ve ne düzeltir sorusuna "
     "cevap ver. Kazancın zincirin hangi halkasında toplandığını anlatabilirsin; kişi ya da şirket adı vererek suçlama "
-    "yazma. onceki_cozum verilmişse onu tekrarlama, yeni bulgularla ilerlet. editor_istegi verilmişse editörün önceki yazı için istediği düzeltmedir; nedenleri ve çözümleri ona göre seç. duzeltmeler verilmişse onceki_yazi metnini "
+    "yazma. onceki_cozum verilmişse onu tekrarlama, yeni bulgularla ilerlet. denediklerimiz verilmişse sistemin kendi hafızasıdır: bu konuda daha önce ne sınandı, ne çıktı, neden. "
+    "Tutmayanı çözüm diye yeniden önerme, tutanın üstüne koy, koşula bağlı çıkanın koşulunu söyle; bulgu değildir, kaynak numarası verme, içindeki sayıları yazma. editor_istegi verilmişse editörün önceki yazı için istediği düzeltmedir; nedenleri ve çözümleri ona göre seç. duzeltmeler verilmişse onceki_yazi metnini "
     "hepsine göre düzelt. Sade ve akıcı Türkçe kullan. Bu not yazara gider: \"bu çalışmada\", \"bir araştırmada\", \"literatürde\" "
     "diye yazma; tarlada ne olduğunu söyle.\n"
     "Bu çözümleme yayımlanmaz; yazarın notudur. Kısa ve kesin yaz.\n"
@@ -179,11 +180,12 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
     return out, {e["payload"]["gorev_id"] for e in ek}
 
 
-def cozumle(sorun, bulgu, rota, onceki=None, istek=None) -> dict:
+def cozumle(sorun, bulgu, rota, onceki=None, istek=None, denenen=()) -> dict:
     """Yazarın notu: nedenler, çözümler, proje ve bilinmeyenler. Süzgeçten geçmezse ValueError, sağlayıcı yoksa RuntimeError."""
     kaynak_metin = json.dumps([sorun, [b["metin"] for b in bulgu]], ensure_ascii=False)
     yuk = {"sorun": sorun["sorun"], "neden_sorulari": sorun["neden_sorulari"], "cozum_yonleri": sorun["cozum_yonleri"],
            "bulgular": [{"no": i, "metin": b["metin"]} for i, b in enumerate(bulgu, 1)], "onceki_cozum": onceki or "",
+           **({"denediklerimiz": list(denenen)} if denenen else {}),
            **({"editor_istegi": istek["editor_istegi"]} if (istek or {}).get("editor_istegi") else {})}
     sorunlar: list[str] = []
     for _ in range(2):
@@ -208,12 +210,12 @@ def notlar(sorun, y) -> dict:
             "baslangic_denemesi": {"ad": p["ad"], "ne_icin": p["amac"], "kim_ne_yapar": p["adimlar"], "ne_olculur": p["olculecek"]}}
 
 
-def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, hazine_db=None, istek=None) -> dict:
+def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, hazine_db=None, istek=None, denenen=()) -> dict:
     """Çözümleme + yazı. Geçmezse ValueError, sağlayıcı ya da süre yetmezse RuntimeError; yarım kalan yazı hatanın `kalan` alanındadır."""
     if kalan:
         ek = {k: kalan[k] for k in ("cozumleme", "kaynaklar")}
     else:
-        ek = {"cozumleme": cozumle(sorun, bulgu, rota, onceki, istek),  # bulgu numaraları değişmez, Türkiye bilgisi sona eklenir
+        ek = {"cozumleme": cozumle(sorun, bulgu, rota, onceki, istek, denenen),  # bulgu numaraları değişmez, Türkiye bilgisi sona eklenir
               "kaynaklar": uygulanabilirlik.dosya(bulgu, f"{sorun['urun'] or ''} {sorun['sorun']}", hazine_db=hazine_db)}
     try:
         return {**makale.yaz("sorun", ek["kaynaklar"], notlar(sorun, ek["cozumleme"]), rota, denetci, bitis, kalan, istek), **ek}
@@ -245,15 +247,16 @@ def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
 
 
 def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=(), isci=1, istekler=None,
-             kararlar=None) -> dict:
+             kararlar=None, defter=None) -> dict:
     """oncelik: talep masasının öne aldığı sorunlar (app/talep_masasi.py). istekler: editörün panelden istediği düzeltmeler
-    (app/duzeltme_istegi.py); en öne geçer. kararlar: editörün geçmiş kararları (app/editor_hafizasi.py); yazar önceki uyarıları görür."""
-    istekler = istekler or {}
+    (app/duzeltme_istegi.py); en öne geçer. kararlar: editörün geçmiş kararları (app/editor_hafizasi.py); yazar önceki uyarıları görür.
+    defter: öğrenme defteri (app/ogrenme_defteri.py); çözüm, o konuda daha önce sınananlardan başlar."""
+    istekler, defter_kayitlari = istekler or {}, ogrenme_defteri.oku(defter)
     rota = ai_kopru.ac("cozum_uretici", rota)
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"sorun": 0, "aday": 0, "cozum": 0, "yenilenen": 0, "guncel": 0, "kaynak_bekliyor": [], "denetimden_gecmedi": 0,
-             "hata": 0, "bekleyen": 0, "yeni_arastirma": 0, "duzeltme_istegi": 0, "publish_enabled": False}
+             "hata": 0, "bekleyen": 0, "yeni_arastirma": 0, "duzeltme_istegi": 0, "hafizadan_baslayan": 0, "publish_enabled": False}
     sorunlar = arastirma_kuyrugu.tum_sorunlar()
     rapor["sorun"] = len(sorunlar)
     kayitlar, hafiza = knowledge.latest(hazine_db, kinds=["research"]), Hafiza.ac(hazine_db)
@@ -261,7 +264,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     # Önce hiç çözülmemiş ya da en eski çözülen sorun: liste sırasında arkada kalan aç kalmaz.
     sira = {s["id"]: i for i, s in enumerate(sorunlar)}
     sorunlar.sort(key=lambda s: (f"{TUR}|{s['id']}" not in istekler, s["id"] not in oncelik, str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
-    dur, ek_, beklenmedik = False, {}, None
+    dur, ek_, beklenmedik, ust_uste = False, {}, None, 0
     rapor["yeniden_acilan"] = makale.yeniden_ac(kuyruk, TUR)
 
     def adaylar():
@@ -293,10 +296,14 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
 
     def yaz(is_):
         s, _, bulgu, _, eski, kalan = is_
-        return uret(s, bulgu, rota.kopya() if isci > 1 else rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, kalan, hazine_db, ek_[s["id"]][1])
+        denenen = ogrenme_defteri.hatirla(" ".join([s["urun"] or "", s["sorun"], *s["cozum_yonleri"]]), defter_kayitlari)
+        rapor["hafizadan_baslayan"] += bool(denenen)
+        return uret(s, bulgu, rota.kopya() if isci > 1 else rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, kalan, hazine_db, ek_[s["id"]][1], denenen)
 
     for (s, girdi, _, bu_ay, eski, _), cikti, h in ai_kopru.es_zamanli(adaylar(), yaz, isci):
         eski = {**eski, **ek_[s["id"]][0]}
+        ust_uste = ust_uste + 1 if isinstance(h, RuntimeError) and getattr(h, "tur", "ai") == "ai" else 0
+        dur = dur or ust_uste >= ai_kopru.KESINTI  # sağlayıcı kesintisi: kalan sorunlara dokunulmaz
         if isinstance(h, ValueError):
             kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial={**eski, "kalan": getattr(h, "kalan", None)})
             rapor["denetimden_gecmedi"] += 1
@@ -346,10 +353,11 @@ def main(argv=None):
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=500)
     p.add_argument("--isci", type=int, default=1, help="aynı anda yazılan çözüm")
+    p.add_argument("--defter", help="öğrenme defteri (sqlite)")
     p.add_argument("--talepler", help="talep masasının durum dosyası")
     a = p.parse_args(argv)
     oncelik = json.loads(Path(a.talepler).read_text(encoding="utf-8"))["oncelik"] if a.talepler and Path(a.talepler).exists() else ()
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik, isci=a.isci, istekler=duzeltme_istegi.istekler(),
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik, isci=a.isci, istekler=duzeltme_istegi.istekler(), defter=a.defter,
                                 kararlar=editor_hafizasi.kararlar()), ensure_ascii=False))
 
 

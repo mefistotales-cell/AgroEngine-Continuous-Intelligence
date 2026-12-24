@@ -153,7 +153,7 @@ RAPORLAR = {
     "soru_taramasi": "soru-taramasi.json", "kunye_okuyucu": "kunye-okuma.json", "sorun_avcisi": "sorun-avcisi.json", "talep_masasi": "talep-masasi.json", "hipotez_motoru": "hipotez-motoru.json", "cozum_uretici": "cozum-uretici.json",
     "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json", "durum_bekcisi": "durum-bekcisi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json", "bulgu_dogrulama": "bulgu-dogrulama.json", "ongoru_defteri": "ongoru-defteri.json", "hipotez_kesfi": "hipotez-kesfi.json", "deneme_masasi": "deneme-masasi.json", "gelecek_motoru": "gelecek-motoru.json",
-    "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "arastirma_havuzu": "arastirma-havuzu.json", "yenilik_takibi": "yenilik-takibi.json",
+    "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "ogrenme_defteri": "ogrenme-defteri.json", "arastirma_havuzu": "arastirma-havuzu.json", "yenilik_takibi": "yenilik-takibi.json",
     "motor_sayim": "motor-sayim.json", "kaynak_nobeti": "kaynak-nobeti.json", "olgunluk": "olgunluk.json",
 }
 # Raporu durum dosyasına girmeyen döngü adımı → nedeni. Her adım ya RAPORLAR'da ya buradadır (tests/test_raporsuz_adimlar.py);

@@ -50,6 +50,7 @@ YENI_ESIK, YENI_ORAN, OGREN_GUN = 3, 0.1, 7  # biten konuyu yeniden açan yeni y
 YENI_YER = 10  # yayın sınırı dolu konuda okunmamış yayınlara ayrılan yer: yeni bilgi eskinin arkasında beklemesin
 YENILEME_PAYI = 1  # her çalışmada yenilenen konuya ayrılan yer; ötekiler hiç okunmamış konularındır
 KONU_SURE_PAYI = 0.3  # sürenin son bu kadarında yeni konuya başlanmaz: başlayan konu bitsin
+DEFTER_SATIRI = 30  # konu istenirken gösterilen eski sınama sonucu
 KONU_CAGRISI = 10  # bir konunun olağan çağrısı: 40 yayının iki okuması, yazım, düzeltme (app/ai_kopru.py payı)
 OLUMLU, OLUMSUZ, DEGISMEDI, BELIRSIZ = "olumlu", "olumsuz", "değişmedi", "belirsiz"
 KARAR = {"tutarlı": "yayınların çoğu olumlu", "faydasız": "yayınların çoğu fayda bulmadı", "koşula bağlı": "sonuç koşula göre değişiyor"}
@@ -65,7 +66,7 @@ ISTE = (
     "Sen dünya tarımını ve hayvancılığını izleyen, Türkiye için araştırma konusu seçen bir araştırmacısın. " + _VERI + "Sana bir amaç, çiftçinin sorunları, "
     "son gelişmeler, elde edilen sonuçlar, daha önce istenen konular ve yayın bulunamayan aramalar verilecek. Dünyanın her yerinde denenmiş uygulamalara bak; tek bir "
     "ülkeye ya da yöreye bağlanma, konuları Türkiye'nin farklı bölge, ürün ve hayvanlarına yay. Amaca uyan, daha önce istenmemiş somut konular iste. Konu sınırı yok: uygulama, malzeme, yem, makine, yazılım, "
-    "depolama, pazarlama, örgütlenme, finansman ya da politika olabilir; her konu tek bir çözümü ve aranabilir bir alanı adlandırsın. Önceki sonuçların üstüne koy: işe yarayanın bir adım ilerisini, koşula bağlı çıkanın nedenini, faydasız çıkanın yerine "
+    "depolama, pazarlama, örgütlenme, finansman ya da politika olabilir; her konu tek bir çözümü ve aranabilir bir alanı adlandırsın. denediklerimiz, sistemin öteki sınamalarının hafızasıdır; tutmayanı aynı biçimde yeniden isteme, nedenini gideren konuyu iste. Önceki sonuçların üstüne koy: işe yarayanın bir adım ilerisini, koşula bağlı çıkanın nedenini, faydasız çıkanın yerine "
     "geçecek olanı iste. Bulunamayan aramayı tekrarlama. boyut: iklim, uretim, teknik, teknoloji ya da ekonomi. arama: akademik arama için üç-altı "
     "İngilizce sözcük, rakamsız.\n"
     "Cevabı yalnız JSON olarak ver: {\"konular\": [{\"ad\": \"Türkçe konu adı\", \"arama\": \"english terms\", \"boyut\": \"teknik\", "
@@ -183,7 +184,7 @@ def _amac_sirasi(durum: dict) -> list[str]:
     return sorted(ayar()["amaclar"], key=lambda a: (bekleyen[a], durum["son_istek"].get(a) or "", a))
 
 
-def iste(durum: dict, kayitlar: list[dict], rota, gun: date) -> int:
+def iste(durum: dict, kayitlar: list[dict], rota, gun: date, defter=None) -> int:
     """En çok konu bekleyen amaç için yapay zekâdan yeni konular. Dönüş: eklenen konu sayısı."""
     amac = next((a for a in _amac_sirasi(durum) if durum["son_istek"].get(a) != gun.isoformat()), None)
     if amac is None:
@@ -194,6 +195,7 @@ def iste(durum: dict, kayitlar: list[dict], rota, gun: date) -> int:
     yuk = {"amac": ayar()["amaclar"][amac], "istenen_sayi": ISTEK, "ciftci_sorunlari": [s["sorun"] for s in arastirma_kuyrugu.tum_sorunlar()][:45],
            "gelismeler": [str(e["payload"].get("name") or e["payload"].get("title"))[:140] for e in gelisme[:40]],
            "elde_edilen_sonuclar": [f"{e['payload']['title']}: {e['payload']['measures']['karar']}" for e in kayitlar if e["kind"] == "synthesis"][-60:],
+           **({"denediklerimiz": hafiza} if (hafiza := _hafiza(defter)) else {}),
            "istenen_konular": [k["ad"] for k in konular if k["amac"] == amac][-80:],
            "bulunamayan_aramalar": [x for k in konular if k["durum"] == "bulunamadı" for x in k["aramalar"]][-40:]}
 
@@ -206,6 +208,12 @@ def iste(durum: dict, kayitlar: list[dict], rota, gun: date) -> int:
     durum["son_istek"][amac] = gun.isoformat()
     ai_kopru.bildir(rota, len(durum["konular"]) > once, ret)
     return len(durum["konular"]) - once
+
+
+def _hafiza(defter) -> list[str]:
+    """Öğrenme defterinin en yeni sonuçları; havuzun kendi sonuçları zaten `elde_edilen_sonuclar` içindedir."""
+    from app import ogrenme_defteri as od  # defter bu modülü dolaylı tanır; içe aktarma burada, daire kurulmasın
+    return [od.cumle(d)[:300] for d in od.eski_duzen(od.oku(defter)) if d["hukum"] != od.ZAYIF and not d["kimlik"].startswith(od.HAVUZ)][:DEFTER_SATIRI]
 
 
 # --- 2 toplama ------------------------------------------------------------------------------------------------------------------
@@ -538,7 +546,7 @@ def _yenilenecek(k: dict, gun: date) -> bool:
     return k["durum"] == "bitti" and (gun - date.fromisoformat(k["toplandi"])).days >= YENILE_GUN
 
 
-def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12, en_cok_konu=3, butce_s=500, rota=None, denetci=None, istemci=None, gun=None) -> dict:
+def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12, en_cok_konu=3, butce_s=500, rota=None, denetci=None, istemci=None, gun=None, defter=None) -> dict:
     rota, gun, basla = ai_kopru.ac(KAYNAK, rota), gun or datetime.now(timezone.utc).date(), time.monotonic()
     d, kuyruk = durum_oku(durum_yolu, gun), Queue.load(kuyruk_db)
     r = {"gun": gun.isoformat(), "yeni_konu": 0, "aranan": 0, "yeni_bulgu": 0, "degistirilen_arama": 0, "eksik_hazine": [], "yeniden_acilan": 0, "okunan_konu": 0, "yeni_sonuc": 0, "denetimden_gecmedi": 0,
@@ -549,19 +557,21 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
     # Başlamış konu da süreye uyar: süre dolunca yeni çağrı yapılmaz, konu yarım kalır ve sonraki döngüde baştan okunur. 22 Aralık
     # 2026: süre yalnız konu başlarken bakılıyordu; uzayan konu adımı döngünün kesme sınırına (timeout 800) kadar götürebiliyordu.
     rota.son_an = basla + butce_s
-    ai_var = True
+    ai_var, ust_uste = True, 0
 
     def ai_hatasi(h, nerede):
-        nonlocal ai_var
+        nonlocal ai_var, ust_uste
         if not_configured(str(h)):
             ai_var = False
             return
         r["hata"] += 1
         r["hatalar"].append(f"{nerede}: {str(h)[:200]}")
+        ust_uste += 1
+        ai_var = ust_uste < ai_kopru.KESINTI  # kesintide kalan konulara dokunulmaz; sonraki döngüde kaldığı yerden sürer
 
     try:
         if rota.yeter(2):
-            r["yeni_konu"] += iste(d, kayitlar, rota, gun)
+            r["yeni_konu"] += iste(d, kayitlar, rota, gun, defter)
     except RuntimeError as h:
         ai_hatasi(h, "konu isteme")
 
@@ -646,6 +656,7 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
         r["okunan_konu"] += 1
         try:
             okunan = oku(k, gelen, rota, denetci)
+            ust_uste = 0
             h = hesapla(okunan)
             r["okumalar"].append({"konu": k["ad"], "okunan": h["okunan"], "sayilan": h["yayin"], "uyusmadi": h["okuyucular_uyusmadi"],
                                   **{ad: dict(Counter(y["oylar"][i] for y in okunan)) for i, ad in enumerate(("ilk_okuyucu", "ikinci_okuyucu"))}})
@@ -703,8 +714,9 @@ def main(argv=None):
     p.add_argument("--durum", required=True)
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=500)
+    p.add_argument("--defter", help="öğrenme defteri (sqlite)")
     a = p.parse_args(argv)
-    r = calistir(a.output, a.hazine, a.kuyruk, a.durum, en_cok_konu=a.en_cok, butce_s=a.butce_sn)
+    r = calistir(a.output, a.hazine, a.kuyruk, a.durum, en_cok_konu=a.en_cok, butce_s=a.butce_sn, defter=a.defter)
     print(json.dumps({k: v for k, v in r.items() if k != "sonuclar"}, ensure_ascii=False))
 
 

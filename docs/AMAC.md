@@ -2,6 +2,9 @@
 
 Editör yönü, 24 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yazılar bu amaca hizmet eder.
 
+> **Durum, 24 Aralık 2026 (editör kararı):** Hipotez, senaryo ve deneme işleri yeni sürümde çalışmaz; döngü araştırma, çözüm ve yazı düzeniyle sürer.
+> Aşağıda bu işleri anlatan bölümler kodda duran ama kapalı olan düzeni anlatır (`scripts/server/cycle.sh`, `HIPOTEZ=0`).
+
 **Bulunanlardan yeni olanı bulmak, tarımın 5, 10 ve 20 yıl sonra nereye evrileceğini senaryolarla kurmak ve bulunanın sahada uygulanmasını sağlamak.**
 
 - Denenmişi bulup anlatmak amaç değildir. Hazır araştırma malzemedir: yeni fikrin hangi parçasının kanıtlı olduğunu gösterir.

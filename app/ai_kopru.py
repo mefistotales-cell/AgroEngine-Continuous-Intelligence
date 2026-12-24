@@ -9,8 +9,8 @@ motorlar model yönlendiriciyi doğrudan çağırıyordu: günlük sınırı gü
            başlamadan `yeter` diye sorar; payı açılmamışsa iş hata almadan sıradaki döngüyü bekler. Akşam kullanılmayan pay
            bütün motorlara açılır. Ücretli sağlayıcı yoksa ya da günlük sınırı dolduysa beklenmez, ücretsiz modeller denenir.
   2 kayıt: her çağrı motoruyla yazılır; kod süzgeci ya da denetçi cevabı geri çevirdiyse nedeniyle işaretlenir (`ai_cagri`).
-  3 ders : süzgecin aynı motorda son 14 günde en az üç kez yakaladığı hata, o motorun yönergesine kendiliğinden eklenir, hata
-           kesilince çıkar. Yalnız süzgecin sabit cümlesi eklenir; denetçinin ve kaynağın serbest metni yönergeye girmez.
+  3 ders : süzgecin aynı motorda en az üç kez yakaladığı hata, o motorun yönergesine kendiliğinden eklenir. Son 14 günün hataları öne
+           geçer; hata kesilince ders unutulmaz, eskilerin arasında durur (editör, 24 Aralık 2026: hafıza birike birike gitsin). Yalnız süzgecin sabit cümlesi eklenir; denetçinin ve kaynağın serbest metni yönergeye girmez.
   4 ayar : cevaplarının çoğu geri çevrilen motorun payı kendiliğinden yarıya iner, düzelince geri gelir.
   5 ölçü : `ozet` motor başına çağrı, kabul oranı ve en sık hatayı verir; motor bekçisi (app/motor_bekcisi.py) denetler.
 
@@ -34,11 +34,12 @@ V2_KATMAN = "Yapay zekâ analiz katmanı"
 PAYLAR = Path(__file__).resolve().parents[1] / "config" / "ai_paylari.json"
 DDL = ("CREATE TABLE IF NOT EXISTS ai_cagri (kimlik VARCHAR PRIMARY KEY, ts TIMESTAMP, motor VARCHAR, saglayici VARCHAR, model VARCHAR, "
        "sure_sn DOUBLE, durum VARCHAR, sonuc VARCHAR, kaynak VARCHAR, nedenler JSON)")
-DERS_GUN, DERS_EN_AZ, DERS_EN_COK = 14, 3, 3
+DERS_GUN, DERS_EN_AZ, DERS_EN_COK = 14, 3, 3  # son günlerden en çok üç, daha eskilerden de en çok üç ders
+KESINTI = 5  # art arda bu kadar iş sağlayıcı hatası alırsa kesinti vardır: sıradaki işlere dokunulmaz, bekletme cezası almazlar
 VERIM_GUN, VERIM_EN_AZ, DUSUK_KABUL = 7, 20, 30  # son 7 günde en az 20 sonuç varsa ve yüzde 30'dan azı kabul edildiyse verim düşüktür
 SUZGEC, DENETCI = "süzgeç", "denetçi"
 DENETIM = "denetim"
-DERS_BASLIGI = "\nBu işte son günlerde en sık yapılan hatalar; bunları yapma:\n"
+DERS_BASLIGI = "\nBu işte en sık yapılan hatalar; bunları yapma:\n"
 
 
 def _simdi():
@@ -147,7 +148,8 @@ class Kopru:
                 self._dersler = []
             else:
                 with closing(db):
-                    self._dersler = sik_hatalar(db, self.motor, self.saat())
+                    yeni = sik_hatalar(db, self.motor, self.saat())
+                    self._dersler = yeni + [x for x in sik_hatalar(db, self.motor, gun=None, en_cok=2 * DERS_EN_COK) if x not in yeni][:DERS_EN_COK]
         return self._dersler
 
     def kopya(self) -> "Kopru":
@@ -163,13 +165,13 @@ class Kopru:
         return k
 
 
-def sik_hatalar(db, motor: str, simdi=None, en_az: int = DERS_EN_AZ) -> list[str]:
-    """Süzgecin son 14 günde bu motorda en sık yakaladığı hata türleri."""
+def sik_hatalar(db, motor: str, simdi=None, en_az: int = DERS_EN_AZ, gun: int | None = DERS_GUN, en_cok: int = DERS_EN_COK) -> list[str]:
+    """Süzgecin son günlerde (gun=None: bütün kayıtta) bu motorda en sık yakaladığı hata türleri."""
     db.execute(DDL)
     satir = db.execute("SELECT nedenler FROM ai_cagri WHERE motor = ? AND sonuc = 'ret' AND kaynak = ? AND ts >= ?",
-                       [motor, SUZGEC, (simdi or _simdi()) - timedelta(days=DERS_GUN)]).fetchall()
+                       [motor, SUZGEC, (simdi or _simdi()) - timedelta(days=gun) if gun else datetime.min.replace(year=1970)]).fetchall()
     sayac = Counter(t for (n,) in satir for t in {hata_turu(x) for x in json.loads(n or "[]")} if t)
-    return [t for t, n in sorted(sayac.items(), key=lambda x: (-x[1], x[0])) if n >= en_az][:DERS_EN_COK]
+    return [t for t, n in sorted(sayac.items(), key=lambda x: (-x[1], x[0])) if n >= en_az][:en_cok]
 
 
 def es_zamanli(isler, yap, isci: int = 1):
