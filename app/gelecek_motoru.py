@@ -41,7 +41,7 @@ ISTEK, YER, YAYIN, HAK, ISCI = 12, 6, 4, 3, 4  # döngüde istek; istekte yer; y
 DERIN, DERS = 3, 10                     # her kaç yerden biri tutan yönün komşusu; yapay zekâya verilen tutan ve tutmayan sonuç
 DAYANAK = 2                            # yazı konusu olmak için senaryonun dayandığı en az yayın
 EVREN = Path(__file__).resolve().parents[1] / "config" / "gelecek_evreni.json"
-METINLER = {"baslik": 10, "ihtiyac": 40, "dunya": 40, "turkiye": 40, "sistem": 40, "fikir": 40, "bugun": 40, "isaret": 20, "yanlislayan": 20}
+METINLER = {"baslik": 10, "ihtiyac": 40, "neden": 40, "dunya": 40, "turkiye": 40, "sistem": 40, "fikir": 40, "bugun": 40, "isaret": 20, "yanlislayan": 20}
 KESIN = re.compile(r"\bkesin(?:likle)?\b|kaçınılmaz|şüphesiz|kuşkusuz|garanti|mutlaka olacak")
 YAZIYLA = {5: "beş", 10: "on", 20: "yirmi"}  # yazıda ufuk rakamsız geçer: rakam, kaynak denetimine takılır
 ETIKET = "senaryo; olasılıktır, tahmin ya da bulgu değildir"
@@ -54,11 +54,12 @@ YAZ = (
     "- kurum: bu açığı yaşayan, kurumlar listesinden biri, listedeki yazımıyla.\n"
     "- ihtiyac: iki kısa cümle. O kurum bu işte bugün neyi bilemiyor, ayıramıyor ya da yapamıyor; bunun sonucu ne oluyor? Yer özel olsun: hangi üründe ya da hayvanda, işin hangi "
     "anında. Her yere uyan genel cümle yazma.\n"
+    "- neden: bu sorun neden doğuyor, neden sürüyor ve bugünkü yol onu neden çözmüyor? Zincir hâlinde yaz: hangi neden ötekini doğuruyor. Belirtiyi neden diye yazma.\n"
     "- dunya: bu yön sürerse o yıllarda dünyada bu işte ne değişmiş olabilir? Zinciri kur: hangi değişim ötekini doğurur?\n"
     "- turkiye: aynı gidiş Türkiye'de hangi bölgede, kimin işini nasıl değiştirebilir?\n"
     "- sistem: sistemimiz bu işte neyi neyle karşılaştırır, kuruma hangi seçimi çıkarır, sezon sonunda ölçülen hangi farkı (verim, su, yakıt, gübre, süt, yem, kayıp) geri yazar? "
     "Karar kurumundur.\n"
-    "- fikir: yayınlardaki bilinen parçalardan çıkardığın, bugün uygulanmayan yeni çözüm; neden iş görmesi beklenir? \"Araştırma yapılmalı, eğitim verilmeli, farkındalık "
+    "- fikir: ÇÖZÜMÜN KENDİSİ. Yayınlardaki bilinen parçalardan çıkardığın, bugün uygulanmayan yeni çözüm: neden zincirinin hangi halkasını nasıl kırar, kim yapar, neden iş görmesi beklenir? Yalnız belirtiyi hafifleten ya da sorunu ölçmekle yetinen iş çözüm değildir. \"Araştırma yapılmalı, eğitim verilmeli, farkındalık "
     "artırılmalı\" fikir değildir.\n"
     "- bugun: fikrin bu yıl küçük bir parselde, birkaç hayvanda ya da tek işletmede nasıl denenebileceği: ne neyle karşılaştırılır, ne ölçülür. İlaç, hormon ve genetiği "
     "değiştirilmiş ürün denemesi önerme. Alan hayvancılık, depo ya da pazar ise deneme de orada olsun.\n"
@@ -71,9 +72,9 @@ YAZ = (
     "- Olasılık kipiyle yaz (olabilir, beklenebilir); kesinlik bildirme. Rakam, yıl, yüzde yazma; ufku program ekler. Kısaltma kullanma. Sade Türkçe yaz.\n"
     "- Bağımsız düşün: hibe, başvuru, proje çağrısı, satış ve fiyatlama yazma.\n"
     "BİÇİM ÖRNEĞİ (içeriğini yineleme). baslik: Kuraklıkta toprak nemini korumak. kurum: üretici birliği. ihtiyac: Kuru tarım yapan birlikler, toprakta kalan nemi koruyan işin hangi "
-    "kuraklık düzeyinde fark yarattığını bilmiyor. Nem koruma her tarlaya aynı öneriyle yapılıyor. sistem: Anız, örtü ve toprak işleme denemeleri kuraklık düzeyi ve toprak nemiyle "
+    "kuraklık düzeyinde fark yarattığını bilmiyor. Nem koruma her tarlaya aynı öneriyle yapılıyor. neden: Öneri tek yılın sonucundan çıkıyor; kurak ve yağışlı yıl ayrılmadığı için tutmayan iş de sürüyor, çiftçi bir süre sonra bütün işi bırakıyor. sistem: Anız, örtü ve toprak işleme denemeleri kuraklık düzeyi ve toprak nemiyle "
     "eşleştirilir; birlik her düzeyde verimi koruyan işi görür, hasatta ölçülen fark karşılaştırmaya eklenir.\n"
-    "Cevabı yalnız JSON olarak ver, her yer bir kez: {\"senaryolar\": [{\"no\": 1, \"baslik\": \"...\", \"kurum\": \"...\", \"ihtiyac\": \"...\", \"dunya\": \"...\", "
+    "Cevabı yalnız JSON olarak ver, her yer bir kez: {\"senaryolar\": [{\"no\": 1, \"baslik\": \"...\", \"kurum\": \"...\", \"ihtiyac\": \"...\", \"neden\": \"...\", \"dunya\": \"...\", "
     "\"turkiye\": \"...\", \"sistem\": \"...\", \"fikir\": \"...\", \"bugun\": \"...\", \"isaret\": \"...\", \"yanlislayan\": \"...\", \"dayanak\": [\"B1\"], "
     "\"arama\": \"english terms\"}]}")
 
@@ -173,16 +174,18 @@ class Yazilmis:
 
 def suz(v, no_doi: dict[str, str], yazilmis: Yazilmis) -> tuple[dict | None, str]:
     """Kod kapısı. no_doi: istekteki yayın numaraları."""
-    s = {a: hm._tek(v.get(a)) for a in METINLER}
+    # Rakam fikri düşürmez: yalnız rakam geçen cümle çıkarılır; geriye anlamlı metin kalmazsa senaryo geri döner.
+    ham = {a: hm._tek(v.get(a)) for a in METINLER}
+    s = {a: " ".join(c for c in re.split(r"(?<=[.!?;])\s+", m) if not re.search(r"\d", c)) for a, m in ham.items()}
     eksik = [a for a, n in METINLER.items() if len(s[a]) < n]
+    if any(len(ham[a]) >= METINLER[a] for a in eksik):
+        return None, "senaryoda rakam var"
     if eksik:
         return None, "eksik ya da çok kısa: " + ", ".join(eksik)
     kurum = hm._tek(v.get("kurum")).lower()
     if kurum not in evren()["kurumlar"]:
         return None, "kurum listede yok"
     tum = _kucuk(" ".join(s.values()))
-    if re.search(r"\d", tum):
-        return None, "senaryoda rakam var"
     if KESIN.search(tum):
         return None, "kesinlik bildiriyor"
     if deneme_masasi.YASAK.search(_kucuk(s["bugun"])):
@@ -211,8 +214,8 @@ def liste_metni(hepsi: dict[str, dict]) -> str:
             alan = s["alan"]
             out += [f"## {alan[0].upper()}{alan[1:]}", ""]
         n += 1
-        out += [f"**{n}. {s['baslik']}** ({s['ufuk']} yıl sonra; {s['kurum']})  ", f"İhtiyaç: {s['ihtiyac']}  ", f"Senaryo: {s['dunya']} {s['turkiye']}  ", f"Sistem: {s['sistem']}  ",
-                f"Yeni fikir: {s['fikir']}  ", f"Bugün denenecek: {s['bugun']}  ", f"İzlenecek işaret: {s['isaret']} Yanlış çıkaracak gelişme: {s['yanlislayan']}  ",
+        out += [f"**{n}. {s['baslik']}** ({s['ufuk']} yıl sonra; {s['kurum']})  ", f"Sorun: {s['ihtiyac']}  ", f"Neden: {s['neden']}  ", f"Çözüm (yeni fikir): {s['fikir']}  ", f"Senaryo: {s['dunya']} {s['turkiye']}  ", f"Sistem: {s['sistem']}  ",
+                f"Bugün denenecek: {s['bugun']}  ", f"İzlenecek işaret: {s['isaret']} Yanlış çıkaracak gelişme: {s['yanlislayan']}  ",
                 "Dayandığı yayınlar: " + (", ".join(f"https://doi.org/{x}" for x in s["dayanak"]) or "henüz yok; aranıyor"), ""]
     return "\n".join(out)
 
@@ -268,7 +271,7 @@ def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None
             yazilmis.ekle(s["ihtiyac"])
             basliklar.setdefault(a[0], []).append(s["baslik"])
             kuyruk.done(TUR, ad, girdi, {**s, "gidis": g[0], "alan": a[0], "is": i[0], "ufuk": u, "etiket": ETIKET})
-            r["yeni"].append({"ufuk": u, "alan": a[0], **{x: s[x] for x in ("baslik", "kurum", "ihtiyac", "fikir", "bugun", "dayanak")}})
+            r["yeni"].append({"ufuk": u, "alan": a[0], **{x: s[x] for x in ("baslik", "kurum", "ihtiyac", "neden", "fikir", "bugun", "dayanak")}})
         r["elenen"].update(nedenler)
         ai_kopru.bildir(k, len(r["yeni"]) > once, nedenler)
     hepsi = hm.gelecekler(kuyruk)
@@ -293,7 +296,7 @@ def yazi_konulari(kuyruk: Queue, kayitlar: list[dict]) -> list[dict]:
             continue
         ana = [{"tur": "bağlantılı araştırma" if i else "ana araştırma", "baslik": x["title"], "yil": x["year"], "ulkeler": x.get("location") or "",
                 "metin": " ".join(dict.fromkeys(x.get("sentences") or [x["finding"]]))[:3000], "kaynak": "https://doi.org/" + x["doi"]} for i, x in enumerate(p)]
-        notlar = {"senaryo": {"dayanak": "öneri", "kac_yil_sonra": f"{YAZIYLA[s['ufuk']]} yıl sonra", **{a: s[a] for a in ("dunya", "turkiye", "kurum", "ihtiyac")}},
+        notlar = {"senaryo": {"dayanak": "öneri", "kac_yil_sonra": f"{YAZIYLA[s['ufuk']]} yıl sonra", **{a: s[a] for a in ("dunya", "turkiye", "kurum", "ihtiyac")}}, "sorunun_nedeni": {"dayanak": "öneri", "zincir": s["neden"]},
                   "yeni_fikir": {"dayanak": "öneri", "fikir": s["fikir"], "bugun_denenecek": s["bugun"], "sistem": s["sistem"]}, "izlenecek_isaret": s["isaret"], "yanlis_cikaran": s["yanlislayan"]}
         out.append({"anahtar": f"{TUR}|{ad}", "plan": "senaryo", "puan": len(ana), "tarih": "", "doi": [], "ana": ana, "notlar": notlar, "arama": s["arama"] or "",
                     "urun_metni": f"{s['alan']} {s['gidis']}", "ulke": "Türkiye", "iliski": {}, "senaryo": sayfa(s)})
@@ -301,7 +304,7 @@ def yazi_konulari(kuyruk: Queue, kayitlar: list[dict]) -> list[dict]:
 
 
 def sayfa(s: dict) -> str:
-    return "\n".join([f"{s['ufuk']} YIL SONRASI İÇİN SENARYO (olasılıktır, tahmin değildir)", f"Doğacak ihtiyaç ({s['kurum']}): {s['ihtiyac']}", f"Sistemin yapacağı: {s['sistem']}", f"Kendi fikrimiz: {s['fikir']}",
+    return "\n".join([f"{s['ufuk']} YIL SONRASI İÇİN SENARYO (olasılıktır, tahmin değildir)", f"Doğacak ihtiyaç ({s['kurum']}): {s['ihtiyac']}", f"Sorunun nedeni: {s['neden']}", f"Sistemin yapacağı: {s['sistem']}", f"Çözüm için kendi fikrimiz: {s['fikir']}",
                       f"Bugün denenecek iş: {s['bugun']}", f"İzlenecek işaret: {s['isaret']}", f"Senaryoyu yanlış çıkaracak gelişme: {s['yanlislayan']}"])
 
 

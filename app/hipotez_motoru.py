@@ -66,7 +66,7 @@ KUR = (
     "K ve E bilgi değildir: dayanakta yanlarında en az bir B, G, S ya da H bulunsun. E'nin elenme nedeni yanındadır; aynı konuyu başka bir soruyla yeniden aç.\n"
     "- Amaç, bulunanlardan bulunmamış olanı çıkarmaktır: halkaların çoğu yayınla desteklensin, biri kimsenin ölçmediği yeni birleşim olsun. Hipotezlerin en az yarısı "
     "Çukurova'da yetişen bir ürün için, tarlada, bahçede ya da serada yan yana iki parselde bir dönemde ölçülebilsin.\n"
-    "- N varsa hipotezlerin en az ikisi bir N'ye dayansın: o günkü ihtiyacı karşılayacak işin bugün küçük ölçekte sınanabilecek ilk adımını kur. N bilgi değildir; yanında yayın bulunsun.\n"
+    "- N varsa hipotezlerin en az ikisi bir N'ye dayansın: sorunun nedenini ortadan kaldıracak çözümün bugün küçük ölçekte sınanabilecek ilk adımını kur. N bilgi değildir; yanında yayın bulunsun.\n"
     "- Büyük sorun konusunda sorunu anlatma; onu Türkiye'de ucuz ve uygulanabilir yoldan küçültecek, denenmişlerin birleşiminden doğan yeni işi kur.\n"
     "- Gözden kaçanı ara: iki alanda ayrı ayrı bilinen ama birlikte sorulmamış, küçük bir parselde ya da birkaç hayvanda denenebilecek bağı seç.\n"
     "- dayanak: hipotezin çıktığı en az iki malzemenin numarası. Aynı şeyi söyleyen iki bulguyu birleştirmek hipotez değildir; bir üründen, hayvandan, "
@@ -186,7 +186,7 @@ def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gu
     out += [{"no": f"H{i}", "kimlik": k, "metin": f"{hipotezler[k]['hipotez']} Sonuç: {ozet(hipotezler[k])}"} for i, k in enumerate(onceki, 1)]
     out += [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"]} for i, x in enumerate(sorted(saha, key=lambda x: _sira(x["kimlik"], tur))[:ONCEKI], 1)]
     ustune = {k for h in hipotezler.values() for k in h["dayanak"]}
-    out += [{"no": f"N{i}", "kimlik": f"{GELECEK}:{k}", "metin": f"{gelecek[k]['ufuk']} yıl sonra, {gelecek[k]['alan']}, {gelecek[k]['is']}: {gelecek[k]['ihtiyac']} Düşünülen: {gelecek[k]['fikir'][:260]}"}
+    out += [{"no": f"N{i}", "kimlik": f"{GELECEK}:{k}", "metin": f"{gelecek[k]['ufuk']} yıl sonra, {gelecek[k]['alan']}, {gelecek[k]['is']}: {gelecek[k]['ihtiyac']} Nedeni: {gelecek[k]['neden'][:260]} Düşünülen çözüm: {gelecek[k]['fikir'][:300]}"}
             for i, k in enumerate(sorted(gelecek, key=lambda k: (f"{GELECEK}:{k}" in ustune, _sira(k, tur)))[:IHTIYAC], 1)]
     secilen, g = {m["kimlik"] for m in out}, 0
     for i, (kol, tr, en) in enumerate(siradaki(tur) if yayinlar else [], 1):

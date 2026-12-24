@@ -26,7 +26,7 @@ def _senaryo(i=0, **degis):
     k = KELIME[i % len(KELIME)] + " " + KELIME[(i // len(KELIME) + i + 1) % len(KELIME)]
     return {"baslik": f"Suyu paylaşan {k} yılları", "dunya": f"Çekiliş böyle sürerse {k} için ayrılan su dünyanın kurak bölgelerinde azalabilir.",
             "turkiye": "İç Anadolu'da kuyuya bağlı çiftçi daha az suyla üretmek zorunda kalabilir.", "kurum": "Kooperatif",
-            "ihtiyac": f"{k.capitalize()} için sıra bilinmiyor, karar gecikiyor.", "sistem": "Sırayla bırakılan su ile alışılmış düzen yan yana konur; hasatta ölçülen fark geri yazılır.", "fikir": "Köyün tarlaları tek bir su defterinde toplanır, dayanıklı parsel suyunu ötekine sırayla bırakabilir.",
+            "ihtiyac": f"{k.capitalize()} için sıra bilinmiyor, karar gecikiyor.", "neden": "Herkes suyu aynı gün istiyor; sıra yazılmadığı için güçlü pompa önce çekiyor, zayıf parsel kuruyor.", "sistem": "Sırayla bırakılan su ile alışılmış düzen yan yana konur; hasatta ölçülen fark geri yazılır.", "fikir": "Köyün tarlaları tek bir su defterinde toplanır, dayanıklı parsel suyunu ötekine sırayla bırakabilir.",
             "bugun": "İki komşu parselde suyu sırayla bırakan düzen alışılmış düzenle karşılaştırılır, hasat tartılır.", "isaret": "Kuyuların yaz ortasında daha erken çekilmesi izlenir.",
             "yanlislayan": "Kuyu düzeyi birkaç kurak yılda da düşmezse senaryo yanlış çıkar.", "dayanak": ["B1", "B2"], "arama": "groundwater irrigation sharing", **degis}
 
@@ -72,7 +72,7 @@ def test_senaryo_yazilir_yinelenmez_ikinci_dongu_yeni_yere_gecer(db, tmp_path):
     assert len(r["yeni"]) == 12 == r["toplam"]["senaryo"] and r["publish_enabled"] is False and "tahmin ya da bulgu değildir" in r["etiket"]
     assert len(z.istek[0]["ornek_basliklar"]) == 100, "editörün yüz başlığı her istekte yol gösterir"
     liste = (tmp_path / "o" / "gelecek-listesi.md").read_text(encoding="utf-8")
-    assert "(12 madde)" in liste and liste.count("İhtiyaç: ") == liste.count("Sistem: ") == liste.count("Senaryo: ") == 12
+    assert "(12 madde)" in liste and liste.count("Sorun: ") == liste.count("Neden: ") == liste.count("Çözüm (yeni fikir): ") == liste.count("Sistem: ") == liste.count("Senaryo: ") == 12
     r2 = gm.calistir(tmp_path / "o", db, db, istek=1, rota=(z2 := Model(_senaryo)))
     assert not r2["yeni"] and list(r2["elenen"]) == ["bu ihtiyaç daha önce yazıldı"], "aynı ihtiyaç ikinci kez girmez"
     yer = lambda z: {(h["gidis"], h["alan"], h["is"], h["kac_yil_sonra"]) for p in z.istek for h in p["yerler"]}
@@ -110,9 +110,16 @@ def test_saglayici_arizasi_hucrenin_hakkini_yemez(db, tmp_path):
     ({"bugun": "İki parselde yeni bir fungisit denenir ve hastalık sayılarak karşılaştırılır."}, "ilaç, hormon ya da GDO denemesi öneriyor"),
     ({"kurum": "uzaylılar"}, "kurum listede yok"),
     ({"fikir": ""}, "eksik ya da çok kısa: fikir"),
+    ({"neden": ""}, "eksik ya da çok kısa: neden"),
 ])
 def test_kod_kapisi(degis, neden):
     assert gm.suz(_senaryo(**degis), {}, gm.Yazilmis()) == (None, neden)
+
+
+def test_rakam_gecen_cumle_cikar_fikir_kalir():
+    temiz = _senaryo()["neden"]
+    s, _ = gm.suz(_senaryo(neden=temiz + " Bu kayıp yüzde 30 kadardır."), {}, gm.Yazilmis())
+    assert s["neden"] == temiz
 
 
 def test_uydurma_yayin_numarasi_dayanak_olmaz():
