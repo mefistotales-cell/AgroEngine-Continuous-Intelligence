@@ -79,7 +79,7 @@ bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması a
 1. **Senaryo ve ihtiyaç:** `gelecek_motoru` elli gidişi (kuraklık, işçi bulunamaması, hücre temelli et, gübre hammaddesinin kıtlaşması gibi) otuz dört tarım
    alanı, altmış altı iş ve üç ufukla (5, 10, 20 yıl) karşılaştırır; binlerce senaryo üretir. Her senaryo hangi kurumun hangi açığı yaşadığını, sistemin ne yapacağını, kendi fikrimizi ve bugün denenecek işi yazar. Senaryo
    olasılıktır; tahmin ya da bulgu diye sunulmaz, rakam taşımaz.
-2. **Birleşim eleği:** `birlesim_elegi` her döngüde yetmiş beş milyon ürün × iş × iş × sorun birleşimini yapay zekâsız tarar; parçaları ölçülmüş, birlikte
+2. **Birleşim eleği:** `birlesim_elegi` her döngüde yüz milyon ürün × iş × iş × sorun birleşimini yapay zekâsız tarar; parçaları ölçülmüş, birlikte
    denendiği görülmeyen birleşimi hipotez motoruna verir.
 3. **Uygulama:** senaryonun ihtiyacı ve eleğin birleşimi hipotez olur, hipotez deneme planına, plan sahaya iner. Geçmişte tutan iş değişen koşulda
    tutmayabilir; tutmayan sonucun geri yazılması öğrenmenin kendisidir.

@@ -187,7 +187,7 @@ def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gu
     out += [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"]} for i, x in enumerate(sorted(saha, key=lambda x: _sira(x["kimlik"], tur))[:ONCEKI], 1)]
     ustune = {k for h in hipotezler.values() for k in h["dayanak"]}
     out += [{"no": f"N{i}", "kimlik": f"{GELECEK}:{k}", "metin": f"{gelecek[k]['ufuk']} yıl sonra, {gelecek[k]['alan']}, {gelecek[k]['is']}: {gelecek[k]['ihtiyac']} Nedeni: {gelecek[k]['neden'][:260]} Düşünülen çözüm: {gelecek[k]['fikir'][:300]}"}
-            for i, k in enumerate(sorted(gelecek, key=lambda k: (f"{GELECEK}:{k}" in ustune, _sira(k, tur)))[:IHTIYAC], 1)]
+            for i, k in enumerate(sorted(gelecek, key=lambda k: (f"{GELECEK}:{k}" in ustune, not gelecek[k].get("bosluk"), _sira(k, tur)))[:IHTIYAC], 1)]
     secilen, g = {m["kimlik"] for m in out}, 0
     for i, (kol, tr, en) in enumerate(siradaki(tur) if yayinlar else [], 1):
         konu = [y for y in sirali if y["doi"] not in secilen and geciyor(en, y)]

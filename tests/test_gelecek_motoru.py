@@ -47,7 +47,8 @@ class Model:
 
 
 @pytest.fixture
-def db(tmp_path):
+def db(tmp_path, monkeypatch):
+    monkeypatch.setattr(hm.mp, "openalex_ara", lambda *a, **k: [])  # arama testinin dışında dizin boş döner
     d = tmp_path / "h.duckdb"
     knowledge.store(d, [_yayin(1, "Drought and wheat yield", "Drought reduced wheat yield by 20%."), _yayin(2, "Water scarcity and maize", "Water scarcity reduced maize yield by 38%.")], "2026-12-01")
     return d
@@ -70,7 +71,7 @@ def test_senaryo_yazilir_yinelenmez_ikinci_dongu_yeni_yere_gecer(db, tmp_path):
     z = Model(_senaryo)
     r = gm.calistir(tmp_path / "o", db, db, istek=2, rota=z)
     assert len(r["yeni"]) == 12 == r["toplam"]["senaryo"] and r["publish_enabled"] is False and "tahmin ya da bulgu değildir" in r["etiket"]
-    assert len(z.istek[0]["ornek_basliklar"]) == 100, "editörün yüz başlığı her istekte yol gösterir"
+    assert len(z.istek[0]["ornek_basliklar"]) == 150, "editörün yüz elli başlığı her istekte yol gösterir"
     liste = (tmp_path / "o" / "gelecek-listesi.md").read_text(encoding="utf-8")
     assert "(12 madde)" in liste and liste.count("Sorun: ") == liste.count("Neden: ") == liste.count("Çözüm (yeni fikir): ") == liste.count("Sistem: ") == liste.count("Senaryo: ") == 12
     r2 = gm.calistir(tmp_path / "o", db, db, istek=1, rota=(z2 := Model(_senaryo)))
@@ -207,6 +208,36 @@ def test_kendi_sonucundan_ogrenir_tutanin_komsusuna_iner_tutmayani_ders_yapar(db
     yer = [h for p in z.istek for h in p["yerler"]]
     yakin = [h for h in yer if (h["gidis"], h["alan"]) in umut or (h["alan"], h["is"]) in umut]
     assert len(yer) == 12 and 4 <= len(yakin) <= 6, "üçte biri derinleşir, kalanı yeni yere bakar"
+
+
+def test_eksigi_arar_bulduğunu_hazineye_koyar_bulunamayani_bosluk_sayar(db, tmp_path, monkeypatch):
+    aranan = []
+
+    def ara(ist, sorgu, n=10, dil=None, yildan=2005):
+        aranan.append(sorgu)
+        return [{"baslik": f"{sorgu} field trial {i}", "ozet": f"{sorgu} was studied in a field trial. Groundwater irrigation sharing significantly increased yield by 18% compared with control.",
+                 "doi": f"10.9/{len(aranan)}-{i}", "ulkeler": ["TR"], "yil": 2022, "dergi": "Field Crops Research", "url": ""} for i in range(4)] if "sharing" in sorgu else []
+    monkeypatch.setattr(hm.mp, "openalex_ara", ara)
+    monkeypatch.setattr(gm, "EKSIK", 30)
+    monkeypatch.setattr(gm, "evren", lambda e=gm.evren(): {**e, "gidisler": e["gidisler"][:2]})
+    monkeypatch.setattr(gm, "ISTEK", 1)
+    say = lambda: sum(e["kind"] == "research" for e in knowledge.latest(db))
+    once = say()
+
+    def uret(n):
+        return _senaryo(n, arama="groundwater irrigation sharing" if n % 2 else "unknown orchard idea")
+    z = Model(uret)
+    dayanaksiz = lambda p, **ek: json.dumps({"senaryolar": [{**v, "dayanak": []} for v in json.loads(z(p, **ek))["senaryolar"]]})
+    dizinler = iter([lambda en: 0b1111])  # ilk bakış: listenin adları hazinede var; yalnız dayanaksız senaryolar aranır
+    monkeypatch.setattr(gm, "Dizin", lambda y: next(dizinler, None) or be.Dizin(y))
+    r = gm.calistir(tmp_path / "o", db, db, istek=1, rota=dayanaksiz)
+    assert 4 <= r["aranan"] <= 6 and r["yeni_yayin"] >= 4 and say() == once + r["yeni_yayin"], "bulunan yayın hazineye girer"
+    g = hm.gelecekler(Queue.load(db))
+    bulunan, bosluk = [s for s in g.values() if s["bulunan"]], [s for s in g.values() if s["bosluk"]]
+    assert len(bulunan) == len(bosluk) == 3 == r["bosluk"]
+    assert len(gm.yazi_konulari(Queue.load(db), knowledge.latest(db))) == 3, "araştırınca yayını bulunan senaryo da yazıya malzeme olur"
+    m = hm.malzeme({}, [], {}, 1, GUN, gelecek=g)
+    assert {x["kimlik"] for x in m if x["no"] in ("N1", "N2", "N3")} == {f"gelecek:{k}" for k, s in g.items() if s["bosluk"]}, "kimsenin çalışmadığı yer öne geçer"
 
 
 def test_eski_suzgecler_kendi_fikrimizi_durdurmaz(monkeypatch):

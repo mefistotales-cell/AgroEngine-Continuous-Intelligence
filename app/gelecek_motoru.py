@@ -11,7 +11,9 @@ senaryo üretmeli … dünyanın nereye gideceğini, neye evrileceğini senaryol
   3 senaryo : editörün verdiği biçimde: hangi kurumun hangi açığı (ihtiyaç), dünyanın ve Türkiye'nin olası gidişi (senaryo), sistemin ne yapacağı, neyi
               ölçüp geri yazacağı (sistem); yanında kendi yeni fikrimiz, bugün denenecek küçük iş, izlenecek işaret ve senaryoyu yanlış çıkaracak sonuç
   4 kapı    : kod; rakam, kesinlik dili, ilaç/hormon/GDO denemesi, eksik alan ve yinelenen ihtiyaç geçmez
-  5 kullanım: ihtiyaç hipotez motoruna malzeme olur (deneme planına oradan ulaşır); en az DAYANAK yayına dayanan senaryo yazı masasının konusudur.
+  5 eksik   : hazinede yayını az olan gidiş, alan ve iş ile dayanağı zayıf senaryo akademik dizinlerde aranır; bulunan yayın hazineye girer. Aranıp
+              bulunamayan "boşluk"tur: kimsenin çalışmadığı yer, yeni fikrin yeridir ve hipotez motorunda öne geçer
+  6 kullanım: ihtiyaç hipotez motoruna malzeme olur (deneme planına oradan ulaşır); en az DAYANAK yayına dayanan senaryo yazı masasının konusudur.
               Bütün liste gelecek-listesi.md dosyasında okunur
 
 Senaryo olasılıktır; tahmin, bulgu ya da kanıt değildir. Hazineye bilgi diye yazılmaz, hiçbir yazıya kaynak olmaz. Yayın yok (publish_enabled=false).
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import date
 from functools import lru_cache
 import hashlib
 from itertools import islice
@@ -29,7 +32,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, deneme_masasi, hipotez_motoru as hm, knowledge
+from app import ai_kopru, cozum_kesfi, deneme_masasi, hipotez_motoru as hm, knowledge, multilingual_pilot as mp
 from app.analysis_queue import Queue, not_configured
 from app.birlesim_elegi import Dizin
 from app.cozum_kesfi import _kokler, _kucuk
@@ -38,6 +41,7 @@ from app.yenilik_takibi import _json
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR, SURUM = "gelecek", 1  # hipotez_motoru.GELECEK ile aynı; iki motor birbirini tanır, içe aktarma sırasına bağlı kalınmaz
 ISTEK, YER, YAYIN, HAK, ISCI = 12, 6, 4, 3, 4  # döngüde istek; istekte yer; yere yayın; geçmeyen yerin deneme hakkı; aynı anda istek
+ARAMA_TUR, EKSIK, ARIZA = "gelecek_arama", 24, 3  # aranan liste adlarının kaydı; döngüde en çok arama; art arda bu kadar ağ arızasında durulur
 DERIN, DERS = 3, 10                     # her kaç yerden biri tutan yönün komşusu; yapay zekâya verilen tutan ve tutmayan sonuç
 DAYANAK = 2                            # yazı konusu olmak için senaryonun dayandığı en az yayın
 EVREN = Path(__file__).resolve().parents[1] / "config" / "gelecek_evreni.json"
@@ -59,7 +63,7 @@ YAZ = (
     "- turkiye: aynı gidiş Türkiye'de hangi bölgede, kimin işini nasıl değiştirebilir?\n"
     "- sistem: sistemimiz bu işte neyi neyle karşılaştırır, kuruma hangi seçimi çıkarır, sezon sonunda ölçülen hangi farkı (verim, su, yakıt, gübre, süt, yem, kayıp) geri yazar? "
     "Karar kurumundur.\n"
-    "- fikir: ÇÖZÜMÜN KENDİSİ. Yayınlardaki bilinen parçalardan çıkardığın, bugün uygulanmayan yeni çözüm: neden zincirinin hangi halkasını nasıl kırar, kim yapar, neden iş görmesi beklenir? Yalnız belirtiyi hafifleten ya da sorunu ölçmekle yetinen iş çözüm değildir. \"Araştırma yapılmalı, eğitim verilmeli, farkındalık "
+    "- fikir: ÇÖZÜMÜN KENDİSİ. Yayınlardaki bilinen parçalardan çıkardığın, bugün uygulanmayan yeni çözüm: neden zincirinin hangi halkasını nasıl kırar, kim yapar, neden iş görmesi beklenir? Teknoloji, malzeme ya da tesisat işiyse çözüm cihazın adı değildir: hangi parçanın, malzemenin ya da kurulumun nasıl değişeceğini, bakımını kimin yapacağını ve küçük işletmenin buna nasıl ulaşacağını yaz; elde olanı düzeltmek yenisini almaktan önce gelir. Yalnız belirtiyi hafifleten ya da sorunu ölçmekle yetinen iş çözüm değildir. \"Araştırma yapılmalı, eğitim verilmeli, farkındalık "
     "artırılmalı\" fikir değildir.\n"
     "- bugun: fikrin bu yıl küçük bir parselde, birkaç hayvanda ya da tek işletmede nasıl denenebileceği: ne neyle karşılaştırılır, ne ölçülür. İlaç, hormon ve genetiği "
     "değiştirilmiş ürün denemesi önerme. Alan hayvancılık, depo ya da pazar ise deneme de orada olsun.\n"
@@ -98,7 +102,8 @@ def yer_sayisi() -> int:
 def yerler():
     """Bütün yerler, karışık ama hep aynı sırayla: (ad, gidiş, alan, iş, ufuk). Art arda gelenler birbirine benzemez; hiçbiri iki kez gelmez."""
     e, cift, n = evren(), _eslesen(), yer_sayisi()
-    adim = next(k for k in range(int(n * 0.618), 2 * n) if gcd(k, n) == 1)
+    tur = len(e["ufuklar"]) * len(e["gidisler"])  # adım hem gidişlerde hem çiftlerde altın oranla ilerler; liste büyüse de her döngü geniş bakar
+    adim = next(k for k in range(int(len(cift) * 0.618) * tur + int(tur * 0.618), 3 * n) if gcd(k, n) == 1)
     for s in range(n):
         s, u = divmod(s * adim % n, len(e["ufuklar"]))
         c, g = divmod(s, len(e["gidisler"]))
@@ -150,6 +155,11 @@ def sirala(bekler, umut: set):
             verilen.add(y[0])
             n += 1
             yield y
+
+
+def _yayin_adlari(s: dict) -> list[str]:
+    """Senaryonun yayınları: yazarken dayandıkları, sonra araştırınca bulunanlar."""
+    return list(dict.fromkeys([*s["dayanak"], *(s.get("bulunan") or [])]))
 
 
 class Yazilmis:
@@ -205,6 +215,53 @@ def sor(is_: tuple) -> list:
     return coz(rota(json.dumps(yuk, ensure_ascii=False), system=YAZ, validate=lambda t: coz(t) is not None))
 
 
+def eksikleri_ara(kuyruk: Queue, yayinlar: dict, hazine_db, ist, r: dict, sure, senaryo: bool, gun: date | None = None) -> None:
+    """Hazinede karşılığı az olanı akademik dizinlerde arar, bulduğu yayını hazineye koyar. senaryo=False: listenin adları; True: dayanağı zayıf senaryolar."""
+    gun = gun or date.today()
+    if senaryo:
+        isler = [(ad, s["ihtiyac"], s["arama"], s) for ad, s in hm.gelecekler(kuyruk).items() if s["arama"] and len(s["dayanak"]) < DAYANAK and "bulunan" not in s]
+        # Senaryoda önce eldeki hazineye bakılır; orada karşılığı olan için ağa çıkılmaz.
+        kalan = []
+        for i in isler:
+            s, elde = i[3], hm.bul({"iddia": i[1], "aramalar": [i[2]]}, yayinlar)
+            if len(elde) >= DAYANAK:
+                s["bulunan"], s["bosluk"] = [y["doi"] for y in elde][:hm.EN_AZ_YAYIN * 2], False
+            else:
+                kalan.append(i)
+        isler = kalan
+    else:
+        d, e = Dizin(yayinlar), evren()
+        isler = [(en, tr, en, None) for tr, en, *_ in (*e["gidisler"], *e["isler"], *e["alanlar"]) if d(en).bit_count() < hm.EN_AZ_YAYIN and not kuyruk.get(ARAMA_TUR, en)]
+    if not isler:
+        return
+    tum = {e["key"]: bool(e["payload"].get("geri_cekildi")) for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)}
+    terim, yeni, ariza = cozum_kesfi.terimler(), [], 0
+    for ad, iddia, arama, s in isler:
+        if r["aranan"] >= EKSIK or ariza >= ARIZA or not sure():
+            break
+        konu = {"iddia": iddia, "aramalar": [arama]}
+        try:
+            gelen = hm.arastir(konu, f"gelecek-{hashlib.sha256(ad.encode()).hexdigest()[:10]}", ist, terim, tum)
+        except (mp.Erisilemedi, ValueError, KeyError, TypeError) as h:
+            ariza += 1
+            r["hatalar"].append(f"eksik araması ({arama}): {str(h)[:160]}")
+            continue
+        r["aranan"] += 1
+        yeni += [e for e in gelen if e["key"] not in tum]
+        tum.update({e["key"]: False for e in gelen if e["key"] not in tum})
+        for doi, y in hm.dizin(gelen).items():
+            yayinlar.setdefault(doi, y)
+        if s is None:
+            kuyruk.done(ARAMA_TUR, ad, "1", {"bulunan": len(gelen)})
+            continue
+        s["bulunan"] = [y["doi"] for y in hm.bul(konu, yayinlar) if y["doi"] in yayinlar][:hm.EN_AZ_YAYIN * 2]
+        s["bosluk"] = not s["bulunan"] and not s["dayanak"]
+        r["bosluk"] += s["bosluk"]
+    if yeni:
+        knowledge.store(hazine_db, yeni, gun.isoformat())
+    r["yeni_yayin"] += len(yeni)
+
+
 def liste_metni(hepsi: dict[str, dict]) -> str:
     """Bütün senaryolar okunur liste olarak, alana ve ufka göre."""
     out = [f"# Gelecek ihtiyaçları ve senaryoları ({len(hepsi)} madde)", "", "Senaryolar olasılıktır; tahmin ya da gerçekleşmiş sonuç değildir. Yeni fikir ve deneme önerileri sınanmamıştır.", ""]
@@ -216,16 +273,19 @@ def liste_metni(hepsi: dict[str, dict]) -> str:
         n += 1
         out += [f"**{n}. {s['baslik']}** ({s['ufuk']} yıl sonra; {s['kurum']})  ", f"Sorun: {s['ihtiyac']}  ", f"Neden: {s['neden']}  ", f"Çözüm (yeni fikir): {s['fikir']}  ", f"Senaryo: {s['dunya']} {s['turkiye']}  ", f"Sistem: {s['sistem']}  ",
                 f"Bugün denenecek: {s['bugun']}  ", f"İzlenecek işaret: {s['isaret']} Yanlış çıkaracak gelişme: {s['yanlislayan']}  ",
-                "Dayandığı yayınlar: " + (", ".join(f"https://doi.org/{x}" for x in s["dayanak"]) or "henüz yok; aranıyor"), ""]
+                "Yayınlar: " + (", ".join(f"https://doi.org/{x}" for x in _yayin_adlari(s)) or ("arandı, bulunamadı: kimsenin çalışmadığı yer" if s.get("bosluk") else "aranıyor")), ""]
     return "\n".join(out)
 
 
-def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None, hipotezler=None) -> dict:
+def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None, hipotezler=None, istemci=None) -> dict:
     basla, rota, kuyruk = time.monotonic(), ai_kopru.ac("gelecek_motoru", rota), Queue.load(kuyruk_db)
     yayinlar = hm.dizin(knowledge.latest(hazine_db, kinds=["research"])) if Path(hazine_db).exists() else {}
-    dizin, eski = Dizin(yayinlar), hm.gelecekler(kuyruk)
+    eski, ist, sure = hm.gelecekler(kuyruk), istemci or mp.Istemci(ayrilan=0), lambda pay: time.monotonic() - basla < butce_s * pay
     ders, umut = dersler(eski, hm.oku(hipotezler) if hipotezler else {})
-    r = {"ders": len(ders), "umut_veren": len(umut), "yer": yer_sayisi(), "yeni": [], "atlanan": 0, "elenen": Counter(), "hatalar": [], "etiket": ETIKET, "publish_enabled": False}
+    r = {"ders": len(ders), "umut_veren": len(umut), "yer": yer_sayisi(), "yeni": [], "atlanan": 0, "aranan": 0, "yeni_yayin": 0, "bosluk": 0, "elenen": Counter(), "hatalar": [], "etiket": ETIKET, "publish_enabled": False}
+    if Path(hazine_db).exists():
+        eksikleri_ara(kuyruk, yayinlar, hazine_db, ist, r, lambda: sure(0.25), senaryo=False)
+    dizin = Dizin(yayinlar)  # bu döngüde bulunan yayın hemen malzeme olur
     yazilmis, basliklar, girdi = Yazilmis(evren()["ornekler"] + [s["ihtiyac"] for s in eski.values()]), {}, f"surum-{SURUM}"
     for s in eski.values():
         basliklar.setdefault(s["alan"], []).append(s["baslik"])
@@ -239,7 +299,7 @@ def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None
         hata = [n for n, _ in Counter(t["last_error"] for t in kuyruk.tasks.values() if t["kind"] == TUR and t["status"] != "done" and t["last_error"]).most_common(5)]
         for _ in range(istek):
             yer = list(islice(sira, YER))
-            if not yer or time.monotonic() - basla > butce_s * 0.6 or not rota.yeter():
+            if not yer or not sure(0.6) or not rota.yeter():
                 return
             n, grup = 0, []
             for h in yer:
@@ -274,10 +334,12 @@ def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None
             r["yeni"].append({"ufuk": u, "alan": a[0], **{x: s[x] for x in ("baslik", "kurum", "ihtiyac", "neden", "fikir", "bugun", "dayanak")}})
         r["elenen"].update(nedenler)
         ai_kopru.bildir(k, len(r["yeni"]) > once, nedenler)
+    if Path(hazine_db).exists():
+        eksikleri_ara(kuyruk, yayinlar, hazine_db, ist, r, lambda: sure(0.95), senaryo=True)
     hepsi = hm.gelecekler(kuyruk)
     r.update(elenen=dict(r["elenen"]), hatalar=r["hatalar"][:10], toplam={
         "senaryo": len(hepsi), "ufuk": dict(Counter(str(s["ufuk"]) for s in hepsi.values())), **{x: len({s[x] for s in hepsi.values()}) for x in ("gidis", "alan", "is", "kurum")},
-        "yayina_dayanan": sum(len(s["dayanak"]) >= DAYANAK for s in hepsi.values())})
+        "yayina_dayanan": sum(len(_yayin_adlari(s)) >= DAYANAK for s in hepsi.values()), "bosluk": sum(bool(s.get("bosluk")) for s in hepsi.values())})
     if kuyruk_db:
         kuyruk.save()
     if out:
@@ -288,10 +350,10 @@ def calistir(out, hazine_db, kuyruk_db=None, istek=ISTEK, butce_s=330, rota=None
 
 
 def yazi_konulari(kuyruk: Queue, kayitlar: list[dict]) -> list[dict]:
-    """Yazı masasına giden senaryolar: en az DAYANAK yayına dayananlar. Yayınlar kaynak, senaryonun kendisi "öneri" etiketli nottur."""
+    """Yazı masasına giden senaryolar: en az DAYANAK yayını olanlar (dayandığı ya da araştırınca bulunan). Yayınlar kaynak, senaryonun kendisi "öneri" etiketli nottur."""
     yayin, out = {str(e["payload"].get("doi") or "").lower(): e["payload"] for e in kayitlar if e["kind"] == "research"}, []
     for ad, s in hm.gelecekler(kuyruk).items():
-        p = [yayin[d] for d in s["dayanak"] if d in yayin and yayin[d].get("year")]
+        p = [yayin[d] for d in _yayin_adlari(s) if d in yayin and yayin[d].get("year")]
         if len(p) < DAYANAK:
             continue
         ana = [{"tur": "bağlantılı araştırma" if i else "ana araştırma", "baslik": x["title"], "yil": x["year"], "ulkeler": x.get("location") or "",
@@ -318,7 +380,7 @@ def main(argv=None):
     a.add_argument("--butce-sn", type=int, default=330)
     a = a.parse_args(argv)
     r = calistir(a.cikti, a.hazine, a.kuyruk, a.istek, a.butce_sn, hipotezler=a.hipotezler)
-    print("GELECEK " + json.dumps({"yeni": len(r["yeni"]), **{k: r[k] for k in ("ders", "umut_veren", "atlanan", "elenen", "toplam")}}, ensure_ascii=False))
+    print("GELECEK " + json.dumps({"yeni": len(r["yeni"]), **{k: r[k] for k in ("ders", "umut_veren", "aranan", "yeni_yayin", "bosluk", "atlanan", "elenen", "toplam")}}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

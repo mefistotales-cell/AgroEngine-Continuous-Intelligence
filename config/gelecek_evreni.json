@@ -206,6 +206,26 @@
   [
    "kapalı ve dikey üretimin yaygınlaşması",
    "vertical farming"
+  ],
+  [
+   "ucuz algılayıcı ve uydu verisinin her çiftçiye ulaşması",
+   "sensor"
+  ],
+  [
+   "plastik örtü ve borunun sınırlanması, geri dönüşümü",
+   "plastic film"
+  ],
+  [
+   "eskiyen sulama ve ahır tesisatının yenilenmesi",
+   "modernization"
+  ],
+  [
+   "yeni yalıtım, örtü ve kaplama malzemelerinin çıkması",
+   "insulation"
+  ],
+  [
+   "tarım makinesinin elektriğe geçmesi",
+   "electric tractor"
   ]
  ],
  "alanlar": [
@@ -378,6 +398,21 @@
    "kooperatif ve ortak makine",
    "cooperative",
    "ortak"
+  ],
+  [
+   "sulama tesisatı ve su yapıları",
+   "irrigation system",
+   "ortak"
+  ],
+  [
+   "sera yapısı ve donanımı",
+   "greenhouse structure",
+   "bitki"
+  ],
+  [
+   "ahır ve kümes yapısı",
+   "livestock housing",
+   "hayvan"
   ]
  ],
  "ornekler": [
@@ -727,6 +762,221 @@
    "genç ve kadın üreticinin işe girmesi",
    "labor",
    "ortak"
+  ],
+  [
+   "sulama otomasyonu ve uzaktan su bırakma",
+   "irrigation automation",
+   "bitki"
+  ],
+  [
+   "algılayıcıyla sulama zamanı",
+   "soil moisture sensor",
+   "bitki"
+  ],
+  [
+   "su sayacı ve hacimle ölçüm",
+   "water metering",
+   "ortak"
+  ],
+  [
+   "damlatıcı tıkanması ve boru temizliği",
+   "emitter clogging",
+   "bitki"
+  ],
+  [
+   "yüzey altı damla borusu",
+   "subsurface drip",
+   "bitki"
+  ],
+  [
+   "süzgeç ve su kalitesi tesisatı",
+   "filtration",
+   "ortak"
+  ],
+  [
+   "pompa verimi ve gideri",
+   "pump",
+   "ortak"
+  ],
+  [
+   "açık kanaldan kapalı boruya geçiş",
+   "pipe conveyance",
+   "ortak"
+  ],
+  [
+   "sulama tesisatının bakımı ve ömrü",
+   "maintenance",
+   "ortak"
+  ],
+  [
+   "sulama kaçağının ve hasarın bulunması",
+   "leak detection",
+   "ortak"
+  ],
+  [
+   "yağmur suyunu toplama ve su deposu",
+   "rainwater harvesting",
+   "ortak"
+  ],
+  [
+   "uyduyla ürün ve su durumu izleme",
+   "remote sensing",
+   "bitki"
+  ],
+  [
+   "insansız hava aracıyla izleme ve uygulama",
+   "unmanned aerial",
+   "bitki"
+  ],
+  [
+   "uydu konumlamalı ekim ve değişken oranlı uygulama",
+   "variable rate",
+   "bitki"
+  ],
+  [
+   "karar destek aracının tarlada sınanması",
+   "decision support",
+   "ortak"
+  ],
+  [
+   "sera örtü malzemesi ve ışık geçirgenliği",
+   "covering material",
+   "bitki"
+  ],
+  [
+   "sera havalandırması",
+   "greenhouse ventilation",
+   "bitki"
+  ],
+  [
+   "sera gölgeleme ve ısı perdesi",
+   "thermal screen",
+   "bitki"
+  ],
+  [
+   "sera ısıtma ve ısı depolama",
+   "greenhouse heating",
+   "bitki"
+  ],
+  [
+   "topraksız kök ortamı ve su dönüşümü",
+   "substrate",
+   "bitki"
+  ],
+  [
+   "hayvan kimliği ve tek tek izleme",
+   "individual monitoring",
+   "hayvan"
+  ],
+  [
+   "otomatik sağım",
+   "automatic milking",
+   "hayvan"
+  ],
+  [
+   "hassas yemleme",
+   "precision feeding",
+   "hayvan"
+  ],
+  [
+   "karma yem hazırlama makinesi",
+   "mixed ration",
+   "hayvan"
+  ],
+  [
+   "sanal çit ve otlatma izleme",
+   "virtual fencing",
+   "hayvan"
+  ],
+  [
+   "suluk ve ahır su tesisatı",
+   "drinkers",
+   "hayvan"
+  ],
+  [
+   "çatı yalıtımı ve yapı malzemesi",
+   "roof insulation",
+   "hayvan"
+  ],
+  [
+   "gölgelik ve güneş koruması",
+   "shade",
+   "hayvan"
+  ],
+  [
+   "zemin, yataklık ve akıntı düzeni",
+   "bedding",
+   "hayvan"
+  ],
+  [
+   "sıvı gübre deposu ve örtüsü",
+   "slurry storage",
+   "hayvan"
+  ],
+  [
+   "biyogaz tesisi",
+   "biogas",
+   "hayvan"
+  ],
+  [
+   "silaj deposu ve örtüsü",
+   "silage film",
+   "hayvan"
+  ],
+  [
+   "kuru ot deposu",
+   "hay storage",
+   "hayvan"
+  ],
+  [
+   "silo ve ambar havalandırması",
+   "grain aeration",
+   "zincir"
+  ],
+  [
+   "depoda bozulmanın algılayıcıyla izlenmesi",
+   "spoilage detection",
+   "zincir"
+  ],
+  [
+   "oksijensiz torba ve saklama",
+   "hermetic storage",
+   "zincir"
+  ],
+  [
+   "süt soğutma ve çiftlikte soğuk zincir",
+   "milk cooling",
+   "hayvan"
+  ],
+  [
+   "güneş enerjili kurutma ve soğutma",
+   "solar drying",
+   "zincir"
+  ],
+  [
+   "ambalaj malzemesi ve taşıma kabı",
+   "packaging",
+   "zincir"
+  ],
+  [
+   "ürünün yerinde işlenmesi",
+   "on-farm processing",
+   "zincir"
+  ],
+  [
+   "izlenebilirlik ve parti kaydı",
+   "traceability",
+   "zincir"
+  ],
+  [
+   "tesisatın enerji ve bakım gideri",
+   "energy consumption",
+   "ortak"
+  ],
+  [
+   "eski tesisatın yenilenmesi ve ucuz yerli parça",
+   "retrofit",
+   "ortak"
   ]
  ],
  "kurumlar": [
@@ -847,6 +1097,56 @@
   "Geçmişte az görülen koşullar",
   "Tutmayan sonucun kaydı",
   "Uygulamanın başka kuruma taşınması",
-  "Ölçülen farkın sezon sonunda kaydı"
+  "Ölçülen farkın sezon sonunda kaydı",
+  "Sulama otomasyonu ve su bırakma kontrolü",
+  "Sensörle sulama zamanlaması",
+  "Sulama karar destek sistemleri",
+  "Su sayacı ve hacim esaslı ölçüm",
+  "Su verimliliğinin uyduyla izlenmesi",
+  "Sulama tesislerinde hasar tespiti",
+  "Uyduyla ürün durumu ve toprak nemi izleme",
+  "Uydu konumlama ve hassas tarla işlemleri",
+  "Dronla tarla ve mera değerlendirmesi",
+  "Kuraklık ve sıcak dalgasının uzaktan izlenmesi",
+  "Toprak nemi ve hava sensörleri",
+  "Depo ve siloda bozulma izleme",
+  "Hayvan kimliği ve bireysel izleme",
+  "Süt kalitesi ve sağım izleme",
+  "Mera ve otlatma izleme teknolojileri",
+  "Karar destek araçlarının denenmiş sonuçla sınanması",
+  "Açık veri platformlarının birlikte kullanımı",
+  "Bağlama duyarlı izlenebilirlik",
+  "Erken uyarı ve sezon içi hazırlık",
+  "Ahır havalandırma ve serinletme teknolojileri",
+  "Otomatik sağım sistemleri",
+  "Yem hazırlama ve karma rasyon düzeni",
+  "Hassas yemleme ve bireysel besleme",
+  "Kümes iklim kontrolü",
+  "Süt soğutma ve çiftlik içi soğuk zincir teknolojisi",
+  "Açık kanaldan kapalı borulu şebekeye geçiş",
+  "Damla sulama malzemesi ve damlatıcı tıkanması",
+  "Damla ve yağmurlama sistemlerinde buharlaşma",
+  "Sulama tesisatının bakımı ve ömrü",
+  "Filtre ve su kalitesi tesisatı",
+  "Pompa ve enerji gideri",
+  "Sera örtü malzemesinin ömrü ve ışık geçirgenliği",
+  "Sera havalandırması ve iç ortam sıcaklığı",
+  "Sera gölgeleme ve ısı perdesi malzemeleri",
+  "Sera örtüsünde yağmur suyu toplama",
+  "Tahıl deposu ve silo koşulları",
+  "Silaj deposu ve silo örtüsü",
+  "Kuru ot ve kaba yem depolama",
+  "Gübre depolama ve gübrenin korunması",
+  "Hayvan gübresi ve sıvı gübre depolama tesisatı",
+  "Su deposu ve yağmur suyu biriktirme",
+  "Hayvan sulukları ve su tesisatı",
+  "Ahır çatı yalıtımı ve yapı malzemesi",
+  "Gölgelik ve güneş koruması",
+  "Ahır zemini, yatak ve drenaj",
+  "Kümes yapı malzemesi ve yalıtım",
+  "Soğuk depo ve soğuk zincir tesisatı",
+  "Bozulabilir ürünlerin yerinde işlenmesi ve depolanması",
+  "Ambalaj ve taşıma koşulları",
+  "Tesisatın enerji ve bakım giderinin birlikte ölçülmesi"
  ]
 }
