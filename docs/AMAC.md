@@ -1,6 +1,15 @@
 # Sistemin amacı
 
-Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yazılar bu amaca hizmet eder.
+Editör yönü, 24 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yazılar bu amaca hizmet eder.
+
+**Bulunanlardan yeni olanı bulmak, tarımın 5, 10 ve 20 yıl sonra nereye evrileceğini senaryolarla kurmak ve bulunanın sahada uygulanmasını sağlamak.**
+
+- Denenmişi bulup anlatmak amaç değildir. Hazır araştırma malzemedir: yeni fikrin hangi parçasının kanıtlı olduğunu gösterir.
+- Zincir: dünyanın gidişi → doğacak ihtiyaç → hipotez → deneme → sonuç → yeni hipotez. Tutmayan sonuç da ilerlemedir.
+- Aşağıdaki eski bir yön bu amaçla çelişirse bu amaç geçerlidir. Değişmeyenler: fikir bulgu diye sunulmaz, kaynaksız sayı yazılmaz, yayın ve saha
+  denemesi editör kararıyla başlar.
+
+## Yola çıktığımız soru (22 Aralık 2026)
 
 **Türkiye tarım ve hayvancılıkta dünyanın neresinde, neden ilerisinde değil ve ne yapılırsa ilerler?**
 
@@ -68,9 +77,9 @@ bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması a
 > denemelerle. Sistemin ana amacı bu olmalı, denenmişleri bulmak değil; uygulanmasını sağlamak."
 
 1. **Senaryo ve ihtiyaç:** `gelecek_motoru` elli gidişi (kuraklık, işçi bulunamaması, hücre temelli et, gübre hammaddesinin kıtlaşması gibi) otuz dört tarım
-   alanı ve üç ufukla (5, 10, 20 yıl) karşılaştırır. Her senaryo sorunu, doğacak ihtiyacı, kendi fikrimizi ve bugün denenecek işi yazar. Senaryo
+   alanı, altmış altı iş ve üç ufukla (5, 10, 20 yıl) karşılaştırır; binlerce senaryo üretir. Her senaryo hangi kurumun hangi açığı yaşadığını, sistemin ne yapacağını, kendi fikrimizi ve bugün denenecek işi yazar. Senaryo
    olasılıktır; tahmin ya da bulgu diye sunulmaz, rakam taşımaz.
-2. **Birleşim eleği:** `birlesim_elegi` her döngüde milyonlarca ürün × iş × iş × sorun birleşimini yapay zekâsız tarar; parçaları ölçülmüş, birlikte
+2. **Birleşim eleği:** `birlesim_elegi` her döngüde yetmiş beş milyon ürün × iş × iş × sorun birleşimini yapay zekâsız tarar; parçaları ölçülmüş, birlikte
    denendiği görülmeyen birleşimi hipotez motoruna verir.
 3. **Uygulama:** senaryonun ihtiyacı ve eleğin birleşimi hipotez olur, hipotez deneme planına, plan sahaya iner. Geçmişte tutan iş değişen koşulda
    tutmayabilir; tutmayan sonucun geri yazılması öğrenmenin kendisidir.

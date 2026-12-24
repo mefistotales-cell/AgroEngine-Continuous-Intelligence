@@ -25,7 +25,8 @@
     "hayvan",
     "teknoloji",
     "iklim",
-    "sorun"
+    "sorun",
+    "gelecek"
    ],
    "additionalProperties": false,
    "properties": {
@@ -46,6 +47,10 @@
      "minimum": 1
     },
     "sorun": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "gelecek": {
      "type": "integer",
      "minimum": 1
     }

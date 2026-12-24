@@ -217,8 +217,8 @@ def _anlatilan(konu: dict, bitmis: dict) -> set[str]:
 
 
 def _uymayan(konu: dict) -> bool:
-    """Konusu Türkiye'de bulunmayan bir canlı olan araştırma yazı olmaz (Bactrocera minax, moringa, manyok...)."""
-    return konu.get("plan") != "kesif" and bool(yazi_suzgeci.uymayan_konu(konu.get("ad") or konu["urun_metni"], [k["baslik"] for k in konu.get("ana") or []]))
+    """Konusu Türkiye'de bulunmayan bir canlı olan araştırma yazı olmaz (Bactrocera minax, moringa, manyok...). Kendi fikrimiz bakılmaz: yarının ürünü bugün burada olmayabilir."""
+    return konu.get("plan") not in KENDI and bool(yazi_suzgeci.uymayan_konu(konu.get("ad") or konu["urun_metni"], [k["baslik"] for k in konu.get("ana") or []]))
 
 
 def _derleme(konu: dict) -> bool:
@@ -262,8 +262,9 @@ def _bekler(kuyruk, anahtar: str, istekler: dict) -> bool:
 
 
 def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None,
-             isci=1, istekler=None, kararlar=None) -> dict:
-    """istekler: editörün panelden istediği düzeltmeler (app/duzeltme_istegi.py); bu yazılar öne geçer.
+             isci=1, istekler=None, kararlar=None, hazir: int | None = None) -> dict:
+    """hazir: başkasının denediğini anlatan yeni yazı sayısı; 0 ise yalnız editörün düzeltme istediği yazılır (editör, 24 Aralık 2026: amaç denenmişi değil yeniyi bulmak).
+    istekler: editörün panelden istediği düzeltmeler (app/duzeltme_istegi.py); bu yazılar öne geçer.
     kararlar: editörün geçmiş kararları (app/editor_hafizasi.py); yazar önceki uyarıları görür, reddedilen konu yeniden yazılmaz."""
     istekler = istekler or {}
     rota = ai_kopru.ac("yazi_masasi", rota)
@@ -274,6 +275,9 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     konular = _arastirma_konulari(kayitlar, istekler) + _taslak_konulari(kuyruk, incelenen, istekler) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
     konular = _donusumlu(sorted(_havuz_konulari(kayitlar, istekler), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
+    if hazir is not None:
+        istenen, oteki = ([k for k in konular if ((f"{TUR}|{k['anahtar']}" in istekler) or k.get("plan") in KENDI) == x] for x in (True, False))
+        rapor["yazilmayan_hazir"], konular = max(len(oteki) - hazir, 0), istenen + oteki[:hazir]
     denemeler = deneme_masasi.yazi_konulari(kuyruk)
     rapor["deneme_konusu"], konular = len(denemeler), sorted(denemeler, key=deger, reverse=True) + konular
     senaryolar = gelecek_motoru.yazi_konulari(kuyruk, kayitlar)
@@ -282,7 +286,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     konular = [k for k in senaryolar if _bekler(kuyruk, k["anahtar"], istekler)][:SENARYO] + konular
     reddedilen, retler = editor_hafizasi.reddedilen(kararlar), editor_hafizasi.konu_retleri(kararlar)
     for k in konular:
-        k["geri"] = editor_hafizasi.benzer_ret(k["urun_metni"], retler)
+        k["geri"] = 0 if k.get("plan") in KENDI else editor_hafizasi.benzer_ret(k["urun_metni"], retler)  # hazır yazının reddi yeni fikri geriye atmaz
     rapor["geriye_dusen"] = sum(k["geri"] for k in konular)
     rapor["yeniden_acilan"] = makale.yeniden_ac(kuyruk, TUR)
     # Editörün istediği düzeltme, sonra kendi deneme önerilerimiz, sonra geri dönmüş yazılar (yalnız cümleleri düzelecek), sonra yeni yazılar.
@@ -401,9 +405,10 @@ def main(argv=None):
     p.add_argument("--en-cok", type=int, default=5)
     p.add_argument("--butce-sn", type=int, default=500)
     p.add_argument("--isci", type=int, default=1, help="aynı anda yazılan yazı")
+    p.add_argument("--hazir", type=int, help="başkasının denediğini anlatan yeni yazı sayısı (verilmezse sınırsız)")
     a = p.parse_args(argv)
     print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.en_cok, a.butce_sn, incelenen=a.incelenen, isci=a.isci, istekler=duzeltme_istegi.istekler(),
-                                kararlar=editor_hafizasi.kararlar()), ensure_ascii=False))
+                                kararlar=editor_hafizasi.kararlar(), hazir=a.hazir), ensure_ascii=False))
 
 
 if __name__ == "__main__":

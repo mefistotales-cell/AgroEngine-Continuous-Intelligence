@@ -41,7 +41,7 @@ V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR_BASINA, TUR_SAYISI, YIGIN = 7, 3, 300  # bir istekte hipotez, döngüde istek; sınanmamışı YIGIN'ı aşınca döngüde tek istek
 YENI, ESKI, KENDI, ONCEKI, YENI_GUN = 12, 20, 8, 12, 14
 SONUC_ARAMA, ARIZA = 6, 3  # döngüde uygulaması araştırılan biten hipotez; art arda bu kadar cevapsız istekten sonra yapay zekâya sorulmaz
-BIRLESIM, BIRLESIM_ARAMA = 7, 12  # birleşim turuna giren aday; dünyada denenmiş mi diye döngüde aranan aday
+BIRLESIM, BIRLESIM_ARAMA = 14, 22  # birleşim turlarına giren aday (istekte TUR_BASINA); dünyada denenmiş mi diye döngüde aranan aday
 GELECEK, IHTIYAC = "gelecek", 4  # senaryo kaydının türü (app/gelecek_motoru.py); her tura giren gelecek ihtiyacı
 OGRENME, OGRENME_YAYINI = 6, 24  # öğrenme turuna giren, sonucundan henüz yeni hipotez doğmamış hipotez; yanlarındaki yayın
 KONU_YAYINI, ELENEN = 2, 6  # sıradaki her konunun kullanılmamış yayını; denetimden geçemeyen yazı konusu
@@ -129,7 +129,7 @@ def dizin(kayitlar: list[dict]) -> dict[str, dict]:
 def evren() -> dict[str, list[tuple[str, str]]]:
     """{kol: [(Türkçe ad, İngilizce ad)]}: üretimi bilinen bütün ürünler ile hayvan, teknoloji, iklim olayı ve büyük sorun listeleri."""
     e = json.loads(EVREN.read_text(encoding="utf-8"))
-    return {"urun": [(tr, en) for tr, en, _ in uygulanabilirlik._urun_listesi()], **{k: [tuple(x) for x in e[k]] for k in ("hayvan", "teknoloji", "iklim", "sorun")}}
+    return {"urun": [(tr, en) for tr, en, _ in uygulanabilirlik._urun_listesi()], **{k: [tuple(x) for x in e[k]] for k in ("hayvan", "teknoloji", "iklim", "sorun")}, "gelecek": birlesim_elegi.gidisler()}
 
 
 def siradaki(tur: int) -> list[tuple[str, str, str]]:
@@ -167,7 +167,7 @@ def elenenler(kuyruk: Queue) -> list[dict]:
 
 def gelecekler(kuyruk: Queue) -> dict[str, dict]:
     """{ad: senaryo}: gelecek motorunun kapıdan geçen senaryoları."""
-    return {t["subject"]: t["result"] for t in kuyruk.tasks.values() if t["kind"] == GELECEK and t["status"] == "done" and t.get("result")}
+    return {t["subject"]: t["result"] for t in kuyruk.tasks.values() if t["kind"] == GELECEK and t["status"] == "done" and (t.get("result") or {}).get("ihtiyac")}
 
 
 def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gun: date, elenen: list[dict] = (), bitmis: set = frozenset(), saha: list[dict] = (),
@@ -186,7 +186,7 @@ def malzeme(yayinlar: dict, ciktilar: list[dict], hipotezler: dict, tur: int, gu
     out += [{"no": f"H{i}", "kimlik": k, "metin": f"{hipotezler[k]['hipotez']} Sonuç: {ozet(hipotezler[k])}"} for i, k in enumerate(onceki, 1)]
     out += [{"no": f"T{i}", "kimlik": x["kimlik"], "metin": x["metin"]} for i, x in enumerate(sorted(saha, key=lambda x: _sira(x["kimlik"], tur))[:ONCEKI], 1)]
     ustune = {k for h in hipotezler.values() for k in h["dayanak"]}
-    out += [{"no": f"N{i}", "kimlik": f"{GELECEK}:{k}", "metin": f"{gelecek[k]['ufuk']} yıl sonra, {gelecek[k]['alan']}: {gelecek[k]['ihtiyac']} Düşünülen: {gelecek[k]['fikir'][:260]}"}
+    out += [{"no": f"N{i}", "kimlik": f"{GELECEK}:{k}", "metin": f"{gelecek[k]['ufuk']} yıl sonra, {gelecek[k]['alan']}, {gelecek[k]['is']}: {gelecek[k]['ihtiyac']} Düşünülen: {gelecek[k]['fikir'][:260]}"}
             for i, k in enumerate(sorted(gelecek, key=lambda k: (f"{GELECEK}:{k}" in ustune, _sira(k, tur)))[:IHTIYAC], 1)]
     secilen, g = {m["kimlik"] for m in out}, 0
     for i, (kol, tr, en) in enumerate(siradaki(tur) if yayinlar else [], 1):
@@ -238,7 +238,7 @@ def denenmis(x: dict, ist) -> bool:
     return sum(all(geciyor(a, {"baslik": m, "cumleler": []}) for a in adlar) for m in metin) >= EN_AZ_YAYIN
 
 
-KOLLAR = {"urun": "ürün", "hayvan": "hayvan", "teknoloji": "teknoloji ve yöntem", "iklim": "iklim olayı", "sorun": "büyük sorun"}
+KOLLAR = {"urun": "ürün", "hayvan": "hayvan", "teknoloji": "teknoloji ve yöntem", "iklim": "iklim olayı", "sorun": "büyük sorun", "gelecek": "dünyanın gidişi"}
 
 
 def ozet(h: dict) -> str:
@@ -572,8 +572,9 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, rota=None, denetci=None, is
         m = ogrenme_malzemesi(yayinlar, hepsi, d["tur"], saha_denemesi.sonuclar())  # önce kendi sonuçlarımızdan öğren, sonra yeni konulara geç
         if len(m) >= 2 and sure(0.4) and rota.yeter():
             yield m, kurulmus, rota.kopya(), OGRENME_TURU
-        if birlesimler and sure(0.4) and rota.yeter():
-            yield birlesim_malzemesi(yayinlar, birlesimler), kurulmus, rota.kopya(), BIRLESIM_TURU
+        for i in range(0, len(birlesimler), TUR_BASINA):
+            if sure(0.4) and rota.yeter():
+                yield birlesim_malzemesi(yayinlar, birlesimler[i:i + TUR_BASINA]), kurulmus, rota.kopya(), BIRLESIM_TURU
         for _ in range(1 if len(acik()) > YIGIN else TUR_SAYISI):
             m = istek(d, yayinlar, ciktilar, gun, elenen, bitmis, gelecek)
             if len(m) >= 2 and sure(0.4) and rota.yeter():

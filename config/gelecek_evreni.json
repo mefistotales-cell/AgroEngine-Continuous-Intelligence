@@ -1,5 +1,5 @@
 {
- "note": "Gelecek motorunun gezdiği yönler (app/gelecek_motoru.py; editör, 24 Aralık 2026). Her senaryo bir gidiş × alan × ufuk hücresidir: dünya nereye gidiyor, tarımın neresine dokunuyor, kaç yıl sonra. Ad ve arama sözcüğüdür; bilgi, sayı ya da tahmin değildir. ornekler: editörün verdiği ihtiyaç ve senaryolar; motor bunlara benzer yenilerini kurar.",
+ "note": "Gelecek motorunun gezdiği yönler (app/gelecek_motoru.py; editör, 24 Aralık 2026). Her yer bir gidiş × alan × iş × ufuk birleşimidir: dünya nereye gidiyor, tarımın neresine ve hangi işine dokunuyor, kaç yıl sonra. Bitki işi yalnız bitki alanıyla, hayvan işi hayvan alanıyla, zincir işi depo ve işlemeyle eşleşir; ortak iş ve ortak alan hepsiyle eşleşir. Ad ve arama sözcüğüdür; bilgi, sayı ya da tahmin değildir. ornekler ve basliklar: editörün verdiği ihtiyaç ve senaryolar; motor bunlara benzer yenilerini kurar.",
  "publish_enabled": false,
  "ufuklar": [
   5,
@@ -211,139 +211,173 @@
  "alanlar": [
   [
    "buğday ve arpa",
-   "wheat"
+   "wheat",
+   "bitki"
   ],
   [
    "mısır",
-   "maize"
+   "maize",
+   "bitki"
   ],
   [
    "pamuk",
-   "cotton"
+   "cotton",
+   "bitki"
   ],
   [
    "ayçiçeği ve yağlı tohumlar",
-   "sunflower"
+   "sunflower",
+   "bitki"
   ],
   [
    "soya ve yer fıstığı",
-   "soybean"
+   "soybean",
+   "bitki"
   ],
   [
    "çeltik",
-   "rice"
+   "rice",
+   "bitki"
   ],
   [
    "nohut, mercimek ve fasulye",
-   "legume"
+   "legume",
+   "bitki"
   ],
   [
    "patates ve soğan",
-   "potato"
+   "potato",
+   "bitki"
   ],
   [
    "domates ve biber",
-   "tomato"
+   "tomato",
+   "bitki"
   ],
   [
    "kavun, karpuz ve hıyar",
-   "cucumber"
+   "cucumber",
+   "bitki"
   ],
   [
    "örtüaltı sebzecilik",
-   "greenhouse"
+   "greenhouse",
+   "bitki"
   ],
   [
    "narenciye",
-   "citrus"
+   "citrus",
+   "bitki"
   ],
   [
    "zeytin",
-   "olive"
+   "olive",
+   "bitki"
   ],
   [
    "bağ",
-   "grapevine"
+   "grapevine",
+   "bitki"
   ],
   [
    "elma, armut ve ayva",
-   "apple"
+   "apple",
+   "bitki"
   ],
   [
    "kayısı, kiraz ve şeftali",
-   "peach"
+   "peach",
+   "bitki"
   ],
   [
    "antep fıstığı, badem ve ceviz",
-   "almond"
+   "almond",
+   "bitki"
   ],
   [
    "nar, incir ve muz",
-   "pomegranate"
+   "pomegranate",
+   "bitki"
   ],
   [
    "çilek ve üzümsü meyveler",
-   "strawberry"
+   "strawberry",
+   "bitki"
   ],
   [
    "tıbbi ve kokulu bitkiler",
-   "medicinal plants"
+   "medicinal plants",
+   "bitki"
   ],
   [
    "yem bitkileri",
-   "alfalfa"
+   "alfalfa",
+   "bitki"
   ],
   [
    "mera ve otlak",
-   "grazing"
+   "grazing",
+   "hayvan"
   ],
   [
    "süt sığırı",
-   "dairy cow"
+   "dairy cow",
+   "hayvan"
   ],
   [
    "besi sığırı",
-   "beef cattle"
+   "beef cattle",
+   "hayvan"
   ],
   [
    "koyun ve keçi",
-   "sheep"
+   "sheep",
+   "hayvan"
   ],
   [
    "tavukçuluk",
-   "broiler"
+   "broiler",
+   "hayvan"
   ],
   [
    "arıcılık",
-   "honey bee"
+   "honey bee",
+   "hayvan"
   ],
   [
    "balık yetiştiriciliği",
-   "aquaculture"
+   "aquaculture",
+   "hayvan"
   ],
   [
    "depolama ve taşıma",
-   "storage"
+   "storage",
+   "zincir"
   ],
   [
    "gıda işleme ve yan ürün",
-   "food processing"
+   "food processing",
+   "zincir"
   ],
   [
    "fide ve tohum üretimi",
-   "seed"
+   "seed",
+   "bitki"
   ],
   [
    "sulama birlikleri ve ortak su",
-   "irrigation"
+   "irrigation",
+   "ortak"
   ],
   [
    "küçük aile işletmesi",
-   "smallholder"
+   "smallholder",
+   "ortak"
   ],
   [
    "kooperatif ve ortak makine",
-   "cooperative"
+   "cooperative",
+   "ortak"
   ]
  ],
  "ornekler": [
@@ -362,5 +396,457 @@
   "Kış ılımanlaşır ve çiçeklenme kayarsa meyve bahçesi neye göre kurulur ve korunur?",
   "Sıcak ve kurak sezonun ardından depoda ve yem zincirinde hangi önlem ürünü güvenli tutar?",
   "Kuraklık, sıcak ve sel aynı sezonda gelirse işletme hangi riski önce karşılar?"
+ ],
+ "isler": [
+  [
+   "ürün seçimi",
+   "crop choice",
+   "bitki"
+  ],
+  [
+   "çeşit seçimi",
+   "cultivar",
+   "bitki"
+  ],
+  [
+   "ekim ya da dikim zamanı",
+   "sowing date",
+   "bitki"
+  ],
+  [
+   "ekim sıklığı ve düzeni",
+   "plant density",
+   "bitki"
+  ],
+  [
+   "tohumluk ve fide hazırlığı",
+   "seed priming",
+   "bitki"
+  ],
+  [
+   "ekim nöbeti ve nadas",
+   "crop rotation",
+   "bitki"
+  ],
+  [
+   "birlikte ve ara ekim",
+   "intercropping",
+   "bitki"
+  ],
+  [
+   "toprak işleme",
+   "tillage",
+   "bitki"
+  ],
+  [
+   "anız ve toprak örtüsü",
+   "mulch",
+   "bitki"
+  ],
+  [
+   "toprak neminin korunması",
+   "soil moisture",
+   "bitki"
+  ],
+  [
+   "gübre dozu",
+   "fertilizer rate",
+   "bitki"
+  ],
+  [
+   "gübre zamanı ve biçimi",
+   "split application",
+   "bitki"
+  ],
+  [
+   "organik gübre ve yan ürün kullanımı",
+   "organic amendment",
+   "bitki"
+  ],
+  [
+   "sulama zamanı",
+   "irrigation scheduling",
+   "bitki"
+  ],
+  [
+   "su kısıntısı",
+   "deficit irrigation",
+   "bitki"
+  ],
+  [
+   "tuzlu ve düşük nitelikli suyun kullanılması",
+   "saline water",
+   "bitki"
+  ],
+  [
+   "sulama yöntemi",
+   "drip irrigation",
+   "bitki"
+  ],
+  [
+   "don ve soğuktan koruma",
+   "frost protection",
+   "bitki"
+  ],
+  [
+   "sıcaktan ve güneşten koruma",
+   "shading",
+   "bitki"
+  ],
+  [
+   "dolu ve fırtınadan koruma",
+   "hail net",
+   "bitki"
+  ],
+  [
+   "çiçeklenme ve tozlaşma",
+   "pollination",
+   "bitki"
+  ],
+  [
+   "budama ve seyreltme",
+   "pruning",
+   "bitki"
+  ],
+  [
+   "zararlının izlenmesi ve biyolojik mücadele",
+   "biological control",
+   "bitki"
+  ],
+  [
+   "hastalık baskısının azaltılması",
+   "disease control",
+   "bitki"
+  ],
+  [
+   "yabancı otun ilaçsız denetimi",
+   "weed control",
+   "bitki"
+  ],
+  [
+   "kalıntısız üretim",
+   "residue",
+   "bitki"
+  ],
+  [
+   "hasat zamanı ve biçimi",
+   "harvest time",
+   "bitki"
+  ],
+  [
+   "topraksız ve kapalı üretim",
+   "soilless",
+   "bitki"
+  ],
+  [
+   "ahır ve kümes havalandırması",
+   "ventilation",
+   "hayvan"
+  ],
+  [
+   "serinletme",
+   "cooling",
+   "hayvan"
+  ],
+  [
+   "içme suyu",
+   "drinking water",
+   "hayvan"
+  ],
+  [
+   "yem karışımı",
+   "ration",
+   "hayvan"
+  ],
+  [
+   "yerel yan ürünlerin yeme katılması",
+   "by-product",
+   "hayvan"
+  ],
+  [
+   "silaj ve kaba yem saklama",
+   "silage",
+   "hayvan"
+  ],
+  [
+   "otlatma düzeni",
+   "rotational grazing",
+   "hayvan"
+  ],
+  [
+   "yem stokunun yönetimi",
+   "feed intake",
+   "hayvan"
+  ],
+  [
+   "döl verimi",
+   "fertility",
+   "hayvan"
+  ],
+  [
+   "yavru kayıpları",
+   "calf",
+   "hayvan"
+  ],
+  [
+   "ırk ve damızlık seçimi",
+   "breed",
+   "hayvan"
+  ],
+  [
+   "hastalığın erken fark edilmesi",
+   "early detection",
+   "hayvan"
+  ],
+  [
+   "antibiyotiksiz sağlık koruma",
+   "probiotic",
+   "hayvan"
+  ],
+  [
+   "gübrenin ve atığın değerlendirilmesi",
+   "manure",
+   "hayvan"
+  ],
+  [
+   "sağım ve süt toplama",
+   "milk quality",
+   "hayvan"
+  ],
+  [
+   "soğuk depolama",
+   "cold storage",
+   "zincir"
+  ],
+  [
+   "sıcakta taşıma",
+   "transport",
+   "zincir"
+  ],
+  [
+   "kurutma ve saklama",
+   "drying",
+   "zincir"
+  ],
+  [
+   "küf ve depo zararlısından koruma",
+   "grain storage",
+   "zincir"
+  ],
+  [
+   "raf ömrü ve paket",
+   "shelf life",
+   "zincir"
+  ],
+  [
+   "sınıflama ve fire kaydı",
+   "sorting",
+   "zincir"
+  ],
+  [
+   "artığın yeni ürüne çevrilmesi",
+   "valorization",
+   "zincir"
+  ],
+  [
+   "sevkiyat öncesi denetim",
+   "quality control",
+   "zincir"
+  ],
+  [
+   "sezon planı",
+   "planning",
+   "ortak"
+  ],
+  [
+   "suyun paylaştırılması",
+   "water allocation",
+   "ortak"
+  ],
+  [
+   "ortak makine ve işçilik düzeni",
+   "machinery",
+   "ortak"
+  ],
+  [
+   "toplu girdi alımı",
+   "input cost",
+   "ortak"
+  ],
+  [
+   "yakıt ve enerji gideri",
+   "fuel",
+   "ortak"
+  ],
+  [
+   "enerjiyi işletmede üretmek",
+   "solar energy",
+   "ortak"
+  ],
+  [
+   "kaybın ölçülmesi",
+   "yield loss",
+   "ortak"
+  ],
+  [
+   "şok sonrası toparlanma",
+   "recovery",
+   "ortak"
+  ],
+  [
+   "tutmayan sonucun kaydedilmesi",
+   "monitoring",
+   "ortak"
+  ],
+  [
+   "bölgeler arasında uygulama taşımak",
+   "regional adaptation",
+   "ortak"
+  ],
+  [
+   "üretimin ve gelirin çeşitlendirilmesi",
+   "diversification",
+   "ortak"
+  ],
+  [
+   "sigorta ve risk paylaşımı",
+   "insurance",
+   "ortak"
+  ],
+  [
+   "bitki ile hayvanın aynı işletmede birleşmesi",
+   "crop-livestock",
+   "ortak"
+  ],
+  [
+   "basit kayıt ve algılayıcı kullanmak",
+   "sensor",
+   "ortak"
+  ],
+  [
+   "genç ve kadın üreticinin işe girmesi",
+   "labor",
+   "ortak"
+  ]
+ ],
+ "kurumlar": [
+  "çiftçi",
+  "kooperatif",
+  "üretici birliği",
+  "sulama birliği",
+  "süt birliği",
+  "yetiştirici birliği",
+  "depocu",
+  "ihracatçı",
+  "gıda işletmesi",
+  "yem üreticisi",
+  "tohum ve fide üreticisi",
+  "ziraat odası",
+  "tarım il müdürlüğü",
+  "belediye",
+  "tarım sigortası",
+  "tüketici"
+ ],
+ "basliklar": [
+  "Sezonun kuraklık düzeyini önceden ayırmak",
+  "Kuraklık ile sıcaklığın birlikte etkisini görmek",
+  "Arka arkaya gelen kurak yılları yönetmek",
+  "Bölgeler arasında kuraklık farkını ayırmak",
+  "Kurak yılda ürün seçimi",
+  "Kuraklıkta toprak nemini korumak",
+  "Kuraklıkta ekim zamanını ayarlamak",
+  "Yağışın düzensizleşmesine uyum",
+  "Kuraklıkta gübre dozunu ayarlamak",
+  "Kuraklıkta çeşit seçimi",
+  "Kuraklığın ekonomik etkisini ölçmek",
+  "Kuraklık sonrası toparlanma",
+  "Kurak yılda buğdayda verim ve yakıtı birlikte gözetmek",
+  "Doğrudan ekimin kurak yılda sonucu",
+  "Anızı tarlada bırakmak",
+  "Arpada kuraklık",
+  "Baklagilleri kuru tarıma katmak",
+  "Nadas ve ekim nöbeti",
+  "Kuru tarımda tohumluk seçimi",
+  "Kışlık tahılda ilkbahar kuraklığı",
+  "Kuru tarımda destek sulaması",
+  "Kuru tarımda gübre zamanı",
+  "Su kısıntısının hangi koşulda güvenli olduğu",
+  "Kısıntının dönemini seçmek",
+  "Sıcak dönemde su kısıntısı",
+  "Tuzlu suyla sulama",
+  "Pamukta su kısıntısı",
+  "Ayçiçeğinde su kısıntısı",
+  "Sulama yönteminin seçimi",
+  "Sulama zamanlaması",
+  "Sulama birliğinin sezon planı",
+  "Yeraltı suyu baskısı",
+  "Sulama suyu maliyetini ölçmek",
+  "Sebzede sulama kısıntısı",
+  "Don türüne göre koruma seçimi",
+  "Erken uyanan bitkide geç don",
+  "Narenciyede don",
+  "Meyve bahçesinde çiçeklenme zamanı",
+  "Kış soğuklanması gereken türler",
+  "Bağda don",
+  "Sert kabuklu meyvelerde don ve çiçeklenme",
+  "Don sonrası toparlanma",
+  "Don korumasının gideri",
+  "Tane dolumunda sıcak",
+  "Sıcakta çiçeklenme ve döllenme",
+  "Meyve ve sebzede sıcak zararı",
+  "Sıcak stresinde süt kaybı",
+  "Ahır havalandırması",
+  "Serinletme önlemleri",
+  "Sıcakta yem katkıları",
+  "Sıcak stresinde döl verimi",
+  "Kanatlıda sıcak",
+  "Küçükbaşta sıcak",
+  "Gece sıcaklığı",
+  "Kaba yem açığı",
+  "Meranın verimsizleşmesi",
+  "Dönüşümlü otlatma",
+  "Yan ürün silajı",
+  "Yerel yan ürünlerle yem maliyeti",
+  "İthal protein yemine alternatif",
+  "Kurak yılda yem planı",
+  "Silajlık mısırda su",
+  "Yem bitkisi seçimi",
+  "Mera ile ahır yemi dengesi",
+  "Yem stokunun yönetimi",
+  "Buzağı kayıpları",
+  "Mısırda aflatoksin",
+  "Yemden süte aflatoksin",
+  "Depoda aflatoksin",
+  "Yeni zararlılar",
+  "Zararlıların döneminin kayması",
+  "Hastalık baskısı",
+  "İlaç direnci",
+  "İhracatta kalıntı ve zararlı",
+  "Hayvan hastalıkları ve iklim",
+  "Azotu azaltırken verimi korumak",
+  "Yavaş salınımlı gübre",
+  "Gübre inhibitörleri",
+  "Yakıt ve toprak işleme gideri",
+  "Toprak organik maddesi",
+  "Toprak tuzluluğu",
+  "Erozyon ve sağanak",
+  "Toplu girdi alımı",
+  "Sıcakta hasat sonrası kayıp",
+  "Soğuk depolama",
+  "Taşımada sıcaklık değişimi",
+  "Kooperatif fire kaydı",
+  "Meyve ve sebzede raf ömrü",
+  "Tahıl depolama",
+  "Süt toplama zincirinde sıcak",
+  "Aynı sezonda kuraklık ve don",
+  "Kuraklık ve sel",
+  "Dolu ve aşırı yağış",
+  "Sıcak ve su kıtlığı birlikte",
+  "Tarım ve hayvancılığın aynı kurumda birleşmesi",
+  "Şok sonrası toparlanma",
+  "Geçmişte az görülen koşullar",
+  "Tutmayan sonucun kaydı",
+  "Uygulamanın başka kuruma taşınması",
+  "Ölçülen farkın sezon sonunda kaydı"
  ]
 }

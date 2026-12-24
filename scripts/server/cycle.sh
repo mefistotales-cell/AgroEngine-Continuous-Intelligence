@@ -225,8 +225,8 @@ step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Gelecek motoru (24 Aralık 2026, editör yönü: "dünyanın nereye gideceğini, neye evrileceğini senaryolarla, denemelerle"): 5, 10 ve 20 yıl sonrası
 # için senaryo, doğacak ihtiyaç ve bugün denenecek iş. İhtiyaç hipotez motoruna malzeme olur. Senaryo olasılıktır, bulgu değildir. Yayın yok.
-step gelecek_motoru timeout 360 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb"
+step gelecek_motoru timeout 480 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.gelecek_motoru "$OUT" \
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3"
 # Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
 # hipotezlerden yeni hipotez kurar; motor kanıtsız halkayı bulup araştırır, iki sağlayıcı yayınlarla sınar. Desteklenen, havuza konu olur. Yayın yok.
 step hipotez_motoru timeout 700 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.hipotez_motoru "$OUT" \
@@ -262,9 +262,11 @@ step deneme_masasi timeout 360 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$O
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
+# Başkasının denediğini anlatan yeni yazı yazılmaz (24 Aralık 2026, editör yönü: "denenmişleri bulmak değil"); hazır araştırma yeni fikrin malzemesidir.
+# Yeniden açmak için HAZIR_YAZI=2 gibi bir sayı verilir. Editörün istediği düzeltme her zaman yazılır.
 step yazi_masasi timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500 --isci 5 --hazir "${HAZIR_YAZI:-0}"
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.

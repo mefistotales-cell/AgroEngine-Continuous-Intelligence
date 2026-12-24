@@ -7,7 +7,10 @@
   "ufuklar",
   "gidisler",
   "alanlar",
-  "ornekler"
+  "ornekler",
+  "isler",
+  "kurumlar",
+  "basliklar"
  ],
  "additionalProperties": false,
  "properties": {
@@ -51,8 +54,8 @@
    "uniqueItems": true,
    "items": {
     "type": "array",
-    "minItems": 2,
-    "maxItems": 2,
+    "minItems": 3,
+    "maxItems": 3,
     "prefixItems": [
      {
       "type": "string",
@@ -62,6 +65,14 @@
      {
       "type": "string",
       "pattern": "^[a-z][a-z0-9 -]+$"
+     },
+     {
+      "enum": [
+       "bitki",
+       "hayvan",
+       "zincir",
+       "ortak"
+      ]
      }
     ]
    }
@@ -73,6 +84,55 @@
    "items": {
     "type": "string",
     "pattern": "^[^0-9]+\\?$"
+   }
+  },
+  "isler": {
+   "type": "array",
+   "minItems": 40,
+   "uniqueItems": true,
+   "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[^0-9]+$"
+     },
+     {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9 -]+$"
+     },
+     {
+      "enum": [
+       "bitki",
+       "hayvan",
+       "zincir",
+       "ortak"
+      ]
+     }
+    ]
+   }
+  },
+  "kurumlar": {
+   "type": "array",
+   "minItems": 10,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "minLength": 4,
+    "pattern": "^[^0-9]+$"
+   }
+  },
+  "basliklar": {
+   "type": "array",
+   "minItems": 50,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "minLength": 4,
+    "pattern": "^[^0-9]+$"
    }
   }
  }
