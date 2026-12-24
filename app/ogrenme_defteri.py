@@ -156,8 +156,20 @@ def besle(yol, hazine_db, varsayim_yolu=None, out=None, gun: date | None = None)
 
 
 def hatirla(metin: str, kayitlar: list[dict], n: int = EN_COK) -> list[str]:
-    """Yeni işin yazarına giden hafıza: bu konuda ne sınandı, ne çıktı, neden."""
-    return [cumle(d)[:500] for d in ilgili(metin, eski_duzen(kayitlar), n=n)]
+    """Yeni işin yazarına giden hafıza: bu konuda ne sınandı, ne çıktı, neden. Ortak ürün ya da hayvan adı yoksa ("damla sulama neden tıkanıyor",
+    "süt sıcakta neden düşüyor") konunun sözcüklerine bakılır: kayıt adının seyrek geçen en az iki sözcüğü metinde de olmalı."""
+    aday = eski_duzen(kayitlar)
+    return [cumle(d)[:500] for d in ilgili(metin, aday, n=n) or _sozle(metin, aday, n)]
+
+
+def _sozle(metin: str, kayitlar: list[dict], n: int) -> list[dict]:
+    kokler = [(d, _kokler(re.findall(r"[^\W\d_]{4,}", _kucuk(d["hipotez"])))) for d in kayitlar if d["hukum"] != ZAYIF]
+    sik = Counter(k for _, ks in kokler for k in ks)
+    canli = {b for b in baglar(metin) if b[0] in CANLI}
+    aranan = {k for k in _kokler(re.findall(r"[^\W\d_]{4,}", _kucuk(metin))) if sik[k] <= max(3, len(kokler) // 10)}
+    puanli = [(-len(ks & aranan), i, d) for i, (d, ks) in enumerate(kokler)
+              if len(ks & aranan) >= 2 and not (canli and any(b[0] in CANLI and tuple(b) not in canli for b in d["bag"]))]
+    return [d for *_, d in sorted(puanli, key=lambda x: x[:2])[:n]]
 
 
 def eski_duzen(kayitlar: list[dict]) -> list[dict]:
