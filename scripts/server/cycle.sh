@@ -251,6 +251,10 @@ YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 step cozum_uretici timeout 800 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
   --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500 --isci 5
+# Deneme masası (24 Aralık 2026, editör yönü: "amacımız yeni şeyler bulmak bulunanlardan"): parçaları yayınla desteklenen, birleşimi ölçülmemiş
+# hipotezden Çukurova'da uygulanacak küçük tarla denemesi planı. Plan, yazı masasında deneme önerisi yazısına döner; başlatmak editörün işidir. Yayın yok.
+step deneme_masasi timeout 360 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.deneme_masasi "$OUT" --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --hipotezler "$STATE/hipotezler.sqlite3"
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.

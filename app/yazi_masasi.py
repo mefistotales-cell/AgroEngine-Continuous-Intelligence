@@ -9,6 +9,7 @@ Akış (her çalışmada, süre bütçesi içinde):
   2. Uygulanabilirlik araştırması: benzer denemeler, hazinedeki ilgili bilgi, Türkiye üretimi ve iklimi (app/uygulanabilirlik.py).
   3. Yazı, kod süzgeci ve bağımsız denetim (app/makale.py). Geçmeyen yazı kuyrukta kalır, editöre gitmez.
 
+Sistemin kendi hipotezinden doğan deneme önerisi (app/deneme_masasi.py) hazır araştırmadan önce yazılır (editör, 24 Aralık 2026).
 Editörün alıntılarını onayladığı eksikler (kind=draft) de aynı biçimde yazıya döner; soru başlıklı karar notu panele gitmez.
 Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yoktur (publish_enabled=False).
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 import re
 import time
 
-from app import ai_kopru, duzeltme_istegi, editor_hafizasi, kesif_motoru, knowledge, makale, uygulanabilirlik, yazi_suzgeci
+from app import ai_kopru, deneme_masasi, duzeltme_istegi, editor_hafizasi, kesif_motoru, knowledge, makale, uygulanabilirlik, yazi_suzgeci
 from app.analysis_queue import Queue
 from app.cozum_kesfi import _kucuk
 from app.hafiza import Hafiza
@@ -30,6 +31,7 @@ from app.yenilik_takibi import EN_AZ_OZET, KAYNAK, ozet_getir
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR = "yazi"
 YAZI_CAGRISI = 3  # bir yazının olağan yapay zekâ çağrısı: yazım ve düzeltmeleri (app/ai_kopru.py payı)
+KENDI = ("kesif", "deneme")  # sistemin kendi ürettiği: yayınları başka yazıyla paylaşması yineleme değildir
 AYNI_YAZI = 0.8  # ana yayınlarının bu kadarı bitmiş bir yazınınkiyle aynıysa yeni yazı aynı şeyi söyler
 EN_AZ_DEGER, EN_COK_YAYIN, KESIF_PUANI, EN_COK_BAGLI, HAVUZ_YAYINI = 3, 3, 7, 4, 8
 KESIF_MOTORLARI = ("kesif_motoru", "varsayim")
@@ -190,7 +192,7 @@ def _ana_adresler(konu: dict) -> set[str]:
 def _ayni_yazi(konu: dict, yazilanlar: dict[str, set[str]]) -> bool:
     """Bitmiş başka bir yazı bu konunun yayınlarının çoğunu zaten anlattı mı? Veri çözümlemesi (kesif) aynı veriyi kullanır, sayılmaz."""
     ana = _ana_adresler(konu)
-    return konu.get("plan") != "kesif" and bool(ana) and any(a != konu["anahtar"] and len(ana & k) >= AYNI_YAZI * len(ana) for a, k in yazilanlar.items())
+    return konu.get("plan") not in KENDI and bool(ana) and any(a != konu["anahtar"] and len(ana & k) >= AYNI_YAZI * len(ana) for a, k in yazilanlar.items())
 
 
 def _bitmis_yazilar(kuyruk: Queue) -> dict[str, tuple[str, list]]:
@@ -201,7 +203,7 @@ def _bitmis_yazilar(kuyruk: Queue) -> dict[str, tuple[str, list]]:
 
 def _cakisan(konu: dict, baslik: str, adresler, bitmis: dict) -> str | None:
     """Aynı konuda en az iki ortak yayını olan bitmiş yazı. Konunun kendi yazısı yenilenebilir; veri çözümlemesi (kesif) sayılmaz."""
-    if konu.get("plan") == "kesif":
+    if konu.get("plan") in KENDI:
         return None
     return yazi_suzgeci.cakisan(baslik, adresler, [(a, b, k) for a, (b, k) in bitmis.items() if a != f"{TUR}|{konu['anahtar']}"])
 
@@ -220,7 +222,7 @@ def _uymayan(konu: dict) -> bool:
 
 def _derleme(konu: dict) -> bool:
     """Derleme, meta-analiz ya da literatür taraması yazı konusu olmaz; keşif yazısı kendi çözümlemesidir, bakılmaz."""
-    if konu.get("plan") == "kesif":
+    if konu.get("plan") in KENDI:
         return False
     if derleme_mi(konu.get("ad"), konu.get("urun_metni"), konu.get("arama"), json.dumps(konu.get("notlar") or {}, ensure_ascii=False)):
         return True
@@ -260,19 +262,21 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "uymayan": 0, "derleme": 0, "duzeltme_istegi": 0,
-             "reddedilen": 0, "geriye_dusen": 0, "yamalanan": 0, "editor_hafizasi": editor_hafizasi.ozet(kararlar), "publish_enabled": False}
+             "reddedilen": 0, "geriye_dusen": 0, "yamalanan": 0, "deneme_yazisi": 0, "editor_hafizasi": editor_hafizasi.ozet(kararlar), "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar, istekler) + _taslak_konulari(kuyruk, incelenen, istekler) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
     konular = _donusumlu(sorted(_havuz_konulari(kayitlar, istekler), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
+    denemeler = deneme_masasi.yazi_konulari(kuyruk)
+    rapor["deneme_konusu"], konular = len(denemeler), sorted(denemeler, key=deger, reverse=True) + konular
     reddedilen, retler = editor_hafizasi.reddedilen(kararlar), editor_hafizasi.konu_retleri(kararlar)
     for k in konular:
         k["geri"] = editor_hafizasi.benzer_ret(k["urun_metni"], retler)
     rapor["geriye_dusen"] = sum(k["geri"] for k in konular)
     rapor["yeniden_acilan"] = makale.yeniden_ac(kuyruk, TUR)
-    # Editörün istediği düzeltme, sonra geri dönmüş yazılar (yalnız cümleleri düzelecek), sonra yeni yazılar.
+    # Editörün istediği düzeltme, sonra kendi deneme önerilerimiz, sonra geri dönmüş yazılar (yalnız cümleleri düzelecek), sonra yeni yazılar.
     yarim = {t["subject"] for t in kuyruk.tasks.values() if t["kind"] == TUR and t["status"] == "pending" and (t.get("result") or {}).get("kalan")}
-    konular.sort(key=lambda k: (f"{TUR}|{k['anahtar']}" not in istekler, k["geri"], k["anahtar"] not in yarim))
+    konular.sort(key=lambda k: (f"{TUR}|{k['anahtar']}" not in istekler, k["geri"], k.get("plan") != "deneme", k["anahtar"] not in yarim))
     rapor["konu"] = len(konular)
     hafiza, basla, beklenmedik = None, time.monotonic(), None
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
@@ -352,7 +356,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network", partial=k["ek"] or None)
             rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
-            sonuc = makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"], yil=kaynaklar[0].get("yil"), iliski=k["iliski"], **k["ek"])
+            sonuc = makale.sonuc_kaydi(cikti, kaynaklar, kategori="Deneme önerisi" if k.get("deneme_plani") else "Araştırma yazısı", ulke=k["ulke"], yil=kaynaklar[0].get("yil"),
+                                       iliski=k["iliski"], **({"deneme_plani": k["deneme_plani"]} if k.get("deneme_plani") else {}), **k["ek"])
             if not k["istek"] and (ayni := _cakisan(k, sonuc["baslik"], sonuc["kaynaklar"], bitmis)):
                 # Aynı anda yazılan iki yazı aynı yayınlara dayanmış: ikincisi editöre gitmez, yeniden de yazılmaz.
                 kuyruk.done(TUR, k["anahtar"], girdi, {**sonuc, "status": "tekrar", "ayni_yazi": ayni})
@@ -362,6 +367,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             kuyruk.done(TUR, k["anahtar"], girdi, sonuc)
             bitmis[f"{TUR}|{k['anahtar']}"] = (sonuc["baslik"], sonuc["kaynaklar"])
             rapor["duzeltme_istegi"] += bool(k["ek"])
+            rapor["deneme_yazisi"] += bool(k.get("deneme_plani"))
             yazilanlar[k["anahtar"]] = adresler
             rapor["yazi"] += 1
         kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı ve yarım kalan taslak kaybolmaz

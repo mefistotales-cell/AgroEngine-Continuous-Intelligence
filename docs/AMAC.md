@@ -51,6 +51,17 @@ bilgi olarak girmez, neden-sonuç diye yayımlanmaz. Desteklenenin uygulaması a
 4. **Eksiğini gör:** bilmediği noktayı yeni araştırma görevi yapar, motorlar yeniden çalışır.
 5. **Tamamla:** cevap gelince yazıyı yeniler; ertesi ay önceki çözümün üstüne koyarak ilerler.
 
+## Bulunanlardan yeni olanı bulmak (editör yönü, 24 Aralık 2026)
+
+> "Bizim amacımız yeni şeyler bulmak bulunanlardan. Kanıt sunmak doğru ama yeni şeyler bulmak olmalı. Deneme yanılma yapmak, sahada uygulatmak
+> ve sonuç alabilmek; başarılı ya da başarısız."
+
+1. **Hipotez:** parçaları yayınla desteklenen, birleşimi ölçülmemiş yeni fikir (`hipotez_motoru`).
+2. **Deneme:** fikri Çukurova'da yan yana iki parselde sınayacak plan (`deneme_masasi`, `saha_denemesi`). Hangi parçanın kanıtlı, hangisinin bizim
+   fikrimiz olduğu ayrı yazılır. Hazır araştırma yazılarından önce gelir. Denemeyi başlatmak editörün kararıdır.
+3. **Sonuç:** sahada tutan ya da tutmayan sonuç kaydedilir (`config/saha_denemeleri.json`) ve yeni hipotezin malzemesi olur. Tutmayan sonuç silinmez:
+   tek şey değiştirilip yeniden denenir. Ölçülmemiş sonuç yazılmaz.
+
 ## Hibrit otonom ve az masraf
 
 - Arama, süzgeç ve hafıza yapay zekâsız ve ücretsiz çalışır. Yapay zekâ yalnız yeni bulgu varken çağrılır; aynı girdiyle

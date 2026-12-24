@@ -15,6 +15,7 @@
         "properties": {
           "kimlik": {"type": "string", "pattern": "^[a-z0-9-]{4,60}$"},
           "sorun": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "hipotez": {"type": "string", "pattern": "^hip-[0-9a-f]{12}$", "description": "Denemenin sınadığı hipotez (app/deneme_masasi.py)."},
           "yeni": {"type": "string", "minLength": 5},
           "alisilmis": {"type": "string", "minLength": 5},
           "olcu": {"type": "string", "minLength": 3},
