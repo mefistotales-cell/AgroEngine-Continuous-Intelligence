@@ -26,7 +26,7 @@ def _senaryo(i=0, **degis):
     k = KELIME[i % len(KELIME)] + " " + KELIME[(i // len(KELIME) + i + 1) % len(KELIME)]
     return {"baslik": f"Suyu paylaşan {k} yılları", "dunya": f"Çekiliş böyle sürerse {k} için ayrılan su dünyanın kurak bölgelerinde azalabilir.",
             "turkiye": "İç Anadolu'da kuyuya bağlı çiftçi daha az suyla üretmek zorunda kalabilir.", "kurum": "Kooperatif",
-            "ihtiyac": f"{k.capitalize()} için sıra bilinmiyor, karar gecikiyor.", "neden": "Herkes suyu aynı gün istiyor; sıra yazılmadığı için güçlü pompa önce çekiyor, zayıf parsel kuruyor.", "sistem": "Sırayla bırakılan su ile alışılmış düzen yan yana konur; hasatta ölçülen fark geri yazılır.", "fikir": "Köyün tarlaları tek bir su defterinde toplanır, dayanıklı parsel suyunu ötekine sırayla bırakabilir.",
+            "ihtiyac": f"{k.capitalize()} için sıra bilinmiyor, karar gecikiyor.", "neden": "Herkes suyu aynı gün istiyor; sıra yazılmadığı için güçlü pompa önce çekiyor, zayıf parsel kuruyor.", "sinama": "Kurak ve yağışlı yılların sulama kayıtları yan yana konur; fark çıkmazsa senaryo düşer.", "sistem": "Sırayla bırakılan su ile alışılmış düzen yan yana konur; hasatta ölçülen fark geri yazılır.", "fikir": "Köyün tarlaları tek bir su defterinde toplanır, dayanıklı parsel suyunu ötekine sırayla bırakabilir.",
             "bugun": "İki komşu parselde suyu sırayla bırakan düzen alışılmış düzenle karşılaştırılır, hasat tartılır.", "isaret": "Kuyuların yaz ortasında daha erken çekilmesi izlenir.",
             "yanlislayan": "Kuyu düzeyi birkaç kurak yılda da düşmezse senaryo yanlış çıkar.", "dayanak": ["B1", "B2"], "arama": "groundwater irrigation sharing", **degis}
 
@@ -60,23 +60,23 @@ def test_iki_motor_ayni_tur_adini_kullanir():
 
 def test_yuz_binlerce_yer_gezilir_art_arda_gelen_benzemez():
     ilk = list(islice(gm.yerler(), 3000))
-    assert gm.yer_sayisi() >= 200_000 and len({x[0] for x in ilk}) == 3000, "hiçbir yer iki kez gelmez"
+    assert gm.yer_sayisi() >= 5_000_000 and len({x[0] for x in ilk}) == 3000, "hiçbir yer iki kez gelmez"
     dongu = ilk[:gm.ISTEK * gm.YER]
-    assert len(dongu) >= 72 and {x[4] for x in dongu} == {5, 10, 20}
+    assert len(dongu) >= 72 and {x[4] for x in dongu} == {5, 10, 20} and len({x[5][0] for x in dongu}) >= 25
     assert len({x[1][0] for x in dongu}) >= 40 and len({x[2][0] for x in dongu}) >= 20 and len({x[3][0] for x in dongu}) >= 35, "bir döngü bile geniş bakar"
-    assert all("ortak" in (x[2][2], x[3][2]) or x[2][2] == x[3][2] for x in ilk), "ahır işi buğdaya, budama süt sığırına düşmez"
+    assert all(len({x[2][2], x[3][2], x[5][2]} - {"ortak"}) < 2 for x in ilk), "ahır işi buğdaya, budama süt sığırına düşmez"
 
 
 def test_senaryo_yazilir_yinelenmez_ikinci_dongu_yeni_yere_gecer(db, tmp_path):
     z = Model(_senaryo)
     r = gm.calistir(tmp_path / "o", db, db, istek=2, rota=z)
     assert len(r["yeni"]) == 12 == r["toplam"]["senaryo"] and r["publish_enabled"] is False and "tahmin ya da bulgu değildir" in r["etiket"]
-    assert len(z.istek[0]["ornek_basliklar"]) == 150, "editörün yüz elli başlığı her istekte yol gösterir"
+    assert all(len(p["ornek_basliklar"]) == gm.BASLIK for p in z.istek) and z.istek[0]["ornek_basliklar"] != z.istek[1]["ornek_basliklar"], "örnekler istekten isteğe döner"
     liste = (tmp_path / "o" / "gelecek-listesi.md").read_text(encoding="utf-8")
     assert "(12 madde)" in liste and liste.count("Sorun: ") == liste.count("Neden: ") == liste.count("Çözüm (yeni fikir): ") == liste.count("Sistem: ") == liste.count("Senaryo: ") == 12
     r2 = gm.calistir(tmp_path / "o", db, db, istek=1, rota=(z2 := Model(_senaryo)))
     assert not r2["yeni"] and list(r2["elenen"]) == ["bu ihtiyaç daha önce yazıldı"], "aynı ihtiyaç ikinci kez girmez"
-    yer = lambda z: {(h["gidis"], h["alan"], h["is"], h["kac_yil_sonra"]) for p in z.istek for h in p["yerler"]}
+    yer = lambda z: {(h["gidis"], h["alan"], h["is"], h["kosul"], h["kac_yil_sonra"]) for p in z.istek for h in p["yerler"]}
     assert not yer(z) & yer(z2)
     assert not any("su defterinde" in json.dumps(e["payload"], ensure_ascii=False) for e in knowledge.latest(db)), "senaryo hazineye bilgi diye girmez"
 
@@ -88,7 +88,7 @@ def test_anlamsiz_dusen_yer_atlanir_yeniden_sorulmaz(db, tmp_path):
     z = Model(_senaryo)
     gm.calistir(tmp_path / "o", db, db, istek=1, rota=z)
     ilk = [x[0] for x in islice(gm.yerler(), 12)]
-    assert [f"{h['gidis']}|{h['alan']}|{h['is']}|{h['kac_yil_sonra']}" for h in z.istek[0]["yerler"]] == ilk[6:]
+    assert [f"{h['gidis']}|{h['alan']}|{h['is']}|{h['kosul']}|{h['kac_yil_sonra']}" for h in z.istek[0]["yerler"]] == ilk[6:]
 
 
 def test_binlerce_kayitta_yineleme_denetimi_hizlidir():
@@ -112,6 +112,7 @@ def test_saglayici_arizasi_hucrenin_hakkini_yemez(db, tmp_path):
     ({"kurum": "uzaylılar"}, "kurum listede yok"),
     ({"fikir": ""}, "eksik ya da çok kısa: fikir"),
     ({"neden": ""}, "eksik ya da çok kısa: neden"),
+    ({"sinama": ""}, "eksik ya da çok kısa: sinama"),
 ])
 def test_kod_kapisi(degis, neden):
     assert gm.suz(_senaryo(**degis), {}, gm.Yazilmis()) == (None, neden)

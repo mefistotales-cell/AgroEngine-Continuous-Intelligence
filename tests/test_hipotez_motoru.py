@@ -361,3 +361,8 @@ def test_tek_bozuk_cevap_dongunun_sinamasini_durdurmaz(kos, monkeypatch):
     monkeypatch.setattr(hm.ah, "aramayi_degistir", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("nanogpt: geçersiz JSON")))
     r = kos.calis(z)
     assert [s["durum"] for s in r["sinanan"]] == [hm.DESTEKLI] and any("arama değiştirme" in h for h in r["hatalar"])
+
+
+def test_kucuk_bicim_hatasi_hipotezi_dusurmez():
+    assert hm._arama("CO2 enrichment, tomato (yield) 2020") == "enrichment tomato yield" and hm._arama("domates ışığı ve verimi") is None
+    assert not hm.RAKAM.search("H2O2 ve CO2 verilen su") and hm.RAKAM.search("verim 20 artar") and hm.RAKAM.search("yüzde 5")

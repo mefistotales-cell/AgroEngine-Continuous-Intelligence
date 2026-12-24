@@ -252,8 +252,12 @@ def coz(metin):
     return v["hipotezler"] if v and isinstance(v.get("hipotezler"), list) else None
 
 
+RAKAM = re.compile(r"(?<![A-Za-z\d])\d")  # sayı; formüldeki rakam (CO2, H2O2) sayı değildir
+
+
 def _arama(m) -> str | None:
-    a = _tek(m).lower()
+    # Küçük biçim hatası fikri düşürmez: rakamlı sözcük ve noktalama atılır, fazlası kesilir. Türkçe harf kalırsa arama geçersizdir.
+    a = " ".join([k for k in re.sub(r"[^\w\s-]", " ", _tek(m).lower()).split() if not re.search(r"\d", k) and k.strip("-")][:8])
     return a if ah.ARAMA.fullmatch(a) and 2 <= len(a.split()) <= 8 else None
 
 
@@ -273,11 +277,12 @@ def suz(v, malzemeler: list[dict], hipotezler: dict, ogren: bool = False) -> tup
     if len(metin) < 40 or len(curuten) < 15 or len(uygulama) < 5:
         return None, "hipotez, çürüten sonuç ya da uygulama yazılmamış"
     halkalar = [{"iddia": _tek(h.get("iddia"))[:300], "arama": _arama(h.get("arama"))} for h in v.get("halkalar") or [] if isinstance(h, dict)]
-    if not 2 <= len(halkalar) <= 4 or any(len(h["iddia"]) < 15 or not h["arama"] for h in halkalar):
+    halkalar = [h for h in halkalar if len(h["iddia"]) >= 15 and h["arama"]]
+    if not 2 <= len(halkalar) <= 4:
         return None, "iki-dört halka, her birinin iddiası ve rakamsız İngilizce araması olmalı"
     if any(ah._benzer(a["arama"], b["arama"]) for i, a in enumerate(halkalar) for b in halkalar[:i]):
         return None, "halkalar aynı şeyi arıyor"
-    if re.search(r"\d", metin + "".join(h["iddia"] for h in halkalar)):
+    if RAKAM.search(" ".join([metin, *(h["iddia"] for h in halkalar)])):
         return None, "hipotezde rakam var"
     if any(set(dayanak) == set(h["dayanak"]) or ah._benzer(metin, h["hipotez"]) for h in hipotezler.values()):
         return None, "bu hipotez daha önce kuruldu"

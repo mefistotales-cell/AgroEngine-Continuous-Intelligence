@@ -10,7 +10,8 @@
   "ornekler",
   "isler",
   "kurumlar",
-  "basliklar"
+  "basliklar",
+  "kosullar"
  ],
  "additionalProperties": false,
  "properties": {
@@ -133,6 +134,35 @@
     "type": "string",
     "minLength": 4,
     "pattern": "^[^0-9]+$"
+   }
+  },
+  "kosullar": {
+   "type": "array",
+   "minItems": 30,
+   "uniqueItems": true,
+   "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[^0-9]+$"
+     },
+     {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9 -]+$"
+     },
+     {
+      "enum": [
+       "bitki",
+       "hayvan",
+       "zincir",
+       "ortak"
+      ]
+     }
+    ]
    }
   }
  }
