@@ -116,7 +116,8 @@ def kesif_kayitlari(hipotezler: list[dict]) -> list[dict]:
         hukum, s = {**KAYIT_HUKMU, YENI_YAYIN_DESTEK: TUTTU}.get(h["durum"]), h.get("sonuc") or {}
         if hukum and h.get("sinama"):
             neden = s.get("neden") or "ilişki ayrı dönemde ve ikinci iklim kaynağında tekrarlandı"
-            out.append(_kayit(f"kesif:{h['kimlik']}", "kayıt", hukum, hukum == TUTTU, h["hipotez"], neden, ["TÜİK il verimi", "il iklim kayıtları"], yillar=s.get("yillar")))
+            out.append(_kayit(f"kesif:{h['kimlik']}", "kayıt", hukum, hukum == TUTTU, h["hipotez"], neden, ["TÜİK il verimi", "il iklim kayıtları"],
+                              dayanak=[f"kesif:{h['ata']}"] if h.get("ata") else [], yillar=s.get("yillar")))
         elif hukum:
             out.append(_kayit(f"kesif:{h['kimlik']}", "yayın", hukum, hukum == TUTTU, h["hipotez"], f"sonradan çıkan {s['yeni_yayin']} yayının {s['ayni_yon']} tanesi beklenen yönde", s["doi"]))
     return out
