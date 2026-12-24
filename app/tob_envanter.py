@@ -48,6 +48,7 @@ import urllib.parse
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from app.yanit import birlestir
 
 ROOT = Path(__file__).resolve().parents[1]
 YAPILANDIRMA = ROOT / "config" / "tob_kurumlari.json"
@@ -221,7 +222,7 @@ def adres_duzelt(u, esler=None):
 def baglantilar(govde, taban):
     out = []
     for h, metin in HREF.findall(govde):
-        u = adres_duzelt(urllib.parse.urljoin(taban, h.strip()))
+        u = adres_duzelt(birlestir(taban, h.strip()))
         if urllib.parse.urlsplit(u).scheme == "https":
             out.append((u, re.sub(r"\s+", " ", ETIKET.sub(" ", metin)).strip()[:200]))
     return out

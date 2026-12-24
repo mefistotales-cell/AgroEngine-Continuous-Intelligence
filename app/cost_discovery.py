@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import birlestir, kayitlar
 
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 MAX_BYTES = 40_000_000
@@ -170,7 +171,7 @@ def links_of(page_url, spec, opener=None):
     p.feed(html)
     out = []
     for href, text in p.links:
-        url = urllib.parse.urljoin(page_url, (href or "").strip())
+        url = birlestir(page_url, (href or "").strip())
         if url.startswith("http://") and urllib.parse.urlsplit(url).hostname in spec["hosts"]:
             url = "https://" + url[len("http://"):]  # izinli alanda güvenli bağlantı
         out.append((urllib.parse.quote(url, safe=":/?&=%#+,;@~"), text))
@@ -788,7 +789,7 @@ def openalex_documents(spec, opener=None):
         params = urllib.parse.urlencode({"search": q, "filter": "from_publication_date:2018-01-01", "per_page": "10",
                                          "select": "id,doi,title,publication_year,primary_location"})
         data = get_json("https://api.openalex.org/works?" + params, (lambda u: json.loads(opener(u))) if opener else None)
-        for w in data.get("results", []):
+        for w in kayitlar(data, "results"):
             page = ((w.get("primary_location") or {}).get("landing_page_url") or "")
             if urllib.parse.urlsplit(page).hostname in spec["hosts"] and page not in found:
                 found.append(page)

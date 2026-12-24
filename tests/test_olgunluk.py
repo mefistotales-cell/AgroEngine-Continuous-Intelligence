@@ -55,7 +55,9 @@ def test_karne_dongude_yazilir_yazi_metni_girmez(tmp_path, monkeypatch):
     r = o.calistir(tmp_path / "o", db, kosu, tmp_path / "runs", simdi=T0, panel=PANEL)
     assert r["kararlilik"]["hafta"] == {"dongu": 32, "hatasiz": 31, "yuzde": 96.9}, "yarım kalan koşu sayılmaz"
     assert r["kalite"]["yazi"] == 1 and r["kalite"]["editor"] == PANEL["kararlar"] and r["yayin"] == {"onaylanan": 9, "bekleyen": 35}
-    assert [x.split(":")[0] for x in r["eksikler"]] == ["Kararlılık", "Yazı kalitesi", "Saha kanıtı", "Yayın"] and "yüzde 96,9" in r["eksikler"][0]
+    assert [x.split(":")[0] for x in r["eksikler"]] == ["Kararlılık", "Yazı kalitesi", "Yayın"] and "yüzde 96,9" in r["eksikler"][0]
+    assert r["sonraki_asama"][0].startswith("Saha: ") and "tarlada sınanmış öneri yok" in r["sonraki_asama"][0], "saha eksik değil, sonraki aşama"
+    assert o.sonraki_asama({"saha": {"planlanan": 0, "suren": 0, "biten": 1}}) == []
     metin = (tmp_path / "o" / "olgunluk.json").read_text(encoding="utf-8")
     assert "GİZLİ" not in metin and json.loads(metin)["publish_enabled"] is False
     monkeypatch.setattr(o.server_sync, "panel_onay", lambda: None)

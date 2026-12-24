@@ -96,6 +96,12 @@ def test_ozeti_tutmayan_release_kullanilmaz(tmp_path):
         _tazele(tmp_path / "taze", getir=lambda u: (0, b""), opener=opener)
 
 
+@pytest.mark.parametrize("cevap", [b"[]", b"null", b"\xff\x00", b""])
+def test_bicimsiz_release_kunyesi_acik_hatayla_biter(tmp_path, cevap):
+    with pytest.raises(ValueError, match="kaynak: .*release: "):
+        _tazele(tmp_path / "taze", getir=lambda url: (0, b""), opener=lambda *a, **k: io.BytesIO(cevap))
+
+
 def test_takvim_gecikeni_soyler(tmp_path, monkeypatch):
     monkeypatch.delenv(vt.ORTAM, raising=False)
     (tmp_path / "faostat-son.json").write_text(json.dumps({"okundu": "2026-03-08T00:00:00+00:00", "veri_sonu": "2024-12-31"}), encoding="utf-8")

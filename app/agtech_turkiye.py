@@ -30,6 +30,7 @@ from app import robots_gate
 from app.agtech_discovery import QUERIES
 from app.agtech_records import MEASURES, UNKNOWN, pilot_records
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/teknoloji_eksik.json"
@@ -78,7 +79,7 @@ def count_topic(query, cfg, get):
         ex = get(_url({"filter": _filter(cfg, query, "TR"), "sort": "publication_date:desc", "per_page": str(cfg["examples"]),
                        "select": "doi,title,publication_year"}))
         out["tr_examples"] = [{"doi": (w.get("doi") or "").removeprefix("https://doi.org/"), "title": w.get("title") or "",
-                               "year": w.get("publication_year")} for w in ex.get("results", []) if w.get("doi")]
+                               "year": w.get("publication_year")} for w in kayitlar(ex, "results") if w.get("doi")]
     return out
 
 

@@ -66,7 +66,9 @@ def istek_url(n, baslangic, bitis):
 def ayristir(ham):
     """POWER JSON -> (rakım_m, {tarih: {param: değer|None}})."""
     d = json.loads(ham)
-    koord = d.get("geometry", {}).get("coordinates", [None, None, None])
+    if not isinstance(d, dict) or not isinstance(d.get("properties"), dict):
+        raise ValueError("NASA POWER cevabı beklenen biçimde değil")
+    koord = (d.get("geometry") or {}).get("coordinates") or [None, None, None]
     p = d["properties"]["parameter"]
     gunler = {}
     for param, seri in p.items():
@@ -86,7 +88,8 @@ def _getir(url, deneme=4):
         except urllib.error.HTTPError as e:
             son = (e.code, b"")
             if e.code == 429:
-                time.sleep(int(e.headers.get("Retry-After") or 30))
+                bekle = str(e.headers.get("Retry-After") or "")
+                time.sleep(int(bekle) if bekle.isdigit() else 30)  # başlık tarih de olabilir
                 continue
             if e.code < 500:
                 return son

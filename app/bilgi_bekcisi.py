@@ -1,6 +1,6 @@
 """Bilgi bekçisi: hafızadaki bilginin kendisini izler; kalite düşerse görür, güvenli olanı onarır, kalanı editöre bildirir.
 
-Motor bekçisi (app/motor_bekcisi.py) motorları izler, bu modül bilgiyi. Her döngüde dokuz iş:
+Motor bekçisi (app/motor_bekcisi.py) motorları izler, bu modül bilgiyi. Her döngüde on iş:
 
   1 kapı sınavı  : bulgu ve konu kapısı sınavdan geçmezse o çalışmada hiçbir kayıt değiştirilmez, acil bildirilir
   2 yeniden süzme: kapı sürümü değişince hafızadaki bulgular yeni kapıdan geçer; geçmeyen geri çekilir. Pay %30'u aşarsa durur
@@ -14,6 +14,8 @@ Motor bekçisi (app/motor_bekcisi.py) motorları izler, bu modül bilgiyi. Her d
   8 onarım kaydı : her onarım `bilgi_onarim` tablosundadır; aynı onarım üç kez tutmazsa yinelenmez, "insan gerekli" olur
   9 kaynak       : yapay zekâsız denetim, yargıç susunca da çalışır. Her döngüde 50 bulgu yayının OpenAlex'teki özetiyle karşılaştırılır;
                    cümlesi ya da sayısı özette olmayan kayıt silinmez, editöre bildirilir ve yargıca önce o sorulur
+ 10 çekilen eş   : iki yazan aynı gün aynı sürüm numarasını verdiyse geri çekilmiş kaydın canlı eşi seçilebilir (22 Aralık 2026: 6 kayıt).
+                   Aynı cümlenin geri çekilmiş eşi varsa kayıt, eşindeki gerekçeyle yeni bir sürümde yeniden geri çekilir
 
 Yapmaz: veri silmez (geri çekme yeni bir sürümdür), kod değiştirmez, yayın yapmaz, harcama sınırını yükseltmez. Yalnız sistemin
 özetten yazdığı kayıtlara (origin "science") dokunur; editörün kayıtlarına dokunmaz.
@@ -190,6 +192,22 @@ class Bekci:
                                    e["sources"], origin=e["origin"])
             isler.append((e, yeni, "eski bulgu geri yazıldı", "yeni sürümde bulgu kaybolmuştu"))
         return self.onar("geri_donus", isler)
+
+    # --- 10: çekilen eş ---
+
+    def cekilen_es(self) -> int:
+        """Son sürümü canlı görünen ama aynı gün, aynı sürüm numarası ve aynı cümleyle geri çekilmiş eşi olan kayıt."""
+        with self.db() as db:
+            satir = db.execute("SELECT key, CAST(recorded AS VARCHAR), payload FROM knowledge_entries WHERE kind = 'research' AND origin = 'science' "
+                               "AND (payload->>'geri_cekildi') = 'true'").fetchall()
+        isler = []
+        for key, gun, metin in satir:
+            e, es = self.kayitlar.get(key), json.loads(metin)
+            if (e and e["origin"] == "science" and not e["payload"].get("geri_cekildi") and _bulgulu(e) and e["recorded"][:10] == gun[:10]
+                    and e["payload"].get("revision") == es.get("revision") and e["payload"].get("finding") == es.get("finding")):
+                g = es.get("geri_cekme") or {}
+                isler.append(self._cek(e, str(g.get("neden") or "aynı sürümü geri çekilmişti"), str(g.get("kanit") or ""), "bilgi bekçisi (çekilen eş)"))
+        return self.onar("cekilen_es", list({i[0]["key"]: i for i in isler}.values()))
 
     # --- 6: bağımsız yargıç ---
 
@@ -382,7 +400,7 @@ def calistir(out, hazine, kota=None, simdi=None, rota=None, istemci=None) -> dic
         b.bulgular.append(_bulgu("kapi_sinavi", "P0", f"Hafızaya bilgi seçen süzgeç sınavdan kaldı ({', '.join(kalan)}). "
                                  "Bugün hiçbir kayıt değiştirilmedi; süzgeç düzeltilmeli."))
     else:
-        r |= {"yeniden_suzme": b.yeniden_suz(), "geri_donen": b.geri_don(), "kaynak": b.kaynakla_karsilastir(istemci), "yargic": b.yargila()}
+        r |= {"yeniden_suzme": b.yeniden_suz(), "cekilen_es": b.cekilen_es(), "geri_donen": b.geri_don(), "kaynak": b.kaynakla_karsilastir(istemci), "yargic": b.yargila()}
     olcum = b.olc()
     b.okunmamis_artiyor_mu(olcum)
     r |= {"olcum": olcum, "kota": b.kota(olcum, kota)}

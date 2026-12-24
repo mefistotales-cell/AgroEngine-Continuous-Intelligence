@@ -15,6 +15,8 @@ import zipfile
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from app.yanit import kayitlar
+
 API = "https://fenixservices.fao.org/faostat/api/v1/en/data/QCL"
 # API erişilemezse FAOSTAT toplu indirme dosyası (aynı veri, CSV).
 BULK = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
@@ -72,7 +74,7 @@ def url(years):
 def parse(payload, years):
     """FAOSTAT JSON → gösterge gözlemleri. Eksik/bozuk satırlar atlanır, sayı uydurulmaz."""
     out = []
-    for row in payload.get("data", []):
+    for row in kayitlar(payload, "data"):
         try:
             area = int(row.get("Area Code") or row.get("Area Code (M49)") or 0)
             item = int(row.get("Item Code") or 0)
@@ -115,7 +117,7 @@ def _yillik_fiyat(row):
 def parse_prices(payload, years, accessed):
     """FAOSTAT PP → çiftçi satış fiyatı gözlemleri (yalnız yıllık USD/ton). Etiket 'fiyat'; maliyet değil."""
     out = []
-    for row in payload.get("data", []):
+    for row in kayitlar(payload, "data"):
         try:
             area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
         except (TypeError, ValueError):
@@ -144,7 +146,7 @@ def fetch_prices(years, opener=urllib.request.urlopen):
 def parse_production(payload, years):
     """Türkiye üretim miktarı (ton) gözlemleri: metric crop_production. Eksik/bozuk satır atlanır."""
     out = []
-    for row in payload.get("data", []):
+    for row in kayitlar(payload, "data"):
         try:
             area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
         except (TypeError, ValueError):

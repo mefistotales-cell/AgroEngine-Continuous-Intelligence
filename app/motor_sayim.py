@@ -17,7 +17,7 @@ from app.stres_yurutucu import MOTORLAR
 ADIM_MOTOR = {
     "archive_refresh": ["arsivleme"],
     "baseline": ["arsivleme"],
-    "dongu_hafizasi": ["kalici_hafiza"],
+    "dongu_hafizasi": ["kalici_hafiza"], "durum_bekcisi": ["kalici_hafiza"],
     "outbox_ack": ["arsivleme"],
     "source_intake": ["turkiye_kaynak", "dunya_kaynak"],
     "content_intake": ["turkiye_kaynak"],
@@ -84,7 +84,7 @@ ADIM_MOTOR = {
 }
 # cycle.sh adım adı → panelde ve uyarıda görünen ad. Yeni adım adsız eklenemez (tests/test_motor_bekcisi.py).
 ADIM_ADI = {
-    "archive_refresh": "Hazinenin GitHub'dan tazelenmesi", "baseline": "Döngü başı kopyası", "dongu_hafizasi": "Döngü hafızası",
+    "archive_refresh": "Hazinenin GitHub'dan tazelenmesi", "baseline": "Döngü başı kopyası", "dongu_hafizasi": "Döngü hafızası", "durum_bekcisi": "Hafıza dosyası bekçisi",
     "outbox_ack": "Paket onayı", "source_intake": "Haber ve kaynak okuma", "content_intake": "Haber metni okuma",
     "corroboration": "Haber doğrulama", "research_scoring": "Haber puanlama", "research_memory": "Araştırma hafızası",
     "match": "Türkiye ve dünya karşılaştırması", "events": "Olay eşleştirme", "faostat": "FAO karşılaştırma verisi",

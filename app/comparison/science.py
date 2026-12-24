@@ -23,6 +23,7 @@ from pathlib import Path
 from app import arastirma_dersleri as ad
 from app.knowledge import revision
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar
 
 MAX_GAPS = 15
 PER_GAP = 3
@@ -139,7 +140,7 @@ def crossref_check(doi, title, fetcher=None):
         return {"ok": False, "reason": "Crossref başlığı eşleşmiyor"}
     try:
         notices = get_json("https://api.crossref.org/works?" + urllib.parse.urlencode({"filter": f"updates:{doi}", "rows": "5"}), fetcher)
-        types = {u.get("type") for it in notices.get("message", {}).get("items", []) for u in it.get("update-to", [])}
+        types = {u.get("type") for it in kayitlar(notices, "message", "items") for u in kayitlar(it, "update-to")}
     except Exception:
         types = set()
     return crossref_karar(work, types)

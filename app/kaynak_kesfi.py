@@ -41,6 +41,7 @@ from pathlib import Path
 
 from app import liste_okuyucu as lo
 from app import robots_gate
+from app.yanit import birlestir
 
 V2_KATMAN = "Kaynak keşfi"
 VARSAYILAN = ("TÜİK", "TMO", "TCMB", "Tarım ve Orman Bakanlığı", "TAGEM", "DSİ")
@@ -57,7 +58,7 @@ def gruplar(govde, son, hosts):
     """{yol öneki: [bağlantı, ...]}; önek ilk bir ya da iki yol parçası."""
     out = {}
     for h in re.findall(r'href="([^"#]+)"', govde):
-        u = urllib.parse.urljoin(son, h.replace("&amp;", "&"))
+        u = birlestir(son, h.replace("&amp;", "&"))
         p = urllib.parse.urlsplit(u)
         if p.scheme != "https" or p.hostname not in hosts:
             continue
@@ -80,7 +81,7 @@ def dis_alanlar(govde, son, hosts):
     buradan görülür."""
     out = {}
     for h in re.findall(r'href="([^"#]+)"', govde):
-        p = urllib.parse.urlsplit(urllib.parse.urljoin(son, h.replace("&amp;", "&")))
+        p = urllib.parse.urlsplit(birlestir(son, h.replace("&amp;", "&")))
         if p.scheme not in ("http", "https") or not p.hostname or (p.scheme == "https" and p.hostname in hosts):
             continue
         anahtar = p.hostname if p.scheme == "https" else "http://" + p.hostname

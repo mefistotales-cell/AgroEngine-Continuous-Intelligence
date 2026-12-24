@@ -41,6 +41,7 @@ from pathlib import Path
 
 from app import tob_envanter as te
 from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.yanit import kayitlar
 
 V2_KATMAN = "Kaynak keşfi"
 ARALIK_SAAT = 1  # sürekli döngü (#425): saatte bir küçük parti; kurum başına bekleme süreleri ayrıca geçerli
@@ -1120,10 +1121,10 @@ def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep, durum=None):
                     continue
                 durum["hata"] = f"{te.neden(e)}: HTTP {e.code}" + (f"; Retry-After {ra}" if ra is not None else "")
                 return out
-        for w in (yanit or {}).get("results", []):
+        for w in kayitlar(yanit, "results"):
             metin = ters_dizin_metni(w.get("abstract_inverted_index"))
             if metin:
-                out[str(w["id"]).rsplit("/", 1)[-1]] = metin
+                out[str(w.get("id")).rsplit("/", 1)[-1]] = metin
         durum["sorulan"] += parti
     return out
 

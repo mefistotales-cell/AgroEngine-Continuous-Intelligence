@@ -29,6 +29,8 @@ import tempfile
 import time
 import urllib.request
 
+from app import yanit
+
 V2_KATMAN = "Veri toplama"
 KOK = Path(__file__).resolve().parents[1]
 IKLIM = KOK / "datasets" / "iklim"
@@ -107,7 +109,7 @@ def _releaseden(gecici, ilk_yil, opener):
         if len(ham) > EN_COK_BAYT:
             raise ValueError("Release eki beklenenden büyük")
         return ham
-    m = json.loads(al("nasa_power_manifest.json"))
+    m = yanit.sozluk(json.loads(al("nasa_power_manifest.json")))
     if not re.fullmatch(r"nasa_power_gunluk_\d{4}_\d{4}\.csv\.gz", str(m.get("dosya"))):
         raise ValueError("Release künyesindeki dosya adı beklenen biçimde değil")
     ham = al(m["dosya"])
