@@ -13630,18 +13630,20 @@
         "potato"
       ],
       "evidence": [
+        "https://doi.org/10.1017/s0021859626100914",
         "https://www.freshplaza.com/article/9905479/el-nino-raises-global-potato-crop-concerns-as-brazil-cuts-forecast-by-10/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "freshplaza.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -13678,7 +13680,28 @@
           "last_seen": "20261223T150200Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/s0021859626100914",
+          "url": "https://doi.org/10.1017/s0021859626100914",
+          "title": "Decoding the climate–potato link: six decades of teleconnection-driven European potato yield variability revealed by explainable machine learning",
+          "year": 2026,
+          "venue": "The Journal of Agricultural Science",
+          "authors": [
+            "Naghdyzadegan Jahromi, Mojtaba",
+            "Gohari, Alireza",
+            "Torabi Haghighi, Ali"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/696BCE33271BF5C4748A79115DB6681A/S0021859626100914a.pdf/div-class-title-decoding-the-climate-potato-link-six-decades-of-teleconnection-driven-european-potato-yield-variability-revealed-by-explainable-machine-learning-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7223112406"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3bd3c1099033f258",
@@ -23887,7 +23910,31 @@
           "openalex": "https://openalex.org/W4210516486"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://tae.gov.ct.tr/Portals/25/AVoKADO%20KITAP.pdf",
+          "domain": "tae.gov.ct.tr",
+          "title": "avokado - Tarımsal Araştırma Enstitüsü",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/3007857",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Avokado Üretimi ve Dış Ticareti - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        },
+        {
+          "url": "https://tropichall.com.tr/avokado-nasil-yetistirilir/",
+          "domain": "tropichall.com.tr",
+          "title": "Avokado Nasıl Yetiştirilir? - Tropichall Üreticiden Tüketiciye",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "aef4a83859c38aa8",
@@ -28278,7 +28325,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24"
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://agr.ege.edu.tr/tr-11187/organik_yerel_karpuz_%C3%87esit_gelistirme_projesi.html",
+          "domain": "agr.ege.edu.tr",
+          "title": "Organik Yerel Karpuz Çeşit Geliştirme Projesi",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/378366",
+          "domain": "dergipark.org.tr",
+          "title": "Araştırma Çekirdekli mini karpuz melezlerinin bazı tarımsal ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/gundem/turkiyenin-en-bereketli-tarim-arazilerinde-hasat-basladi-kilosu-25-liradan-satiliyor-43179131",
+          "domain": "hurriyet.com.tr",
+          "title": "Türkiye'nin en bereketli tarım arazilerinde hasat başladı - Hürriyet",
+          "turkish_domain": true,
+          "last_seen": "20261223T220824Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d3606eed44019223",
