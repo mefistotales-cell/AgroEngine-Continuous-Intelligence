@@ -308,3 +308,30 @@ def test_ters_yonden_olculen_ayni_bag_desteklemedir_eski_kuralla_curutulen_bir_k
     h, = kos.hepsi()
     assert r["yeniden_acilan"] == 1 and h["durum"] == hm.DESTEKLI and h["gecmis"][0]["durum"] == hm.CURUTULDU
     assert r["sinanan"][0]["curuten_yayinlar"] == []
+
+
+def test_her_dongu_once_kendi_sonuclarindan_ogrenir_ayni_sonuctan_iki_kez_uretmez(kos):
+    """24 Aralık 2026: 167 hipotezin yalnız 1'i önceki bir sonuçtan doğmuştu; önceki sonuca dayanmak artık öğrenme turunda zorunludur."""
+    z = Zeka([_hipotez()])
+    assert kos.calis(z)["sonuctan_dogan"] == 0 and len(z.kurma) == 1, "sonucu alınmış hipotez yokken öğrenme turu yoktur"
+    kopuk = _hipotez(dayanak=["B1", "B2"], hipotez="Koyu renkli örtü serilen bağda toprağın gündüz daha çok ısınması beklenir.")
+    ileri = _hipotez(dayanak=["H1", "B1"], hipotez="Saman örtüsü ile gece sulaması birlikte uygulanan elma bahçesinde çiçeğin daha geç üşümesi beklenir.")
+    z = Zeka([kopuk, ileri], [])
+    r = kos.calis(z)
+    ogren = z.kurma[0]["malzeme"]
+    assert [m["no"][0] for m in ogren if m["no"][0] in "KEGS"] == [] and "yayınlar destekliyor" in ogren[0]["metin"]
+    assert r["sonuctan_dogan"] == 1 and r["elenen"] == {"öğrenme turunda en az bir kendi sonucumuza (H ya da T) dayanmalı": 1}
+    assert r["toplam"]["en_ileri_kusak"] == 2
+    ilk = next(k for k, h in hm.oku(kos.durum).items() if h["kusak"] == 1)
+    kos.calis(z := Zeka())
+    assert ilk not in [m.get("kimlik") for m in hm.ogrenme_malzemesi({}, hm.oku(kos.durum), 9)], "üstüne hipotez kurulan sonuç yeniden sorulmaz"
+
+
+def test_saha_sonucu_ogrenme_turuna_girer_ve_kusagi_surdurur():
+    h = {**_hipotez(), "kusak": 2, "durum": hm.OKUNAMADI, "dayanak": ["a", "b"], "halkalar": []}
+    saha = [{"kimlik": "saha:bir-1", "hipotez": "hip-x", "metin": "Adana ilinde denendi. Sonuç: fark görülmedi."}]
+    m = hm.ogrenme_malzemesi({}, {"hip-x": h}, 1, saha)
+    assert [x["no"] for x in m] == ["T1"], "hüküm verilememiş hipotezden ders çıkmaz"
+    m, r, hepsi = m + [{"no": "B1", "kimlik": "10.1/1", "metin": "x"}], {"yeni": [], "elenen": hm.Counter()}, {"hip-x": h}
+    assert hm.ekle(hepsi, [_hipotez(dayanak=["T1", "B1"], hipotez="Daha kalın örtü serilen zeytin bahçesinde nemin daha uzun kalması beklenir.")], m, GUN, r, True) == []
+    assert list(hepsi.values())[-1]["kusak"] == 3 and hm.ogrenme_malzemesi({}, hepsi, 1, saha) == []
