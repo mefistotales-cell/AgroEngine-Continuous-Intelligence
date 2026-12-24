@@ -7,7 +7,7 @@ import sqlite3
 
 import pytest
 
-from app import hipotez_motoru as hm, knowledge
+from app import acik_kaynak as ak, hipotez_motoru as hm, knowledge
 from app.analysis_queue import NOT_CONFIGURED
 
 GUN = date(2026, 12, 23)
@@ -74,7 +74,10 @@ def kos(tmp_path, monkeypatch):
     kos.bulunur = lambda sorgu: True
     monkeypatch.setattr(hm.mp, "openalex_ara", ara)
     kos.db, kos.durum, kos.havuz = db, tmp_path / "hip.sqlite3", tmp_path / "havuz.json"
-    kos.calis = lambda z, gun=GUN: hm.calistir(tmp_path / "o", db, kos.durum, kos.havuz, rota=z, denetci=z, istemci=object(), gun=gun)
+    def tara(h, rota):
+        raise ak.AramaYok("arama hizmeti yok")
+    kos.tara = tara
+    kos.calis = lambda z, gun=GUN: hm.calistir(tmp_path / "o", db, kos.durum, kos.havuz, rota=z, denetci=z, istemci=object(), gun=gun, tara=lambda *a: kos.tara(*a))
     kos.hepsi = lambda: list(hm.Depo(kos.durum).oku()["hipotezler"].values())
     return kos
 
@@ -499,3 +502,26 @@ def test_ongoru_turu_dongude_calisir(kos):
     r = kos.calis(z)
     assert z.ongoru_istegi and r["ongoru"] == r["toplam"]["ongoru"] == 1 and r["toplam"]["eksik_halka"] == {"kayıt": 1}
     assert hm.Depo(kos.durum).oku()["ongoru"] == 1 and any("spain" in a for a in kos.aranan), "o yerde ölçülen aranır"
+
+
+def test_acik_dunyada_uygulanan_dusunce_yeni_sayilmaz_hafizaya_boyle_girer(kos):
+    kos.bulunur = lambda sorgu: "straw" in sorgu.lower()
+    r = kos.calis(Zeka(bag=[_bag()]))
+    assert "arama hizmeti yok" in r["acik_kaynak"] and r["acik_taranan"] == [] and "acik" not in kos.hepsi()[0], "hizmet yokken 'benzeri yok' denmez"
+    sayfa = {"url": "https://ornek.org/a", "baslik": "Örnek", "ayni_is": True, "halkalar": ["uygulama", "kayıt"], "kim": "Örnek Birlik", "alinti": "x" * 30}
+    kos.tara = lambda h, rota: {"hukum": ak.hukum([sayfa], h["eksik_halka"]["halka"]), "sayfalar": [sayfa], "bakilan": 1}
+    for g in range(1, 5):
+        r = kos.calis(Zeka(), GUN + hm.timedelta(days=g))
+    h = kos.hepsi()[0]
+    assert h["acik"]["hukum"] == ak.VAR and h["deger"] is None and r["toplam"]["yenilik"] == {hm.UYGULANIYOR: 1} and r["yeni_birlesimler"] == []
+    assert "Örnek Birlik" in hm.ozet(h) and r["acik_taranan"] == [], "taranan düşünce yeniden taranmaz"
+    from app import ogrenme_defteri as od
+    assert any("Örnek Birlik" in x["neden"] for x in od.oku(kos.durum))
+
+
+def test_acik_kaynak_basliklari_malzemeye_girer_ama_kanit_sayilmaz():
+    k = [{"key": "a", "payload": {"title": "Cooperative tests new feed plan", "subjects": ["drought"], "publisher": "Agrarheute", "region": "Avrupa"}, "sources": ["https://a.de/1"]},
+         {"key": "b", "payload": {"title": "drought paper", "subjects": []}, "sources": ["https://doi.org/10.1/2"]}, {"key": "c", "payload": {"title": "Milk price"}, "sources": ["https://a.de/2"]}]
+    w = hm.haber_satirlari(hm.basliklar(k), [("kuraklık", "drought")], 1)
+    assert [x["kimlik"] for x in w] == ["haber:a"] and w[0]["metin"].startswith("Agrarheute, Avrupa: ")
+    assert hm.suz(_bag(dayanak=["Y1", "B1", "W1"]), [{"no": "Y1", "kimlik": "yol:x"}, {"no": "B1", "kimlik": "10.1/1"}, *w], {}, bag=True)[0] is None

@@ -86,7 +86,7 @@ def hipotez_kaydi(k: str, h: dict, senaryolar: dict) -> dict | None:
     ad = next((a.split(":", 1)[1] for a in h["dayanak"] if a.startswith(f"{hm.GELECEK}:")), None)
     s = senaryolar.get(ad) or {}
     zayif = [x for x in h["halkalar"] if x.get("sonuc") not in (hm.DESTEK, None)] or h["halkalar"]
-    return _kayit(k, "yayın", hukum, h["durum"] == hm.DESTEKLI or h.get("deger"), h["hipotez"], "; ".join(f"{x['iddia']} ({x.get('sonuc') or 'okunmadı'})" for x in zayif),
+    return _kayit(k, "yayın", hukum, h["durum"] == hm.DESTEKLI or h.get("deger"), h["hipotez"], "; ".join([*(f"{x['iddia']} ({x.get('sonuc') or 'okunmadı'})" for x in zayif), *([hm.acik_kaynak.cumle(h["acik"])] if h.get("acik") else [])]),
                   dict.fromkeys(y["doi"] for x in h["halkalar"] for y in x.get("kanit") or []), {a: s[a] for a in ("gidis", "alan", "is", "kosul") if s.get(a)},
                   [a for a in h["dayanak"] if a.startswith(KENDI)], fikir=s.get("fikir") or h["uygulama"])
 

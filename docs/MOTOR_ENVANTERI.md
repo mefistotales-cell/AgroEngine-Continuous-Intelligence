@@ -8,10 +8,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 226 |
+| app modülü | 227 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 69 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 180 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 181 |
 | GitHub iş akışında yüklü | 123 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
@@ -25,7 +25,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Veri toplama | 30 |
 | Veri temizleme ve doğrulama | 24 |
 | Ortak bilgi hazinesi | 21 |
-| Uzman araştırma motorları | 38 |
+| Uzman araştırma motorları | 39 |
 | Ortak orchestrator | 34 |
 | Yapay zekâ analiz katmanı | 23 |
 | Türkiye uyarlama katmanı | 7 |
@@ -158,6 +158,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 
 | Modül | Kayıt | Yer | Sunucu adımı | Girdi | Bağımlı olduğu | Ağ | Ortam değişkeni | Hata | Yedek yol (kayıt) | Kaynak | Görev |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| `acik_kaynak` | yok | sunucu betik | — | — | content_intake, hipotez_motoru, robots_gate, source_intake, turkey_search … | — | — | 1 | kayıtta yok | ölçülmedi | Açık dünya taraması: bir düşünceyi bugün yapan var mı, zincirin hangi halkasını yapıyor? Yalnız makalelere değ |
 | `agtech` | yok | sunucu GitHub betik | (adım dışı çağrı) | il_merkezleri.json | agtech_discovery, agtech_records, agtech_turkiye, comparison.gaps, economics … | — | — | 0 | kayıtta yok | ölçülmedi | Tarımsal teknoloji araştırma katmanı. Çıktılar editör incelemesine gider. |
 | `agtech_catalog` | yok | sunucu GitHub betik | (adım dışı çağrı) | — | agtech, agtech_discovery, agtech_watch | — | — | 0 | kayıtta yok | ölçülmedi | Kanıt inceleme kuyruğu ve izleme raporları. |
 | `agtech_ip` | yok | sunucu betik | — | — | agtech_discovery, agtech_evidence, agtech_records, comparison.gaps, robots_gate … | doi.org | — | 0 | kayıtta yok | ölçülmedi | Patent ve açık kaynak takibi. Anahtar isteyen servis çağrılmaz. Yayın yok. |
@@ -223,7 +224,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `mza_core` | yok | otomatik çalıştırıcı yok | — | — | engine_registry, master_orchestrator | — | — | 0 | kayıtta yok | ölçülmedi | Read-only MZA supervisor foundation; reuses the existing task graph. |
 | `mza_tasks` | yok | otomatik çalıştırıcı yok | — | — | master_orchestrator, mza_core | — | — | 0 | kayıtta yok | ölçülmedi | MZA research requests: durable proposal registry using existing orchestration graph. |
 | `ortak_sinif` | yok | sunucu GitHub betik | — | sinif_sozlugu.json | db_kilit, hazine_duzen, kayit_kimligi, model_router, sinif_normal | — | — | 4 | kayıtta yok | ölçülmedi | Orchestrator ortak sınıflandırma hizmeti. Yeni bir uzman motor değildir. |
-| `oz_onarim` | yok | sunucu | (adım dışı çağrı), oz_onarim | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Kendi kendini düzeltme: teşhis ve devre kesici (editör onayı, 21 Aralık 2026). |
+| `oz_onarim` | yok | sunucu betik | (adım dışı çağrı), oz_onarim | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Kendi kendini düzeltme: teşhis ve devre kesici (editör onayı, 21 Aralık 2026). |
 | `patent_kanallari` | yok | sunucu | patent_kanallari | patent_kanallari.json | agtech_ip, agtech_records, robots_gate, source_intake | data.epo.org, data.uspto.gov, worldwide.espacenet.com … | — | 3 | kayıtta yok | ölçülmedi | Patent veri tabanı kanalları (V7 §14): lisans kapılı okuyucu, yalnız sunucuda. |
 | `schedule_limits` | yok | sunucu betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Çalışma düzeni eşikleri tek yerde (sunucu döngüsü ve GitHub iş akışları). |
 | `sinav_100` | yok | sunucu GitHub | — | — | sinav_kanit | — | — | 0 | kayıtta yok | ölçülmedi | 100 görev sınav kaydı. Puan yazmaz. |
@@ -248,7 +249,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `duzeltme_istegi` | yok | sunucu betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Panelde "Düzeltme iste" denen otomatik yazı, editörün gerekçesiyle yeniden yazılır. |
 | `editor_hafizasi` | yok | sunucu betik | — | — | yazi_suzgeci | — | — | 0 | kayıtta yok | ölçülmedi | Editör hafızası: paneldeki onay, düzeltme ve ret kararlarından öğrenir; aynı uyarı sonraki yazılarda yeniden g |
 | `gelecek_motoru` | yok | sunucu betik | gelecek_motoru | gelecek_evreni.json, tuik.duckdb | ai_kopru, analysis_queue, birlesim_elegi, cozum_kesfi, deneme_masasi … | doi.org | — | 0 | kayıtta yok | ölçülmedi | Gelecek motoru: tarımın 5, 10 ve 20 yıl sonra nereye evrilebileceğini, o gün ne isteneceğini ve bugünden neyin |
-| `hipotez_motoru` | yok | sunucu betik | hipotez_motoru | hipotez_evreni.json | ai_kopru, analysis_queue, arastirma_havuzu, birlesim_elegi, cozum_kesfi … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez motoru: sistemin ana işi. Yapay zekâ her şeyden yeniden yeniden hipotez kurar; motor boşluğu bulur ve  |
+| `hipotez_motoru` | yok | sunucu betik | hipotez_motoru | hipotez_evreni.json | acik_kaynak, ai_kopru, analysis_queue, arastirma_havuzu, birlesim_elegi … | — | — | 0 | kayıtta yok | ölçülmedi | Hipotez motoru: sistemin ana işi. Yapay zekâ her şeyden yeniden yeniden hipotez kurar; motor boşluğu bulur ve  |
 | `kaynak_eslesme` | yok | sunucu betik | — | — | comparison.draft, cozum_kesfi, uygulanabilirlik, yenilik_takibi | — | — | 0 | kayıtta yok | ölçülmedi | Kaynak eşleşmesi: cümledeki sonuç, anılan kaynakta gerçekten o üründe ve o uygulamada mı ölçülmüş (kod denetle |
 | `makale` | yok | sunucu betik | — | — | ai_kopru, analysis_queue, comparison.draft, cozum_kesfi, kaynak_eslesme … | — | — | 0 | kayıtta yok | ölçülmedi | Yazı ustası: bulgulardan akıcı Türkçe anlatı (yazar → kod süzgeci → denetçi → düzeltme). |
 | `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 2 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
@@ -274,7 +275,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `il_urun` | yok | otomatik çalıştırıcı yok | — | rehber_medas_eslesme.json | ekim_dikim | — | — | 0 | kayıtta yok | ölçülmedi | 81 il ürün listesi: TAGEM–DSİ 2017 rehberi (ürün, ETc, Kc) + TÜİK MEDAS il ekim alanı. |
 | `target_progress` | yok | GitHub | — | cross_verify.json, official_tables.json, targets.json, research.duckdb, tuik.duckdb | consistency, cost_discovery, cross_verify, engine_registry, kayit … | — | — | 3 | kayıtta yok | ölçülmedi | Vizyon hedeflerinin günlük ölçümü (VISION_AND_TARGETS.md, config/targets.json). |
 | `tarimsal_destek` | yok | sunucu GitHub betik | — | tarimsal_destekler.json, tepge_raporlari.json | — | — | — | 1 | kayıtta yok | ölçülmedi | Bitkisel üretim destek tutarları (TL/da), birincil kaynaktan: 8859 sayılı Karar ve değişiklikleri (Resmî Gazet |
-| `turkey_search` | aktif | sunucu | turkey_search | turkey_search_engines.json, turkey_search_filters.json, research.duckdb | comparison.draft, comparison.gaps, consistency, multilingual_pilot, oz_onarim | doi.org | SEARXNG_URL | 5 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded). Engelli motora istek yok; aday azsa akademik API yedek | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
+| `turkey_search` | aktif | sunucu betik | turkey_search | turkey_search_engines.json, turkey_search_filters.json, research.duckdb | comparison.draft, comparison.gaps, consistency, multilingual_pilot, oz_onarim | doi.org | SEARXNG_URL | 5 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded). Engelli motora istek yok; aday azsa akademik API yedek | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
 
 ### Ekonomik hesaplama
 
