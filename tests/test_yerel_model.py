@@ -103,6 +103,7 @@ def test_kurulum_sabit_surum_ve_saglama_ister(tmp_path):
 def test_servis_disariya_kapali_ve_dongu_baglantisi():
     birim = (ROOT / "deploy/systemd/agroengine-yerel-model.service").read_text(encoding="utf-8")
     assert "--host 127.0.0.1" in birim and "IPAddressDeny=any" in birim and "EnvironmentFile" not in birim, "anahtarlar modele geçmez"
+    assert " --cache-ram 0 " in birim and "MemorySwapMax=0" in birim, "eski istekler 8 GB'a kadar bellekte birikmesin, takas dolmasın"
     assert "OOMScoreAdjust=800" in birim and "InaccessiblePaths=-/etc/agroengine" in birim
     kur = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
     assert "systemd-run --unit=agroengine-yerel-kur" in kur and "yerel model kurulumu başlatılamadı; döngü modelsiz sürer" in kur

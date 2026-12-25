@@ -469,6 +469,7 @@ status() {
   if [ -f /opt/agroengine/yerel-model/hazir ]; then echo "kurulu: $(cut -c1-24 /opt/agroengine/yerel-model/hazir); servis: $(systemctl is-active agroengine-yerel-model.service 2>/dev/null || true)"
   else echo "hazır değil (kurulum: $(systemctl is-active agroengine-yerel-kur.service 2>/dev/null || true))"; fi
   du -sh /opt/agroengine/yerel-model 2>/dev/null || true
+  grep -E '^(RssAnon|VmSwap):' "/proc/$(systemctl show -p MainPID --value agroengine-yerel-model.service 2>/dev/null || echo 0)/status" 2>/dev/null || true
   journalctl -u agroengine-yerel-kur.service -u agroengine-yerel-model.service --no-pager -n 4 -o cat 2>/dev/null | cut -c1-200 || true
   say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"
   cat /var/lib/agroengine/service-start 2>/dev/null || echo "kurulmadı"

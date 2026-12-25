@@ -7,11 +7,13 @@ Type=exec
 User=agroengine
 Group=agroengine
 Environment=LD_LIBRARY_PATH=/opt/agroengine/yerel-model/llama
-ExecStart=/opt/agroengine/yerel-model/llama/llama-server -m /opt/agroengine/yerel-model/model-00001-of-00002.gguf -c 24576 -np 1 -t 10 --jinja --host 127.0.0.1 --port 8099
+ExecStart=/opt/agroengine/yerel-model/llama/llama-server -m /opt/agroengine/yerel-model/model-00001-of-00002.gguf -c 24576 -np 1 -t 10 --cache-ram 0 --jinja --host 127.0.0.1 --port 8099
 Restart=on-failure
 RestartSec=60
 Nice=15
-# Bellek dolarsa önce model kapanır, döngü değil.
+# llama-server eski istekleri varsayılan olarak 8 GB'a kadar bellekte saklar; her yazının isteği farklı olduğu için kapalıdır (--cache-ram 0).
+# Modelin belleği takas alanına taşınmaz; takas döngüye kalır. Bellek dolarsa önce model kapanır, döngü değil.
+MemorySwapMax=0
 OOMScoreAdjust=800
 NoNewPrivileges=yes
 PrivateTmp=yes
