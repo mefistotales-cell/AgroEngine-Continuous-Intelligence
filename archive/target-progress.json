@@ -1,15 +1,15 @@
 {
   "day": "2026-12-25",
   "status_counts": {
-    "aday": 35415,
-    "künye": 23940,
-    "doğrulandı": 156,
+    "aday": 35513,
+    "künye": 24093,
+    "doğrulandı": 165,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 27766,
-      "künye": 23940,
+      "aday": 27834,
+      "künye": 24093,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -31,22 +31,22 @@
     "cross_verifications": {
       "aday": 0,
       "künye": 0,
-      "doğrulandı": 154,
+      "doğrulandı": 163,
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2382
+      "aday": 2412
     }
   },
   "metrics": {
     "scientific_publications": 4462,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19437,
+    "scientific_publications_eksik_kunye": 19587,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19437,
-        "yıl": 363
+        "atıf": 19587,
+        "yıl": 371
       },
       "technology": {}
     },
@@ -151,24 +151,24 @@
       "Şanlıurfa": 6379,
       "Şırnak": 5049
     },
-    "conflicts": 482,
-    "cross_verified": 154,
+    "conflicts": 508,
+    "cross_verified": 163,
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 274,
-    "cycle_success_rate": 81.9,
-    "_cycles": 127,
+    "cycle_success_rate": 81.2,
+    "_cycles": 128,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.23,
-    "duplicate_rate_eski_yontem": 0.15,
+    "duplicate_rate_eski_yontem": 0.14,
     "duplicate_detail": {
-      "satır": 625834,
-      "tekil": 624406,
-      "mükerrer": 1428,
+      "satır": 626152,
+      "tekil": 624720,
+      "mükerrer": 1432,
       "çelişkili_anahtar": 271,
       "çelişkiler": [
         {
@@ -414,11 +414,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 51646,
-          "tekil": 51424,
-          "mükerrer": 222,
+          "satır": 51867,
+          "tekil": 51641,
+          "mükerrer": 226,
           "çelişkili anahtar": 0,
-          "oran": 0.43
+          "oran": 0.44
         },
         "livestock_records": {
           "satır": 18792,
@@ -456,11 +456,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 16459,
-          "tekil": 15260,
+          "satır": 16556,
+          "tekil": 15357,
           "mükerrer": 1199,
           "çelişkili anahtar": 271,
-          "oran": 7.28
+          "oran": 7.24
         }
       }
     },
@@ -468,8 +468,8 @@
     "feed_nutrient_records": 603,
     "feed_items": 28,
     "feed_sources": 5,
-    "verified_records": 171,
-    "a2_independent_verified": 154,
+    "verified_records": 180,
+    "a2_independent_verified": 163,
     "a1_consistent_records": 305119,
     "a1_review": {
       "tutarlılık testinden kaldı": 8,
@@ -659,11 +659,11 @@
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
-      "value": 154,
+      "value": 163,
       "target": 300,
       "due": "2027-01-07",
       "expected_by_now": 174,
-      "percent_of_target": 51.3,
+      "percent_of_target": 54.3,
       "status": "geride"
     },
     {
@@ -701,7 +701,7 @@
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
-      "value": 171,
+      "value": 180,
       "target": 25000,
       "due": "2027-03-07",
       "expected_by_now": 5000,
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 81.9,
+      "value": 81.2,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -840,7 +840,7 @@
     }
   ],
   "growth_7d": {
-    "verified_records": 88,
+    "verified_records": 97,
     "scientific_publications": 4092,
     "technology_records": 1323,
     "active_sources": 84,
