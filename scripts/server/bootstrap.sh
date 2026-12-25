@@ -47,8 +47,8 @@ check() {
 harden() {
   say "Paket güncellemesi"
   apt-get update -q
-  apt-get -y -q -o Dpkg::Options::=--force-confold upgrade
-  apt-get -y -q install unattended-upgrades ufw fail2ban ca-certificates curl
+  apt-get -y -q -o DPkg::Lock::Timeout=600 -o Dpkg::Options::=--force-confold upgrade
+  apt-get -y -q -o DPkg::Lock::Timeout=600 install unattended-upgrades ufw fail2ban ca-certificates curl
 
   say "Otomatik güvenlik güncellemeleri"
   cat >/etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
@@ -86,7 +86,7 @@ EOF
   systemctl restart fail2ban
 
   say "Docker (Ubuntu paketleri; güvenlik güncellemeleri otomatik gelir)"
-  apt-get -y -q install docker.io docker-compose-v2
+  apt-get -y -q -o DPkg::Lock::Timeout=600 install docker.io docker-compose-v2
   systemctl enable --now docker
 
   check
@@ -252,7 +252,8 @@ deploy() {
   trap kurulum_sonu EXIT
   say "Paketler"
   # poppler-utils: pdftotext (MGM Zirai Meteoroloji Bülteni PDF'i; app.open_data)
-  apt-get -y -q install git python3-venv curl poppler-utils
+  # Lock::Timeout: otomatik güncelleme paket kilidini tutuyorsa 10 dakika beklenir (25 Aralık 2026: bekleyen kurulum kilit yüzünden düştü).
+  apt-get -y -q -o DPkg::Lock::Timeout=600 install git python3-venv curl poppler-utils
   say "Servis kullanıcısı ve klasörler (yönetici yetkisi yok)"
   id agroengine >/dev/null 2>&1 || useradd --system --home-dir /var/lib/agroengine --shell /usr/sbin/nologin agroengine
   install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine /var/lib/agroengine/runs
@@ -297,7 +298,7 @@ deploy() {
     install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-yerel-model.service /etc/systemd/system/
     systemctl daemon-reload
     if ! systemctl is-active --quiet agroengine-yerel-kur.service; then
-      apt-get -y -q install libgomp1 || true
+      apt-get -y -q -o DPkg::Lock::Timeout=600 install libgomp1 || true
       systemctl reset-failed agroengine-yerel-kur.service >/dev/null 2>&1 || true
       systemd-run --unit=agroengine-yerel-kur --property=Nice=15 --property=RuntimeMaxSec=4h bash -c \
         'bash /opt/agroengine/app/scripts/server/yerel_model_kur.sh && systemctl enable agroengine-yerel-model.service && systemctl restart agroengine-yerel-model.service' \
@@ -557,7 +558,7 @@ bridge_setup() {
   curl -fsSL -o /usr/share/keyrings/cloudflare-main.gpg https://pkg.cloudflare.com/cloudflare-main.gpg
   echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' > /etc/apt/sources.list.d/cloudflared.list
   apt-get update -q
-  apt-get -y -q install cloudflared
+  apt-get -y -q -o DPkg::Lock::Timeout=600 install cloudflared
   [ -x /usr/bin/cloudflared ] || { echo "HATA: /usr/bin/cloudflared yok" >&2; exit 1; }
   say "Birimler (mevcut AgroEngine servisleri yeniden başlatılmaz)"
   install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine/snapshot
@@ -699,7 +700,7 @@ panel_tunel_ve_anlik_goruntu() {
     curl -fsSL -o /usr/share/keyrings/cloudflare-main.gpg https://pkg.cloudflare.com/cloudflare-main.gpg
     echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' > /etc/apt/sources.list.d/cloudflared.list
     apt-get update -q
-    apt-get -y -q install cloudflared
+    apt-get -y -q -o DPkg::Lock::Timeout=600 install cloudflared
   fi
   [ -x /usr/bin/cloudflared ] || { echo "HATA: /usr/bin/cloudflared yok" >&2; exit 1; }
   say "Anlık görüntü ve tünel birimleri (mevcut AgroEngine servisleri ve MZA köprüsü başlatılmaz)"
