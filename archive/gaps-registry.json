@@ -10784,6 +10784,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "165f608e750a484e",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of Different Functional Fertilizers and Application Methods on Rice Growth and Nitrogen Utilization Under Reduced Nitrogen Application — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agriculture16242804"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/agriculture16242804",
+      "development_title": "Effects of Different Functional Fertilizers and Application Methods on Rice Growth and Nitrogen Utilization Under Reduced Nitrogen Application",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "Effects of Different Functional Fertilizers and Application Methods on Rice Growth and Nitrogen Utilization Under Reduced Nitrogen Application"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://yuceltarim.com.tr/",
+          "domain": "yuceltarim.com.tr",
+          "title": "Yucel Tarim",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.celtik.bel.tr/",
+          "domain": "celtik.bel.tr",
+          "title": "Çeltik Belediyesi - Anasayfa",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.celtik.gov.tr/",
+          "domain": "celtik.gov.tr",
+          "title": "Çeltik Kaymakamlığı",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "16b25d894f7f96e1",
       "agrovoc": [],
       "type": "practice_absent",
@@ -10818,7 +10881,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
           "url": "https://tarimmemleketi.com/findik-cesitleri",
@@ -12685,6 +12748,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "284be8f990c037d7",
+      "agrovoc": [
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "A dual-mode flexible MIP sensor based on RuNRs-loaded nanofiber: detection of trace zearalenone in wheat samples from 13 prefecture-level cities — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.foodres.2026.121500"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.foodres.2026.121500",
+      "development_title": "A dual-mode flexible MIP sensor based on RuNRs-loaded nanofiber: detection of trace zearalenone in wheat samples from 13 prefecture-level cities",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "A dual-mode flexible MIP sensor based on RuNRs-loaded nanofiber: detection of trace zearalenone in wheat samples from 13 prefecture-level cities"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/bugday/",
+          "domain": "abp.com.tr",
+          "title": "Buğday – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz Cihazları",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/1258136",
+          "domain": "dergipark.org.tr",
+          "title": "Gıda Kaynaklı İmmünomodülatörler - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.agroviva.com.tr/bugday/",
+          "domain": "agroviva.com.tr",
+          "title": "Buğday - Agroviva",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "28a42b352bef490e",
       "type": "indicator_behind",
       "title": "Bitkisel verim (karpuz, 2023): Türkiye 49132.5 kg/ha; Yunanistan 61657.9 kg/ha",
@@ -12944,6 +13070,69 @@
           "title": "Kuru Soğan Üreticilerinin Üretim ve Pazarlama Süreçlerinin ...",
           "turkish_domain": true,
           "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "2c32834c030c2ce5",
+      "agrovoc": [
+        "c_11368"
+      ],
+      "type": "practice_absent",
+      "title": "Research Progress on Rhizosphere Microecological Imbalance and Its Formation Mechanisms in Peanut Continuous-Cropping Obstacle — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "peanut"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agronomy0004760704"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/agronomy0004760704",
+      "development_title": "Research Progress on Rhizosphere Microecological Imbalance and Its Formation Mechanisms in Peanut Continuous-Cropping Obstacle",
+      "development_region": "Dünya",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Research Progress on Rhizosphere Microecological Imbalance and Its Formation Mechanisms in Peanut Continuous-Cropping Obstacle"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/452842",
+          "domain": "dogadergi.ksu.edu.tr",
+          "title": "Osmaniye Koşullarına Uygun Yeni Yerfıstığı Çeşitleri İle Bunların ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/253443",
+          "domain": "dergipark.org.tr",
+          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -15470,7 +15659,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.lwt.2026.120383",
@@ -15498,7 +15687,31 @@
           "openalex": "https://openalex.org/W7252558678"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.hurriyet.com.tr/egitim/koyun-turleri-ve-isimleri-nelerdir-en-verimli-koyun-irki-hangisidir-41902087",
+          "domain": "hurriyet.com.tr",
+          "title": "Koyun Türleri Ve İsimleri Nelerdir? En Verimli Koyun Irkı Hangisidir ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/egitim/koyun-irklari-nelerdir-isimleri-ve-ozellikleri-ile-koyun-turleri-cesitleri-6723466",
+          "domain": "milliyet.com.tr",
+          "title": "Koyun Irkları Nelerdir? İsimleri Ve Özellikleri İle Koyun Türleri ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
+          "domain": "sabah.com.tr",
+          "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "4e576e04238ff2b0",
@@ -16555,7 +16768,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.plaphy.2026.112086",
@@ -16583,25 +16796,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
-          "domain": "medipol.com.tr",
-          "title": "Üzümün Faydaları Nelerdir? Üzüm Neye İyi Gelir?",
+          "url": "https://acikders.ankara.edu.tr/pluginfile.php/128944/mod_resource/content/0/Ders%2012-%20AB%20Turkiye%20Tar%C4%B1m%20Politikas%C4%B1.pdf",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "TÜRKİYE'de TARIM POLİTİKASI 1923-2017 - Ankara Üniversitesi",
           "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
+          "last_seen": "20261225T065851Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/kuru-uzum-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Kuru Üzüm Faydaları Nelerdir? Besin Değerleri ve Sağlığa Etkileri",
+          "url": "https://dergipark.org.tr/tr/pub/cttad/article/698521",
+          "domain": "dergipark.org.tr",
+          "title": "CUMHURİYET DÖNEMİ'NDE TÜRKİYE'DE ÜZÜM YETİŞTİRİCİLİĞİ ...",
           "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
+          "last_seen": "20261225T065851Z"
         },
         {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/063b32d03c8d23e69641a7b0c643f0e9.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "çekirdeksiz kuru üzüm raporu - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
+          "last_seen": "20261225T065851Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -30569,7 +30782,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.foodhyd.2026.113745",
@@ -30593,7 +30806,31 @@
           "openalex": "https://openalex.org/W7252583269"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/223192",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
+          "domain": "tyhm.cu.edu.tr",
+          "title": "Yerfıstığı Yetiştiriciliği",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        },
+        {
+          "url": "https://www.osmaniye.gov.tr/basinda-osmaniye-yer-fistigi",
+          "domain": "osmaniye.gov.tr",
+          "title": "Basında Osmaniye Yer Fıstığı",
+          "turkish_domain": true,
+          "last_seen": "20261225T065851Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "edca41d13911450b",
@@ -31724,7 +31961,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 351,
+    "practice_absent": 354,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
