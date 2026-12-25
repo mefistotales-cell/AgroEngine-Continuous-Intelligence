@@ -140,3 +140,10 @@ def test_otomatik_guncelleme_donguyu_yeniden_baslatmaz():
     assert s.returncode == 0 and s.stdout == "0000111", s.stderr
     kur = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
     assert "deploy/needrestart/agroengine.conf /etc/needrestart/conf.d/agroengine.conf" in kur
+
+
+def test_kurulum_paket_kilidini_bekler():
+    """25 Aralık 2026: otomatik güncelleme kilidi bırakmadan başlayan bekleyen kurulum düştü, v0.7.24 kurulamadı."""
+    kur = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
+    satirlar = [x for x in kur.splitlines() if re.search(r"^\s*apt-get .*\b(install|upgrade)\b", x)]
+    assert len(satirlar) >= 6 and all("-o DPkg::Lock::Timeout=600 " in x for x in satirlar)
