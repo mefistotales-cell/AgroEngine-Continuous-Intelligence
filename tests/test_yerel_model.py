@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import threading
 
@@ -127,3 +128,15 @@ def test_dongu_secimi_kabukta(tmp_path, cikis, yazi, cozum, kisa):
     s = subprocess.run(["bash", "-c", f"set -uo pipefail\nPY={py} OUT={tmp_path} RUN={tmp_path}\n" + bir + iki + son], capture_output=True, text=True, timeout=30,
                        env={"PATH": os.environ["PATH"]})
     assert s.returncode == 0 and s.stdout.splitlines() == [yazi, cozum, kisa], s.stderr
+
+
+@pytest.mark.skipif(shutil.which("perl") is None, reason="perl yok")
+def test_otomatik_guncelleme_donguyu_yeniden_baslatmaz():
+    """needrestart ayarı gerçek perl ile okunur: döngü ve model korunur, diğer servisler güncellemeden sonra yenilenir."""
+    betik = """our %nrconf = (override_rc => {qr(^dbus) => 0}); open(my $f, '<', $ARGV[0]) or die; local $/; my $m = <$f>; eval $m; die $@ if $@;
+    for my $u (@ARGV[1..$#ARGV]) { my $s = 1; for my $re (keys %{$nrconf{override_rc}}) { $s = $nrconf{override_rc}{$re} if $u =~ /$re/; } print "$s"; }"""
+    birimler = [f"agroengine-{a}.service" for a in ("cycle", "yerel-model", "bekleyen-kurulum", "yerel-kur", "panel", "watch")] + ["ssh.service"]
+    s = subprocess.run(["perl", "-e", betik, str(ROOT / "deploy/needrestart/agroengine.conf"), *birimler], capture_output=True, text=True, timeout=30)
+    assert s.returncode == 0 and s.stdout == "0000111", s.stderr
+    kur = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
+    assert "deploy/needrestart/agroengine.conf /etc/needrestart/conf.d/agroengine.conf" in kur
