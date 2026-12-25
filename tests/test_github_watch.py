@@ -209,6 +209,17 @@ def test_dongu_sonunda_aktarim_gecikme_beklenmeden_baslar_bekci_ikinci_kez_basla
     assert gw.paket_gonder(durum, token="t", now=NOW.replace(hour=5), opener=opener, kosu_getir=lambda ad: _kosu())["kicked"] == ["Server sync"]
 
 
+def test_bekcinin_dongu_bitmeden_baslattigi_aktarim_yeni_paketi_bekletmez(tmp_path):
+    """25 Aralık 2026: bekçi 11.41'de başlattı, döngü yarım saat dolmadan bitti ve paketi gönderilmedi."""
+    durum, ortak = tmp_path / "k.json", dict(token="t", opener=lambda url, body: 204, kosu_getir=lambda ad: _kosu())
+    bas = NOW.replace(minute=0)
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, durum, now=bas, **ortak) == ["Server sync"]
+    assert gw.paket_gonder(durum, now=bas.replace(minute=18), **ortak)["kicked"] == ["Server sync"]
+    # Arka arkaya biten kısa döngüler yine yarım saat bekler.
+    assert gw.paket_gonder(durum, now=bas.replace(minute=40), **ortak)["kicked"] == []
+    assert gw.paket_gonder(durum, now=bas.replace(minute=48), **ortak)["kicked"] == ["Server sync"]
+
+
 def test_dongu_sonu_suren_kosuyu_devre_kesiciyi_ve_anahtarsizligi_gozetir(tmp_path):
     def patlar(url, body):
         raise AssertionError("başlatılmamalıydı")

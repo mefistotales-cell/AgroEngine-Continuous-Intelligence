@@ -40,6 +40,7 @@ FILES = {"Source intake and category validation": "source-intake.yml", "Server s
 TOKEN_FILE = Path("/etc/agroengine/github-dispatch.token")
 KICK_EVERY_H = 2
 PAKET_ARASI_H = 0.5  # döngü sonu: arka arkaya kısa döngüler aktarımı üst üste başlatmaz
+PAKET_IZI = " (paket)"  # döngü sonu başlatmaları ayrı izlenir; bekçinin döngü bitmeden başlattığı aktarım yeni paketi taşımaz
 
 
 def fetch(url=API, opener=None):
@@ -108,7 +109,7 @@ def son_kosular(name):
     return fetch(RUNS_ALL.format(file=FILES[name])).get("workflow_runs", [])
 
 
-def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None, pencere_h=KICK_EVERY_H):
+def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None, pencere_h=KICK_EVERY_H, iz=""):
     """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok pencere_h saatte bir.
 
     Öz onarım (Seviye 1, app/oz_onarim.py): tetiklemeden önce son koşulara bakılır; bir koşu sürüyorsa beklenir,
@@ -133,20 +134,20 @@ def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None,
         lock.close()
         return []
     try:
-        return _kick(result, state_file, token, now, opener, kosu_getir, pencere_h)
+        return _kick(result, state_file, token, now, opener, kosu_getir, pencere_h, iz)
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
 
 
-def _kick(result, state_file, token, now, opener, kosu_getir=None, pencere_h=KICK_EVERY_H):
+def _kick(result, state_file, token, now, opener, kosu_getir=None, pencere_h=KICK_EVERY_H, iz=""):
     try:
         last = json.loads(Path(state_file).read_text())
     except (OSError, ValueError):
         last = {}
     kicked = []
     for name in result.get("stale", []):
-        prev = last.get(name)
+        prev = last.get(name + iz)
         # Tam pencere_h saatte yeniden başlatılır (`<` eşit süreyi engellemez).
         # Başarısız tetikleme last'a yazılmaz; pencere dolmaz, sonraki bakış yeniden dener.
         if prev and (now - _parse(prev)).total_seconds() < pencere_h * 3600:
@@ -164,7 +165,7 @@ def _kick(result, state_file, token, now, opener, kosu_getir=None, pencere_h=KIC
                 continue
         try:
             dispatch(name, token, opener)
-            last[name] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            last[name] = last[name + iz] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             kicked.append(name)
         except Exception as e:  # tetikleme başarısızsa döngü bozulmaz; raporda görünür
             result.setdefault("kick_errors", {})[name] = f"{type(e).__name__}: {str(e)[:100]}"
@@ -175,9 +176,11 @@ def _kick(result, state_file, token, now, opener, kosu_getir=None, pencere_h=KIC
 
 def paket_gonder(state_file, token=None, now=None, opener=None, kosu_getir=None):
     """Döngü paketi yeni yazıldı: gecikme beklenmeden Server sync başlatılır. Süren koşu varsa ya da iş üst üste düştüyse
-    başlatılmaz; saatlik bekçi sonra yeniden bakar. Başlatma aynı durum dosyasına yazılır, bekçi ikinci kez başlatmaz."""
+    başlatılmaz; saatlik bekçi sonra yeniden bakar. Başlatma aynı durum dosyasına yazılır, bekçi ikinci kez başlatmaz.
+    Yarım saatlik ara yalnız önceki döngü sonu başlatmasına bakar (25 Aralık 2026: bekçi aktarımı döngü bitmeden başlattı,
+    biten döngünün paketi iki saat bekledi)."""
     result = {"status": "gecikme", "stale": ["Server sync"]}
-    kick(result, state_file, token, now, opener, kosu_getir, PAKET_ARASI_H)
+    kick(result, state_file, token, now, opener, kosu_getir, PAKET_ARASI_H, PAKET_IZI)
     return {"status": "paket", **{k: v for k, v in result.items() if k not in ("status", "stale")}}
 
 
