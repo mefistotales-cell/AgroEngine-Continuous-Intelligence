@@ -4652,21 +4652,21 @@
           "domain": "emekyem.com.tr",
           "title": "Büyükbaş Yemleri - Emek Yem",
           "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
+          "last_seen": "20261225T005627Z"
         },
         {
           "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
           "domain": "kayseriyem.com.tr",
           "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
+          "last_seen": "20261225T005627Z"
         },
         {
-          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
-          "domain": "ankarayem.com.tr",
-          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
+          "url": "https://www.cpyem.com.tr/buyukbas-besi-yemleri",
+          "domain": "cpyem.com.tr",
+          "title": "Besi Yemleri - CP YEM Üreticinin Her Zaman Yanında",
           "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
+          "last_seen": "20261225T005627Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -5325,7 +5325,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
           "url": "https://celtik.com.tr/",
@@ -9524,25 +9524,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261225T005627Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261225T005627Z"
         },
         {
-          "url": "https://www.patates.net.tr/",
-          "domain": "patates.net.tr",
-          "title": "Patates",
+          "url": "https://www.atakey.com.tr/uretim/",
+          "domain": "atakey.com.tr",
+          "title": "Üretim - Atakey",
           "turkish_domain": true,
-          "last_seen": "20261221T063820Z"
+          "last_seen": "20261225T005627Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -9923,7 +9923,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.smallrumres.2026.107946",
@@ -9943,7 +9943,31 @@
           "openalex": "https://openalex.org/W7240558462"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/mkuzfd/issue/26982/283604",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Küçükbaş Hayvan Yetiştiriciliğinin Genel Durumu",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/ke%C3%A7i",
+          "domain": "sozluk.gov.tr",
+          "title": "keçi ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/53936",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Hayvancılık İstatistikleri - Haziran 2025 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "0e63d1aae1083584",
@@ -15293,7 +15317,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.smallrumres.2026.107960",
@@ -15320,7 +15344,31 @@
           "openalex": "https://openalex.org/W7247583775"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/koyunculuk",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Başlıksız",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/53936",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Hayvancılık İstatistikleri - Haziran 2025 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/egitim/koyun-turleri-ve-isimleri-nelerdir-en-verimli-koyun-irki-hangisidir-41902087",
+          "domain": "hurriyet.com.tr",
+          "title": "Koyun Türleri Ve İsimleri Nelerdir? En Verimli Koyun Irkı Hangisidir ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "4d91a6c6327b3d65",
@@ -17876,7 +17924,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.livsci.2026.106095",
@@ -17904,7 +17952,31 @@
           "openalex": "https://openalex.org/W7252666984"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abaliogluyem.com.tr/urun-kategori/sut-yemleri",
+          "domain": "abaliogluyem.com.tr",
+          "title": "Süt Yemleri - Abalıoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://emekyem.com.tr/sut-yemleri/",
+          "domain": "emekyem.com.tr",
+          "title": "Süt Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://www.cpyem.com.tr/uluslararasi-sut-yemi-cesitleri",
+          "domain": "cpyem.com.tr",
+          "title": "Uluslararası Süt Yemi Çeşitleri - CP Yem",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "666480bb534ee619",
@@ -22764,7 +22836,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22"
+      "last_seen": "2026-12-25",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://emekyem.com.tr/kucukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Küçükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/ke%C3%A7i",
+          "domain": "sozluk.gov.tr",
+          "title": "keçi ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://www.dmax.com.tr/blog/keciler-hakkinda-10-ilginc-bilgi",
+          "domain": "dmax.com.tr",
+          "title": "Keçiler hakkında 10 ilginç bilgi | DMAX",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "9a61314b97dbdc35",
@@ -23753,7 +23849,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1093/jas/skag388",
@@ -23787,21 +23883,21 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261225T005627Z"
         },
         {
           "url": "https://haber.sol.org.tr/haber/hayvancilikta-da-disa-bagimliyiz-turkiye-canli-sigir-ithalatinda-dunya-sampiyonu-400276",
           "domain": "haber.sol.org.tr",
           "title": "Hayvancılıkta da dışa bağımlıyız: Türkiye, canlı sığır ithalatında ...",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261225T005627Z"
         },
         {
           "url": "https://tuketbir.org.tr/duyurular/2026-yili-ithal-besilik-sigir-satisi-ve-kesimlik-sigir-temini-hakkinda-duyuru/90",
           "domain": "tuketbir.org.tr",
           "title": "2026 Yılı İthal Besilik Sığır Satışı ve Kesimlik Sığır Temini Hakkında ...",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261225T005627Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -24787,7 +24883,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.anifeedsci.2026.117158",
@@ -24809,7 +24905,31 @@
           "openalex": "https://openalex.org/W7131409968"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://data.tuik.gov.tr/Bulten/Index?p=S%C3%BCt-ve-S%C3%BCt-%C3%9Cr%C3%BCnleri-%C3%9Cretimi-Haziran-2026-58072&dil=1",
+          "domain": "data.tuik.gov.tr",
+          "title": "Süt ve Süt Ürünleri Üretimi - Haziran 2026 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://ulusalsutkonseyi.org.tr/",
+          "domain": "ulusalsutkonseyi.org.tr",
+          "title": "Ulusal Süt Konseyi",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://www.pinar.com.tr/urunler/detay-sut/Pinar-Sut-Urunleri/591/432/0",
+          "domain": "pinar.com.tr",
+          "title": "Yağlı Süt - PINAR",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b5f8a5b42da8261b",
@@ -28339,7 +28459,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.livsci.2026.106092",
@@ -28367,7 +28487,31 @@
           "openalex": "https://openalex.org/W7241623337"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/253378",
+          "domain": "dergipark.org.tr",
+          "title": "türkiye'de hayvansal üretim ve hayvancılık işletmelerinin özellikleri",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://myo.adu.edu.tr/cine/webfolders/File/ders%20notlari/Buyukbas%20Hayvan%20Yetistiriciligi.pdf",
+          "domain": "myo.adu.edu.tr",
+          "title": "BÜYÜKBAŞ HAYVAN YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        },
+        {
+          "url": "https://selcuksem.selcuk.edu.tr/Educations/ziraat-egitimleri/71",
+          "domain": "selcuksem.selcuk.edu.tr",
+          "title": "Büyükbaş Hayvan Besiciliği Eğitimi",
+          "turkish_domain": true,
+          "last_seen": "20261225T005627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d0bc7a2d82610338",
