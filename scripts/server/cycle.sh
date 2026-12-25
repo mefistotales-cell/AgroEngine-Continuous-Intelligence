@@ -196,11 +196,11 @@ export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_be
 # sunucudaki Qwen4 ile çalışır (app/yerel_model.py). Yavaştır ve tek istek alır: az yazı, uzun süre. Biri açılınca sıra ona döner. Kurulu değilse etkisizdir.
 YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 yerel_gerek() { timeout 90 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.yerel_model --gerek >>"$RUN/log.txt" 2>&1; }
-KISA_SURE=300 KISA_ORTAM=()
-if yerel_gerek; then KISA_SURE=1800 KISA_ORTAM=(MODEL_ORDER=yerel YEREL_MODEL=1); fi
+KISA_SURE=300 TALEP_SURE=300 KISA_ORTAM=()
+if yerel_gerek; then KISA_SURE=1800 TALEP_SURE=3000 KISA_ORTAM=(MODEL_ORDER=yerel YEREL_MODEL=1); fi
 # Talep masası (22 Aralık 2026; her döngüde): yapay zekâ bütün tabloya ve sistemin kendi ürettiklerine bakar, onları birleştirir, eksik olanı motorlardan ister; konu listesi kapalı değildir.
 # Aşağıdaki motorlar bu isteklere göre çalışır. Yayın yok.
-periyot talep_masasi 1 timeout "$KISA_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
+periyot talep_masasi 1 timeout "$TALEP_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
   --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
   --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
 # Kaynak nöbeti (23 Aralık 2026): yeni haber, yeni kanıt ya da çoğalan sessiz kaynak, saatini bekleyen motoru bu döngüde çalıştırır.

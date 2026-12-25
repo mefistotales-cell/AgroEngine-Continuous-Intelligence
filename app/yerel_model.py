@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
@@ -37,11 +38,18 @@ def sor(payload, system=None) -> str:
         with urllib.request.urlopen(istek, timeout=CAGRI_SN) as r:
             secim = json.load(r)["choices"][0]
         metin = secim["message"]["content"] or ""
+    except urllib.error.HTTPError as h:  # gövdedeki neden (ör. bağlam sınırı) olmadan kayıt yalnız "400" diyordu
+        raise RuntimeError(f"yerel model: HTTP {h.code}: {h.read(600).decode('utf-8', 'replace')[:300]}") from None
     except (OSError, ValueError, KeyError, IndexError, TypeError) as h:
         raise RuntimeError(f"yerel model: {type(h).__name__}: {str(h)[:120]}") from None
     if secim.get("finish_reason") == "length":
         raise RuntimeError("yerel model: yanıt çıktı sınırında kesildi")
     return md._json_object(metin, AD, MODEL)
+
+
+def secili() -> bool:
+    """Bu adım yalnız yerel modelle mi çalışıyor? Bağlamı 24.576 birimdir: büyük istek gönderen motor isteğini küçültür."""
+    return (os.environ.get("MODEL_ORDER") or "").strip() == AD
 
 
 def acik(ad: str) -> bool:

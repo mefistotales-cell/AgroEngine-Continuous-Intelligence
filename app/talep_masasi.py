@@ -25,7 +25,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from app import ai_kopru, alan_siniflama, arastirma_havuzu, arastirma_kuyrugu, cozum_uretici, knowledge, sorun_avcisi, yazi_masasi
+from app import ai_kopru, alan_siniflama, arastirma_havuzu, arastirma_kuyrugu, cozum_uretici, knowledge, sorun_avcisi, yazi_masasi, yerel_model
 from app.analysis_queue import Queue, not_configured
 from app.cozum_kesfi import terimler
 from app.yenilik_takibi import _json
@@ -33,6 +33,7 @@ from app.yenilik_takibi import _json
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 EN_COK_TALEP, SORUN_PAYI, GUNLUK_SORUN, GECMIS = 8, 2, 2, 60
 EN_COK_CIKTI, CIKTI_BOYU, BIRLESIM = 80, 320, 3  # yapay zekânın her turda gördüğü kendi çıktıları
+YEREL_KAYNAK, YEREL_CIKTI = 120, 30  # sunucudaki modelin bağlamı küçüktür: en çok kayıt veren kaynaklar ve en yeni çıktılar
 AMAC = "acik"  # config/arastirma_havuzu.json: konu sınırı olmayan amaç
 KAYNAKLAR = Path(__file__).resolve().parents[1] / "config" / "global_sources.json"
 MOTORLAR = {
@@ -105,7 +106,10 @@ def alan_durumu(kayitlar: list[dict], gecmis: list[dict]) -> list[dict]:
 def bagli_kaynaklar(kayitlar: list[dict]) -> dict:
     """Bağlı kaynakların hepsi, ülke ülke; ayraç içinde hazineye verdiği kayıt sayısı (0 ise yazılmaz)."""
     veren, out = Counter(str(e["payload"].get("publisher") or "") for e in kayitlar), {}
-    for k in json.loads(KAYNAKLAR.read_text(encoding="utf-8")):
+    kaynaklar = json.loads(KAYNAKLAR.read_text(encoding="utf-8"))
+    if yerel_model.secili():
+        kaynaklar = sorted((k for k in kaynaklar if veren[k["name"]]), key=lambda k: -veren[k["name"]])[:YEREL_KAYNAK]
+    for k in kaynaklar:
         out.setdefault(k.get("region") or "dünya", []).append(k["name"] + (f" ({veren[k['name']]})" if veren[k["name"]] else ""))
     return {b: "; ".join(ad) for b, ad in sorted(out.items(), key=lambda x: (x[0] != "Türkiye", -len(x[1]), x[0]))}
 
@@ -119,7 +123,7 @@ def urettiklerimiz(kayitlar: list[dict], kuyruk: Queue) -> list[dict]:
             if e["kind"] == "synthesis" and e["payload"].get("result")]
     out.sort(key=lambda x: (x[0], x[2]), reverse=True)
     return [{"no": f"Ç{i}", "tur": tur, "kimlik": kimlik, "baslik": baslik, "oz": " ".join(str(oz).split())[:CIKTI_BOYU]}
-            for i, (_, tur, kimlik, baslik, oz) in enumerate(out[:EN_COK_CIKTI], 1)]
+            for i, (_, tur, kimlik, baslik, oz) in enumerate(out[:YEREL_CIKTI if yerel_model.secili() else EN_COK_CIKTI], 1)]
 
 
 def _oz(govde) -> str:
