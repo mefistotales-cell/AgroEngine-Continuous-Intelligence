@@ -318,6 +318,8 @@ deploy() {
   ls -la /var/lib/agroengine/research.duckdb 2>/dev/null || true
   say "systemd zamanlayıcısı"
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-cycle.service /opt/agroengine/app/deploy/systemd/agroengine-cycle.timer /etc/systemd/system/
+  # Otomatik güncelleme süren döngüyü ve modeli yeniden başlatmasın (deploy/needrestart/agroengine.conf).
+  if [ -d /etc/needrestart/conf.d ]; then install -m 644 /opt/agroengine/app/deploy/needrestart/agroengine.conf /etc/needrestart/conf.d/agroengine.conf; fi
   # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
   # Üst denetçi: saatte bir, döngüden bağımsız (scripts/server/denetci.sh). Döngü takılsa da durumu görür ve bildirir.
@@ -465,6 +467,10 @@ status() {
     journalctl -u "$BEKLEYEN_UNIT.service" --no-pager -n 5 -o cat 2>/dev/null || true
   fi
   cat "$KURULUM_DIR/son-kurulum" 2>/dev/null || true
+  say "Otomatik güncelleme (döngüyü yarıda kesmemeli)"
+  if [ -f /etc/needrestart/conf.d/agroengine.conf ]; then echo "döngü ve model korunuyor"; else echo "koruma kurulu değil (needrestart: $([ -d /etc/needrestart/conf.d ] && echo var || echo yok))"; fi
+  grep -E 'Packages that will be upgraded|All upgrades installed|ERROR' /var/log/unattended-upgrades/unattended-upgrades.log 2>/dev/null | tail -n 4 | cut -c1-200 || true
+  journalctl -u agroengine-cycle.service --no-pager -n 400 -o short-iso 2>/dev/null | grep -E 'Stopping|Stopped|Killed|oom|code=killed|Failed with' | tail -n 5 | cut -c1-200 || true
   say "Yerel yapay zekâ modeli"
   if [ -f /opt/agroengine/yerel-model/hazir ]; then echo "kurulu: $(cut -c1-24 /opt/agroengine/yerel-model/hazir); servis: $(systemctl is-active agroengine-yerel-model.service 2>/dev/null || true)"
   else echo "hazır değil (kurulum: $(systemctl is-active agroengine-yerel-kur.service 2>/dev/null || true))"; fi
