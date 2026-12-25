@@ -1,15 +1,15 @@
 {
   "day": "2026-12-25",
   "status_counts": {
-    "aday": 34436,
-    "künye": 22472,
-    "doğrulandı": 139,
+    "aday": 34494,
+    "künye": 22644,
+    "doğrulandı": 146,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 26921,
-      "künye": 22472,
+      "aday": 26979,
+      "künye": 22644,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -31,7 +31,7 @@
     "cross_verifications": {
       "aday": 0,
       "künye": 0,
-      "doğrulandı": 137,
+      "doğrulandı": 144,
       "editör onaylı": 0
     },
     "turkey_candidates": {
@@ -39,14 +39,14 @@
     }
   },
   "metrics": {
-    "scientific_publications": 3649,
+    "scientific_publications": 3721,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 18808,
+    "scientific_publications_eksik_kunye": 18907,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 18808,
-        "yıl": 324
+        "atıf": 18907,
+        "yıl": 330
       },
       "technology": {}
     },
@@ -151,14 +151,14 @@
       "Şanlıurfa": 6379,
       "Şırnak": 5049
     },
-    "conflicts": 424,
-    "cross_verified": 137,
+    "conflicts": 452,
+    "cross_verified": 144,
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 273,
-    "cycle_success_rate": 82.6,
-    "_cycles": 121,
+    "active_sources": 274,
+    "cycle_success_rate": 82.0,
+    "_cycles": 122,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,9 +166,9 @@
     "duplicate_rate": 0.22,
     "duplicate_rate_eski_yontem": 0.15,
     "duplicate_detail": {
-      "satır": 623324,
-      "tekil": 621926,
-      "mükerrer": 1398,
+      "satır": 623651,
+      "tekil": 622251,
+      "mükerrer": 1400,
       "çelişkili_anahtar": 271,
       "çelişkiler": [
         {
@@ -214,6 +214,18 @@
             "bulgaria",
             "young bulls",
             "2026-11-30/2026-12-06",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
+            "2026-12-14/2026-12-20",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -332,6 +344,18 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "spain",
+            "cows",
+            "2026-12-14/2026-12-20",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
             "heifers",
             "2026-11-16/2026-11-22",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
@@ -356,6 +380,18 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "spain",
+            "heifers",
+            "2026-12-14/2026-12-20",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 8
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
             "young bulls",
             "2026-11-30/2026-12-06",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
@@ -374,49 +410,13 @@
           ],
           "değerler": [],
           "satır": 6
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "france",
-            "cows",
-            "2026-11-30/2026-12-06",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "france",
-            "heifers",
-            "2026-11-16/2026-11-22",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 5
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "france",
-            "heifers",
-            "2026-11-30/2026-12-06",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 5
         }
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 49333,
-          "tekil": 49141,
-          "mükerrer": 192,
+          "satır": 49563,
+          "tekil": 49369,
+          "mükerrer": 194,
           "çelişkili anahtar": 0,
           "oran": 0.39
         },
@@ -456,11 +456,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 16262,
-          "tekil": 15063,
+          "satır": 16359,
+          "tekil": 15160,
           "mükerrer": 1199,
           "çelişkili anahtar": 271,
-          "oran": 7.37
+          "oran": 7.33
         }
       }
     },
@@ -468,8 +468,8 @@
     "feed_nutrient_records": 603,
     "feed_items": 28,
     "feed_sources": 5,
-    "verified_records": 154,
-    "a2_independent_verified": 137,
+    "verified_records": 161,
+    "a2_independent_verified": 144,
     "a1_consistent_records": 305119,
     "a1_review": {
       "tutarlılık testinden kaldı": 8,
@@ -659,11 +659,11 @@
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
-      "value": 137,
+      "value": 144,
       "target": 300,
       "due": "2027-01-07",
       "expected_by_now": 174,
-      "percent_of_target": 45.7,
+      "percent_of_target": 48.0,
       "status": "geride"
     },
     {
@@ -701,7 +701,7 @@
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
-      "value": 154,
+      "value": 161,
       "target": 25000,
       "due": "2027-03-07",
       "expected_by_now": 5000,
@@ -711,21 +711,21 @@
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 273,
+      "value": 274,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 87,
-      "percent_of_target": 182.0,
+      "percent_of_target": 182.7,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 3649,
+      "value": 3721,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 200,
-      "percent_of_target": 364.9,
+      "percent_of_target": 372.1,
       "status": "yolunda"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 82.6,
+      "value": 82.0,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -840,10 +840,10 @@
     }
   ],
   "growth_7d": {
-    "verified_records": 71,
-    "scientific_publications": 3279,
+    "verified_records": 78,
+    "scientific_publications": 3351,
     "technology_records": 1323,
-    "active_sources": 83,
+    "active_sources": 84,
     "cost_products": 0
   },
   "not_measured": [
