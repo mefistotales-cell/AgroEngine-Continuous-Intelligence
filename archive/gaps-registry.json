@@ -4756,25 +4756,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
-          "domain": "sozluk.gov.tr",
-          "title": "TDK - Güncel Türkçe Sözlük",
+          "url": "http://sectortarim.com.tr/tr/anasayfa",
+          "domain": "sectortarim.com.tr",
+          "title": "Sector Tarım: Zirai İlaç ve Gübre Üreticisi",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261226T133925Z"
         },
         {
-          "url": "https://www.esk.gov.tr/tr/11004/Yerli-Sigir-Irklari",
-          "domain": "esk.gov.tr",
-          "title": "Yerli Sığır Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "url": "https://growway.com.tr/",
+          "domain": "growway.com.tr",
+          "title": "Growway Fertilizer - The New Solutions",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261226T133925Z"
         },
         {
-          "url": "https://www.hurriyet.com.tr/egitim/sigir-yavrusuna-ne-denir-ve-ne-ad-verilir-sigir-yavrusu-nedir-42080763",
-          "domain": "hurriyet.com.tr",
-          "title": "Sığır Yavrusuna Ne Denir Ve Ne Ad Verilir? Sığır Yavrusu Nedir",
+          "url": "https://lidergubre.com.tr/iletisim/",
+          "domain": "lidergubre.com.tr",
+          "title": "İletişim – Lider Gübre",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261226T133925Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10548,7 +10548,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
       "scientific_evidence": [
         {
           "doi": "10.3390/vetsci13121399",
@@ -10569,7 +10569,31 @@
           "openalex": "https://openalex.org/W7252734486"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abaliogluyem.com.tr/urun-kategori/kanatli-yemleri",
+          "domain": "abaliogluyem.com.tr",
+          "title": "Kanatlı Yemleri - Abalıoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        },
+        {
+          "url": "https://www.cpyem.com.tr/gezen-tavuk-yemi",
+          "domain": "cpyem.com.tr",
+          "title": "Gezen Tavuk Yemi - CP YEM Üreticinin Her Zaman Yanında",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
+          "domain": "milliyet.com.tr",
+          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "11d35aadc6e52aec",
@@ -10971,25 +10995,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=9214",
-          "domain": "acikders.ankara.edu.tr",
-          "title": "FINDIK YETİŞTİRİCİLİĞİ Fındık ülkemizde binlerce yıldan beri ...",
-          "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
-        },
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/findik/Menu/26/Analiz-Ucretleri",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Başlıksız",
-          "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
-        },
-        {
-          "url": "https://dergipark.org.tr/tr/pub/ejae/article/1486669",
+          "url": "https://dergipark.org.tr/en/download/article-file/26692",
           "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Fındıkta Uygulanan Tarım Politikaları ve Sakarya İli Fındık ...",
+          "title": "Türkiye'de Fındık Alanlarının Coğrafi Dağılışı ve Üretimi - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
+          "last_seen": "20261226T103319Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026%20F%C4%B1nd%C4%B1k%20ve%20Mamulleri.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "Fındık ve Mamulleri Sektör Raporu - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261226T103319Z"
+        },
+        {
+          "url": "https://ufk.org.tr/findik-rekolteleri/",
+          "domain": "ufk.org.tr",
+          "title": "Fındık Rekolteleri - Ulusal Fındık Konseyi",
+          "turkish_domain": true,
+          "last_seen": "20261226T103319Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21056,18 +21080,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.segmen.com.tr/bal",
-          "domain": "segmen.com.tr",
-          "title": "Bal | %100 Doğal Çiçek Balı ve Çam Balı Fiyatları | Seğmen",
+          "url": "https://balikesir.edu.tr/haberler/baunden-dogaya-dost-yenilikci-bal-uretimi-kalitesiyle-dunyanin-en-iyileri-arasinda-202509261620",
+          "domain": "balikesir.edu.tr",
+          "title": "BAÜN'den Doğaya Dost Yenilikçi Bal Üretimi: Kalitesiyle Dünyanın ...",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261226T133925Z"
         },
         {
-          "url": "https://www.egricayir.com/tr/",
-          "domain": "egricayir.com",
-          "title": "Organik Bal ve Arı Ürünleri | Eğriçayır",
-          "turkish_domain": false,
-          "last_seen": "20261223T134115Z"
+          "url": "https://dergipark.org.tr/tr/download/article-file/315991",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Arıcılığın Mevcut Durumu ve Bal Üretim Öngörüsü",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-bal-uretim-haritasi-bal-ureticiligi-nedir-en-cok-hangi-bolgede-yapilir-6310026",
+          "domain": "milliyet.com.tr",
+          "title": "Bal Üreticiliği Nedir, En Çok Hangi Bölgede Yapılır? - Milliyet",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -29597,25 +29628,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
-          "domain": "sozluk.gov.tr",
-          "title": "TDK - Güncel Türkçe Sözlük",
-          "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
-        },
-        {
           "url": "https://taluciftligi.com.tr/",
           "domain": "taluciftligi.com.tr",
           "title": "Talu Çiftliği",
           "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
+          "last_seen": "20261226T103319Z"
         },
         {
-          "url": "https://www.esk.gov.tr/tr/10883/Yerli-ve-Yabanci-Sut-Sigir-Irklari",
-          "domain": "esk.gov.tr",
-          "title": "Yerli ve Yabancı Süt Sığır Irkları",
+          "url": "https://ulusalsutkonseyi.org.tr/kategori/fiyatlar/cig-sut-fiyatlari/",
+          "domain": "ulusalsutkonseyi.org.tr",
+          "title": "Çiğ Süt Fiyatları Haberleri - Ulusal Süt Konseyi",
           "turkish_domain": true,
-          "last_seen": "20261226T073628Z"
+          "last_seen": "20261226T103319Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/58170",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Çiğ Süt Üretim İstatistikleri - 2025 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261226T103319Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -32331,7 +32362,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "scientific_evidence": [
         {
           "doi": "10.5219/1941",
@@ -32375,25 +32406,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "https://anadoluefes.com.tr/gelecegeartideger/tarim/akillitarim",
+          "domain": "anadoluefes.com.tr",
+          "title": "Akıllı Tarım Projesi ile çiftçilerin hayatını kolaylaştırıyoruz",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        },
+        {
+          "url": "https://arpa.com.tr/",
+          "domain": "arpa.com.tr",
+          "title": "Arpa Gıda | Doğal ve Verimli Arpa Posası Üreticisi",
+          "turkish_domain": true,
+          "last_seen": "20261226T133925Z"
+        },
+        {
           "url": "https://www.arpa.net.tr/",
           "domain": "arpa.net.tr",
           "title": "ARPA",
           "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
-        },
-        {
-          "url": "https://www.polatliborsa.org.tr/fiyat-endeksleri/arpa/",
-          "domain": "polatliborsa.org.tr",
-          "title": "Arpa – Polatlı Ticaret Borsası",
-          "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
-        },
-        {
-          "url": "https://www.turib.com.tr/arpa-fiyatlari/",
-          "domain": "turib.com.tr",
-          "title": "Arpa Fiyatları - Arpa Endeksi - Arpa Fiyatı",
-          "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
+          "last_seen": "20261226T133925Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
