@@ -2,13 +2,13 @@
  "surum": 1,
  "veritabanlari": {
   "consistency": {
-   "guncelleme": "2026-12-26T07:39:49Z",
+   "guncelleme": "2026-12-26T09:12:51Z",
    "tablolar": {
     "consistency_checks": {
      "bayt": 1815483,
      "ddl": "CREATE TABLE consistency_checks(\"key\" VARCHAR PRIMARY KEY, \"source\" VARCHAR, province VARCHAR, product_code VARCHAR, product_name VARCHAR, product VARCHAR, \"year\" VARCHAR, metric VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, tests JSON, reason VARCHAR, file_sha VARCHAR, checked_at TIMESTAMP);",
      "dosya": "consistency/consistency_checks.parquet",
-     "ozet": "a5f15879b30dd86eda9f45ca018a804b2d29ca773bee972f86386cf10a3e2f72",
+     "ozet": "814895ad49bba60015f18ba19c150e5a0d0bfaf4404d7d39a4d813676971e4fb",
      "satir": 318289
     },
     "consistency_counts": {
@@ -35,7 +35,7 @@
    }
   },
   "research": {
-   "guncelleme": "2026-12-26T07:39:07Z",
+   "guncelleme": "2026-12-26T09:11:59Z",
    "tablolar": {
     "analysis_queue": {
      "bayt": 81017,
@@ -94,10 +94,10 @@
      "satir": 2565
     },
     "cross_verifications": {
-     "bayt": 47934,
+     "bayt": 48042,
      "ddl": "CREATE TABLE cross_verifications(\"key\" VARCHAR PRIMARY KEY, \"domain\" VARCHAR, metric VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, publishers JSON, sources JSON, spread_pct DOUBLE, \"method\" VARCHAR, checked_at TIMESTAMP, evidence_kind VARCHAR, origins JSON, tolerance_pct DOUBLE, notes JSON, neden VARCHAR, neden_kanit VARCHAR);",
      "dosya": "research/cross_verifications.parquet",
-     "ozet": "f059129d49ac0c76a6cef47c8a28a6aa0be57362884ca105edf22d0d9364a85e",
+     "ozet": "b559d60980728366e680cfa54f8d1e0ecb3c82052b7ef5b78a58022be4626079",
      "satir": 1076
     },
     "decisions": {
@@ -269,10 +269,10 @@
      "satir": 128
     },
     "target_progress": {
-     "bayt": 13910,
+     "bayt": 13905,
      "ddl": "CREATE TABLE target_progress(\"day\" DATE PRIMARY KEY, report JSON, recorded_at TIMESTAMP);",
      "dosya": "research/target_progress.parquet",
-     "ozet": "70f182e1bb1ee9c72952b9e941ab8135c79b696588f6ed73e86cba792f703685",
+     "ozet": "e897669192e7ddde5efefb98f0e6c773c65fd3f1fbef1ed4b21b1cf539a0e35a",
      "satir": 18
     },
     "temizlik_kaydi": {
