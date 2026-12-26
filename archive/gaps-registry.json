@@ -5325,7 +5325,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/bityed/article/1862027",
@@ -10971,18 +10971,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://tarimmemleketi.com/findik-cesitleri",
-          "domain": "tarimmemleketi.com",
-          "title": "Fındık Çeşitleri: Türk ve Yabancı 36 Fındık Çeşidi",
-          "turkish_domain": false,
-          "last_seen": "20261223T025143Z"
+          "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=9214",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "FINDIK YETİŞTİRİCİLİĞİ Fındık ülkemizde binlerce yıldan beri ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
         },
         {
-          "url": "https://www.findiktv.com/urunler/findik/fiyatlari",
-          "domain": "findiktv.com",
-          "title": "Fındık Fiyatları 22 Aralık 2026 - FINDIK TV",
-          "turkish_domain": false,
-          "last_seen": "20261223T025143Z"
+          "url": "https://arastirma.tarimorman.gov.tr/findik/Menu/26/Analiz-Ucretleri",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Başlıksız",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ejae/article/1486669",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Fındıkta Uygulanan Tarım Politikaları ve Sakarya İli Fındık ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -20370,6 +20377,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "729fbe58358e5755",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "Socio-economic, environmental and behavioural variables associated with adoption of the recommended farmyard manure fertilizer package among banana farmers in Buhigwe District, Kigoma Region, Tanzania — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s44279-026-00853-4"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s44279-026-00853-4",
+      "development_title": "Socio-economic, environmental and behavioural variables associated with adoption of the recommended farmyard manure fertilizer package among banana farmers in Buhigwe District, Kigoma Region, Tanzania",
+      "development_region": "Dünya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Socio-economic, environmental and behavioural variables associated with adoption of the recommended farmyard manure fertilizer package among banana farmers in Buhigwe District, Kigoma Region, Tanzania"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://muz.gen.tr/",
+          "domain": "muz.gen.tr",
+          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://turkuvazgubre.com.tr/ic/muz-gubreleme-rehberi",
+          "domain": "turkuvazgubre.com.tr",
+          "title": "Muz Nasıl Gübrelenir? Organik Gübreleme Rehberi - Turkuvaz Gübre",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://www.agroport.com.tr/bitki-detay/86/Muz/",
+          "domain": "agroport.com.tr",
+          "title": "Muz - AGROPORT Bitki Besleme Ürünleri",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "72b244daf90e11c7",
       "agrovoc": [
         "c_14477"
@@ -20520,6 +20590,69 @@
           "title": "Forum SpaarInformatie | Sparen | SpaarRente | SpaarBanken | En meer",
           "turkish_domain": false,
           "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "748ee17d95318213",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Genome-wide association study identifies a superior allele of the OsZIP10 transporter conferring altered Zn/Cd metal selectivity ideal for Zn biofortification in rice — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.xplc.2026.102209"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.xplc.2026.102209",
+      "development_title": "Genome-wide association study identifies a superior allele of the OsZIP10 transporter conferring altered Zn/Cd metal selectivity ideal for Zn biofortification in rice",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Genome-wide association study identifies a superior allele of the OsZIP10 transporter conferring altered Zn/Cd metal selectivity ideal for Zn biofortification in rice"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
+          "domain": "dergipark.org.tr",
+          "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/celtik-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Çeltik Yetiştiriciliği: Ekim, Sulama ve Hasat Rehberi - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://ttk.gov.tr/wp-content/uploads/2026/10/16-Halil-Surek.pdf",
+          "domain": "ttk.gov.tr",
+          "title": "Ülkemizde Çeltik Çeşit Geliştirme ve Çeltik Tohumluk Üretim ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21660,6 +21793,69 @@
           "title": "Soya Network - Kaliteyi Hissedeceksinizz..",
           "turkish_domain": false,
           "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "83f7dae753e31508",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Evaluation of the impact of cassava peel-derived biodegradable hydrogel on water use efficiency (WUE), fertilizer use efficiency (FUE), and nutrient dynamics in paddy fields — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s44279-026-00846-3"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s44279-026-00846-3",
+      "development_title": "Evaluation of the impact of cassava peel-derived biodegradable hydrogel on water use efficiency (WUE), fertilizer use efficiency (FUE), and nutrient dynamics in paddy fields",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Evaluation of the impact of cassava peel-derived biodegradable hydrogel on water use efficiency (WUE), fertilizer use efficiency (FUE), and nutrient dynamics in paddy fields"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://unis.ahievran.edu.tr/yayin-detay/2_E3SsDp8_54/erken-modern-donem-osmanli-cevre-tarihine-yeni-bakislar-aktorel-bir-temsil-olarak-hayvan/pdf=1",
+          "domain": "unis.ahievran.edu.tr",
+          "title": "New Perspectives on Early Modern Ottoman Environmental History",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://fr.bookimed.com/doctors/country=turkey/procedure=penile-implant-surgery/",
+          "domain": "fr.bookimed.com",
+          "title": "Les 22 meilleurs médecins spécialisés en chirurgie des implants ...",
+          "turkish_domain": false,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://www.chapintv.com/noticia/mujer-turquia-caso-hombre-arrojo-acido-rostro/",
+          "domain": "chapintv.com",
+          "title": "Mujer se casó con el hombre que la atacó con ácido - Chapin TV",
+          "turkish_domain": false,
+          "last_seen": "20261226T073628Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -24108,7 +24304,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.eja.2026.128450",
@@ -25496,7 +25692,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
       "scientific_evidence": [
         {
           "doi": "10.3390/ani16244051",
@@ -26670,6 +26866,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "ba357bf1373da576",
+      "agrovoc": [
+        "c_11368"
+      ],
+      "type": "practice_absent",
+      "title": "Integrated weed management in US peanut production: A comprehensive review of challenges and strategies — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "peanut"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/agg2.70498"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1002/agg2.70498",
+      "development_title": "Integrated weed management in US peanut production: A comprehensive review of challenges and strategies",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Integrated weed management in US peanut production: A comprehensive review of challenges and strategies"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/223192",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
+          "domain": "tyhm.cu.edu.tr",
+          "title": "Yerfıstığı Yetiştiriciliği",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "ba7c8743e97f9d96",
       "agrovoc": [
         "c_14477"
@@ -27012,6 +27271,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "c093584042803e50",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Brewer's spent grain-enriched corn tortillas modulate postprandial glycemic response and satiety in adults: a randomized crossover trial — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jcs.2026.104608"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.jcs.2026.104608",
+      "development_title": "Brewer's spent grain-enriched corn tortillas modulate postprandial glycemic response and satiety in adults: a randomized crossover trial",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Brewer's spent grain-enriched corn tortillas modulate postprandial glycemic response and satiety in adults: a randomized crossover trial"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/misir",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Başlıksız",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://islamansiklopedisi.org.tr/misir",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "MISIR - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/684d9fcd13b876b9c40cb60a/Misir_Tarim_ve_Gida_Sanayi_Sektoru_Pazar_Arastirmasi_Raporu.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "MISIR TARIM VE GIDA SANAYİ PAZAR ARAŞTIRMASI RAPORU",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "c255bf5b81fa9ecd",
@@ -29229,6 +29551,71 @@
           "title": "Keçi Türleri Ve Özellikleri Nelerdir? Kaç Çeşit Keçi ... - Hürriyet",
           "turkish_domain": true,
           "last_seen": "20261224T183043Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d062ed300f9b26bf",
+      "agrovoc": [
+        "c_1391",
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Impact of bioactive water-soluble digested milk fractions from bovine and buffalo on colorectal cancer progression: an in vitro study — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "cattle",
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1038/s41598-026-82430-9"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1038/s41598-026-82430-9",
+      "development_title": "Impact of bioactive water-soluble digested milk fractions from bovine and buffalo on colorectal cancer progression: an in vitro study",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Impact of bioactive water-soluble digested milk fractions from bovine and buffalo on colorectal cancer progression: an in vitro study"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
+          "domain": "sozluk.gov.tr",
+          "title": "TDK - Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://taluciftligi.com.tr/",
+          "domain": "taluciftligi.com.tr",
+          "title": "Talu Çiftliği",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/10883/Yerli-ve-Yabanci-Sut-Sigir-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Yerli ve Yabancı Süt Sığır Irkları",
+          "turkish_domain": true,
+          "last_seen": "20261226T073628Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -31498,6 +31885,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "ef2049eb6e207ddc",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Study of the Chemical Composition and Sensory Characteristics of Grapes and Wine from the White Wine Variety Misket Viking — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.7546/crabs.2026.12.17"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.7546/crabs.2026.12.17",
+      "development_title": "Study of the Chemical Composition and Sensory Characteristics of Grapes and Wine from the White Wine Variety Misket Viking",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Study of the Chemical Composition and Sensory Characteristics of Grapes and Wine from the White Wine Variety Misket Viking"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikders.ankara.edu.tr/pluginfile.php/14654/mod_resource/content/0/%C3%BCz%C3%BCm%20%C3%A7e%C5%9Fitleri.pdf",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "sofralık üzüm çeşitleri",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        },
+        {
+          "url": "https://republique.tr/blog/turk-uzum-cesitleri",
+          "domain": "republique.tr",
+          "title": "Türk Üzüm Çeşitleri: Öküzgözü, Boğazkere, Narince | Republique",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        },
+        {
+          "url": "https://tae.gov.ct.tr/Portals/25/TAE%20UZUM%20CESITLERI%20AFIS%20SON_1.pdf",
+          "domain": "tae.gov.ct.tr",
+          "title": "tarımsal araştırma enstitüsü tarafından denenmiş ve tavsiye edilen ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "efeeb520fc5a8eaf",
       "agrovoc": [
         "c_6599"
@@ -32646,7 +33096,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 362,
+    "practice_absent": 369,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
