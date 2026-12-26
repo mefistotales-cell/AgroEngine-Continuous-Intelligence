@@ -35,7 +35,7 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-23/2026-11-29 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
 - çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young cattle | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
 - çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | germany | cows | 2026-11-23/2026-11-29 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-Eksik künye (sayılmaz): bilimsel yayın 19381, teknoloji 0; nedenler {'research': {'atıf': 19381, 'yıl': 387}, 'technology': {}}
+Eksik künye (sayılmaz): bilimsel yayın 19276, teknoloji 0; nedenler {'research': {'atıf': 19276, 'yıl': 387}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
 
@@ -50,10 +50,10 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 59 | 10 (2027-01-07) | — | yolunda |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 189 | 25000 (2027-03-07) | 5278 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 273 | 150 (2027-01-07) | 92 | yolunda |
-| Bilimsel yayın kaydı (künye) | 4845 | 1000 (2027-03-07) | 211 | yolunda |
+| Bilimsel yayın kaydı (künye) | 4950 | 1000 (2027-03-07) | 211 | yolunda |
 | Tarımsal teknoloji ve uygulama kaydı | 1343 | 250 (2027-03-07) | 53 | yolunda |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 106 | yolunda |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 369 | 100 (2027-03-07) | 21 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 373 | 100 (2027-03-07) | 21 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 5 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 4 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 6 | yolunda |
