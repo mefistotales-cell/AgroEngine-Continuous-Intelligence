@@ -1,15 +1,15 @@
 {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "status_counts": {
-    "aday": 35513,
-    "künye": 24093,
+    "aday": 35588,
+    "künye": 24197,
     "doğrulandı": 165,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 27834,
-      "künye": 24093,
+      "aday": 27870,
+      "künye": 24197,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2412
+      "aday": 2451
     }
   },
   "metrics": {
-    "scientific_publications": 4462,
+    "scientific_publications": 4731,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19587,
+    "scientific_publications_eksik_kunye": 19422,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19587,
-        "yıl": 371
+        "atıf": 19422,
+        "yıl": 376
       },
       "technology": {}
     },
@@ -58,7 +58,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 367,
+    "comparisons": 369,
     "tuik_series": {
       "auto": 195874,
       "dairy": 1201,
@@ -156,9 +156,9 @@
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 274,
-    "cycle_success_rate": 81.2,
-    "_cycles": 128,
+    "active_sources": 271,
+    "cycle_success_rate": 77.7,
+    "_cycles": 112,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,8 +166,8 @@
     "duplicate_rate": 0.23,
     "duplicate_rate_eski_yontem": 0.14,
     "duplicate_detail": {
-      "satır": 626152,
-      "tekil": 624720,
+      "satır": 626292,
+      "tekil": 624860,
       "mükerrer": 1432,
       "çelişkili_anahtar": 271,
       "çelişkiler": [
@@ -176,20 +176,8 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
-            "cows",
-            "2026-11-16/2026-11-22",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "bulgaria",
             "heifers",
-            "2026-12-07/2026-12-13",
+            "2026-11-16/2026-11-22",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -201,11 +189,47 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
             "heifers",
+            "2026-11-30/2026-12-06",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
+            "2026-11-16/2026-11-22",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
+            "2026-11-30/2026-12-06",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
             "2026-12-14/2026-12-20",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 5
+          "satır": 6
         },
         {
           "tablo": "open_data_records",
@@ -213,7 +237,31 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
             "young cattle",
-            "2026-12-14/2026-12-20",
+            "2026-11-23/2026-11-29",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 4
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "germany",
+            "heifers",
+            "2026-11-23/2026-11-29",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 9
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "germany",
+            "steers",
+            "2026-11-23/2026-11-29",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -224,72 +272,24 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "germany",
-            "cows",
-            "2026-11-16/2026-11-22",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "cows",
+            "steers",
             "2026-11-30/2026-12-06",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 7
+          "satır": 5
         },
         {
           "tablo": "open_data_records",
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "germany",
-            "cows",
+            "steers",
             "2026-12-07/2026-12-13",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "cows",
-            "2026-12-14/2026-12-20",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "heifers",
-            "2026-11-16/2026-11-22",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 9
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "heifers",
-            "2026-12-14/2026-12-20",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 9
+          "satır": 5
         },
         {
           "tablo": "open_data_records",
@@ -297,7 +297,7 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "germany",
             "young bulls",
-            "2026-11-30/2026-12-06",
+            "2026-11-16/2026-11-22",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -309,7 +309,7 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "germany",
             "young bulls",
-            "2026-12-14/2026-12-20",
+            "2026-11-23/2026-11-29",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -320,8 +320,68 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "spain",
+            "cows",
+            "2026-11-23/2026-11-29",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
+            "cows",
+            "2026-11-30/2026-12-06",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
+            "cows",
+            "2026-12-14/2026-12-20",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
             "heifers",
-            "2026-12-07/2026-12-13",
+            "2026-11-16/2026-11-22",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
+            "heifers",
+            "2026-11-23/2026-11-29",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "spain",
+            "heifers",
+            "2026-12-14/2026-12-20",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -332,8 +392,8 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "spain",
-            "young cattle",
-            "2026-11-23/2026-11-29",
+            "young bulls",
+            "2026-11-30/2026-12-06",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -343,82 +403,22 @@
           "tablo": "open_data_records",
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
-            "france",
-            "cows",
-            "2026-11-23/2026-11-29",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "france",
-            "cows",
-            "2026-12-14/2026-12-20",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "hungary",
-            "cows",
-            "2026-11-23/2026-11-29",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "hungary",
-            "cows",
-            "2026-12-07/2026-12-13",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "hungary",
-            "heifers",
+            "spain",
+            "young cattle",
             "2026-11-16/2026-11-22",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 5
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "hungary",
-            "young bulls",
-            "2026-12-14/2026-12-20",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 5
+          "satır": 6
         }
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 51867,
-          "tekil": 51641,
+          "satır": 52007,
+          "tekil": 51781,
           "mükerrer": 226,
           "çelişkili anahtar": 0,
-          "oran": 0.44
+          "oran": 0.43
         },
         "livestock_records": {
           "satır": 18792,
@@ -642,7 +642,7 @@
       "value": 39,
       "target": 42,
       "due": "2027-01-07",
-      "expected_by_now": 24,
+      "expected_by_now": 26,
       "percent_of_target": 92.9,
       "status": "yolunda"
     },
@@ -652,7 +652,7 @@
       "value": 305119,
       "target": 5000,
       "due": "2027-01-07",
-      "expected_by_now": 2903,
+      "expected_by_now": 3065,
       "percent_of_target": 6102.4,
       "status": "yolunda"
     },
@@ -662,7 +662,7 @@
       "value": 163,
       "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 174,
+      "expected_by_now": 184,
       "percent_of_target": 54.3,
       "status": "geride"
     },
@@ -704,28 +704,28 @@
       "value": 180,
       "target": 25000,
       "due": "2027-03-07",
-      "expected_by_now": 5000,
+      "expected_by_now": 5278,
       "percent_of_target": 0.7,
       "status": "geride"
     },
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 274,
+      "value": 271,
       "target": 150,
       "due": "2027-01-07",
-      "expected_by_now": 87,
-      "percent_of_target": 182.7,
+      "expected_by_now": 92,
+      "percent_of_target": 180.7,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 4462,
+      "value": 4731,
       "target": 1000,
       "due": "2027-03-07",
-      "expected_by_now": 200,
-      "percent_of_target": 446.2,
+      "expected_by_now": 211,
+      "percent_of_target": 473.1,
       "status": "yolunda"
     },
     {
@@ -734,7 +734,7 @@
       "value": 1343,
       "target": 250,
       "due": "2027-03-07",
-      "expected_by_now": 50,
+      "expected_by_now": 53,
       "percent_of_target": 537.2,
       "status": "yolunda"
     },
@@ -744,18 +744,18 @@
       "value": 19335,
       "target": 500,
       "due": "2027-03-07",
-      "expected_by_now": 100,
+      "expected_by_now": 106,
       "percent_of_target": 3867.0,
       "status": "yolunda"
     },
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 367,
+      "value": 369,
       "target": 100,
       "due": "2027-03-07",
-      "expected_by_now": 20,
-      "percent_of_target": 367.0,
+      "expected_by_now": 21,
+      "percent_of_target": 369.0,
       "status": "yolunda"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 81.2,
+      "value": 77.7,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -834,16 +834,16 @@
       "value": 1,
       "target": 25,
       "due": "2027-06-07",
-      "expected_by_now": 2,
+      "expected_by_now": 3,
       "percent_of_target": 4.0,
       "status": "geride"
     }
   ],
   "growth_7d": {
     "verified_records": 97,
-    "scientific_publications": 4092,
+    "scientific_publications": 4326,
     "technology_records": 1323,
-    "active_sources": 84,
+    "active_sources": 46,
     "cost_products": 0
   },
   "not_measured": [
@@ -859,7 +859,7 @@
     }
   ],
   "approval_pace": {
-    "bugün": "2026-12-25",
+    "bugün": "2026-12-26",
     "son 7 günde editör onayı (700 tanımı, tekil)": 0,
     "toplam (700 tanımı, tekil, tüm zamanlar)": 15,
     "ayrı satırlar (tüm zamanlar)": {
@@ -867,14 +867,14 @@
       "#170 editör kararları (A1 incelemesi; sayılmaz)": 15
     },
     "veri başlangıcı": "2026-12-06",
-    "verinin kapsadığı gün": 20,
+    "verinin kapsadığı gün": 21,
     "bugün editör onaylı (status_counts)": 15,
     "hedef": 700,
     "hedef tarihi": "2027-01-07",
-    "kalan gün": 13,
-    "gereken haftalık hız": 368.8,
+    "kalan gün": 12,
+    "gereken haftalık hız": 399.6,
     "ölçülen haftalık hız (son 7 gün)": 0,
-    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 368.8; 700 hedefi bu hızla tutmaz"
+    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 399.6; 700 hedefi bu hızla tutmaz"
   },
   "rule": "Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.",
   "publish_enabled": false
