@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -1573,7 +1573,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -3239,7 +3239,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -3281,7 +3281,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/186.pdf",
@@ -3866,7 +3866,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -4645,7 +4645,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
@@ -4729,7 +4729,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agsy.2017.09.006",
@@ -4760,21 +4760,21 @@
           "domain": "sectortarim.com.tr",
           "title": "Sector Tarım: Zirai İlaç ve Gübre Üreticisi",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
-        },
-        {
-          "url": "https://growway.com.tr/",
-          "domain": "growway.com.tr",
-          "title": "Growway Fertilizer - The New Solutions",
-          "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
           "url": "https://lidergubre.com.tr/iletisim/",
           "domain": "lidergubre.com.tr",
           "title": "İletişim – Lider Gübre",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
+          "domain": "sozluk.gov.tr",
+          "title": "TDK - Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5325,7 +5325,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/bityed/article/1862027",
@@ -9754,7 +9754,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/bugday/",
@@ -10548,7 +10548,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.3390/vetsci13121399",
@@ -10572,25 +10572,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "http://damizlik.hastavuk.com.tr/tr/uretim/yem-ve-yem-konsantre/",
+          "domain": "damizlik.hastavuk.com.tr",
+          "title": "Yem ve Yem Konsantre - Hastavuk Damızlık",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        },
+        {
           "url": "https://abaliogluyem.com.tr/urun-kategori/kanatli-yemleri",
           "domain": "abaliogluyem.com.tr",
           "title": "Kanatlı Yemleri - Abalıoğlu Yem",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
           "url": "https://www.cpyem.com.tr/gezen-tavuk-yemi",
           "domain": "cpyem.com.tr",
           "title": "Gezen Tavuk Yemi - CP YEM Üreticinin Her Zaman Yanında",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
-        },
-        {
-          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
-          "domain": "milliyet.com.tr",
-          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
-          "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10992,7 +10992,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/26692",
@@ -12497,7 +12497,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "2379bd368076790d",
@@ -13058,7 +13058,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "2a14fa10bdc5f86b",
@@ -14253,7 +14253,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/kuru-uzum-uretimi/",
@@ -14586,7 +14586,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "3df5c0edadf14a5d",
@@ -15036,6 +15036,71 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "449dba38501318b0",
+      "agrovoc": [
+        "c_12332",
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Precision Nitrogen Management in Maize and Cotton: Canopy-Sensor-Guided Variable-Rate Application, Nitrate Leaching Dynamics, and Slow-Release Fertilizer Performance — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "cotton",
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.71317/kjard.2.12.2026.1303"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.71317/kjard.2.12.2026.1303",
+      "development_title": "Precision Nitrogen Management in Maize and Cotton: Canopy-Sensor-Guided Variable-Rate Application, Nitrate Leaching Dynamics, and Slow-Release Fertilizer Performance",
+      "development_region": "Asya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Precision Nitrogen Management in Maize and Cotton: Canopy-Sensor-Guided Variable-Rate Application, Nitrate Leaching Dynamics, and Slow-Release Fertilizer Performance"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://techagriculture.com.tr/tarla-bitkileri/pamuk",
+          "domain": "techagriculture.com.tr",
+          "title": "Pamuk Gossypium hirsutum L. - TechAgriculture",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        },
+        {
+          "url": "https://www.bitkiprobiyotigi.com.tr/endustriyel/pamuk/",
+          "domain": "bitkiprobiyotigi.com.tr",
+          "title": "Pamuk Yetiştiriciliği ve Gübreleme Programı - Bitki Probiyotiği",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        },
+        {
+          "url": "https://www.serka.gov.tr/assets/upload/dosyalar/pamuk-raporu-baski-onayi.pdf",
+          "domain": "serka.gov.tr",
+          "title": "pamuk yetiştiriciliği, ekonomik analizi ve pamuğa dayalı sanayi ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "44a1b7988b878cc1",
       "type": "practice_absent",
       "title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming — Türkiye karşılığı bulunamadı",
@@ -15327,6 +15392,69 @@
           "title": "Bakan Yumaklı: Bu sene 3 milyon 850 bin tonluk bir üzüm üretimi ...",
           "turkish_domain": true,
           "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "47743562cffe698e",
+      "agrovoc": [
+        "c_3652"
+      ],
+      "type": "practice_absent",
+      "title": "Increasing Environmental Temperature Suppresses Pdp1 and Tβh Expression in Honey Bee (Apis mellifera) Foragers — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "honey"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/stresses0004738344"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/stresses0004738344",
+      "development_title": "Increasing Environmental Temperature Suppresses Pdp1 and Tβh Expression in Honey Bee (Apis mellifera) Foragers",
+      "development_region": "Asya",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "Increasing Environmental Temperature Suppresses Pdp1 and Tβh Expression in Honey Bee (Apis mellifera) Foragers"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://tarcom.com.tr/urunler/yem/bal-yem",
+          "domain": "tarcom.com.tr",
+          "title": "Bal Yem Yem | Senetli & Vadeli Satış - Tarcom",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        },
+        {
+          "url": "https://www.balcilaryem.com.tr/urunler/tumu/",
+          "domain": "balcilaryem.com.tr",
+          "title": "Tüm Ürünler - Balcılar Yem",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
+        },
+        {
+          "url": "https://www.gorkemyem.com.tr/bal-yem",
+          "domain": "gorkemyem.com.tr",
+          "title": "BAL YEM BAL YEM Toptan - Görkem Yem",
+          "turkish_domain": true,
+          "last_seen": "20261226T163607Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17716,7 +17844,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "5f87bf78768e59fd",
@@ -19233,7 +19361,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "672a06ca590b1a33",
@@ -19272,7 +19400,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/691990",
@@ -20437,7 +20565,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "http://muz.gen.tr/",
@@ -20655,7 +20783,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
@@ -21077,28 +21205,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://balikesir.edu.tr/haberler/baunden-dogaya-dost-yenilikci-bal-uretimi-kalitesiyle-dunyanin-en-iyileri-arasinda-202509261620",
           "domain": "balikesir.edu.tr",
           "title": "BAÜN'den Doğaya Dost Yenilikçi Bal Üretimi: Kalitesiyle Dünyanın ...",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/315991",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Arıcılığın Mevcut Durumu ve Bal Üretim Öngörüsü",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
           "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-bal-uretim-haritasi-bal-ureticiligi-nedir-en-cok-hangi-bolgede-yapilir-6310026",
           "domain": "milliyet.com.tr",
           "title": "Bal Üreticiliği Nedir, En Çok Hangi Bölgede Yapılır? - Milliyet",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21865,7 +21993,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://unis.ahievran.edu.tr/yayin-detay/2_E3SsDp8_54/erken-modern-donem-osmanli-cevre-tarihine-yeni-bakislar-aktorel-bir-temsil-olarak-hayvan/pdf=1",
@@ -23219,7 +23347,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "94c93ad5e968a188",
@@ -23944,7 +24072,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.1080/10942912.2022.2087674",
@@ -24335,7 +24463,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.eja.2026.128450",
@@ -24991,7 +25119,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://abaliogluyem.com.tr/urun-kategori/sut-yemleri",
@@ -25723,7 +25851,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.3390/ani16244051",
@@ -26600,7 +26728,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "b80e2d51b28ec99c",
@@ -26933,7 +27061,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/223192",
@@ -27340,7 +27468,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/misir",
@@ -29001,7 +29129,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "c63561296267033e",
@@ -29560,7 +29688,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://myo.adu.edu.tr/cine/webfolders/File/Yeni%20klasor/T%C3%BCrkiye'de%20yeti%C5%9Ftirilen%20ke%C3%A7i%20%C4%B1rklar%C4%B1.pdf",
@@ -29625,7 +29753,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://taluciftligi.com.tr/",
@@ -31952,7 +32080,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://acikders.ankara.edu.tr/pluginfile.php/14654/mod_resource/content/0/%C3%BCz%C3%BCm%20%C3%A7e%C5%9Fitleri.pdf",
@@ -32150,7 +32278,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "f2939740709d65a8",
@@ -32362,7 +32490,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.5219/1941",
@@ -32406,25 +32534,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://anadoluefes.com.tr/gelecegeartideger/tarim/akillitarim",
+          "url": "https://anadoluefes.com.tr/gelecegeartideger/tarim/arpa-hasadi",
           "domain": "anadoluefes.com.tr",
-          "title": "Akıllı Tarım Projesi ile çiftçilerin hayatını kolaylaştırıyoruz",
+          "title": "Arpalarımızın Hasat Zamanı! - Anadolu Efes",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
-          "url": "https://arpa.com.tr/",
-          "domain": "arpa.com.tr",
-          "title": "Arpa Gıda | Doğal ve Verimli Arpa Posası Üreticisi",
+          "url": "https://dergipark.org.tr/tr/download/article-file/1126420",
+          "domain": "dergipark.org.tr",
+          "title": "Tarım Ekonomisi / Agricultural Economy DOI: 10.21597/jist.745370 ...",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         },
         {
-          "url": "https://www.arpa.net.tr/",
+          "url": "https://www.arpa.net.tr/arpa-tarimi",
           "domain": "arpa.net.tr",
-          "title": "ARPA",
+          "title": "Arpa Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261226T133925Z"
+          "last_seen": "20261226T163607Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -33127,7 +33255,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 369,
+    "practice_absent": 371,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
