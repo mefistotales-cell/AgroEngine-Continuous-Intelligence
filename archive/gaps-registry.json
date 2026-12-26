@@ -7427,25 +7427,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/6c0d69a8-030c-43f4-b7a8-8098fa42a856/content",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "i PATATES YETİŞTİRİCİLİĞİ VE BUNUN DÜNYA TARIMINDAKİ ...",
           "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
+          "last_seen": "20261226T003109Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "url": "https://dergipark.org.tr/en/download/article-file/34238",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
           "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
+          "last_seen": "20261226T003109Z"
         },
         {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
+          "url": "https://www.kop.gov.tr/proje/patates-arastirma-enstitusu-arastirma-serasi",
+          "domain": "kop.gov.tr",
+          "title": "Patates Araştırma Enstitüsü Araştırma Serası - Konya Ovası Projesi ...",
           "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
+          "last_seen": "20261226T003109Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -14374,6 +14374,71 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "3cc048b4b0355d12",
+      "agrovoc": [
+        "c_1391",
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Purification Depth Modulates the Immunological Activity of Bovine Milk-derived Extracellular Vesicles: A Comparison Study of Membrane Filtration and Anion Exchange Chromatography — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "cattle",
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11947-026-04704-4"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s11947-026-04704-4",
+      "development_title": "Purification Depth Modulates the Immunological Activity of Bovine Milk-derived Extracellular Vesicles: A Comparison Study of Membrane Filtration and Anion Exchange Chromatography",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Purification Depth Modulates the Immunological Activity of Bovine Milk-derived Extracellular Vesicles: A Comparison Study of Membrane Filtration and Anion Exchange Chromatography"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/472856",
+          "domain": "dogadergi.ksu.edu.tr",
+          "title": "Türkiye'de Sığır Eti Üretimi ve Dış Ticaretinde Son 25 Yıllık Tarımsal ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/pub/suraakademi/article/1406428",
+          "domain": "dergipark.org.tr",
+          "title": "Süt Sığırcılığında Üreticilerin Karşılaştıkları Sorunların Analizi",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/72013_06_13_488503.pdf",
+          "domain": "ulusalsutkonseyi.org.tr",
+          "title": "DÜNYA VE TÜRKİYE'DE - Ulusal Süt Konseyi",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "3d710eca05c53894",
       "agrovoc": [
         "c_14477"
@@ -15171,6 +15236,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "46b6ab96b5265794",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Pre-harvest foliar application of elicitors methyl jasmonate and salicylic acid enhances grape and wine quality across two vintages in the north-western Indo-Gangetic plains — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jspr.2026.103335"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.jspr.2026.103335",
+      "development_title": "Pre-harvest foliar application of elicitors methyl jasmonate and salicylic acid enhances grape and wine quality across two vintages in the north-western Indo-Gangetic plains",
+      "development_region": "Dünya",
+      "development_published": "2026-11-27",
+      "world_titles": [
+        "Pre-harvest foliar application of elicitors methyl jasmonate and salicylic acid enhances grape and wine quality across two vintages in the north-western Indo-Gangetic plains"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/391590",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Üzüm Üretimi ve İhracat Performansı - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://www.dha.com.tr/politika/bakan-yumakli-bu-sene-3-milyon-850-bin-tonluk-bir-uzum-uretimi-gerceklesecek-2948868",
+          "domain": "dha.com.tr",
+          "title": "Bakan Yumaklı: Bu sene 3 milyon 850 bin tonluk bir üzüm üretimi ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "489badde6e5f6c9b",
@@ -17907,25 +18035,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.patates.net.tr/patates",
-          "domain": "patates.net.tr",
-          "title": "Patates",
+          "url": "https://agriline.com.tr/-/patates-tarim-makineleri--c258",
+          "domain": "agriline.com.tr",
+          "title": "Satılık Patates Tarım Makinesi Fiyatları | Agriline Türkiye",
           "turkish_domain": true,
-          "last_seen": "20261222T063743Z"
+          "last_seen": "20261226T003109Z"
         },
         {
-          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "url": "https://www.dedetarim.com.tr/tag/izmir-patates-sokme-makine-ureticisi/",
+          "domain": "dedetarim.com.tr",
+          "title": "İzmir Patates Sökme Makine Üreticisi | Dede Tarım Makinaları İmalatı",
           "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
+          "last_seen": "20261226T003109Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "url": "https://www.linak.com.tr/segmentler/techline/ueruen-deneyimleri/ropa-potato-harvester/",
+          "domain": "linak.com.tr",
+          "title": "ROPA patates hasat makinesi: Hassas hareketler için elektrikli ...",
           "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
+          "last_seen": "20261226T003109Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21212,6 +21340,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "817b13149c600b70",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "Sensing of Highly Toxic Pesticide DCN and Hg(II) by Banana Blossom Waste-Derived Carbon Quantum Dots — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1021/acsfoodscitech.6c00915"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1021/acsfoodscitech.6c00915",
+      "development_title": "Sensing of Highly Toxic Pesticide DCN and Hg(II) by Banana Blossom Waste-Derived Carbon Quantum Dots",
+      "development_region": "Dünya",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "Sensing of Highly Toxic Pesticide DCN and Hg(II) by Banana Blossom Waste-Derived Carbon Quantum Dots"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://muz.gen.tr/",
+          "domain": "muz.gen.tr",
+          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "http://zeytindostu.org.tr/wp-content/uploads/2019/04/Zeytinya%C4%9F%C4%B12.pdf",
+          "domain": "zeytindostu.org.tr",
+          "title": "ZEYTİNYAĞI",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://cdn.mersin.edu.tr/public/bulut/birim_1392/E_Bulten/E-Bulten_ProjePazariOzelSayi.pdf",
+          "domain": "cdn.mersin.edu.tr",
+          "title": "Mersİn Ünİversİtesİ Ar-Ge Proje Pazarı 2024",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "818b2dd6f9650017",
       "agrovoc": [
         "c_11368"
@@ -23948,18 +24139,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.anadolusaglik.org/saglikli-yasam/yulafin-faydalari-nelerdir-yulaf-neye-iyi-gelir",
-          "domain": "anadolusaglik.org",
-          "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
-          "turkish_domain": false,
-          "last_seen": "20261222T182839Z"
+          "url": "http://www.bilecik.edu.tr/tuam/icerik/D%C3%B6rt_Yeni_Yulaf_%C3%87e%C5%9Fidi_%C3%9Cretim_%C4%B0zinli_%C3%87e%C5%9Fit_Listesine_Al%C4%B1nd%C4%B1_297d1",
+          "domain": "bilecik.edu.tr",
+          "title": "Dört Yeni Yulaf Çeşidi Üretim İzinli Çeşit Listesine Alındı",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
         },
         {
-          "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
-          "domain": "etietieti.com",
-          "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
-          "turkish_domain": false,
-          "last_seen": "20261222T182839Z"
+          "url": "https://abp.com.tr/yulaf-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Yulaf Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        },
+        {
+          "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=149440",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "yulafın adaptasyonu",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -25323,7 +25521,31 @@
           "openalex": "https://openalex.org/W7252859736"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://milkon.com.tr/",
+          "domain": "milkon.com.tr",
+          "title": "Milkon Süt ve Gıda Mamulleri San. ve Tic. A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        },
+        {
+          "url": "https://shop.sutis.com.tr/sut-ve-sut-urunleri",
+          "domain": "shop.sutis.com.tr",
+          "title": "Süt ve Süt Ürünleri - Sütiş",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        },
+        {
+          "url": "https://www.bizimtoptan.com.tr/sarkuteri-kahvaltilik/sut-ve-sut-urunleri",
+          "domain": "bizimtoptan.com.tr",
+          "title": "Süt ve Süt Ürünleri & Fiyatları | Bizim Toptan Market",
+          "turkish_domain": true,
+          "last_seen": "20261226T003109Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b510665d29c40821",
@@ -31346,7 +31568,31 @@
           "openalex": "https://openalex.org/W4410368144"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijfaa/article/1350584",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Tescilli Çeltik (Orzya sativa) Çeşitleri, Çeltik Tarım ...",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://harmantohumculuk.com.tr/celtik-tarimi",
+          "domain": "harmantohumculuk.com.tr",
+          "title": "Çeltik Tarımı Harman Tohumculuk",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://www.iletisim.gov.tr/turkce/yerel_basin/detay/hastaliklara-dayanikli-uc-yeni-celtik-cesidi",
+          "domain": "iletisim.gov.tr",
+          "title": "Hastalıklara dayanıklı üç yeni çeltik çeşidi - İletişim Başkanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "f12b68b5b314e51c",
@@ -31424,6 +31670,69 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-26"
+    },
+    {
+      "id": "f2939740709d65a8",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "Utilizing Green Banana Biomass as a Fat Mimetic: Physicochemical and Sensory Properties of Coconut Ice Cream — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1021/acsfoodscitech.6c00733"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1021/acsfoodscitech.6c00733",
+      "development_title": "Utilizing Green Banana Biomass as a Fat Mimetic: Physicochemical and Sensory Properties of Coconut Ice Cream",
+      "development_region": "Dünya",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Utilizing Green Banana Biomass as a Fat Mimetic: Physicochemical and Sensory Properties of Coconut Ice Cream"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Muz%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
+          "domain": "megep.meb.gov.tr",
+          "title": "TARIM TEKNOLOJİSİ MUZ YETİŞTİRİCİLİĞİ - || MEGEP ||",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "http://muz.gen.tr/",
+          "domain": "muz.gen.tr",
+          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        },
+        {
+          "url": "https://mind.alanya.edu.tr/haber/proje-baslangici/",
+          "domain": "mind.alanya.edu.tr",
+          "title": "Muz-AI projesi başladı!",
+          "turkish_domain": true,
+          "last_seen": "20261225T211833Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "f3873712fa35c6ae",
@@ -32337,7 +32646,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 358,
+    "practice_absent": 362,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
