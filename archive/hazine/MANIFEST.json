@@ -2,13 +2,13 @@
  "surum": 1,
  "veritabanlari": {
   "consistency": {
-   "guncelleme": "2026-12-27T02:31:56Z",
+   "guncelleme": "2026-12-27T08:12:07Z",
    "tablolar": {
     "consistency_checks": {
      "bayt": 1815483,
      "ddl": "CREATE TABLE consistency_checks(\"key\" VARCHAR PRIMARY KEY, \"source\" VARCHAR, province VARCHAR, product_code VARCHAR, product_name VARCHAR, product VARCHAR, \"year\" VARCHAR, metric VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, tests JSON, reason VARCHAR, file_sha VARCHAR, checked_at TIMESTAMP);",
      "dosya": "consistency/consistency_checks.parquet",
-     "ozet": "f482435e04b6e3239cd9df4f7d071e0525254d68824bf6088cdd45e5e4677d29",
+     "ozet": "4a1268172f7ae45e1632ff0a225cfde645856f28f7f8715ff1d2c16b0fafed52",
      "satir": 318289
     },
     "consistency_counts": {
@@ -35,7 +35,7 @@
    }
   },
   "research": {
-   "guncelleme": "2026-12-27T03:57:30Z",
+   "guncelleme": "2026-12-27T08:11:30Z",
    "tablolar": {
     "analysis_queue": {
      "bayt": 81399,
@@ -76,7 +76,7 @@
      "bayt": 214708,
      "ddl": "CREATE TABLE comparisons(id VARCHAR, digest VARCHAR, \"type\" VARCHAR, title VARCHAR, metric VARCHAR, subjects JSON, period VARCHAR, turkey_value VARCHAR, world_value VARCHAR, world_region VARCHAR, unit VARCHAR, percent_difference VARCHAR, direction VARCHAR, status VARCHAR, confidence VARCHAR, evidence JSON, evidence_domains INTEGER, cukurova_priority BOOLEAN, first_seen VARCHAR, last_seen VARCHAR, payload JSON, recorded_at TIMESTAMP, PRIMARY KEY(id, digest));",
      "dosya": "research/comparisons.parquet",
-     "ozet": "4ba2437cd8b7cf012a6a8cfd870b4f32ac07d22fb8d9aa71a92e0d352e704c7f",
+     "ozet": "7cc7612edf0c2d14e679b52ea80e2660d756a68fce27556cb67411209f5a7f20",
      "satir": 497
     },
     "cost_doc_progress": {
@@ -94,10 +94,10 @@
      "satir": 2565
     },
     "cross_verifications": {
-     "bayt": 52751,
+     "bayt": 52843,
      "ddl": "CREATE TABLE cross_verifications(\"key\" VARCHAR PRIMARY KEY, \"domain\" VARCHAR, metric VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, unit VARCHAR, \"value\" VARCHAR, status VARCHAR, publishers JSON, sources JSON, spread_pct DOUBLE, \"method\" VARCHAR, checked_at TIMESTAMP, evidence_kind VARCHAR, origins JSON, tolerance_pct DOUBLE, notes JSON, neden VARCHAR, neden_kanit VARCHAR);",
      "dosya": "research/cross_verifications.parquet",
-     "ozet": "a4fee1879cef8e70eee8aa18ab8fcc62b778e32635e3daad2b7fef8bf95ec4f5",
+     "ozet": "53c402a774ef2997122217cd2b0fcca7cec084c8ee1b9a76cab7f39dc7fc2eac",
      "satir": 1189
     },
     "decisions": {
@@ -269,10 +269,10 @@
      "satir": 143
     },
     "target_progress": {
-     "bayt": 14307,
+     "bayt": 14148,
      "ddl": "CREATE TABLE target_progress(\"day\" DATE PRIMARY KEY, report JSON, recorded_at TIMESTAMP);",
      "dosya": "research/target_progress.parquet",
-     "ozet": "c9e5036d9e1146c6ffdd834237c8b8b6cd842679c6e14d26f12106af9fb0ffc2",
+     "ozet": "005fa8dde2da5873f0afcce7409fac328eace655cfd8186249028bdda5765765",
      "satir": 19
     },
     "temizlik_kaydi": {
