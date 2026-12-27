@@ -1609,21 +1609,21 @@
           "domain": "dergipark.org.tr",
           "title": "Patates (Solanum tuberosum L.) Yetiştirilen Toprakların Verimlilik ...",
           "turkish_domain": true,
-          "last_seen": "20261224T132543Z"
+          "last_seen": "20261227T170559Z"
         },
         {
           "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
           "domain": "hektas.com.tr",
           "title": "Türkiye'de Patates Hangi Bölgede Yetişir? - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261224T132543Z"
+          "last_seen": "20261227T170559Z"
         },
         {
           "url": "https://www.dha.com.tr/ekonomi/laysin-patates-tarlalarinda-1-000i-askin-toprak-sesi-kaydi-gerceklestirildi-2997973",
           "domain": "dha.com.tr",
           "title": "Lay's'in patates tarlalarında 1.000'i aşkın toprak sesi kaydı ... - DHA",
           "turkish_domain": true,
-          "last_seen": "20261224T132543Z"
+          "last_seen": "20261227T170559Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -3284,25 +3284,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
+          "url": "http://muz.gen.tr/",
+          "domain": "muz.gen.tr",
+          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
           "url": "https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/186.pdf",
           "domain": "dhgm.meb.gov.tr",
           "title": "National Education - Destek Hizmetleri Genel Müdürlüğü",
           "turkish_domain": true,
-          "last_seen": "20261224T143643Z"
+          "last_seen": "20261227T170559Z"
         },
         {
           "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d22/c081/tbmm22081083.pdf",
           "domain": "www5.tbmm.gov.tr",
           "title": "T. B. M. M. TUTANAK DERGİSİ",
           "turkish_domain": true,
-          "last_seen": "20261224T143643Z"
-        },
-        {
-          "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
-          "turkish_domain": true,
-          "last_seen": "20261221T133843Z"
+          "last_seen": "20261227T170559Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -9757,25 +9757,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
-          "url": "https://bhi.nku.edu.tr/basinyonetim/resim/images/editorresimleri/2177/files/16%20%C3%96zt%C3%BCrk%20ve%20Korkut%202018.pdf",
-          "domain": "bhi.nku.edu.tr",
-          "title": "Ekmeklik Buğday (Triticum aestivum L)'ın Farklı Gelişme ...",
+          "url": "https://asosindex.com.tr/makaleler/469/694893/iklim-degisikligine-bagli-faktorlerle-yuksek-co2-yuksek-sicaklik-ve-kuraklik-deg",
+          "domain": "asosindex.com.tr",
+          "title": "İklim Değişikliğine Bağlı Faktörlerle (Yüksek CO2, Yüksek Sıcaklık ...",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/pub/ataunizfd/article/41009",
           "domain": "dergipark.org.tr",
           "title": "BUĞDAY VE KURAKLIK STRESİ - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/ekonomi/anadolunun-kurak-iklimine-uygun-verimi-yuksek-bugday-cesitleri-gelistiriliyor/4085818",
+          "url": "https://www.aa.com.tr/tr/yesilhat/bilim/anadolunun-kurak-iklimine-uygun-verimi-yuksek-bugday-cesitleri-gelistiriliyor/1831889",
           "domain": "aa.com.tr",
           "title": "Anadolu'nun kurak iklimine uygun, verimi yüksek buğday çeşitleri ...",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -11467,6 +11467,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "1a80b959b9445c02",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Effect of Biofertilizer on Rice Grain Quality and Yield Under Conventional and Reduced Fertilization: A 3‐Year Field Study — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/nzc2.70300"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1002/nzc2.70300",
+      "development_title": "Effect of Biofertilizer on Rice Grain Quality and Yield Under Conventional and Reduced Fertilization: A 3‐Year Field Study",
+      "development_region": "Asya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Effect of Biofertilizer on Rice Grain Quality and Yield Under Conventional and Reduced Fertilization: A 3‐Year Field Study"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://ttk.gov.tr/wp-content/uploads/2026/10/16-Halil-Surek.pdf",
+          "domain": "ttk.gov.tr",
+          "title": "Ülkemizde Çeltik Çeşit Geliştirme ve Çeltik Tohumluk Üretim ...",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://www.celtik.bel.tr/",
+          "domain": "celtik.bel.tr",
+          "title": "Çeltik Belediyesi - Anasayfa",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "1a85223cbbc402ba",
@@ -17397,21 +17460,21 @@
           "domain": "m.star.com.tr",
           "title": "YTÜ'nün serasında dalda yetişen karpuz üretildi | STAR",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
           "url": "https://www.basakekolojik.com.tr/karpuz-yetistiriciligi-nasil-yapilir/",
           "domain": "basakekolojik.com.tr",
           "title": "Karpuz Yetiştiriciliği Nasıl Yapılır? - Başak Ekolojik",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
           "url": "https://www.iletisim.gov.tr/turkce/yerel_basin/detay/antalya-serikte-geri-sayim-basladikarpuz-sezonu-erken-aciliyor",
           "domain": "iletisim.gov.tr",
           "title": "Antalya Serik'te geri sayım başladı: Karpuz sezonu erken açılıyor",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -19466,25 +19529,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
-          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/691990",
-          "domain": "dogadergi.ksu.edu.tr",
-          "title": "Ana Ürün Olarak Yetiştirilen Bazı Soya Fasulyesi (Glycine max. (L ...",
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
-        },
-        {
-          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/38a06752-2431-4e12-9646-6a48e77252f8/content",
-          "domain": "acikerisim.uludag.edu.tr",
-          "title": "SOYA FASULYESİNİN SU-VERİM İLİŞKİLERİ",
-          "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
           "domain": "dergipark.org.tr",
           "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/53447",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Bitkisel Üretim İstatistikleri - 2024 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261227T142938Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -20332,25 +20395,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
-          "url": "https://ipsala.gov.tr/pirinc",
-          "domain": "ipsala.gov.tr",
-          "title": "Çeltik - T.C. İpsala Kaymakamlığı",
-          "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
-        },
-        {
           "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
           "domain": "sozluk.gov.tr",
           "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
         },
         {
           "url": "https://www.celtik.bel.tr/",
           "domain": "celtik.bel.tr",
           "title": "Çeltik Belediyesi - Anasayfa",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261227T142938Z"
+        },
+        {
+          "url": "https://www.celtik.gov.tr/",
+          "domain": "celtik.gov.tr",
+          "title": "Çeltik Kaymakamlığı",
+          "turkish_domain": true,
+          "last_seen": "20261227T142938Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -22395,6 +22458,71 @@
           "title": "\"BİLİMSEL ve TEKNOLOJİK ARAŞTIRMA PROJELERİNİ ...",
           "turkish_domain": true,
           "last_seen": "20261225T174025Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "87f9461bad946134",
+      "agrovoc": [
+        "c_823",
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "EFFECT OF FERMENTED BARLEY FLOUR ADDITION ON NUTRITIVE AND SENSORY PROPERTIES OF WHOLE WHEAT CHAPATTI — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "barley",
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.46662/plantarum.v8i2.202"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.46662/plantarum.v8i2.202",
+      "development_title": "EFFECT OF FERMENTED BARLEY FLOUR ADDITION ON NUTRITIVE AND SENSORY PROPERTIES OF WHOLE WHEAT CHAPATTI",
+      "development_region": "Asya",
+      "development_published": "2026-12-15",
+      "world_titles": [
+        "EFFECT OF FERMENTED BARLEY FLOUR ADDITION ON NUTRITIVE AND SENSORY PROPERTIES OF WHOLE WHEAT CHAPATTI"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://hektas.com.tr/blog/bug-day-ne-zaman-ekilir-ve-hasat-edilir",
+          "domain": "hektas.com.tr",
+          "title": "Buğday Ne Zaman Ekilir ve Hasat Edilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://todab.org.tr/files/BUGDAY%20VE%20ARPA%20TARIMI/B%C3%B6l%C3%BCm-4.pdf",
+          "domain": "todab.org.tr",
+          "title": "BUĞDAY VE ARPA EKİMİ 4 - TODAB",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/53447",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Bitkisel Üretim İstatistikleri - 2024 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -25252,21 +25380,21 @@
           "domain": "abaliogluyem.com.tr",
           "title": "Süt Yemleri - Abalıoğlu Yem",
           "turkish_domain": true,
-          "last_seen": "20261224T143643Z"
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://agrobal.com.tr/urun-kategori/sut-grubu-yemler/2",
+          "domain": "agrobal.com.tr",
+          "title": "Süt Yemi – Süt Grubu Yemler | Agrobal Yem",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
         },
         {
           "url": "https://emekyem.com.tr/sut-yemleri/",
           "domain": "emekyem.com.tr",
           "title": "Süt Yemleri - Emek Yem",
           "turkish_domain": true,
-          "last_seen": "20261224T143643Z"
-        },
-        {
-          "url": "https://www.camli.com.tr/",
-          "domain": "camli.com.tr",
-          "title": "Çamlı Yem",
-          "turkish_domain": true,
-          "last_seen": "20261224T143643Z"
+          "last_seen": "20261227T170559Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -25485,6 +25613,69 @@
           "title": "Avokado Nasıl Yetiştirilir? - Tropichall Üreticiden Tüketiciye",
           "turkish_domain": true,
           "last_seen": "20261223T220824Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "adad59454f8243ef",
+      "agrovoc": [
+        "c_3652"
+      ],
+      "type": "practice_absent",
+      "title": "Melissopalynological characterization and variation in pollen composition of Apis mellifera honey from June and August harvests in Ensenada, Baja California, Mexico — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "honey"
+      ],
+      "evidence": [
+        "https://doi.org/10.1080/01916122.2026.2771909"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1080/01916122.2026.2771909",
+      "development_title": "Melissopalynological characterization and variation in pollen composition of Apis mellifera honey from June and August harvests in Ensenada, Baja California, Mexico",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "Melissopalynological characterization and variation in pollen composition of Apis mellifera honey from June and August harvests in Ensenada, Baja California, Mexico"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/315991",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Arıcılığın Mevcut Durumu ve Bal Üretim Öngörüsü",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/bal-uretim-ve-paketleme-tesisi-fizibilite-raporu.pdf",
+          "domain": "kalkinmakutuphanesi.gov.tr",
+          "title": "BAL PAKETLEME TESİSİ YATIRIM FİZİBİLİTESİ",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-bal-uretim-haritasi-bal-ureticiligi-nedir-en-cok-hangi-bolgede-yapilir-6310026",
+          "domain": "milliyet.com.tr",
+          "title": "Bal Üreticiliği Nedir, En Çok Hangi Bölgede Yapılır? - Milliyet",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -32747,6 +32938,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "f5f13e28f79e0417",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Corn Sprout Powder‐Induced Modulation of Physicochemical Properties, Microbial Dynamics, Sensory Attributes, Amino Acid Profiles, and In Vitro Starch Hydrolysis in Co‐Fermented Tempeh — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/fsn3.72750"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1002/fsn3.72750",
+      "development_title": "Corn Sprout Powder‐Induced Modulation of Physicochemical Properties, Microbial Dynamics, Sensory Attributes, Amino Acid Profiles, and In Vitro Starch Hydrolysis in Co‐Fermented Tempeh",
+      "development_region": "Asya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Corn Sprout Powder‐Induced Modulation of Physicochemical Properties, Microbial Dynamics, Sensory Attributes, Amino Acid Profiles, and In Vitro Starch Hydrolysis in Co‐Fermented Tempeh"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://islamansiklopedisi.org.tr/misir",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "MISIR - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://tubitak.gov.tr/tr/duyuru/sebze-misir-ve-aycicegi-tohumculugunda-iklim-degisikligine-uyumlu-yeni-hatcesit-ve-anaclarin-gelistirilmesi-cagrisi-acildi",
+          "domain": "tubitak.gov.tr",
+          "title": "Sebze, Mısır ve Ayçiçeği Tohumculuğunda İklim Değişikliğine ...",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/",
+          "domain": "dekalb.com.tr",
+          "title": "Anasayfa Mısır Kanola Ayçiçeği Tohumları | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261227T170559Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "f845bd00d60ce3f2",
       "type": "practice_absent",
       "title": "BioLumic and rice institute field-test technology for climate-smart production — Türkiye karşılığı bulunamadı",
@@ -33381,7 +33635,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 373,
+    "practice_absent": 377,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
