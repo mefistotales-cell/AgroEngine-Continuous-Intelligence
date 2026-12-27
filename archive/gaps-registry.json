@@ -9757,25 +9757,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abp.com.tr/bugday/",
-          "domain": "abp.com.tr",
-          "title": "Buğday – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz Cihazları",
+          "url": "https://bhi.nku.edu.tr/basinyonetim/resim/images/editorresimleri/2177/files/16%20%C3%96zt%C3%BCrk%20ve%20Korkut%202018.pdf",
+          "domain": "bhi.nku.edu.tr",
+          "title": "Ekmeklik Buğday (Triticum aestivum L)'ın Farklı Gelişme ...",
           "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
+          "last_seen": "20261227T112854Z"
         },
         {
-          "url": "https://asosindex.com.tr/makaleler/469/694893/iklim-degisikligine-bagli-faktorlerle-yuksek-co2-yuksek-sicaklik-ve-kuraklik-deg",
-          "domain": "asosindex.com.tr",
-          "title": "İklim Değişikliğine Bağlı Faktörlerle (Yüksek CO2, Yüksek Sıcaklık ...",
+          "url": "https://dergipark.org.tr/tr/pub/ataunizfd/article/41009",
+          "domain": "dergipark.org.tr",
+          "title": "BUĞDAY VE KURAKLIK STRESİ - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
+          "last_seen": "20261227T112854Z"
         },
         {
-          "url": "https://hektas.com.tr/blog/bugday-yetistiriciligine-dair-her-sey",
-          "domain": "hektas.com.tr",
-          "title": "Buğday Yetiştiriciliği: Ekimden Hasada Kapsamlı Rehber",
+          "url": "https://www.aa.com.tr/tr/ekonomi/anadolunun-kurak-iklimine-uygun-verimi-yuksek-bugday-cesitleri-gelistiriliyor/4085818",
+          "domain": "aa.com.tr",
+          "title": "Anadolu'nun kurak iklimine uygun, verimi yüksek buğday çeşitleri ...",
           "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
+          "last_seen": "20261227T112854Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -12321,28 +12321,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/223192",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261223T060743Z"
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
         },
         {
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261223T060743Z"
-        },
-        {
-          "url": "https://www.osmaniye.gov.tr/basinda-osmaniye-yer-fistigi",
-          "domain": "osmaniye.gov.tr",
-          "title": "Basında Osmaniye Yer Fıstığı",
-          "turkish_domain": true,
-          "last_seen": "20261223T060743Z"
+          "last_seen": "20261227T112854Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -17354,6 +17354,69 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "599c4e735fe803d7",
+      "agrovoc": [
+        "c_15277"
+      ],
+      "type": "practice_absent",
+      "title": "A Preliminary Study of Earthworm Addition to Straw-Amended Soil and Its Effects on Soil Prokaryotic Communities, Fusarium Wilt Incidence, and Watermelon Productivity Under Continuous Greenhouse Cropping — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "watermelon"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/microorganisms0004739401"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/microorganisms0004739401",
+      "development_title": "A Preliminary Study of Earthworm Addition to Straw-Amended Soil and Its Effects on Soil Prokaryotic Communities, Fusarium Wilt Incidence, and Watermelon Productivity Under Continuous Greenhouse Cropping",
+      "development_region": "Asya",
+      "development_published": "2026-12-24",
+      "world_titles": [
+        "A Preliminary Study of Earthworm Addition to Straw-Amended Soil and Its Effects on Soil Prokaryotic Communities, Fusarium Wilt Incidence, and Watermelon Productivity Under Continuous Greenhouse Cropping"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://m.star.com.tr/yasm/ytunun-serasinda-dalda-yetisen-karpuz-uretildi-haber-765674/",
+          "domain": "m.star.com.tr",
+          "title": "YTÜ'nün serasında dalda yetişen karpuz üretildi | STAR",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://www.basakekolojik.com.tr/karpuz-yetistiriciligi-nasil-yapilir/",
+          "domain": "basakekolojik.com.tr",
+          "title": "Karpuz Yetiştiriciliği Nasıl Yapılır? - Başak Ekolojik",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://www.iletisim.gov.tr/turkce/yerel_basin/detay/antalya-serikte-geri-sayim-basladikarpuz-sezonu-erken-aciliyor",
+          "domain": "iletisim.gov.tr",
+          "title": "Antalya Serik'te geri sayım başladı: Karpuz sezonu erken açılıyor",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "5b8389c5fef05eec",
       "agrovoc": [
         "c_1391"
@@ -19407,21 +19470,21 @@
           "domain": "dogadergi.ksu.edu.tr",
           "title": "Ana Ürün Olarak Yetiştirilen Bazı Soya Fasulyesi (Glycine max. (L ...",
           "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/38a06752-2431-4e12-9646-6a48e77252f8/content",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "SOYA FASULYESİNİN SU-VERİM İLİŞKİLERİ",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
           "domain": "dergipark.org.tr",
           "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
-        },
-        {
-          "url": "https://search.trdizin.gov.tr/tr/yayin/detay/365019",
-          "domain": "search.trdizin.gov.tr",
-          "title": "Türkiye'de İkinci Ürün Soya (Glycine max L. Merrill) Yetiştirmeye…",
-          "turkish_domain": true,
-          "last_seen": "20261224T084449Z"
+          "last_seen": "20261227T112854Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -20228,6 +20291,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "6d5f6b79c58345bd",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Rice production modernisation of farm households and related factors: A case study in Hue city, Vietnam — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.31276/vjst.2026.4274"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.31276/vjst.2026.4274",
+      "development_title": "Rice production modernisation of farm households and related factors: A case study in Hue city, Vietnam",
+      "development_region": "Asya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Rice production modernisation of farm households and related factors: A case study in Hue city, Vietnam"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://ipsala.gov.tr/pirinc",
+          "domain": "ipsala.gov.tr",
+          "title": "Çeltik - T.C. İpsala Kaymakamlığı",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        },
+        {
+          "url": "https://www.celtik.bel.tr/",
+          "domain": "celtik.bel.tr",
+          "title": "Çeltik Belediyesi - Anasayfa",
+          "turkish_domain": true,
+          "last_seen": "20261227T112854Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6dc709348a4ed682",
@@ -33255,7 +33381,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 371,
+    "practice_absent": 373,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
