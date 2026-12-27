@@ -39,13 +39,13 @@
     }
   },
   "metrics": {
-    "scientific_publications": 6789,
+    "scientific_publications": 6890,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19735,
+    "scientific_publications_eksik_kunye": 19634,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19735,
+        "atıf": 19634,
         "yıl": 489
       },
       "technology": {}
@@ -58,7 +58,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 382,
+    "comparisons": 384,
     "tuik_series": {
       "auto": 195874,
       "dairy": 1201,
@@ -721,11 +721,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 6789,
+      "value": 6890,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 222,
-      "percent_of_target": 678.9,
+      "percent_of_target": 689.0,
       "status": "yolunda"
     },
     {
@@ -751,11 +751,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 382,
+      "value": 384,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 22,
-      "percent_of_target": 382.0,
+      "percent_of_target": 384.0,
       "status": "yolunda"
     },
     {
@@ -841,7 +841,7 @@
   ],
   "growth_7d": {
     "verified_records": 157,
-    "scientific_publications": 6384,
+    "scientific_publications": 6485,
     "technology_records": 1323,
     "active_sources": 45,
     "cost_products": 0
