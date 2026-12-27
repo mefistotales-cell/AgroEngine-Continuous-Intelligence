@@ -1,15 +1,15 @@
 {
   "day": "2026-12-27",
   "status_counts": {
-    "aday": 36462,
-    "künye": 25819,
+    "aday": 36512,
+    "künye": 25975,
     "doğrulandı": 212,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 28642,
-      "künye": 25819,
+      "aday": 28690,
+      "künye": 25975,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2553
+      "aday": 2555
     }
   },
   "metrics": {
-    "scientific_publications": 6027,
+    "scientific_publications": 6158,
     "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19742,
+    "scientific_publications_eksik_kunye": 19762,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19742,
-        "yıl": 449
+        "atıf": 19762,
+        "yıl": 454
       },
       "technology": {}
     },
@@ -157,8 +157,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 270,
-    "cycle_success_rate": 73.8,
-    "_cycles": 103,
+    "cycle_success_rate": 74.0,
+    "_cycles": 104,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,9 +166,9 @@
     "duplicate_rate": 0.23,
     "duplicate_rate_eski_yontem": 0.15,
     "duplicate_detail": {
-      "satır": 629067,
-      "tekil": 627622,
-      "mükerrer": 1445,
+      "satır": 629270,
+      "tekil": 627820,
+      "mükerrer": 1450,
       "çelişkili_anahtar": 271,
       "çelişkiler": [
         {
@@ -414,11 +414,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 54400,
-          "tekil": 54161,
-          "mükerrer": 239,
+          "satır": 54603,
+          "tekil": 54359,
+          "mükerrer": 244,
           "çelişkili anahtar": 0,
-          "oran": 0.44
+          "oran": 0.45
         },
         "livestock_records": {
           "satır": 18792,
@@ -721,11 +721,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 6027,
+      "value": 6158,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 222,
-      "percent_of_target": 602.7,
+      "percent_of_target": 615.8,
       "status": "yolunda"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 73.8,
+      "value": 74.0,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -841,7 +841,7 @@
   ],
   "growth_7d": {
     "verified_records": 144,
-    "scientific_publications": 5622,
+    "scientific_publications": 5753,
     "technology_records": 1323,
     "active_sources": 45,
     "cost_products": 0
