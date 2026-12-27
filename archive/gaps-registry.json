@@ -12601,7 +12601,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11250-026-05522-8",
@@ -26856,28 +26856,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
-          "url": "http://www.itimatsut.com.tr/",
-          "domain": "itimatsut.com.tr",
-          "title": "Anasayfa - İtimat Süt",
+          "url": "https://aa.com.tr/tr/ekonomi/uretici-birlikleri-yeni-cig-sut-sozlesmelerinden-memnun/4171559",
+          "domain": "aa.com.tr",
+          "title": "Üretici birlikleri yeni çiğ süt sözleşmelerinden memnun",
           "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
+          "last_seen": "20261226T231928Z"
         },
         {
-          "url": "https://www.esk.gov.tr/tr/10904/Sut-nedir",
-          "domain": "esk.gov.tr",
-          "title": "Süt nedir? - Süt ve Süt Ürünleri ile İlgili Bilmek İstedikleriniz - Et ...",
+          "url": "https://dergipark.org.tr/tr/pub/tead/article/1434176",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'nin Süt ve Süt Ürünleri Dış Ticaretinde Karşılaştırmalı ...",
           "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
+          "last_seen": "20261226T231928Z"
         },
         {
-          "url": "https://www.pinar.com.tr/urunler/detay-sut/Pinar-Sut-Urunleri/591/432/0",
-          "domain": "pinar.com.tr",
-          "title": "Yağlı Süt - PINAR",
+          "url": "https://veriportali.tuik.gov.tr/tr/press/58170",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Çiğ Süt Üretim İstatistikleri - 2025 - Veri Portalı - TÜİK",
           "turkish_domain": true,
-          "last_seen": "20261222T182839Z"
+          "last_seen": "20261226T231928Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
