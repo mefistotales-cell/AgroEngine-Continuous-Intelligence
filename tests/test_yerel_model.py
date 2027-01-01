@@ -147,3 +147,26 @@ def test_kurulum_paket_kilidini_bekler():
     kur = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
     satirlar = [x for x in kur.splitlines() if re.search(r"^\s*apt-get .*\b(install|upgrade)\b", x)]
     assert len(satirlar) >= 6 and all("-o DPkg::Lock::Timeout=600 " in x for x in satirlar)
+
+
+@pytest.mark.parametrize("cikis, beklenen", [
+    (0, ["1800 MODEL_ORDER=yerel YEREL_MODEL=1", "2400 MODEL_ORDER=yerel YEREL_MODEL=1", "2400 1 MODEL_ORDER=yerel YEREL_MODEL=1"]),
+    (3, ["600", "800", "900 5"]),
+])
+def test_kota_dolunca_bekci_havuz_yenilik_yerel_modele_gecer(tmp_path, cikis, beklenen):
+    """1 Ocak 2027: DeepSeek taban altında ve NanoGPT haftalık sınırı doluyken bilgi bekçisi, araştırma havuzu ve yenilik takibi
+    de yerel modele geçer; ücretli sağlayıcı açıkken süreler ve işçi sayısı eskisi gibi kalır."""
+    dongu = (ROOT / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    bir = dongu[dongu.index('YAZI_SIRASI="${YAZI_SIRASI'):dongu.index("# Talep masası (22 Aralık 2026; her")]
+    satirlar = [x for x in dongu.splitlines() if x.startswith(("step bilgi_bekcisi ", "step arastirma_havuzu ", "step yenilik_takibi "))]
+    assert len(satirlar) == 3 and all('"${KISA_ORTAM[@]}"' in x for x in satirlar), satirlar
+    assert '--isci "$YENILIK_ISCI"' in dongu
+    py = tmp_path / "py"
+    py.write_text(f"#!/bin/sh\nexit {cikis}\n")
+    py.chmod(0o755)
+    son = ('\necho "$BEKCI_SURE" "${KISA_ORTAM[@]}"\necho "$HAVUZ_SURE" "${KISA_ORTAM[@]}"\n'
+           'echo "$YENILIK_SURE" "$YENILIK_ISCI" "${KISA_ORTAM[@]}"\n')
+    s = subprocess.run(["bash", "-c", f"set -uo pipefail\nPY={py} OUT={tmp_path} RUN={tmp_path}\n" + bir + son],
+                       capture_output=True, text=True, timeout=30, env={"PATH": os.environ["PATH"]})
+    assert s.returncode == 0, s.stderr
+    assert [" ".join(x.split()) for x in s.stdout.splitlines()] == beklenen, s.stdout

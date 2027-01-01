@@ -347,9 +347,13 @@ def test_surenin_sonunda_yeni_konuya_baslanmaz(kur, monkeypatch):
 def test_dongu_kesme_siniri_adimin_suresinden_genis():
     import re
     from pathlib import Path
-    satir = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8").split("step arastirma_havuzu ")[1][:400]
-    kesme, butce = int(re.search(r"timeout (\d+)", satir)[1]), int(re.search(r"--butce-sn (\d+)", satir)[1])
-    assert kesme - butce >= 250, "son çağrı (90 sn cevap + 65 sn hız sınırı beklemesi + 90 sn yeniden deneme) sığmalı"
+    dongu = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    satir = dongu.split("step arastirma_havuzu ")[1][:400]
+    butce = int(re.search(r"--butce-sn (\d+)", satir)[1])
+    sure = re.search(r'timeout (\d+|"\$HAVUZ_SURE")', satir)[1]
+    # 1 Ocak 2027: süre değişkense iki değeri de (ücretli sağlayıcı açık ve yerel model) sınanır.
+    kesmeler = [int(sure)] if sure.isdigit() else [int(x) for x in re.findall(r"HAVUZ_SURE=(\d+)", dongu)]
+    assert kesmeler and all(k - butce >= 250 for k in kesmeler), "son çağrı (90 sn cevap + 65 sn hız sınırı beklemesi + 90 sn yeniden deneme) sığmalı"
 
 
 def test_yeni_fikir_kaydedilir_sinanir_ve_sonraki_uretime_girer(kur):

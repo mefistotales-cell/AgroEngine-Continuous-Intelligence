@@ -233,6 +233,45 @@ def _history(provider, since):
                           [provider, since]).fetchall()
 
 
+# NanoGPT 402 beklemesi (1 Ocak 2027): döngünün kullanım kaydında NanoGPT 31 Aralık 14:54 UTC'de HTTP 402 aldı ve 24 saat
+# bekletildi; oysa aynı anahtar 31 Aralık 16:28 UTC ve 20 UTC saatinde döngü dışındaki kayıtta başarılı cevap vermişti. 1 Ocak ~08:51 UTC'de
+# abonelik kullanım ucu (salt okunur GET) haftalık sayacı 60.019.492 / 60.000.000 gösterirken "subscriptionRequestsPermitted": true
+# ve "subscriptionQuotaAvailable": true dedi. 402 beklemesi bu yüzden NanoGPT için canlı kullanım ucuna sorulur: paket isteği
+# açıksa bekleme kalkar. Uç okunamazsa ya da istek kapalıysa 24 saatlik bekleme sürer. Aynı süreçte yeni bir 402 görülürse
+# uç yeniden sorulmaz; bekleme kalır. Yanıt 5 dakika bellekte tutulur. Test sırasında ağa çıkılmaz.
+NANOGPT_HESABI = ("nanogpt", *PAKET_DENETCILERI)
+NANOGPT_KULLANIM_URL = md.NANOGPT_URL + "/usage"
+NANOGPT_KULLANIM_SN = 300
+_NANOGPT_KULLANIM: dict = {"zaman": None, "acik": None}
+_NANOGPT_402_SURECTE: set = set()
+
+
+def nanogpt_paket_acik(get=None) -> bool:
+    """NanoGPT aboneliği şu an paket isteğine izin veriyor mu? Salt okunur kullanım ucu; token harcamaz. Okunamazsa False."""
+    import time as _t
+    simdi = _t.monotonic()
+    if get is None and _NANOGPT_KULLANIM["zaman"] is not None and simdi - _NANOGPT_KULLANIM["zaman"] < NANOGPT_KULLANIM_SN:
+        return bool(_NANOGPT_KULLANIM["acik"])
+    key = os.environ.get("NANOGPT_API_KEY")
+    if not key or (get is None and os.environ.get("PYTEST_CURRENT_TEST")):
+        return False
+    try:
+        if get is None:
+            import urllib.request
+            req = urllib.request.Request(NANOGPT_KULLANIM_URL, headers={"Authorization": "Bearer " + key, "User-Agent": "AgroEngine"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                veri = json.loads(r.read(200_000))
+        else:
+            veri = get()
+        yon = veri.get("routing") or {}
+        acik = veri.get("active") is True and (yon.get("subscriptionRequestsPermitted") is True or yon.get("subscriptionQuotaAvailable") is True)
+    except Exception:
+        acik = False
+    if get is None:
+        _NANOGPT_KULLANIM.update(zaman=simdi, acik=acik)
+    return bool(acik)
+
+
 def cooling(provider, now=None):
     """Sağlayıcı beklemedeyse (bitiş zamanı, neden) döndürür; son hesap düzeyi engelden sonra başarı varsa None."""
     now = _naive(now or datetime.now(timezone.utc))
@@ -242,7 +281,12 @@ def cooling(provider, now=None):
             return None
         until = block_until(error, _naive(ts))
         if until:
-            return (until, _neden(error)) if until > now else None
+            if until <= now:
+                return None
+            if (provider in NANOGPT_HESABI and _neden(error) == "HTTP 402 ödeme" and provider not in _NANOGPT_402_SURECTE
+                    and nanogpt_paket_acik()):
+                return None
+            return (until, _neden(error))
         if kesinti is not None and ERISIM_HATASI.search((error or "").strip()):
             kesinti, son = kesinti + 1, son or _naive(ts)
             if kesinti >= KESINTI_SAYISI and son + timedelta(minutes=KESINTI_DK) > now:
@@ -257,6 +301,8 @@ def record(provider, ok, error=None):
     row = {"ts": now.isoformat(), "day": now.date().isoformat(), "provider": provider,
            "model": md.LAST_MODEL.get(provider, "belirsiz"), "ok": ok, "error": (error or "")[:300]}
     USAGE.append(row)
+    if not ok and provider in NANOGPT_HESABI and "402" in HTTP_CODE.findall(error or ""):
+        _NANOGPT_402_SURECTE.add(provider)
     db = _db()
     if db is not None:
         with closing(db):

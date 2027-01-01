@@ -128,3 +128,57 @@ def test_istek_ve_cevap(monkeypatch, capsys):
     for bozuk in ({}, {"choices": [{"message": {"content": "metin"}}]}):
         with pytest.raises(RuntimeError):
             md.nanogpt({}, post=lambda *a, **k: bozuk)
+
+
+def _nano_402(monkeypatch, tmp_path, provider="nanogpt"):
+    monkeypatch.setenv("MODEL_USAGE_DB", str(tmp_path / "kullanim.duckdb"))
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    monkeypatch.setattr(r, "_NANOGPT_402_SURECTE", set())
+    monkeypatch.setattr(r, "_NANOGPT_KULLANIM", {"zaman": None, "acik": None})
+    r.record(provider, False, "Model çağrısı başarısız: HTTP 402 Insufficient balance")
+    # kayıt bu süreçte yeni 402 sayılır; önceki süreçten kalan 402'yi sınamak için iz silinir
+    r._NANOGPT_402_SURECTE.clear()
+
+
+@pytest.mark.parametrize("provider", ["nanogpt", "nanogpt_denetci", "nanogpt_denetci2"])
+def test_nanogpt_402_beklemesi_paket_istegi_aciksa_kalkar(monkeypatch, tmp_path, provider):
+    """1 Ocak 2027: NanoGPT 402 ile 24 saat bekletiliyordu; abonelik kullanım ucu paket isteğine izin veriyorsa bekleme kalkar."""
+    _nano_402(monkeypatch, tmp_path, provider)
+    monkeypatch.setattr(r, "nanogpt_paket_acik", lambda get=None: True)
+    assert r.cooling(provider) is None
+
+
+def test_nanogpt_402_beklemesi_paket_kapaliysa_ya_da_okunamazsa_surer(monkeypatch, tmp_path):
+    _nano_402(monkeypatch, tmp_path)
+    monkeypatch.setattr(r, "nanogpt_paket_acik", lambda get=None: False)
+    bekleme = r.cooling("nanogpt")
+    assert bekleme is not None and bekleme[1] == "HTTP 402 ödeme"
+
+
+def test_ayni_surecte_yeni_402_gorulunce_uc_yeniden_sorulmaz(monkeypatch, tmp_path):
+    _nano_402(monkeypatch, tmp_path)
+    monkeypatch.setattr(r, "nanogpt_paket_acik", lambda get=None: True)
+    assert r.cooling("nanogpt") is None
+    r.record("nanogpt", False, "Model çağrısı başarısız: HTTP 402 Insufficient balance")
+    assert r.cooling("nanogpt") is not None
+
+
+def test_deepseek_402_beklemesi_nanogpt_ucuna_bakmaz(monkeypatch, tmp_path):
+    monkeypatch.setenv("MODEL_USAGE_DB", str(tmp_path / "kullanim.duckdb"))
+    monkeypatch.setattr(r, "nanogpt_paket_acik", lambda get=None: True)
+    r.record("mistral", False, "Model çağrısı başarısız: HTTP 402 Insufficient balance")
+    assert r.cooling("mistral") is not None
+
+
+def test_kullanim_ucu_yorumu(monkeypatch):
+    monkeypatch.setenv("NANOGPT_API_KEY", "gizli")
+    acik = {"active": True, "routing": {"subscriptionRequestsPermitted": True, "subscriptionQuotaAvailable": True}}
+    kapali = {"active": True, "routing": {"subscriptionRequestsPermitted": False, "subscriptionQuotaAvailable": False}}
+    assert r.nanogpt_paket_acik(get=lambda: acik) is True
+    assert r.nanogpt_paket_acik(get=lambda: kapali) is False
+    assert r.nanogpt_paket_acik(get=lambda: {"active": False, "routing": {"subscriptionRequestsPermitted": True}}) is False
+
+    def bozuk():
+        raise OSError("ağ")
+    assert r.nanogpt_paket_acik(get=bozuk) is False
+
