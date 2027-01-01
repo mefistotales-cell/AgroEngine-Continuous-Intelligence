@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -1188,21 +1188,21 @@
           "domain": "dhgm.meb.gov.tr",
           "title": "National Education - Destek Hizmetleri Genel Müdürlüğü",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d22/c081/tbmm22081083.pdf",
           "domain": "www5.tbmm.gov.tr",
           "title": "T. B. M. M. TUTANAK DERGİSİ",
           "turkish_domain": true,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://maktabkhooneh.org/mag/wp-content/uploads/2020/10/Turkish-vocabulary-for-English-speakers-9000-words-1.pdf",
           "domain": "maktabkhooneh.org",
           "title": "Turkish Vocabulary for English speakers 9000 words",
           "turkish_domain": false,
-          "last_seen": "20261223T134115Z"
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -1605,25 +1605,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/1276953",
-          "domain": "dergipark.org.tr",
-          "title": "Patates (Solanum tuberosum L.) Yetiştirilen Toprakların Verimlilik ...",
+          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2025%20%C3%9Cr%C3%BCn%20Raporu/Patates%20%C3%9Cr%C3%BCn%20Raporu%202025-415%20TEPGE.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "PATATES ÜRÜN RAPORU 2025 - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261227T170559Z"
+          "last_seen": "20261231T232002Z"
         },
         {
           "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
           "domain": "hektas.com.tr",
           "title": "Türkiye'de Patates Hangi Bölgede Yetişir? - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261227T170559Z"
+          "last_seen": "20261231T232002Z"
         },
         {
           "url": "https://www.dha.com.tr/ekonomi/laysin-patates-tarlalarinda-1-000i-askin-toprak-sesi-kaydi-gerceklestirildi-2997973",
           "domain": "dha.com.tr",
           "title": "Lay's'in patates tarlalarında 1.000'i aşkın toprak sesi kaydı ... - DHA",
           "turkish_domain": true,
-          "last_seen": "20261227T170559Z"
+          "last_seen": "20261231T232002Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -3239,7 +3239,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -3281,26 +3281,26 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
-        {
-          "url": "http://muz.gen.tr/",
-          "domain": "muz.gen.tr",
-          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
-          "turkish_domain": true,
-          "last_seen": "20261227T170559Z"
-        },
         {
           "url": "https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/186.pdf",
           "domain": "dhgm.meb.gov.tr",
           "title": "National Education - Destek Hizmetleri Genel Müdürlüğü",
           "turkish_domain": true,
-          "last_seen": "20261227T170559Z"
+          "last_seen": "20270101T030838Z"
         },
         {
           "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d22/c081/tbmm22081083.pdf",
           "domain": "www5.tbmm.gov.tr",
           "title": "T. B. M. M. TUTANAK DERGİSİ",
+          "turkish_domain": true,
+          "last_seen": "20270101T030838Z"
+        },
+        {
+          "url": "http://muz.gen.tr/",
+          "domain": "muz.gen.tr",
+          "title": "Muz.Gen.TR – Kalkınmak için dış borç ve ithalat değil.. İnadına Üretim",
           "turkish_domain": true,
           "last_seen": "20261227T170559Z"
         }
@@ -3866,7 +3866,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -4645,28 +4645,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
           "domain": "emekyem.com.tr",
           "title": "Büyükbaş Yemleri - Emek Yem",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20270101T030838Z"
         },
         {
           "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
           "domain": "kayseriyem.com.tr",
           "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20270101T030838Z"
         },
         {
-          "url": "https://www.cpyem.com.tr/buyukbas-besi-yemleri",
-          "domain": "cpyem.com.tr",
-          "title": "Besi Yemleri - CP YEM Üreticinin Her Zaman Yanında",
+          "url": "https://reva.rtmtarim.com.tr/urunler/buyukbas-hayvan-yemleri",
+          "domain": "reva.rtmtarim.com.tr",
+          "title": "Büyükbaş Hayvan Yemleri - Reva Yem",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20270101T030838Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -4729,7 +4729,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agsy.2017.09.006",
@@ -5325,28 +5325,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/pub/bityed/article/1862027",
-          "domain": "dergipark.org.tr",
-          "title": "Damla Sulama Koşullarında Farklı Sulama Düzeylerinin IMI Özellikli ...",
+          "url": "https://islamansiklopedisi.org.tr/celtik",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "ÇELTİK - TDV İslâm Ansiklopedisi",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20270101T030838Z"
         },
         {
-          "url": "https://iupress.istanbul.edu.tr/journal/hturcicum/article/turkiyenin-tarimsal-yabanci-ot-florasi-tahillar?id=1134038",
-          "domain": "iupress.istanbul.edu.tr",
-          "title": "Türkiye'nin Tarımsal Yabancı Ot Florası: Tahıllar",
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20270101T030838Z"
         },
         {
-          "url": "https://www.busrayigit.av.tr/makale-detay.php?seo=trakyada-celtik-ekimi-yasal-mesafesi-degisti-mi-3039-sayili-kanun-ve-komisyon-izin-rehberi",
-          "domain": "busrayigit.av.tr",
-          "title": "Trakya'da Çeltik Ekimi Yasal Mesafesi Değişti mi? 3039 Sayılı ...",
+          "url": "https://www.celtik.bel.tr/",
+          "domain": "celtik.bel.tr",
+          "title": "Çeltik Belediyesi - Anasayfa",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20270101T030838Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -7427,25 +7427,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/6c0d69a8-030c-43f4-b7a8-8098fa42a856/content",
-          "domain": "acikerisim.uludag.edu.tr",
-          "title": "i PATATES YETİŞTİRİCİLİĞİ VE BUNUN DÜNYA TARIMINDAKİ ...",
+          "url": "https://arastirma.tarimorman.gov.tr/patates",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Patates Araştırma Enstitüsü Müdürlüğü - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/34238",
           "domain": "dergipark.org.tr",
           "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         },
         {
-          "url": "https://www.kop.gov.tr/proje/patates-arastirma-enstitusu-arastirma-serasi",
-          "domain": "kop.gov.tr",
-          "title": "Patates Araştırma Enstitüsü Araştırma Serası - Konya Ovası Projesi ...",
+          "url": "https://okuldisiogrenme.eba.gov.tr/mekan-detay/nigde-patates-arastirma-enstitusu-406",
+          "domain": "okuldisiogrenme.eba.gov.tr",
+          "title": "Niğde Patates Araştırma Enstitüsü - Okul Dışı Öğrenme Ortamları",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8657,25 +8657,25 @@
       "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/tr/download/article-file/4103406",
+          "url": "https://abp.com.tr/bugday-cesitleri/",
+          "domain": "abp.com.tr",
+          "title": "Buğday Çeşitleri – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=69",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Buğday Tarımı (Yazar: Dr. Sami SÜZER)",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/tarekoder/article/1956754",
           "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Buğday Üretim Miktarının Geleceğini Tahmin Etmede ...",
+          "title": "Türkiye'de illerin buğday üretim verimliliğinin meta-sınır analizi ile ...",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
-        },
-        {
-          "url": "https://haber.sol.org.tr/haber/kuzuyu-kurda-emanet-eden-duzen-devletin-bugday-stoklari-neden-ozel-sirketlerin-depolarinda",
-          "domain": "haber.sol.org.tr",
-          "title": "Kuzuyu kurda emanet eden düzen: Devletin buğday stokları neden ...",
-          "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
-        },
-        {
-          "url": "https://www.cumhuriyet.com.tr/siyaset/13-bin-100-ton-bugday-nerede-yeni-parti-den-o-sirketle-ilgili-soru-onergesi-2565162",
-          "domain": "cumhuriyet.com.tr",
-          "title": "13 bin 100 ton buğday nerede? YENİ Parti'den o şirketle ilgili soru ...",
-          "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8991,25 +8991,25 @@
       "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/tr/pub/teksmuh/article/960758",
-          "domain": "dergipark.org.tr",
-          "title": "DÜNYA VE TÜRKİYE'DE PAMUK ÜRETİM EKONOMİSİ - DergiPark",
-          "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
-        },
-        {
-          "url": "https://itb.org.tr/uploads/downloads/20252026-sezonu-ege-bolgesi-rekolte-raporu.pdf",
+          "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
           "domain": "itb.org.tr",
-          "title": "ege bölgesi 2025 üretim yılı pamuk ekili alanlarının ve ürün",
+          "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
           "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
           "domain": "ticaret.gov.tr",
           "title": "PAMUK RAPORU - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
+          "last_seen": "20261228T232150Z"
+        },
+        {
+          "url": "https://www.karacadag.gov.tr/Dokuman/Dosya/www.karacadag.org.tr_8_WH3D93PC_diyarbakir_ve_sanliurfa_illerinde_pamuk_sektoru_envanterinin_hazirlanmasi_projesi.pdf",
+          "domain": "karacadag.gov.tr",
+          "title": "DİYARBAKIR VE ŞANLIURFA İLLERİNDE PAMUK SEKTÖRÜ ...",
+          "turkish_domain": true,
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -9698,21 +9698,21 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Koyun Irklarının Mevcut Durumu ve Geleceği - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://veriportali.tuik.gov.tr/tr/press/53935",
           "domain": "veriportali.tuik.gov.tr",
           "title": "Hayvansal Üretim İstatistikleri - 2024 - Veri Portalı - TÜİK",
           "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://www.tarimorman.gov.tr/konular/hayvancilik/kucukbas-hayvancilik/koyun-yetistiriciligi",
           "domain": "tarimorman.gov.tr",
           "title": "Koyun Yetiştiriciliği - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -9754,7 +9754,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://asosindex.com.tr/makaleler/469/694893/iklim-degisikligine-bagli-faktorlerle-yuksek-co2-yuksek-sicaklik-ve-kuraklik-deg",
@@ -10853,21 +10853,21 @@
           "domain": "megep.meb.gov.tr",
           "title": "TARIM TEKNOLOJİSİ MUZ YETİŞTİRİCİLİĞİ - || MEGEP ||",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://adalita.com.tr/tesisimiz.asp",
           "domain": "adalita.com.tr",
           "title": "Tesisimiz | Adalita Muz Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/343620",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de muz üretim maliyeti ve karlılık durumu Production cost ...",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -10995,25 +10995,25 @@
       "last_seen": "2026-12-27",
       "possible_turkey_counterparts": [
         {
+          "url": "https://arastirma.tarimorman.gov.tr/findik/Menu/47/Findik-Cesitlerimiz",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Fındık Çeşitlerimiz - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
+        },
+        {
           "url": "https://dergipark.org.tr/en/download/article-file/26692",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Fındık Alanlarının Coğrafi Dağılışı ve Üretimi - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261226T103319Z"
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026%20F%C4%B1nd%C4%B1k%20ve%20Mamulleri.pdf",
           "domain": "ticaret.gov.tr",
           "title": "Fındık ve Mamulleri Sektör Raporu - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261226T103319Z"
-        },
-        {
-          "url": "https://ufk.org.tr/findik-rekolteleri/",
-          "domain": "ufk.org.tr",
-          "title": "Fındık Rekolteleri - Ulusal Fındık Konseyi",
-          "turkish_domain": true,
-          "last_seen": "20261226T103319Z"
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11383,6 +11383,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "188fbf2819b971c8",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Vineyard Microclimate Change and Climatic Suitability in the Tokaj Wine Region, Hungary: Implications for Grape Ripening and Traditional Aszú Sweet Wine Production — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agriculture16232702"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/agriculture16232702",
+      "development_title": "Vineyard Microclimate Change and Climatic Suitability in the Tokaj Wine Region, Hungary: Implications for Grape Ripening and Traditional Aszú Sweet Wine Production",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Vineyard Microclimate Change and Climatic Suitability in the Tokaj Wine Region, Hungary: Implications for Grape Ripening and Traditional Aszú Sweet Wine Production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/kuru-uzum-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Kuru Üzüm Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve ...",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/391590",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Üzüm Üretimi ve İhracat Performansı - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "1a3a9e84f8fb2e6c",
       "agrovoc": [
         "c_3359"
@@ -11505,7 +11568,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
@@ -11934,21 +11997,21 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T232150Z"
+        },
+        {
+          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
+          "domain": "tazehayat.com.tr",
+          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "turkish_domain": true,
+          "last_seen": "20261228T232150Z"
         },
         {
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
-        },
-        {
-          "url": "https://www.osmaniye.gov.tr/basinda-osmaniye-yer-fistigi",
-          "domain": "osmaniye.gov.tr",
-          "title": "Basında Osmaniye Yer Fıstığı",
-          "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -12154,25 +12217,25 @@
       "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/3077839",
-          "domain": "dergipark.org.tr",
-          "title": "Hayvancılık İşletmelerinde Teknoloji Kullanımı ve Ekonomik Verimlilik",
+          "url": "https://arastirma.tarimorman.gov.tr/tavukculuk",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Tavukçuluk Araştırma Enstitüsü Müdürlüğü - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://avesis.ankara.edu.tr/yayin/e2fd79ea-5731-4a9f-af2b-db5e85dc2d2a/kaliteli-ve-dengeli-beslenme-acisindan-kanatli-uretiminin-etkinligi/document.pdf",
+          "domain": "avesis.ankara.edu.tr",
+          "title": "Türk Tarım - Gıda Bilim ve Teknoloji Dergisi - AVESİS",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
         },
         {
           "url": "https://veriportali.tuik.gov.tr/tr/press/58060",
           "domain": "veriportali.tuik.gov.tr",
           "title": "Kümes Hayvancılığı Üretimi - Ekim 2026 - Veri Portalı - TÜİK",
           "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
-        },
-        {
-          "url": "https://www.comu.edu.tr/haber-23554.html",
-          "domain": "comu.edu.tr",
-          "title": "BroBot - ÇOMÜ | Çanakkale Onsekiz Mart Üniversitesi",
-          "turkish_domain": true,
-          "last_seen": "20261222T002011Z"
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -12243,25 +12306,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=258",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Çeltik - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/118423",
           "domain": "dergipark.org.tr",
-          "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
+          "title": "Türkiye'de Çeltik (Oryza sativa L.) Yetiştirmeye Uygun Potansiyel ...",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20261229T213314Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/ekonomi/karadeniz-tarimsal-arastirma-enstitusu-44-yilda-7-celtik-cesidini-tescil-ettirdi/4067605",
-          "domain": "aa.com.tr",
-          "title": "Karadeniz Tarımsal Araştırma Enstitüsü 44 yılda 7 çeltik çeşidini ...",
+          "url": "https://repository.bilkent.edu.tr/items/0f4d5457-3d08-4208-8231-a774b74180a8",
+          "domain": "repository.bilkent.edu.tr",
+          "title": "1960-1980 arasında Türkiye'deki tarımsal politikalar ve çeltik üretimi",
           "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
-        },
-        {
-          "url": "https://www.harmantime.com.tr/celtigin-babasi-halil-surek-turkiyede-celtik-uretimi-artiyor/",
-          "domain": "harmantime.com.tr",
-          "title": "'Çeltiğin Babası' Halil Sürek: “Türkiye'de çeltik üretimi artıyor”",
-          "turkish_domain": true,
-          "last_seen": "20261225T174025Z"
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -12387,25 +12450,25 @@
       "last_seen": "2026-12-28",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/223192",
+          "url": "https://dergipark.org.tr/en/download/article-file/253443",
           "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
+          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
           "domain": "tazehayat.com.tr",
           "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261227T112854Z"
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -12560,7 +12623,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "2379bd368076790d",
@@ -12701,21 +12764,21 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
+          "last_seen": "20261230T210257Z"
+        },
+        {
+          "url": "https://tim.org.tr/files/downloads/Raporlar/TarimVeHayvancilikSurdurulebilirlikRaporu2025.pdf",
+          "domain": "tim.org.tr",
+          "title": "TARIM VE HAYVANCILIK - TİM",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
         },
         {
           "url": "https://veriportali.tuik.gov.tr/tr/press/53936",
           "domain": "veriportali.tuik.gov.tr",
           "title": "Hayvancılık İstatistikleri - Haziran 2025 - Veri Portalı - TÜİK",
           "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
-        },
-        {
-          "url": "https://www.iso.org.tr/Sites/1/upload/files/Hayvancilik_raporu-12990.pdf",
-          "domain": "iso.org.tr",
-          "title": "Hayvancılıkta Yaşanan Sorunlar ve Çözüme Dair Yeni Yaklaşımlar",
-          "turkish_domain": true,
-          "last_seen": "20261225T145624Z"
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -12982,25 +13045,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abp.com.tr/bugday/",
-          "domain": "abp.com.tr",
-          "title": "Buğday – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz Cihazları",
-          "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
-        },
-        {
           "url": "https://dergipark.org.tr/tr/download/article-file/1258136",
           "domain": "dergipark.org.tr",
           "title": "Gıda Kaynaklı İmmünomodülatörler - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T232150Z"
         },
         {
-          "url": "https://www.agroviva.com.tr/bugday/",
-          "domain": "agroviva.com.tr",
-          "title": "Buğday - Agroviva",
+          "url": "https://guzellerun.com.tr/",
+          "domain": "guzellerun.com.tr",
+          "title": "Güzeller Un | Konya B2B Un Fabrikası & Üreticisi",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T232150Z"
+        },
+        {
+          "url": "https://iupress.istanbul.edu.tr/journal/experimed/article/gida-kaynakli-immunomodulatorler?id=416060",
+          "domain": "iupress.istanbul.edu.tr",
+          "title": "Gıda Kaynaklı İmmünomodülatörler - Istanbul University Press",
+          "turkish_domain": true,
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -13121,7 +13184,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "2a14fa10bdc5f86b",
@@ -13313,21 +13376,21 @@
           "domain": "dogadergi.ksu.edu.tr",
           "title": "Osmaniye Koşullarına Uygun Yeni Yerfıstığı Çeşitleri İle Bunların ...",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T232150Z"
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/253443",
+          "url": "https://dergipark.org.tr/tr/pub/jss/issue/24226/256812",
           "domain": "dergipark.org.tr",
-          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
+          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) Yetiştiriciliği ve Bir ...",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T232150Z"
         },
         {
-          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
-          "domain": "tazehayat.com.tr",
-          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
+          "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
+          "domain": "tyhm.cu.edu.tr",
+          "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T232150Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -14077,11 +14140,25 @@
       "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
-          "url": "https://forum.lowyat.net/topic/5580272",
-          "domain": "forum.lowyat.net",
-          "title": "WhatsApp malware - Lowyat.NET",
-          "turkish_domain": false,
-          "last_seen": "20261222T052230Z"
+          "url": "https://agimex.com.tr/tr/domates-serasi",
+          "domain": "agimex.com.tr",
+          "title": "Domates Serası Projesi: Projeye Özel Tasarım ve Kurulum - Agimex",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://dodomates.com.tr/contact.php",
+          "domain": "dodomates.com.tr",
+          "title": "İletişim - DoDomates",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
+        },
+        {
+          "url": "https://www.sultansera.com.tr/",
+          "domain": "sultansera.com.tr",
+          "title": "Sultan Sera - Jeotermal Seracılık",
+          "turkish_domain": true,
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -14175,25 +14252,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.bitkiprobiyotigi.com.tr/tahil/celtik/",
-          "domain": "bitkiprobiyotigi.com.tr",
-          "title": "Çeltik Yetiştiriciliği ve Gübreleme Programı - Bitki Probiyotiği",
+          "url": "https://islamansiklopedisi.org.tr/celtik",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "ÇELTİK - TDV İslâm Ansiklopedisi",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://www.gubretas.com.tr/tr/urun/super-celtik",
-          "domain": "gubretas.com.tr",
-          "title": "süper çeltik - Ürünler - GÜBRETAŞ (Gübre Fabrikaları Türk A. Ş.)",
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://www.igsas.com.tr/gubreleme-onerileri/celtik",
-          "domain": "igsas.com.tr",
-          "title": "Çeltik için Gübreleme Önerileri - İGSAŞ",
+          "url": "https://www.celtik.bel.tr/",
+          "domain": "celtik.bel.tr",
+          "title": "Çeltik Belediyesi - Anasayfa",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T165859Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -14649,7 +14726,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "3df5c0edadf14a5d",
@@ -15144,21 +15221,21 @@
           "domain": "techagriculture.com.tr",
           "title": "Pamuk Gossypium hirsutum L. - TechAgriculture",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         },
         {
-          "url": "https://www.bitkiprobiyotigi.com.tr/endustriyel/pamuk/",
-          "domain": "bitkiprobiyotigi.com.tr",
-          "title": "Pamuk Yetiştiriciliği ve Gübreleme Programı - Bitki Probiyotiği",
+          "url": "https://www.maralfalfa.com.tr/pamuk-ekimi/",
+          "domain": "maralfalfa.com.tr",
+          "title": "Pamuk Ekimi: Ne Zaman, Dönüme Kaç Kilo Tohum? | Maralfalfa",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         },
         {
           "url": "https://www.serka.gov.tr/assets/upload/dosyalar/pamuk-raporu-baski-onayi.pdf",
           "domain": "serka.gov.tr",
           "title": "pamuk yetiştiriciliği, ekonomik analizi ve pamuğa dayalı sanayi ...",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -15503,21 +15580,21 @@
           "domain": "tarcom.com.tr",
           "title": "Bal Yem Yem | Senetli & Vadeli Satış - Tarcom",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         },
         {
           "url": "https://www.balcilaryem.com.tr/urunler/tumu/",
           "domain": "balcilaryem.com.tr",
           "title": "Tüm Ürünler - Balcılar Yem",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         },
         {
           "url": "https://www.gorkemyem.com.tr/bal-yem",
           "domain": "gorkemyem.com.tr",
           "title": "BAL YEM BAL YEM Toptan - Görkem Yem",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261229T213314Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -16022,21 +16099,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Başlıksız",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://veriportali.tuik.gov.tr/tr/press/53936",
-          "domain": "veriportali.tuik.gov.tr",
-          "title": "Hayvancılık İstatistikleri - Haziran 2025 - Veri Portalı - TÜİK",
+          "url": "https://dergipark.org.tr/tr/pub/tutad/article/1057776",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Koyun Irklarının Mevcut Durumu ve Geleceği - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://www.hurriyet.com.tr/egitim/koyun-turleri-ve-isimleri-nelerdir-en-verimli-koyun-irki-hangisidir-41902087",
-          "domain": "hurriyet.com.tr",
-          "title": "Koyun Türleri Ve İsimleri Nelerdir? En Verimli Koyun Irkı Hangisidir ...",
+          "url": "https://t24.com.tr/cevre/tarim-ve-orman-bakanligi-acikladi-turkiyede-koyun-sayisi-49-milyonu-asti,1349487",
+          "domain": "t24.com.tr",
+          "title": "Tarım ve Orman Bakanlığı açıkladı: Türkiye'de koyun sayısı 49 ... - T24",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T165859Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -16172,25 +16249,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.hurriyet.com.tr/egitim/koyun-turleri-ve-isimleri-nelerdir-en-verimli-koyun-irki-hangisidir-41902087",
-          "domain": "hurriyet.com.tr",
-          "title": "Koyun Türleri Ve İsimleri Nelerdir? En Verimli Koyun Irkı Hangisidir ...",
+          "url": "https://dergipark.org.tr/tr/pub/jasp/article/1193583",
+          "domain": "dergipark.org.tr",
+          "title": "Dünya Merinos Irkları ve Bunların Genel Özellikleri - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://www.milliyet.com.tr/egitim/koyun-irklari-nelerdir-isimleri-ve-ozellikleri-ile-koyun-turleri-cesitleri-6723466",
-          "domain": "milliyet.com.tr",
-          "title": "Koyun Irkları Nelerdir? İsimleri Ve Özellikleri İle Koyun Türleri ...",
+          "url": "https://www.ceylanpinar.gov.tr/ceylanpinar-tarim-isletmesi-mudurlugu",
+          "domain": "ceylanpinar.gov.tr",
+          "title": "Ceylanpınar Tarım İşletmesi Müdürlüğü",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T165859Z"
         },
         {
-          "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
-          "domain": "sabah.com.tr",
-          "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
+          "url": "https://www.tigem.gov.tr/Ihale/Detay/d29e3e32-85cf-f011-9b03-005056011751",
+          "domain": "tigem.gov.tr",
+          "title": "14 baş kısrak hibrit model(fiziki+online) satış ihalesi yapılacaktır.",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T165859Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -16417,21 +16494,21 @@
           "domain": "hektas.com.tr",
           "title": "Domates Hastalıkları ve Zararlıları: Belirtileri ve Mücadele | Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T135617Z"
         },
         {
           "url": "https://www.cropscience.bayer.com.tr/turkiye/tarim-haberleri/domates-hastaliklari-mucadele.html",
           "domain": "cropscience.bayer.com.tr",
           "title": "Domates Zararlı ve Hastalıklarıyla Mücadele - Bayer Tarım Ürünleri",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T135617Z"
         },
         {
           "url": "https://www.syngenta.com.tr/blog/bitki-koruma-makaleleri/tarimsal-hastaliklar/domates-mildiyosu-ve-mucadele-yontemleri",
           "domain": "syngenta.com.tr",
           "title": "Domates Mildiyösü ve Mücadele Yöntemleri | Syngenta Turkey",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261228T135617Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17278,25 +17355,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://acikders.ankara.edu.tr/pluginfile.php/128944/mod_resource/content/0/Ders%2012-%20AB%20Turkiye%20Tar%C4%B1m%20Politikas%C4%B1.pdf",
-          "domain": "acikders.ankara.edu.tr",
-          "title": "TÜRKİYE'de TARIM POLİTİKASI 1923-2017 - Ankara Üniversitesi",
-          "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
-        },
-        {
           "url": "https://dergipark.org.tr/tr/pub/cttad/article/698521",
           "domain": "dergipark.org.tr",
           "title": "CUMHURİYET DÖNEMİ'NDE TÜRKİYE'DE ÜZÜM YETİŞTİRİCİLİĞİ ...",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T135617Z"
         },
         {
-          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/063b32d03c8d23e69641a7b0c643f0e9.pdf",
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/3b2ba45225a22c82570042d14b4de7ef.pdf",
           "domain": "ticaret.gov.tr",
-          "title": "çekirdeksiz kuru üzüm raporu - Ticaret Bakanlığı",
+          "title": "2018 YILI ÇEKİRDEKSİZ KURU ÜZÜM RAPORU - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261225T065851Z"
+          "last_seen": "20261228T135617Z"
+        },
+        {
+          "url": "https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/2132",
+          "domain": "tbmm.gov.tr",
+          "title": "TÜRKİYE BÜYÜK MİLLET MECLİSİ BAĞCILIK SEKTÖRÜ VE ÜZÜM ...",
+          "turkish_domain": true,
+          "last_seen": "20261228T135617Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17453,7 +17530,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://m.star.com.tr/yasm/ytunun-serasinda-dalda-yetisen-karpuz-uretildi-haber-765674/",
@@ -17519,25 +17596,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
-          "url": "https://sozluk.gov.tr/kelime/s%C4%B1%C4%9F%C4%B1r",
-          "domain": "sozluk.gov.tr",
-          "title": "TDK - Güncel Türkçe Sözlük",
+          "url": "https://www.aa.com.tr/tr/teknofest/akilli-tarim-teknolojileri-teknofestte-vitrine-cikacak/3689609",
+          "domain": "aa.com.tr",
+          "title": "Akıllı tarım teknolojileri TEKNOFEST'te vitrine çıkacak",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261229T142117Z"
         },
         {
-          "url": "https://tarimorman.gov.tr/",
+          "url": "https://www.tarimorman.gov.tr/Konular/Tarimsal-Destekler/Hayvancilik-Desteklemeleri/Hayvan-Gen-Kaynaklari/Sigir-Pedigrili-Koruma",
           "domain": "tarimorman.gov.tr",
-          "title": "Tarım ve Orman Bakanlığı",
+          "title": "Sığır Pedigrili Koruma - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261229T142117Z"
         },
         {
-          "url": "https://www.esk.gov.tr/tr/11004/Yerli-Sigir-Irklari",
-          "domain": "esk.gov.tr",
-          "title": "Yerli Sığır Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "url": "https://www.te-ta.com.tr/",
+          "domain": "te-ta.com.tr",
+          "title": "TETA Teknik Tarım. Büyükbaş ve küçükbaş hayvancılık ürünleri, Süt ...",
           "turkish_domain": true,
-          "last_seen": "20261225T121533Z"
+          "last_seen": "20261229T142117Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17582,25 +17659,25 @@
       "last_seen": "2026-12-25",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=258",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Çeltik - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
+        },
+        {
+          "url": "https://avesis.comu.edu.tr/proje/4b8cf427-9b0d-4b65-92ef-610cfcf7295f/celtik-yetistiricilerinin-iklim-degisikligi-ile-mucadele-yontemlerini-benimseme-durumu-cevresel-etkinlik-ve-olasi-karbon-vergisi-uygulamasinin-celtik-yetistiren-isletmelere-etkisi",
+          "domain": "avesis.comu.edu.tr",
+          "title": "Çeltik Yetiştiricilerinin İklim Değişikliği ile Mücadele Yöntemlerini ...",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/tbbbd/article/970237",
           "domain": "dergipark.org.tr",
-          "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
+          "title": "Çeltik yetiştiriciliğinde organik tarım olanaklarının araştırılması ve ...",
           "turkish_domain": true,
-          "last_seen": "20261223T093420Z"
-        },
-        {
-          "url": "https://tazehayat.com.tr/celtik-yetistiriciligi/",
-          "domain": "tazehayat.com.tr",
-          "title": "Çeltik Yetiştiriciliği: Ekim, Sulama ve Hasat Rehberi - Taze Hayat",
-          "turkish_domain": true,
-          "last_seen": "20261223T093420Z"
-        },
-        {
-          "url": "https://www.harmantime.com.tr/celtigin-babasi-halil-surek-turkiyede-celtik-uretimi-artiyor/",
-          "domain": "harmantime.com.tr",
-          "title": "'Çeltiğin Babası' Halil Sürek: “Türkiye'de çeltik üretimi artıyor”",
-          "turkish_domain": true,
-          "last_seen": "20261223T093420Z"
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -17970,7 +18047,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "5f87bf78768e59fd",
@@ -18324,21 +18401,21 @@
           "domain": "agriline.com.tr",
           "title": "Satılık Patates Tarım Makinesi Fiyatları | Agriline Türkiye",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         },
         {
           "url": "https://www.dedetarim.com.tr/tag/izmir-patates-sokme-makine-ureticisi/",
           "domain": "dedetarim.com.tr",
           "title": "İzmir Patates Sökme Makine Üreticisi | Dede Tarım Makinaları İmalatı",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         },
         {
-          "url": "https://www.linak.com.tr/segmentler/techline/ueruen-deneyimleri/ropa-potato-harvester/",
-          "domain": "linak.com.tr",
-          "title": "ROPA patates hasat makinesi: Hassas hareketler için elektrikli ...",
+          "url": "https://www.mestaragro.com.tr/",
+          "domain": "mestaragro.com.tr",
+          "title": "MESTAR - ANASAYFA",
           "turkish_domain": true,
-          "last_seen": "20261226T003109Z"
+          "last_seen": "20270101T030838Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -18780,21 +18857,21 @@
           "domain": "abaliogluyem.com.tr",
           "title": "Süt Yemleri - Abalıoğlu Yem",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T090601Z"
         },
         {
           "url": "https://emekyem.com.tr/sut-yemleri/",
           "domain": "emekyem.com.tr",
           "title": "Süt Yemleri - Emek Yem",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T090601Z"
         },
         {
-          "url": "https://www.cpyem.com.tr/uluslararasi-sut-yemi-cesitleri",
-          "domain": "cpyem.com.tr",
-          "title": "Uluslararası Süt Yemi Çeşitleri - CP Yem",
+          "url": "https://ulusalsutkonseyi.org.tr/",
+          "domain": "ulusalsutkonseyi.org.tr",
+          "title": "Ulusal Süt Konseyi",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T090601Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -19487,7 +19564,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "672a06ca590b1a33",
@@ -19526,7 +19603,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
@@ -20175,11 +20252,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://tr.movilforum.com/Windows-10'da-kontrol-paneli-nas%C4%B1l-a%C3%A7%C4%B1l%C4%B1r/",
-          "domain": "tr.movilforum.com",
-          "title": "Windows 10'da kontrol paneli nasıl açılır",
-          "turkish_domain": false,
-          "last_seen": "20261223T060743Z"
+          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Büyükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
+        },
+        {
+          "url": "https://www.cpyem.com.tr/buyukbas-besi-yemleri",
+          "domain": "cpyem.com.tr",
+          "title": "Besi Yemleri - CP YEM Üreticinin Her Zaman Yanında",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
+        },
+        {
+          "url": "https://www.tarisyemta.com.tr/",
+          "domain": "tarisyemta.com.tr",
+          "title": "Tariş Yemta",
+          "turkish_domain": true,
+          "last_seen": "20261230T210257Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21245,25 +21336,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.esk.gov.tr/tr/11005/Etci-Koyun-Irklari",
-          "domain": "esk.gov.tr",
-          "title": "Etçi Koyun Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=87737",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "KOYUN YETİŞTİRİCİLİĞİNDE ÜRETİM SİSTEMLERİ",
           "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
+          "last_seen": "20261228T090601Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1721112",
+          "domain": "dergipark.org.tr",
+          "title": "TüRKİYE'DE ET.KoYUNCULUĞU VE GELECEĞİ 1. GİRiŞ - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261228T090601Z"
         },
         {
           "url": "https://www.milliyet.com.tr/egitim/koyun-irklari-nelerdir-isimleri-ve-ozellikleri-ile-koyun-turleri-cesitleri-6723466",
           "domain": "milliyet.com.tr",
           "title": "Koyun Irkları Nelerdir? İsimleri Ve Özellikleri İle Koyun Türleri ...",
           "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
-        },
-        {
-          "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
-          "domain": "sabah.com.tr",
-          "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
-          "turkish_domain": true,
-          "last_seen": "20261222T131923Z"
+          "last_seen": "20261228T090601Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21394,28 +21485,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
-          "url": "https://balikesir.edu.tr/haberler/baunden-dogaya-dost-yenilikci-bal-uretimi-kalitesiyle-dunyanin-en-iyileri-arasinda-202509261620",
-          "domain": "balikesir.edu.tr",
-          "title": "BAÜN'den Doğaya Dost Yenilikçi Bal Üretimi: Kalitesiyle Dünyanın ...",
+          "url": "https://arastirma.tarimorman.gov.tr/etae/Menu/71/Aricilik-Arastirma-Merkezi",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Arıcılık Araştırma Merkezi",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261231T232002Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/315991",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Arıcılığın Mevcut Durumu ve Bal Üretim Öngörüsü",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261231T232002Z"
         },
         {
-          "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-bal-uretim-haritasi-bal-ureticiligi-nedir-en-cok-hangi-bolgede-yapilir-6310026",
-          "domain": "milliyet.com.tr",
-          "title": "Bal Üreticiliği Nedir, En Çok Hangi Bölgede Yapılır? - Milliyet",
+          "url": "https://www.segmen.com.tr/bal",
+          "domain": "segmen.com.tr",
+          "title": "Bal | %100 Doğal Çiçek Balı ve Çam Balı Fiyatları | Seğmen",
           "turkish_domain": true,
-          "last_seen": "20261226T163607Z"
+          "last_seen": "20261231T232002Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -22501,7 +22592,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://hektas.com.tr/blog/bug-day-ne-zaman-ekilir-ve-hasat-edilir",
@@ -22975,21 +23066,21 @@
           "domain": "acikerisim.omu.edu.tr",
           "title": "Topraksız Tarım Teknolojisi ile Domates Yetiştiriciliği Yapan ...",
           "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
+          "last_seen": "20261228T051251Z"
         },
         {
-          "url": "https://agronet.com.tr/",
-          "domain": "agronet.com.tr",
-          "title": "Agronet Seracılık A.Ş.",
+          "url": "https://hektas.com.tr/blog/domates-yetistiriciligine-dair-her-sey-domates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Domates Yetiştiriciliği Nasıl Yapılır? Kapsamlı Üretim Rehberi | Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
+          "last_seen": "20261228T051251Z"
         },
         {
           "url": "https://mavruz.com.tr/",
           "domain": "mavruz.com.tr",
           "title": "Mavruz Tarım | %100 Doğal Çanakkale Domatesi",
           "turkish_domain": true,
-          "last_seen": "20261224T122613Z"
+          "last_seen": "20261228T051251Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -23601,7 +23692,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "94c93ad5e968a188",
@@ -24197,25 +24288,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
+          "url": "https://bayramogluyem.tr/urunler/kategori/koyun-keci-yemleri",
+          "domain": "bayramogluyem.tr",
+          "title": "Koyun & Keçi Yemleri - Bayramoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261228T051251Z"
+        },
+        {
+          "url": "https://cicekyem.com.tr/keci-sut-yemi.html",
+          "domain": "cicekyem.com.tr",
+          "title": "Başar Koyun - Keçi Süt Yemi - Çiçek Yem | Besler, Büyütür!",
+          "turkish_domain": true,
+          "last_seen": "20261228T051251Z"
+        },
+        {
           "url": "https://emekyem.com.tr/kucukbas-yemleri-2/",
           "domain": "emekyem.com.tr",
           "title": "Küçükbaş Yemleri - Emek Yem",
           "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
-        },
-        {
-          "url": "https://sozluk.gov.tr/kelime/ke%C3%A7i",
-          "domain": "sozluk.gov.tr",
-          "title": "keçi ne demek? | TDK Güncel Türkçe Sözlük",
-          "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
-        },
-        {
-          "url": "https://www.dmax.com.tr/blog/keciler-hakkinda-10-ilginc-bilgi",
-          "domain": "dmax.com.tr",
-          "title": "Keçiler hakkında 10 ilginç bilgi | DMAX",
-          "turkish_domain": true,
-          "last_seen": "20261225T005627Z"
+          "last_seen": "20261228T051251Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -24874,25 +24965,25 @@
       "last_seen": "2026-12-26",
       "possible_turkey_counterparts": [
         {
+          "url": "https://acikders.ankara.edu.tr/pluginfile.php/128944/mod_resource/content/0/Ders%2012-%20AB%20Turkiye%20Tar%C4%B1m%20Politikas%C4%B1.pdf",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "TÜRKİYE'de TARIM POLİTİKASI 1923-2017 - Ankara Üniversitesi",
+          "turkish_domain": true,
+          "last_seen": "20261228T013413Z"
+        },
+        {
           "url": "https://dergipark.org.tr/tr/pub/cttad/article/698521",
           "domain": "dergipark.org.tr",
           "title": "CUMHURİYET DÖNEMİ'NDE TÜRKİYE'DE ÜZÜM YETİŞTİRİCİLİĞİ ...",
           "turkish_domain": true,
-          "last_seen": "20261224T055235Z"
+          "last_seen": "20261228T013413Z"
         },
         {
-          "url": "https://magaza.tarisuzum.com.tr/sayfa/tariz-uzum-birligi",
-          "domain": "magaza.tarisuzum.com.tr",
-          "title": "Hakkımızda - Tariş Üzüm Birliği",
-          "turkish_domain": true,
-          "last_seen": "20261224T055235Z"
-        },
-        {
-          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/063b32d03c8d23e69641a7b0c643f0e9.pdf",
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/3b2ba45225a22c82570042d14b4de7ef.pdf",
           "domain": "ticaret.gov.tr",
-          "title": "çekirdeksiz kuru üzüm raporu - Ticaret Bakanlığı",
+          "title": "2018 YILI ÇEKİRDEKSİZ KURU ÜZÜM RAPORU - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261224T055235Z"
+          "last_seen": "20261228T013413Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -25373,7 +25464,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://abaliogluyem.com.tr/urun-kategori/sut-yemleri",
@@ -25654,7 +25745,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/315991",
@@ -27045,7 +27136,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "b80e2d51b28ec99c",
@@ -29446,7 +29537,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "c63561296267033e",
@@ -29716,6 +29807,69 @@
           "title": "Sebze, Mısır ve Ayçiçeği Tohumculuğunda İklim Değişikliğine ...",
           "turkish_domain": true,
           "last_seen": "20261225T121533Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "c86c7c19fa067cd5",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Research on the preservation of green tomatoes through different fermentation processes — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.59463/rd33bv02"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.59463/rd33bv02",
+      "development_title": "Research on the preservation of green tomatoes through different fermentation processes",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Research on the preservation of green tomatoes through different fermentation processes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.uludag.edu.tr/bitstreams/05327192-1442-4347-a5c3-427ed2068047/download",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "i DOMATES YETİŞTİRİCİLİĞİNİN ÖNEMİ VE DÜNYA TARIMINDAKİ ...",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ljar/article/1934486",
+          "domain": "dergipark.org.tr",
+          "title": "Domates Üreticilerinin Pazarlama Sorunları: Bir Alan Araştırması",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
+        },
+        {
+          "url": "https://turktob.org.tr/fs_/dergi/17.pdf",
+          "domain": "turktob.org.tr",
+          "title": "türktob",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -30005,28 +30159,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://myo.adu.edu.tr/cine/webfolders/File/Yeni%20klasor/T%C3%BCrkiye'de%20yeti%C5%9Ftirilen%20ke%C3%A7i%20%C4%B1rklar%C4%B1.pdf",
           "domain": "myo.adu.edu.tr",
           "title": "Türkiye'de yetiştirilen keçi ırkları - Aydın Adnan Menderes Üniversitesi",
           "turkish_domain": true,
-          "last_seen": "20261224T183043Z"
+          "last_seen": "20261227T231013Z"
         },
         {
           "url": "https://www.esk.gov.tr/tr/11001/Keci-Irklari",
           "domain": "esk.gov.tr",
           "title": "Keçi Irkları - Kırmızı Et - Et ve Süt Kurumu",
           "turkish_domain": true,
-          "last_seen": "20261224T183043Z"
+          "last_seen": "20261227T231013Z"
         },
         {
           "url": "https://www.hurriyet.com.tr/egitim/keci-turleri-ve-ozellikleri-nelerdir-kac-cesit-keci-vardir-en-iyi-sut-veren-keci-turu-hangisidir-41902128",
           "domain": "hurriyet.com.tr",
           "title": "Keçi Türleri Ve Özellikleri Nelerdir? Kaç Çeşit Keçi ... - Hürriyet",
           "turkish_domain": true,
-          "last_seen": "20261224T183043Z"
+          "last_seen": "20261227T231013Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -30375,6 +30529,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "d2854ee3728386cf",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of late spring frosts on grape yield in four grapevine cultivars grown at Murfatlar — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.51258/rjh.2026.14"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.51258/rjh.2026.14",
+      "development_title": "Effects of late spring frosts on grape yield in four grapevine cultivars grown at Murfatlar",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-12",
+      "world_titles": [
+        "Effects of late spring frosts on grape yield in four grapevine cultivars grown at Murfatlar"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/kuru-uzum-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Kuru Üzüm Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve ...",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/391590",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Üzüm Üretimi ve İhracat Performansı - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261227T231013Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d28d76ad0ee357d2",
@@ -32595,7 +32812,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     {
       "id": "f2939740709d65a8",
@@ -32974,7 +33191,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2027-01-01",
       "possible_turkey_counterparts": [
         {
           "url": "https://islamansiklopedisi.org.tr/misir",
@@ -33635,7 +33852,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 377,
+    "practice_absent": 380,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
