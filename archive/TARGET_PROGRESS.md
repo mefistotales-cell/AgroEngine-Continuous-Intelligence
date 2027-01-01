@@ -2,7 +2,7 @@
 
 Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.
 
-Durumlara göre kayıtlar: aday 39492, künye 27523, doğrulandı 262, editör onaylı 15
+Durumlara göre kayıtlar: aday 39507, künye 27523, doğrulandı 262, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -30,12 +30,12 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 1199 / 17431 (%6.88), çelişkili anahtar 271
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-11-30/2026-12-06 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young bulls | 2026-12-14/2026-12-20 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
-Eksik künye (sayılmaz): bilimsel yayın 17381, teknoloji 0; nedenler {'research': {'atıf': 17380, 'yıl': 575}, 'technology': {}}
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | cows | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-12-07/2026-12-13 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | heifers | 2026-12-14/2026-12-20 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | bulgaria | young cattle | 2026-12-14/2026-12-20 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+- çelişki örneği (open_data_records): avrupa komisyonu tarım-gıda veri portalı | germany | cows | 2026-11-16/2026-11-22 | fiziksel piyasa fiyatı; aşama: belirtilmemiş → değerler (tabloda)
+Eksik künye (sayılmaz): bilimsel yayın 17164, teknoloji 0; nedenler {'research': {'atıf': 17163, 'yıl': 575}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
 
@@ -50,14 +50,14 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 1 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 277 | 25000 (2027-03-07) | 6944 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 231 | 150 (2027-01-07) | 121 | yolunda |
-| Bilimsel yayın kaydı (künye) | 10081 | 1000 (2027-03-07) | 278 | yolunda |
+| Bilimsel yayın kaydı (künye) | 10298 | 1000 (2027-03-07) | 278 | yolunda |
 | Tarımsal teknoloji ve uygulama kaydı | 1598 | 250 (2027-03-07) | 69 | yolunda |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 139 | yolunda |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 388 | 100 (2027-03-07) | 28 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 391 | 100 (2027-03-07) | 28 | yolunda |
 | Güncel maliyet verisi olan ürün | 2 | 25 (2027-03-07) | 7 | geride |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 6 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 8 | geride |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 45.9 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 45.2 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.23 | 0.99 (2027-01-07) | — | yolunda |

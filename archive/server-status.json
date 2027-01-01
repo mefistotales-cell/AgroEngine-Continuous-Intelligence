@@ -1,290 +1,75 @@
 {
-  "exported_at": "20270101T060728Z",
+  "exported_at": "20270101T100314Z",
   "code_version": "fadd8982c978b2e82d73ce9c4bb1d40572973cb2",
   "resources": {
     "mem_total_mb": 24030,
-    "mem_available_mb": 20797,
+    "mem_available_mb": 20809,
     "disk_free_gb": 164.9,
-    "load1": 1.18
+    "load1": 1.01
   },
   "latest_run": {
-    "ts": "20270101T030838Z",
-    "status": "ok",
-    "failed": [],
-    "news_items": 2147
+    "ts": "20270101T060801Z",
+    "status": "degraded",
+    "failed": [
+      "cozum_uretici"
+    ],
+    "news_items": 1881
   },
   "recent_statuses": [
-    "degraded",
     "ok",
-    "ok"
+    "ok",
+    "degraded"
   ],
   "github_schedule": {
-    "status": "gecikme",
-    "stale": [
-      "Source intake and category validation",
-      "Server sync",
-      "Health check"
-    ],
+    "status": "ok",
+    "stale": [],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-31T19:03:25Z",
-        "age_h": 12.6,
+        "last": "2027-01-01T08:45:15Z",
+        "age_h": 0.9,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-27T21:45:42Z",
-        "age_h": 105.9,
+        "last": "2027-01-01T08:27:31Z",
+        "age_h": 1.2,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2027-01-01T05:42:43Z",
-        "age_h": 2.0,
+        "last": "2027-01-01T08:46:49Z",
+        "age_h": 0.9,
         "limit_h": 2
       }
     },
-    "checked_at": "20270101T074143Z",
-    "oz_onarim": {
-      "Source intake and category validation": {
-        "eylem": "devre_kesik",
-        "ardisik_hata": 3,
-        "son": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/53077532851",
-        "neden": "son 3 koşu üst üste düştü; aynı hatayı yeniden denemek düzeltmez (devre kesici)"
-      },
-      "Server sync": {
-        "eylem": "devre_kesik",
-        "ardisik_hata": 15,
-        "son": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/53058453613",
-        "neden": "son 15 koşu üst üste düştü; aynı hatayı yeniden denemek düzeltmez (devre kesici)"
-      }
-    },
-    "kicked": []
+    "checked_at": "20270101T094204Z"
   },
   "search_engines": {
     "bing": {
       "sorgu": 20,
-      "sorgu_yaniti": 12,
-      "sonuc": 120,
+      "sorgu_yaniti": 13,
+      "sonuc": 129,
       "cevapsiz": 0,
       "nedenler": {}
     },
     "google cse": {
       "sorgu": 20,
-      "sorgu_yaniti": 20,
-      "sonuc": 400,
-      "cevapsiz": 0,
-      "nedenler": {}
+      "sorgu_yaniti": 10,
+      "sonuc": 200,
+      "cevapsiz": 1,
+      "nedenler": {
+        "too many requests": 1
+      }
     }
   },
-  "synced_at": "20270101T082011Z",
-  "server_sources": {
-    "total": 1265,
-    "ok": 1070,
-    "failed": [
-      "AB Hayvan Hastalığı Bilgi Sistemi (ADIS)",
-      "AB Ortak Tarım Politikası Ağı (EU CAP Network)",
-      "ABD USDA Dış Tarım Servisi GAIN raporları",
-      "AGRA",
-      "AMIS",
-      "AgFunderNews",
-      "AgWeb",
-      "Agbiz South Africa",
-      "AgriLife Today (Texas A&M)",
-      "Agronews Castilla y León",
-      "Agronotizie",
-      "Ahiler Kalkınma Ajansı",
-      "Almanya Thünen Enstitüsü",
-      "American Sheep Industry",
-      "Arjantin Buenos Aires Tahıl Borsası",
-      "Arjantin Cañuelas Hayvan Pazarı (MAG)",
-      "Arjantin Rosario Ticaret Borsası (BCR)",
-      "Arjantin İstatistik Enstitüsü (INDEC)",
-      "Arnavutluk Tarım ve Kırsal Kalkınma Bakanlığı",
-      "Avrupa Komisyonu DG AGRI haberleri",
-      "Avrupa Komisyonu DG AGRI tarım ve gıda ticaret izleme",
-      "Avrupa Komisyonu basın odası",
-      "Avusturya AMA",
-      "Avusturya Doğal Kaynaklar ve Yaşam Bilimleri Üniversitesi (BOKU)",
-      "Avusturya Statistik Austria",
-      "Avusturya Tarım Bakanlığı (BMLUK)",
-      "Azerbaycan Tarım Bakanlığı",
-      "BAE İklim Değişikliği ve Çevre Bakanlığı (MOCCAE)",
-      "Bangladeş Tarım Araştırma Enstitüsü (BARI)",
-      "Bangladeş Tarım Yayım Dairesi (DAE)",
-      "Batı Akdeniz Kalkınma Ajansı",
-      "Belçika Flandre Tarım ve Balıkçılık Dairesi",
-      "Belçika Gıda Zinciri Güvenliği Ajansı (FAVV-AFSCA)",
-      "Belçika ILVO",
-      "Belçika Statbel",
-      "Beyaz Et Sanayicileri ve Damızlıkçıları Birliği (BESD-BİR)",
-      "Bolivya Ulusal Tarım Sağlığı ve Gıda Güvenliği Servisi (SENASAG)",
-      "Bulgaristan Gıda Güvenliği Ajansı (BFSA)",
-      "Bulgaristan İstatistik (NSI)",
-      "CEMA",
-      "CIP",
-      "CORDIS",
-      "Canadian Federation of Agriculture",
-      "Copernicus",
-      "Danimarka Gıda, Tarım ve Balıkçılık Bakanlığı",
-      "Danimarka İstatistik (DST)",
-      "Dominik Cumhuriyeti Tarım Bakanlığı",
-      "Doğu Akdeniz Kalkınma Ajansı",
-      "DroneLife",
-      "EU Agri-food Data",
-      "Ekvador Tarım ve Hayvancılık Bakanlığı",
-      "Estonya Bölgesel İşler ve Tarım Bakanlığı",
-      "Et ve Süt Kurumu (ESK)",
-      "Etiyopya Tarım Araştırma Enstitüsü (EIAR)",
-      "EurAgEng",
-      "European Research Council",
-      "FAO Gıda Dengesi Tabloları (FBS)",
-      "FAO Gıda Fiyat Endeksi",
-      "FEFAC",
-      "Farmers Weekly NZ",
-      "Fas Tarım Bakanlığı",
-      "Fas Ulusal Tarım Araştırma Enstitüsü (INRA)",
-      "Fertilizers Europe",
-      "Fiji Tarım Bakanlığı",
-      "Fransa CIRAD",
-      "Fransa FranceAgriMer",
-      "Fruit Growers News",
-      "Fruitnet",
-      "Global Cold Chain Alliance",
-      "Guatemala Tarım Bakanlığı (MAGA)",
-      "Güney Afrika Narenciye Yetiştiricileri Birliği (CGA)",
-      "Güney Afrika Tarım Araştırma Konseyi (ARC)",
-      "Güney Ege Kalkınma Ajansı",
-      "Güney Kore Kırsal Kalkınma İdaresi (RDA)",
-      "Güney Marmara Kalkınma Ajansı",
-      "Gürcistan Çevre Koruma ve Tarım Bakanlığı",
-      "Hindistan Agmarknet",
-      "Hindistan Hayvancılık ve Süt Dairesi (DAHD)",
-      "Hollanda Agrimatie (Wageningen Economic Research)",
-      "Honduras Tarım ve Hayvancılık Bakanlığı (SAG)",
-      "Hortgro",
-      "Hırvatistan Tarım Bakanlığı",
-      "ICAR",
-      "IEEE RAS",
-      "IFCN Dairy Research Network",
-      "IFPRI",
-      "INIA Uruguay",
-      "IWMI",
-      "International Cotton Advisory Committee",
-      "Iowa State Extension",
-      "Irish Farmers' Association",
-      "KKTC Tarım ve Doğal Kaynaklar Bakanlığı",
-      "Kayseri Ticaret Borsası",
-      "Kazakistan Tarım Bakanlığı",
-      "Kenya Tarım ve Hayvancılık Araştırma Örgütü (KALRO)",
-      "Kenya Tarım ve Hayvancılık Bakanlığı",
-      "Kolombiya AGROSAVIA",
-      "Kolombiya Tarım ve Kırsal Kalkınma Bakanlığı",
-      "Kolombiya İstatistik Dairesi (DANE)",
-      "Kosova Tarım, Ormancılık ve Kırsal Kalkınma Bakanlığı",
-      "Kıbrıs Tarım, Kırsal Kalkınma ve Çevre Bakanlığı",
-      "Kıbrıs Tarımsal Araştırma Enstitüsü",
-      "Letonya Gıda ve Veterinerlik Servisi (PVD)",
-      "Letonya Tarım Bakanlığı",
-      "Litvanya Devlet Gıda ve Veterinerlik Servisi (VMVT)",
-      "Litvanya Tarım Bakanlığı",
-      "Lübnan Tarım Bakanlığı",
-      "Macaristan Tarım Ekonomisi Enstitüsü (AKI)",
-      "Malezya Tarım ve Gıda Güvenliği Bakanlığı (KPKM)",
-      "Malezya Tarımsal Araştırma ve Geliştirme Enstitüsü (MARDI)",
-      "Malta Tarım, Balıkçılık ve Hayvan Hakları Bakanlığı",
-      "Meksika INIFAP",
-      "Meksika SENASICA",
-      "Meksika Tarım-Gıda Bilgi Servisi (SIAP)",
-      "Milling and Grain",
-      "Moldova Tarım ve Gıda Sanayii Bakanlığı (MAIA)",
-      "Morning Ag Clips",
-      "Mısır Tarım Araştırma Merkezi (ARC)",
-      "Norveç Tarım ve Gıda Bakanlığı",
-      "OECD-FAO Tarım Görünümü",
-      "OGC",
-      "Orta Amerika Bölgesel Tarım Sağlığı Örgütü (OIRSA)",
-      "Pakistan Tarım Araştırma Konseyi (PARC)",
-      "Pakistan Ulusal Gıda Güvenliği ve Araştırma Bakanlığı",
-      "Paraguay Tarım Teknolojisi Enstitüsü (IPTA)",
-      "Paraguay Ulusal Hayvan Kalitesi ve Sağlığı Servisi (SENACSA)",
-      "Paraguay İstatistik Enstitüsü (INE)",
-      "Pasifik Topluluğu (SPC) Arazi Kaynakları",
-      "Peru İstatistik Enstitüsü (INEI)",
-      "Polonya Ulusal Veterinerlik Araştırma Enstitüsü (PIWet-PIB)",
-      "Portekiz INE",
-      "RealAgriculture",
-      "Romanya Ulusal Sanitasyon Veterinerlik ve Gıda Güvenliği Otoritesi (ANSVSA)",
-      "Romanya İstatistik (INS)",
-      "Sağlık Bakanlığı Seyahat Sağlığı",
-      "Sivas Ticaret Borsası",
-      "Slovakya Tarım ve Kırsal Kalkınma Bakanlığı",
-      "Successful Farming",
-      "Suudi Arabistan Çevre, Su ve Tarım Bakanlığı (MEWA)",
-      "Sırbistan Tarım, Ormancılık ve Su İşleri Bakanlığı",
-      "TARMAKBİR",
-      "TEPGE ürün raporları (Durum ve Tahmin)",
-      "Tayland Tarım Ekonomisi Ofisi (OAE)",
-      "Texas A&M AgriLife",
-      "The Packer",
-      "The Robot Report",
-      "TÜBİTAK",
-      "TÜRİB",
-      "TÜSEDAD",
-      "TÜİK",
-      "TİGEM",
-      "US Wheat Associates",
-      "USDA ARS",
-      "USDA ERS",
-      "USDA NASS",
-      "Ukrayna Tarım Politikası ve Gıda Bakanlığı",
-      "Ukrayna Ulusal Tarım Bilimleri Akademisi (NAAS)",
-      "Uluslararası Pirinç Araştırma Enstitüsü (IRRI), Filipinler",
-      "Urban Ag News",
-      "Uruguay Plan Agropecuario",
-      "Uruguay Ulusal Et Enstitüsü (INAC)",
-      "Uruguay Ulusal Süt Enstitüsü (INALE)",
-      "Valencia Fruits",
-      "Vegetable Growers News",
-      "Venezuela Bütünleşik Tarım Sağlığı Enstitüsü (INSAI)",
-      "Vietnam Tarım ve Çevre Bakanlığı (MAE)",
-      "Vietnam Tarım ve Çevre gazetesi (İngilizce)",
-      "WPSA",
-      "Western Producer",
-      "Xinhua İngilizce",
-      "Yeni Zelanda Biyoekonomi Bilim Enstitüsü",
-      "Yumurta Üreticileri Merkez Birliği (YUM-BİR)",
-      "Yunanistan ELGO-DIMITRA",
-      "Yunanistan ELSTAT",
-      "YÖK",
-      "Çin Tarım Bakanlığı",
-      "Çin hükümeti İngilizce portalı",
-      "Çin İstatistik Bürosu",
-      "Çukurova Kalkınma Ajansı",
-      "Özbekistan Tarım Bakanlığı",
-      "Ürdün Tarım Bakanlığı",
-      "İTÜ ARI Teknokent",
-      "İpekyolu Kalkınma Ajansı",
-      "İran Tarım Cihad Bakanlığı",
-      "İrlanda Bord Bia",
-      "İrlanda CSO",
-      "İspanya İstatistik Enstitüsü (INE)",
-      "İsveç Tarım Bilimleri Üniversitesi (SLU)",
-      "İsveç Ulusal Veteriner Enstitüsü (SVA)",
-      "İsviçre Agroscope",
-      "İtalya CLAL",
-      "İtalya ISMEA",
-      "İtalya IZS Venezie",
-      "İzmir Ticaret Borsası",
-      "Şili İstatistik Enstitüsü (INE)"
-    ]
-  },
+  "synced_at": "20270101T100441Z",
+  "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20270101T082011Z",
+    "uretildi": "20270101T100441Z",
     "kaynaklar": {},
     "ilke": "sunucu",
     "sunucuda": 0
   },
   "sunucu_adaylari": {
-    "uretildi": "20270101T082011Z",
+    "uretildi": "20270101T100441Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-extends-enforcement-deadline-hemp-be-tested-dea-registered-laboratories-3",
@@ -84839,13 +84624,13 @@
     ]
   },
   "server_outbox": {
-    "bekleyen": 377,
+    "bekleyen": 386,
     "bozuk": 0,
     "gonderilen": 85,
-    "ertelenen": 292
+    "ertelenen": 301
   },
   "calisma_kaydi": {
-    "bekleyen": 39,
+    "bekleyen": 40,
     "ertelenen": 0,
     "en_eski": "20261227T231013Z",
     "hazine_okundu": true
@@ -84865,337 +84650,31 @@
   },
   "server_package_summary": {
     "received": 85,
-    "processed": 85,
-    "duplicate": 0,
+    "processed": 0,
+    "duplicate": 85,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 1618,
-    "new_by_publisher": {
-      "AgriBusiness Global": 1,
-      "Agroportal": 14,
-      "Bichos de Campo": 13,
-      "Canal Rural": 35,
-      "Eötvös Loránd University": 2,
-      "Farmer.pl": 55,
-      "Farmonline": 2,
-      "Ghent University": 12,
-      "HUN-REN Centre for Agricultural Research": 1,
-      "Infocampo": 41,
-      "Instituto de Investigaciones Agropecuarias": 3,
-      "Instituut voor Landbouw en Visserijonderzoek": 1,
-      "Instytut Ogrodnictwa – Państwowy Instytut Badawczy": 3,
-      "Interempresas Agricultura": 9,
-      "KU Leuven": 6,
-      "North-West University": 4,
-      "Polish Academy of Sciences": 5,
-      "Poznań University of Life Sciences": 4,
-      "Rothamsted Research (GB)": 1,
-      "Rural News NZ": 2,
-      "Tarımdan Haber": 7,
-      "Top Agrar Polska": 13,
-      "UF IFAS": 2,
-      "Universidad Austral de Chile": 1,
-      "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca": 1,
-      "University of Agriculture in Krakow": 3,
-      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": 1,
-      "University of Cambridge": 7,
-      "University of Debrecen": 2,
-      "University of Exeter": 3,
-      "University of KwaZulu-Natal": 3,
-      "University of Liège": 3,
-      "University of Oxford": 3,
-      "University of Silesia in Katowice": 1,
-      "University of Veterinary Medicine Vienna": 2,
-      "University of Vienna": 2,
-      "University of the Free State": 2,
-      "Univesity of Life Science \"King Mihai I\" from Timisoara": 1,
-      "ACS Agricultural Science & Technology": 1,
-      "ACS Food Science & Technology": 4,
-      "Agrarheute": 22,
-      "Agricultural Systems": 3,
-      "Agricultural Water Management": 10,
-      "Agricultural and Forest Meteorology": 2,
-      "Agriculture": 14,
-      "Agronomy": 15,
-      "Anadolu Ege Tarımsal Araştırma Enstitüsü Dergisi": 1,
-      "Animal": 2,
-      "Animal Feed Science and Technology": 4,
-      "Animals": 22,
-      "Appetite": 21,
-      "Applied Economic Perspectives and Policy": 5,
-      "Applied Food Research": 5,
-      "Applied Soil Ecology": 1,
-      "Aquaculture": 4,
-      "Aquaculture Reports": 2,
-      "Artificial Intelligence in Agriculture": 11,
-      "Birleşik Krallık NIAB": 1,
-      "British Food Journal": 23,
-      "CATENA": 1,
-      "CMCC yayınları": 3,
-      "Climate": 5,
-      "Climate Risk Management": 2,
-      "Climate Services": 3,
-      "Computers and Electronics in Agriculture": 2,
-      "Current Research in Food Science": 2,
-      "DOAJ": 3,
-      "Dairy News": 26,
-      "DairyNZ": 1,
-      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": 3,
-      "Diversity": 2,
-      "Down To Earth Agriculture": 8,
-      "Ecology and Evolution": 21,
-      "European Journal of Agronomy": 2,
-      "Field Crops Research": 4,
-      "Fishes": 3,
-      "Food Bioscience": 22,
-      "Food Chemistry": 23,
-      "Food Chemistry X": 8,
-      "Food Control": 5,
-      "Food Hydrocolloids": 8,
-      "Food Microbiology": 1,
-      "Food Policy": 1,
-      "Food Quality and Preference": 21,
-      "Food Research International": 12,
-      "Food Science & Nutrition": 25,
-      "Foods": 21,
-      "Forest Ecology and Management": 2,
-      "Forests": 14,
-      "Frontiers in Climate": 2,
-      "Frontiers in Plant Science": 11,
-      "Future Foods": 1,
-      "Geoderma": 3,
-      "Global Change Biology": 20,
-      "Harran Tarım ve Gıda Bilimleri Dergisi": 4,
-      "Horticulturae": 13,
-      "Horticulture Research": 4,
-      "Hydrology and Earth System Sciences": 7,
-      "IZS Venezie yayınları": 2,
-      "Industrial Crops and Products": 21,
-      "Information Processing in Agriculture": 5,
-      "Innovative Food Science & Emerging Technologies": 3,
-      "Insects": 7,
-      "International Dairy Journal": 2,
-      "International Journal of Biometeorology": 3,
-      "International Journal of Food Microbiology": 1,
-      "Irrigation Science": 4,
-      "Irrigation and Drainage": 7,
-      "Journal of Agricultural Machinery (İran)": 9,
-      "Journal of Agricultural and Food Chemistry": 13,
-      "Journal of Agriculture and Food Research": 2,
-      "Journal of Animal Science": 2,
-      "Journal of Biosystems Engineering": 1,
-      "Journal of Cleaner Production": 27,
-      "Journal of Dairy Science": 15,
-      "Journal of Food Composition and Analysis": 5,
-      "Journal of Food Engineering": 1,
-      "Journal of Food Process Engineering": 6,
-      "Journal of Food Science": 23,
-      "Journal of Fungi": 1,
-      "Journal of Phytopathology": 4,
-      "Journal of Plant Nutrition": 1,
-      "Journal of Rural Studies": 8,
-      "Küba Tarım Bakanlığı (MINAG)": 1,
-      "LWT": 6,
-      "Litvanya Tarım ve Ormancılık Araştırma Merkezi (LAMMC)": 5,
-      "MAFF Japan": 1,
-      "Meat Science": 11,
-      "Meyve Bilimi (MAREM)": 4,
-      "Natural Hazards and Earth System Sciences": 2,
-      "New Phytologist": 3,
-      "OpenAlex": 29,
-      "OpenAlex Türkiye tarım makaleleri": 21,
-      "Pest Management Science": 2,
-      "Pesticide Biochemistry and Physiology": 2,
-      "Physiologia Plantarum": 1,
-      "Plant Biotechnology Journal": 3,
-      "Plant Disease": 14,
-      "Plant Physiology": 5,
-      "Plant Physiology and Biochemistry": 4,
-      "Plants": 16,
-      "Postharvest Biology and Technology": 1,
-      "Poultry Science": 12,
-      "Preventive Veterinary Medicine": 1,
-      "Profi": 1,
-      "Research Square": 55,
-      "Research in Agricultural Engineering": 4,
-      "Resources, Conservation and Recycling": 2,
-      "Romanya Tarım ve Ormancılık Bilimleri Akademisi (ASAS)": 5,
-      "Scientia Horticulturae": 5,
-      "Selcuk Journal of Agricultural and Food Sciences": 7,
-      "Small Ruminant Research": 3,
-      "Smart Agricultural Technology": 4,
-      "Soil Biology and Biochemistry": 1,
-      "South African Journal of Botany": 1,
-      "Sustainable Production and Consumption": 1,
-      "Tarım Ekonomisi Araştırmaları Dergisi (TEPGE)": 4,
-      "Tekirdağ Ziraat Fakültesi Dergisi": 3,
-      "The Cattle Site": 2,
-      "The Hindu BusinessLine": 13,
-      "The Pig Site": 2,
-      "The Plant Journal": 4,
-      "The Poultry Site": 3,
-      "Theoretical and Applied Climatology": 10,
-      "Theriogenology": 2,
-      "Tropical Animal Health and Production": 3,
-      "Veterinary Medicine and Science": 2,
-      "Veterinary Microbiology": 3,
-      "Veterinary Sciences": 3,
-      "Wageningen": 1,
-      "Weather and Climate Extremes": 4,
-      "WorldVeg yayınları": 3,
-      "İrlanda Tarım, Gıda ve Denizcilik Bakanlığı (DAFM)": 1,
-      "İspanya Tarım, Balıkçılık ve Gıda Bakanlığı (MAPA)": 1,
-      "ATL": 5,
-      "Aalborg University": 1,
-      "Agrolink": 21,
-      "Boerderij": 10,
-      "CEPEA": 5,
-      "Gıda Tarım": 11,
-      "High Plains Journal": 3,
-      "International Livestock Research Institute": 2,
-      "Jomo Kenyatta University of Agriculture and Technology": 1,
-      "Lund University": 3,
-      "Réussir": 14,
-      "Teagasc - The Irish Agriculture and Food Development Authority": 3,
-      "Technical University of Denmark": 3,
-      "Terre-net": 6,
-      "University of Gothenburg": 1,
-      "University of Southern Denmark": 1,
-      "Uppsala University": 3,
-      "Web-agri": 5,
-      "Addis Ababa University": 2,
-      "Agri Mutuel": 3,
-      "Agriland": 12,
-      "Agroinformación": 5,
-      "Agronews GR": 28,
-      "Ahmadu Bello University": 5,
-      "Bahir Dar University": 4,
-      "Danimarka Landbrug & Fødevarer": 1,
-      "Egerton University": 2,
-      "Ethiopian Institute of Agricultural Research": 3,
-      "Farm Progress": 8,
-      "Fransa Agreste": 1,
-      "Future Farming": 2,
-      "Globo Rural": 9,
-      "Gyeongsang National University": 4,
-      "ICARDA": 1,
-      "Kagoshima University": 1,
-      "Kenyatta University": 2,
-      "Kyungpook National University": 5,
-      "Kyushu University": 4,
-      "La France Agricole": 5,
-      "LandbrugsAvisen": 14,
-      "NIBIO": 1,
-      "NTV": 4,
-      "Nieuwe Oogst": 11,
-      "Oromia Agricultural Research Institute": 1,
-      "Ruminantia": 3,
-      "Rural Development Administration Korea": 4,
-      "TarımTürk – Genel": 2,
-      "Teagasc": 3,
-      "Terra e Vita": 1,
-      "Tohoku University": 2,
-      "University of Ibadan": 8,
-      "University of Nigeria": 3,
-      "Volcani Institute": 1,
-      "agrarzeitung": 8,
-      "Agro TV": 1,
-      "Agrofy News": 8,
-      "Agropolska": 6,
-      "All About Feed": 1,
-      "Anadolu Ajansı Ekonomi – Tarım süzgeci": 1,
-      "CGIAR": 9,
-      "Chungnam National University": 3,
-      "Clarín Rural": 1,
-      "Ekonomi Gazetesi – Tarım süzgeci": 2,
-      "Farmers Weekly South Africa": 1,
-      "Fransa Tarım Bakanlığı": 5,
-      "INIA Chile": 1,
-      "INTA": 2,
-      "Notícias Agrícolas": 38,
-      "Paraguay Tarım ve Hayvancılık Bakanlığı (MAG)": 1,
-      "TRT Haber": 2,
-      "Vida Rural": 2,
-      "İzlanda Gıda ve Veterinerlik Otoritesi (MAST)": 1,
-      "Arjantin SAGyP": 1,
-      "CNBC-e": 1,
-      "Demirören Haber Ajansı": 1,
-      "Lüksemburg Tarım Bakanlığı": 1,
-      "Beef Magazine": 1,
-      "Brownfield Ag News": 5,
-      "Dairy Herd": 1,
-      "Ekvador Tarımsal Araştırma Enstitüsü (INIAP)": 1,
-      "Expoagro": 3,
-      "Fransa ANSES": 2,
-      "Agropopular": 1,
-      "Almanya Julius Kühn Enstitüsü (JKI)": 1,
-      "Almanya Çiftlik Hayvanları Biyolojisi Araştırma Enstitüsü (FBN)": 1,
-      "Birleşik Krallık Roslin Enstitüsü": 1,
-      "Brezilya Tarım ve Hayvancılık Bakanlığı (MAPA)": 1,
-      "Farmdoc": 1,
-      "Güney Kore Tarım, Gıda ve Köy İşleri Bakanlığı (MAFRA)": 3,
-      "Tayvan Tarım Bakanlığı": 2,
-      "USDA AMS": 1
-    },
-    "tables": {
-      "knowledge_entries": {
-        "gelen": 6739,
-        "yeni": 5496
-      },
-      "source_files": {
-        "gelen": 21,
-        "yeni": 0
-      },
-      "model_usage": {
-        "gelen": 2194,
-        "yeni": 2194
-      },
-      "source_yield": {
-        "gelen": 22,
-        "yeni": 22
-      },
-      "bilgi_yargi": {
-        "gelen": 564,
-        "yeni": 564
-      },
-      "open_data_records": {
-        "gelen": 289,
-        "yeni": 289
-      },
-      "defect_log": {
-        "gelen": 20,
-        "yeni": 20
-      },
-      "motor_olcum": {
-        "gelen": 8,
-        "yeni": 8
-      },
-      "bilgi_onarim": {
-        "gelen": 1,
-        "yeni": 1
-      },
-      "bilgi_olcum": {
-        "gelen": 2,
-        "yeni": 2
-      }
-    }
+    "new_articles": 0,
+    "new_by_publisher": {}
   },
   "sistem_denetci": {
-    "okundu": "2027-01-01T07:41:48Z",
-    "uretildi_utc": "2027-01-01T07:12:04Z",
+    "okundu": "2027-01-01T09:42:08Z",
+    "uretildi_utc": "2027-01-01T09:11:42Z",
     "genel_durum": "kritik",
     "kontroller": {
       "cycle": {
-        "durum": "saglikli",
-        "ozet": "Döngü güncel ve sağlıklı.",
-        "bulgular": []
+        "durum": "uyari",
+        "ozet": "Döngü durumu uyari; son statü=ok, başarısız adım=0.",
+        "bulgular": [
+          "cycle.sh son çalışması 21784 sn önce (tazelik eşiği 21600 sn aşıldı)."
+        ]
       },
       "server_sync": {
         "durum": "kritik",
-        "ozet": "Senkronizasyon durumu kritik; paket yaşı=3876 sn, takılan outbox=313.",
+        "ozet": "Senkronizasyon durumu kritik; paket yaşı=11054 sn, takılan outbox=323.",
         "bulgular": [
-          "outbox klasöründe 313 paket 86400 sn sınırını aşmış bekliyor."
+          "outbox klasöründe 323 paket 86400 sn sınırını aşmış bekliyor."
         ]
       },
       "kaynak_cekimi": {
@@ -85210,7 +84689,7 @@
       },
       "disk_ve_veri": {
         "durum": "saglikli",
-        "ozet": "Disk ve veri klasörü sağlıklı (doluluk %36.21, boş 157498.2 MB).",
+        "ozet": "Disk ve veri klasörü sağlıklı (doluluk %36.21, boş 157494.9 MB).",
         "bulgular": []
       },
       "yayin_kilidi": {
@@ -85221,8 +84700,8 @@
     },
     "onarimlar": [],
     "sayilar": {
-      "saglikli_kontrol": 5,
-      "uyari_kontrol": 0,
+      "saglikli_kontrol": 4,
+      "uyari_kontrol": 1,
       "kritik_kontrol": 1,
       "uygulanan_onarim": 0,
       "seviye3_kuyruk": 1
@@ -88718,12 +88197,12 @@
     "publish_enabled": false
   },
   "ek_kanallar": {
-    "ts": "20261231T232002Z",
+    "ts": "20270101T060801Z",
     "gun": "2027-01-01",
     "soru": 39,
     "ilk_soru": 212,
-    "istek": 386,
-    "kayit": 1250,
+    "istek": 376,
+    "kayit": 1226,
     "ilgili": 33,
     "kunye": 1,
     "aday": 6,
@@ -88750,9 +88229,9 @@
         "hafizada_var": 15
       },
       "datacite_osf": {
-        "soru": 9,
-        "istek": 22,
-        "kayit": 53,
+        "soru": 5,
+        "istek": 12,
+        "kayit": 29,
         "ilgili": 2,
         "hata": "süre doldu",
         "kunye": 1,
@@ -88812,11 +88291,11 @@
     },
     "hafiza": {
       "added_versions": 1,
-      "total_versions": 113144,
+      "total_versions": 112603,
       "by_kind": {
         "gelişme (haber)": {
-          "versions": 35722,
-          "subjects": 30268
+          "versions": 35684,
+          "subjects": 30239
         },
         "sistemin kendi bulgusu (veriden)": {
           "versions": 5,
@@ -88843,20 +88322,20 @@
           "subjects": 9
         },
         "araştırma / saha denemesi": {
-          "versions": 74272,
-          "subjects": 29267
+          "versions": 73844,
+          "subjects": 29153
         },
         "kaynak güvenilirliği": {
           "versions": 41,
-          "subjects": 25
+          "subjects": 26
         },
         "yayınların karşılaştırması ve öneri": {
-          "versions": 67,
-          "subjects": 67
+          "versions": 66,
+          "subjects": 66
         },
         "teknoloji": {
-          "versions": 2286,
-          "subjects": 2248
+          "versions": 2212,
+          "subjects": 2174
         },
         "kendi bulgusunun doğrulaması": {
           "versions": 3,
@@ -99314,9 +98793,9 @@
     "kayitlar": []
   },
   "tob_erisim": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "calisma": {
-      "ts": "2027-01-01T05:47:23+00:00",
+      "ts": "2027-01-01T09:40:18+00:00",
       "secilen": 0,
       "olculen": 0,
       "yarida_kalan": 0,
@@ -102180,9 +101659,9 @@
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 0.6,
-      "tepe_bellek_mb": 29.8,
-      "durum_dosyasi_kb": 84156.0
+      "cpu_sn": 0.7,
+      "tepe_bellek_mb": 29.6,
+      "durum_dosyasi_kb": 84968.0
     },
     "il_envanteri": [
       {
@@ -103505,7 +102984,7 @@
           "neden_onemli": "Rakamlarla DSİ özet tabloları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
@@ -103514,7 +102993,7 @@
           "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
@@ -103523,7 +103002,7 @@
           "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
@@ -103532,7 +103011,7 @@
           "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
@@ -103541,7 +103020,7 @@
           "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM",
@@ -103550,7 +103029,7 @@
           "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
@@ -103559,7 +103038,7 @@
           "neden_onemli": "Önceki yıl karşılaştırması",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
@@ -103568,7 +103047,7 @@
           "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
@@ -103577,7 +103056,7 @@
           "neden_onemli": "Bakanlık resmî tarım istatistikleri",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         },
         {
           "url": "https://kutuphane.tarimorman.gov.tr/",
@@ -103586,15 +103065,15 @@
           "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
           "engel": "ssl",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2027-01-01T05:47:23+00:00"
+          "son_gorulme": "2027-01-01T09:40:18+00:00"
         }
       ]
     }
   },
   "tob_belge": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "calisma": {
-      "ts": "2027-01-01T05:47:25+00:00",
+      "ts": "2027-01-01T09:40:19+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 0,
@@ -103613,52 +103092,58 @@
       "yeniden_isleme_secilen": 0,
       "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 249.6,
+      "sure_sn": 333.9,
       "sonuclar": [
         {
-          "url": "https://dergipark.org.tr/tr/download/article-file/3007862",
+          "url": "https://dergipark.org.tr/tr/download/article-file/3023466",
+          "durum": "islendi",
+          "koken": "be668b600fe1327737bc12addc93af87db84a372023c60685c92e3fcbb4b756e",
+          "tablo": 4,
+          "sayisal": 32,
+          "dogrulama": 16,
+          "sn": 64.2,
+          "bellek_mb": 2017.3
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/marem/BelgelerArsiv/2022/Yetiştiricilik%20Bilgileri/Lavanta%20Yetiştiriciliği.pdf",
           "durum": "robots_yasagi"
         },
         {
-          "url": "https://arastirma.tarimorman.gov.tr/marem/BelgelerArsiv/2022/Yetiştiricilik%20Bilgileri/Kayısı%20Yetiştiriciliği.pdf",
+          "url": "https://arastirma.tarimorman.gov.tr/marem/BelgelerArsiv/2022/Yetiştiricilik%20Bilgileri/Yağ%20Gülü%20Yetiştiriciliği.pdf",
           "durum": "robots_yasagi"
         },
         {
-          "url": "https://arastirma.tarimorman.gov.tr/marem/BelgelerArsiv/2022/Yetiştiricilik%20Bilgileri/Kiraz%20Yetiştiriciliği.pdf",
-          "durum": "robots_yasagi"
-        },
-        {
-          "url": "https://journals.tubitak.gov.tr/cgi/viewcontent.cgi?article=2112&context=earth",
+          "url": "https://journals.tubitak.gov.tr/cgi/viewcontent.cgi?article=2668&context=botany",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://link.springer.com/content/pdf/10.1007/s13201-023-01912-7.pdf",
+          "url": "https://link.springer.com/content/pdf/10.1007/s13201-023-01942-1.pdf",
           "durum": "islendi",
-          "koken": "bae09f50a3db260e39ca3893ba5a46e5f657cbe443b9d9eaa25e862c0f81ac55",
-          "tablo": 5,
-          "sayisal": 424,
-          "dogrulama": 407,
-          "sn": 71.82,
-          "bellek_mb": 2126.1
+          "koken": "9cc5c23389a5e6f0eed15b01ae8458fa668045c3491754eb98e3bb32c6ef0bf8",
+          "tablo": 10,
+          "sayisal": 1173,
+          "dogrulama": 756,
+          "sn": 195.4,
+          "bellek_mb": 2458.4
         },
         {
-          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/vms3.1387",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/vms3.534",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://reference-global.com/download/article/10.2478/mittklbg-2026-0006.pdf",
+          "url": "https://reference-global.com/download/article/10.2478/mittklbg-2026-0009.pdf",
           "durum": "islendi",
-          "koken": "f8e2688e81ab84f049f05325b7abb0af278d7ec092c287115a8eb735033dba8e",
-          "tablo": 5,
-          "sayisal": 1463,
-          "dogrulama": 712,
-          "sn": 174.04,
-          "bellek_mb": 2696.9
+          "koken": "e564a658dcbf0db49afec843cd9fdfd95c0167a9ed5390b9ee6dbcf6f4b9e2d6",
+          "tablo": 3,
+          "sayisal": 225,
+          "dogrulama": 217,
+          "sn": 70.14,
+          "bellek_mb": 2044.9
         },
         {
-          "url": "https://revistamvz.unicordoba.edu.co/article/download/3288/5699",
+          "url": "https://revistamvz.unicordoba.edu.co/article/download/e2356/3670",
           "durum": "pdf_degil"
         }
       ]
@@ -103666,47 +103151,47 @@
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 6936,
-      "islenen_benzersiz": 910,
-      "islenen_adres": 911,
+      "islenen_benzersiz": 913,
+      "islenen_adres": 914,
       "mukerrer_adres": 1,
       "mukerrer_orani_yuzde": 0.11,
       "durum": {
         "degismedi": 2,
-        "hata": 173,
-        "islendi": 911,
-        "pdf_degil": 56,
-        "robots_yasagi": 300
+        "hata": 174,
+        "islendi": 914,
+        "pdf_degil": 57,
+        "robots_yasagi": 302
       }
     },
     "kayit": {
-      "sayisal": 145692,
-      "etiket_ve_birimli": 38372,
-      "dogrulama_kuyrugu": 108064,
+      "sayisal": 147122,
+      "etiket_ve_birimli": 38818,
+      "dogrulama_kuyrugu": 109053,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 109230,
-      "bilimsel_arastirma": 799,
+      "urunlu": 110628,
+      "bilimsel_arastirma": 802,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
       "il": 81,
-      "ilce": 518,
+      "ilce": 519,
       "konular": {
         "hastalik_zararli": 269,
-        "yem_bitkileri": 246,
+        "yem_bitkileri": 247,
         "hayvan_besleme": 152,
-        "tarim_ekonomisi": 148,
+        "tarim_ekonomisi": 149,
         "bitki_islahi": 113,
         "teknik_yayin": 106,
         "hasat_depolama": 95,
-        "uretim_maliyeti": 89,
+        "uretim_maliyeti": 90,
         "gubreleme": 80,
         "toprak_verimliligi": 76,
         "sulama_su_tuketimi": 67,
         "iklim_kuraklik": 63,
-        "mekanizasyon": 43,
+        "mekanizasyon": 44,
+        "tarim_teknolojisi": 34,
         "tescilli_cesit": 34,
-        "tarim_teknolojisi": 33,
         "hayvan_islahi": 23,
         "biyolojik_mucadele": 16,
         "arastirma_projesi": 14,
@@ -103714,24 +103199,24 @@
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 68298,
+      "birim yok": 69089,
       "satır etiketi yok": 25200,
-      "tablo yapısı şüpheli (birleşik hücre)": 12432,
+      "tablo yapısı şüpheli (birleşik hücre)": 12625,
       "birim çelişkili (başlık ve satır)": 1390,
-      "tabloda sayısal hücre yok": 648,
-      "tablo okunamadı (satır ya da hücre yok)": 92,
+      "tabloda sayısal hücre yok": 652,
+      "tablo okunamadı (satır ya da hücre yok)": 93,
       "Docling okuyamadı: ConversionError": 4
     },
     "dogrulama_on_tarama": {
-      "kuyruk_satiri": 108064,
-      "incelenecek_tablo": 3296,
+      "kuyruk_satiri": 109053,
+      "incelenecek_tablo": 3313,
       "siniflar": {
-        "tablo_okunamadi": 12528,
+        "tablo_okunamadi": 12722,
         "istatistik_satiri": 2941,
         "etiket_yok_tanimlayici_olabilir": 24457,
-        "birim_ust_baslikta_olabilir": 24626,
-        "birim_belgede_yok": 40846,
-        "insan_incelemesi": 2666
+        "birim_ust_baslikta_olabilir": 25276,
+        "birim_belgede_yok": 40987,
+        "insan_incelemesi": 2670
       },
       "en_buyuk_tablolar": [
         {
@@ -105007,8 +104492,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 910,
-      "sayisal_veri_cikan_belge": 741,
+      "islenen_pdf": 913,
+      "sayisal_veri_cikan_belge": 744,
       "ozet_bilgisi": {
         "yayin": 7585,
         "ozetli": 6187,
@@ -105027,16 +104512,16 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 5.6,
-      "tepe_bellek_mb": 44.8,
-      "alt_surec_tepe_mb": 2696.9,
-      "durum_dosyasi_kb": 84968.0
+      "cpu_sn": 7.3,
+      "tepe_bellek_mb": 42.8,
+      "alt_surec_tepe_mb": 2458.4,
+      "durum_dosyasi_kb": 85656.0
     },
     "publish_enabled": false
   },
   "devir_matrisi": {
-    "ts": "20270101T030838Z",
-    "kosu": "20270101T030838Z",
+    "ts": "20270101T060801Z",
+    "kosu": "20270101T060801Z",
     "kapsam": {
       "sayi": 81,
       "kapsam": "turkiye_81_il",
@@ -105288,9 +104773,9 @@
           "islem": "kuyruk",
           "erisim": 2,
           "bekleme_sayisi": 2,
-          "toplam_ms": 5.59,
-          "p95_ms": 4.416,
-          "max_ms": 4.416,
+          "toplam_ms": 8.745,
+          "p95_ms": 7.473,
+          "max_ms": 7.473,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105299,9 +104784,9 @@
           "islem": "yaz",
           "erisim": 2,
           "bekleme_sayisi": 2,
-          "toplam_ms": 5.253,
-          "p95_ms": 4.232,
-          "max_ms": 4.232,
+          "toplam_ms": 8.34,
+          "p95_ms": 7.255,
+          "max_ms": 7.255,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105310,9 +104795,9 @@
           "islem": "kuyruk",
           "erisim": 3,
           "bekleme_sayisi": 3,
-          "toplam_ms": 16.879,
-          "p95_ms": 8.425,
-          "max_ms": 8.425,
+          "toplam_ms": 66.521,
+          "p95_ms": 31.816,
+          "max_ms": 31.816,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105321,9 +104806,9 @@
           "islem": "yaz",
           "erisim": 3,
           "bekleme_sayisi": 3,
-          "toplam_ms": 16.219,
-          "p95_ms": 8.186,
-          "max_ms": 8.186,
+          "toplam_ms": 65.818,
+          "p95_ms": 31.582,
+          "max_ms": 31.582,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105332,9 +104817,9 @@
           "islem": "kuyruk",
           "erisim": 1,
           "bekleme_sayisi": 1,
-          "toplam_ms": 10.531,
-          "p95_ms": 10.531,
-          "max_ms": 10.531,
+          "toplam_ms": 3.27,
+          "p95_ms": 3.27,
+          "max_ms": 3.27,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105343,9 +104828,9 @@
           "islem": "yaz",
           "erisim": 1,
           "bekleme_sayisi": 1,
-          "toplam_ms": 10.166,
-          "p95_ms": 10.166,
-          "max_ms": 10.166,
+          "toplam_ms": 3.054,
+          "p95_ms": 3.054,
+          "max_ms": 3.054,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105354,9 +104839,9 @@
           "islem": "kuyruk",
           "erisim": 5,
           "bekleme_sayisi": 5,
-          "toplam_ms": 21.861,
-          "p95_ms": 5.711,
-          "max_ms": 5.711,
+          "toplam_ms": 317.939,
+          "p95_ms": 140.536,
+          "max_ms": 140.536,
           "zaman_asimi": 0,
           "kilit_hata": 0
         },
@@ -105365,9 +104850,9 @@
           "islem": "yaz",
           "erisim": 5,
           "bekleme_sayisi": 5,
-          "toplam_ms": 20.849,
-          "p95_ms": 5.473,
-          "max_ms": 5.473,
+          "toplam_ms": 316.582,
+          "p95_ms": 140.274,
+          "max_ms": 140.274,
           "zaman_asimi": 0,
           "kilit_hata": 0
         }
@@ -105375,7 +104860,7 @@
       "kilit_hata": 0,
       "zaman_asimi": 0,
       "bekleme_sayisi": 22,
-      "toplam_ms": 107.348
+      "toplam_ms": 790.269
     },
     "kilit_karsilastirma": {
       "once": {
@@ -105385,9 +104870,9 @@
             "islem": "yaz_kilitli",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 126.412,
-            "p95_ms": 126.412,
-            "max_ms": 126.412,
+            "toplam_ms": 138.514,
+            "p95_ms": 138.514,
+            "max_ms": 138.514,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105396,9 +104881,9 @@
             "islem": "yaz_kilitli",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 21.605,
-            "p95_ms": 21.605,
-            "max_ms": 21.605,
+            "toplam_ms": 21.59,
+            "p95_ms": 21.59,
+            "max_ms": 21.59,
             "zaman_asimi": 1,
             "kilit_hata": 1
           },
@@ -105407,9 +104892,9 @@
             "islem": "yaz_kilitli",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 21.065,
-            "p95_ms": 21.065,
-            "max_ms": 21.065,
+            "toplam_ms": 22.171,
+            "p95_ms": 22.171,
+            "max_ms": 22.171,
             "zaman_asimi": 1,
             "kilit_hata": 1
           },
@@ -105418,9 +104903,9 @@
             "islem": "yaz_kilitli",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 21.304,
-            "p95_ms": 21.304,
-            "max_ms": 21.304,
+            "toplam_ms": 21.453,
+            "p95_ms": 21.453,
+            "max_ms": 21.453,
             "zaman_asimi": 1,
             "kilit_hata": 1
           },
@@ -105429,9 +104914,9 @@
             "islem": "yaz_kilitli",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 21.131,
-            "p95_ms": 21.131,
-            "max_ms": 21.131,
+            "toplam_ms": 21.217,
+            "p95_ms": 21.217,
+            "max_ms": 21.217,
             "zaman_asimi": 1,
             "kilit_hata": 1
           }
@@ -105439,7 +104924,7 @@
         "kilit_hata": 4,
         "zaman_asimi": 4,
         "bekleme_sayisi": 5,
-        "toplam_ms": 211.517,
+        "toplam_ms": 224.945,
         "yol": "wal_yok_kisa_timeout"
       },
       "sonra": {
@@ -105449,9 +104934,9 @@
             "islem": "kuyruk",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 3.864,
-            "p95_ms": 3.864,
-            "max_ms": 3.864,
+            "toplam_ms": 17.355,
+            "p95_ms": 17.355,
+            "max_ms": 17.355,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105460,9 +104945,9 @@
             "islem": "yaz",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 2.705,
-            "p95_ms": 2.705,
-            "max_ms": 2.705,
+            "toplam_ms": 15.906,
+            "p95_ms": 15.906,
+            "max_ms": 15.906,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105471,9 +104956,9 @@
             "islem": "kuyruk",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 4.015,
-            "p95_ms": 4.015,
-            "max_ms": 4.015,
+            "toplam_ms": 17.513,
+            "p95_ms": 17.513,
+            "max_ms": 17.513,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105482,9 +104967,9 @@
             "islem": "yaz",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 0.401,
-            "p95_ms": 0.401,
-            "max_ms": 0.401,
+            "toplam_ms": 0.505,
+            "p95_ms": 0.505,
+            "max_ms": 0.505,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105493,9 +104978,9 @@
             "islem": "kuyruk",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 4.175,
-            "p95_ms": 4.175,
-            "max_ms": 4.175,
+            "toplam_ms": 17.656,
+            "p95_ms": 17.656,
+            "max_ms": 17.656,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105504,9 +104989,9 @@
             "islem": "yaz",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 0.339,
-            "p95_ms": 0.339,
-            "max_ms": 0.339,
+            "toplam_ms": 0.374,
+            "p95_ms": 0.374,
+            "max_ms": 0.374,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105515,9 +105000,9 @@
             "islem": "kuyruk",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 4.193,
-            "p95_ms": 4.193,
-            "max_ms": 4.193,
+            "toplam_ms": 17.642,
+            "p95_ms": 17.642,
+            "max_ms": 17.642,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105526,9 +105011,9 @@
             "islem": "yaz",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 0.323,
-            "p95_ms": 0.323,
-            "max_ms": 0.323,
+            "toplam_ms": 0.406,
+            "p95_ms": 0.406,
+            "max_ms": 0.406,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105537,9 +105022,9 @@
             "islem": "kuyruk",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 4.168,
-            "p95_ms": 4.168,
-            "max_ms": 4.168,
+            "toplam_ms": 17.483,
+            "p95_ms": 17.483,
+            "max_ms": 17.483,
             "zaman_asimi": 0,
             "kilit_hata": 0
           },
@@ -105548,9 +105033,9 @@
             "islem": "yaz",
             "erisim": 1,
             "bekleme_sayisi": 1,
-            "toplam_ms": 0.329,
-            "p95_ms": 0.329,
-            "max_ms": 0.329,
+            "toplam_ms": 0.347,
+            "p95_ms": 0.347,
+            "max_ms": 0.347,
             "zaman_asimi": 0,
             "kilit_hata": 0
           }
@@ -105558,7 +105043,7 @@
         "kilit_hata": 0,
         "zaman_asimi": 0,
         "bekleme_sayisi": 10,
-        "toplam_ms": 24.512,
+        "toplam_ms": 105.187,
         "yol": "wal_tek_yazici",
         "duran_satir": 100,
         "beklenen_satir": 100,
@@ -105567,42 +105052,42 @@
     },
     "eszaman": {
       "once": {
-        "calisan_ort": 0.931,
+        "calisan_ort": 0.921,
         "calisan_tepe": 1,
-        "bos_slot_yuzde": 6.86,
+        "bos_slot_yuzde": 7.94,
         "kuyruk_bekleme_sn": 0.0,
-        "sure_sn": 0.06,
+        "sure_sn": 0.066,
         "ornek": 10,
-        "verim_saat": 229356213.2,
-        "bellek_zirve_kb": 26856,
+        "verim_saat": 208625975.4,
+        "bellek_zirve_kb": 26732,
         "es_zamanli": 1
       },
       "sonra": {
-        "calisan_ort": 1.156,
+        "calisan_ort": 1.196,
         "calisan_tepe": 2,
-        "bos_slot_yuzde": 76.88,
+        "bos_slot_yuzde": 76.08,
         "kuyruk_bekleme_sn": 0.0,
-        "sure_sn": 0.054,
+        "sure_sn": 0.067,
         "ornek": 10,
-        "verim_saat": 253358426.1,
-        "bellek_zirve_kb": 31464,
+        "verim_saat": 206512135.7,
+        "bellek_zirve_kb": 31340,
         "es_zamanli": 5
       },
-      "calisan_ort": 1.156,
+      "calisan_ort": 1.196,
       "calisan_tepe": 2,
-      "bos_slot_yuzde": 76.88,
+      "bos_slot_yuzde": 76.08,
       "kuyruk_bekleme_sn": 0.0,
-      "sure_sn": 0.054,
+      "sure_sn": 0.067,
       "ornek": 10,
-      "verim_saat": 253358426.1,
-      "bellek_once_kb": 24048,
-      "bellek_sonra_kb": 31464,
-      "bellek_zirve_kb": 31464
+      "verim_saat": 206512135.7,
+      "bellek_once_kb": 23924,
+      "bellek_sonra_kb": 31340,
+      "bellek_zirve_kb": 31340
     },
     "publish_enabled": false
   },
   "bilgi_bekcisi": {
-    "ts": "20270101T041921Z",
+    "ts": "20270101T072359Z",
     "sinav": "geçti",
     "yeniden_suzme": {
       "durum": "gerek yok",
@@ -105611,7 +105096,7 @@
     "cekilen_es": 0,
     "geri_donen": 0,
     "kaynak": {
-      "bekleyen": 19896,
+      "bekleyen": 19781,
       "bakilan": 50,
       "kaynakta_var": 49,
       "kaynakta_yok": 1,
@@ -105626,15 +105111,15 @@
     },
     "olcum": {
       "okunmamis": 383,
-      "bilgi": 24803,
-      "ikinci_sayim": 24803,
+      "bilgi": 24635,
+      "ikinci_sayim": 24635,
       "dunku_bilgi": 0,
-      "ortalama": 1610.7
+      "ortalama": 1586.7
     },
     "kota": {
       "gun": "2027-01-01",
       "adet": 560,
-      "neden": "dün 0 yeni bilgi, önceki yedi günün ortalaması 1610.7"
+      "neden": "dün 0 yeni bilgi, önceki yedi günün ortalaması 1586.7"
     },
     "onarim": 0,
     "onarimlar": [],
@@ -105643,7 +105128,7 @@
       {
         "kural": "uretim_kotasi",
         "konu": "soru_sayisi",
-        "neden": "7 gündür daha çok soru soruluyor, üretim düzelmedi; dün 0 yeni bilgi, önceki yedi günün ortalaması 1610.7"
+        "neden": "7 gündür daha çok soru soruluyor, üretim düzelmedi; dün 0 yeni bilgi, önceki yedi günün ortalaması 1586.7"
       },
       {
         "kural": "kaynak_denetimi",
@@ -105667,8 +105152,18 @@
       },
       {
         "kural": "kaynak_denetimi",
-        "konu": "kesif:10.1371/journal.pone.0344848|sor-misir-su-202612",
-        "neden": "cümle yayının özetinde bulunamadı: Optimization of irrigation scheduling for maize in arid regions Northwest China based on water stress diagnosis in model — Ws was set at two lower limits of 0.9 and 0.95, and the irrigation trigger threshold for each growth stage was set according to the water demand pattern of maize."
+        "konu": "kesif:10.1016/j.onehlt.2026.101674|sor-yem-pahali-kanatli-202612",
+        "neden": "cümle yayının özetinde bulunamadı: Ionophore coccidiostats in poultry: An emerging One Health concern for antimicrobial resistance. — Danish monitoring data on the use of coccidiostats in poultry between 2008 and 2015 showed a steady increase to almost 26 t, of which almost all is accounted for by ionophores [12]."
+      },
+      {
+        "kural": "kaynak_denetimi",
+        "konu": "kesif:10.1088/2976-601x/ae8dd4|sor-bulunan-dc5336ff3d-202612-e4807dd30",
+        "neden": "cümle yayının özetinde bulunamadı: Negotiating security and resilience: planning conundrums for avian influenza control in Great Britain's poultry systems. — There’s a lot more higher welfare indoor chicken now, like Marks and Spencer’s high welfare indoor, that puts the squeeze on the top end of the market. […] The cost of production of free-range broiler"
+      },
+      {
+        "kural": "kaynak_denetimi",
+        "konu": "kesif:10.2903/j.efsa.2022.7301|sor-biber-hastalik-202612-e0b643c93",
+        "neden": "cümle yayının özetinde bulunamadı: Commodity risk assessment of <i>Malus domestica</i> plants from Turkey. — The new Plant Health Regulation (EU) 2016/2031 1 , on the protective measures against pests of plants, has been applied from December 2019."
       },
       {
         "kural": "kaynak_denetimi",
@@ -105687,13 +105182,18 @@
       },
       {
         "kural": "kaynak_denetimi",
-        "konu": "kesif:10.1016/j.onehlt.2026.101674|sor-yem-pahali-kanatli-202612",
-        "neden": "cümle yayının özetinde bulunamadı: Ionophore coccidiostats in poultry: An emerging One Health concern for antimicrobial resistance. — Danish monitoring data on the use of coccidiostats in poultry between 2008 and 2015 showed a steady increase to almost 26 t, of which almost all is accounted for by ionophores [12]."
+        "konu": "kesif:10.5187/jast.2500286|sor-sagim-tesisati-sut-kaybi-202701",
+        "neden": "cümle yayının özetinde bulunamadı: CowPainCheck: AI-based facial expression analysis for dairy cow welfare. — Moreover, the negative economic ramifications of mastitis extend notably into reproductive outcomes, as cows afflicted with mastitis display substantially reduced conception rates compared to their he"
       },
       {
         "kural": "kaynak_denetimi",
-        "konu": "kesif:10.1088/2976-601x/ae8dd4|sor-bulunan-dc5336ff3d-202612-e4807dd30",
-        "neden": "cümle yayının özetinde bulunamadı: Negotiating security and resilience: planning conundrums for avian influenza control in Great Britain's poultry systems. — There’s a lot more higher welfare indoor chicken now, like Marks and Spencer’s high welfare indoor, that puts the squeeze on the top end of the market. […] The cost of production of free-range broiler"
+        "konu": "kesif:10.1371/journal.pone.0344848|sor-misir-su-202612",
+        "neden": "cümle yayının özetinde bulunamadı: Optimization of irrigation scheduling for maize in arid regions Northwest China based on water stress diagnosis in model — Ws was set at two lower limits of 0.9 and 0.95, and the irrigation trigger threshold for each growth stage was set according to the water demand pattern of maize."
+      },
+      {
+        "kural": "kaynak_denetimi",
+        "konu": "kesif:10.1073/pnas.2536548123|sor-bulunan-c40cecee40-202612-ed74a65b8",
+        "neden": "cümle yayının özetinde bulunamadı: Aligning private incentives with societal goals in smallholder agriculture. — The per-unit cost of verification is then I/Q≥0 and decreases with transaction size."
       },
       {
         "kural": "kaynak_denetimi",
@@ -105712,13 +105212,8 @@
       },
       {
         "kural": "kaynak_denetimi",
-        "konu": "kesif:10.2903/j.efsa.2022.7301|sor-biber-hastalik-202612-e0b643c93",
-        "neden": "cümle yayının özetinde bulunamadı: Commodity risk assessment of <i>Malus domestica</i> plants from Turkey. — The new Plant Health Regulation (EU) 2016/2031 1 , on the protective measures against pests of plants, has been applied from December 2019."
-      },
-      {
-        "kural": "kaynak_denetimi",
-        "konu": "kesif:10.1073/pnas.2536548123|sor-bulunan-c40cecee40-202612-ed74a65b8",
-        "neden": "cümle yayının özetinde bulunamadı: Aligning private incentives with societal goals in smallholder agriculture. — The per-unit cost of verification is then I/Q≥0 and decreases with transaction size."
+        "konu": "kesif:10.5187/jast.2500286|sor-sagim-tesisati-sut-kaybi-202612",
+        "neden": "cümle yayının özetinde bulunamadı: CowPainCheck: AI-based facial expression analysis for dairy cow welfare. — Moreover, the negative economic ramifications of mastitis extend notably into reproductive outcomes, as cows afflicted with mastitis display substantially reduced conception rates compared to their he"
       },
       {
         "kural": "kaynak_denetimi",
@@ -105729,29 +105224,19 @@
         "kural": "kaynak_denetimi",
         "konu": "kesif:10.3389/fsufs.2026.1910949|sor-bulunan-bba62de940-202612",
         "neden": "cümle yayının özetinde bulunamadı: Supply chain coordination in contract farming under yield uncertainty and alternative agricultural subsidy policies — That year, the central government allocated 32.5 billion yuan to the TP program, and the subsidy amount increased to 60.11 billion yuan in 2016."
-      },
-      {
-        "kural": "kaynak_denetimi",
-        "konu": "kesif:10.3389/fagro.2024.1410829|sor-makine-pahali-bos-duruyor-202701",
-        "neden": "cümle yayının özetinde bulunamadı: Smart connected farms and networked farmers to improve crop production, sustainability and profitability — Hyperspectral camera is more sophisticated and typically has 100 or more bands that range from the RGB spectrum to the near-infrared spectrum, but the difference is that there is a much higher spectra"
-      },
-      {
-        "kural": "kaynak_denetimi",
-        "konu": "kesif:10.3389/frai.2026.1890862|sor-makine-pahali-bos-duruyor-202701",
-        "neden": "cümle yayının özetinde bulunamadı: Improving farm productivity and profitability through AI diffusion: evidence from Punjab, Pakistan. — Consequently, AI is increasingly recognized as a key component of Agriculture 4.0 [for example, Deere & Company (John Deere): Moline, Illinois, USA] and sustainable agricultural development."
       }
     ],
     "bulgular": [
       {
         "kural": "insan_gerekli",
         "oncelik": "P2",
-        "cumle": "1 onarım üç kez denendi ve tutmadı; editör bakmalı: soru_sayisi (7 gündür daha çok soru soruluyor, üretim düzelmedi; dün 0 yeni bilgi, önceki yedi günün ortalaması 1610.7)."
+        "cumle": "1 onarım üç kez denendi ve tutmadı; editör bakmalı: soru_sayisi (7 gündür daha çok soru soruluyor, üretim düzelmedi; dün 0 yeni bilgi, önceki yedi günün ortalaması 1586.7)."
       }
     ],
     "publish_enabled": false
   },
   "ai_drafts": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "items": [],
     "durum": "kapalı: konular çözüm üreticide",
     "kapanan": 0,
@@ -105762,7 +105247,7 @@
     "publish_enabled": false
   },
   "analysis_queue": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "counts": {
       "draft": {
         "obsolete": 9
@@ -105772,13 +105257,12 @@
       },
       "science": {
         "done": 398,
-        "obsolete": 47,
-        "pending": 1
+        "obsolete": 48
       },
       "yenilik": {
         "done": 3417,
         "needs_editor": 6,
-        "pending": 392
+        "pending": 400
       },
       "cozum": {
         "done": 40,
@@ -105786,8 +105270,8 @@
         "needs_editor": 2
       },
       "yazi": {
-        "done": 290,
-        "pending": 21,
+        "done": 291,
+        "pending": 20,
         "needs_editor": 1
       },
       "havuz": {
@@ -105797,17 +105281,17 @@
       }
     },
     "asama": {
-      "closed": 56,
-      "approved": 3321,
+      "closed": 57,
+      "approved": 3322,
       "rejected": 930,
-      "verification": 36,
+      "verification": 35,
       "pending": 4,
-      "retry_wait": 410
+      "retry_wait": 417
     },
-    "pending": 450,
+    "pending": 456,
     "needs_editor": 10,
-    "stale_pending": 342,
-    "oldest_pending_hours": 231.5,
+    "stale_pending": 348,
+    "oldest_pending_hours": 235.3,
     "waiting": [
       {
         "task": "yazi|yenilik|talimat:10.7896/j.1815|turkiye-dunyanin-neresinde",
@@ -105816,7 +105300,7 @@
         "attempts": 1,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Kaynakça eksik; arazi parçalanması ve münavebenin verimlilik üzerindeki etkileri için alıntı yapılmamış",
-        "hours": 231.5
+        "hours": 235.3
       },
       {
         "task": "yazi|yenilik|talimat:10.5897/jcab11.049|sut-sicak-stresi",
@@ -105825,7 +105309,7 @@
         "attempts": 1,
         "error_kind": "time",
         "last_error": "süre doldu; yazı sonraki döngüde sürer",
-        "hours": 222.8
+        "hours": 226.6
       },
       {
         "task": "yenilik|talimat:10.22067/jpp.v31i4.63458|narenciye-don",
@@ -105834,7 +105318,7 @@
         "attempts": 6,
         "error_kind": "quality",
         "last_error": "özette geçmeyen sayı: 6",
-        "hours": 220.0
+        "hours": 223.8
       },
       {
         "task": "havuz|hvz-6efc0d08cf4f",
@@ -105843,7 +105327,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (erişim kesintisi; 2026-12-24 09:40 UTC'ye kadar)",
-        "hours": 214.6
+        "hours": 218.4
       },
       {
         "task": "yazi|yenilik|talimat:10.3168/jds.2025-27469|yem-pahali-sut",
@@ -105852,7 +105336,7 @@
         "attempts": 1,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Rapor dili var; yayını değil olayı anlat: Yemlik yoğunluğuyla ilgili başka bir çalışmada da yem tüketimi ve süt verimi yüksek ineklerin, yemliğe ilk gelişteki yem tüketimi ve süre ba",
-        "hours": 212.8
+        "hours": 216.6
       },
       {
         "task": "yazi|havuz|hvz-14ffbbd04f41|0",
@@ -105861,7 +105345,7 @@
         "attempts": 4,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: [5] kaynağı düğme (Nellore düvesi) denemesi; öğütülmüş posanın kuru madde ve lif tüketimini artırması süt ineğinde ölçülmüş gibi yazılmış.; Mandalina/limon ve greyfurt posası sonuçları [6] in vitro çalışmadan; saha/rasyon sonucu gibi sunulmuş.; Mersin'deki işletme, işletme s",
-        "hours": 212.7
+        "hours": 216.4
       },
       {
         "task": "yazi|havuz|hvz-c00219e0025e|0",
@@ -105870,7 +105354,7 @@
         "attempts": 4,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Yazıda ölçülmüş hiçbir sayı yok; kaynaktaki somut sonucu sayısıyla ver",
-        "hours": 204.6
+        "hours": 208.4
       },
       {
         "task": "yazi|havuz|hvz-7a9c1506b7d1|0",
@@ -105879,7 +105363,7 @@
         "attempts": 3,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Kuru soğanda tam dozun %75 dozla karşılaştırılabilir verim ve su verimliliği sağladığı ifadesi kaynakla çelişiyor: kaynakta %75 doz, 100% dozun verim, su kullanım etkinliği ve su verimliliği değerlerine benzer bulunmuş; ancak kaynakta su verimliliği değil su kullanım etkinli",
-        "hours": 203.3
+        "hours": 207.1
       },
       {
         "task": "yazi|havuz|hvz-5258818175c6|0",
@@ -105888,7 +105372,7 @@
         "attempts": 3,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Soya fasulyesinde kuraklık stresinin verimi %45,58 azalttığı ve su doygunluk açığını %37,87 artırdığı bilgisi [4] numaralı kaynaktan geliyor; ancak kaynak [4] Türkiye'de yapılmış bir çalışma. Metinde bu çalışma 'Başka bir yerli çalışmada' diye tanıtılıyor, oysa ilk kez [4] o",
-        "hours": 203.3
+        "hours": 207.1
       },
       {
         "task": "yazi|yenilik|talimat:10.3389/fagro.2026.1819891|gubre-pahali",
@@ -105897,7 +105381,7 @@
         "attempts": 3,
         "error_kind": "time",
         "last_error": "süre doldu; yazı sonraki döngüde sürer",
-        "hours": 203.2
+        "hours": 206.9
       },
       {
         "task": "havuz|hvz-4f843e542dbe",
@@ -105906,7 +105390,7 @@
         "attempts": 7,
         "error_kind": "quality",
         "last_error": "sonuç süzgeçten geçmedi: Kaynak 5'teki su tutma artışı Voisin rasyonel otlatma uygulamalarına atfediliyor; bu nedenle malçlama kanıtı olarak kullanılması uygulamayı yanlış atfediyor.; Kaynak 3'te sürekli otlatmanın artırdığı özellikler arasında toprak organik maddesi, azot, bitki boyu, kök derinliği",
-        "hours": 200.2
+        "hours": 204.0
       },
       {
         "task": "yenilik|talimat:10.55047/tires.v4i4.1902|genel",
@@ -105915,7 +105399,7 @@
         "attempts": 1,
         "error_kind": "quality",
         "last_error": "özette geçmeyen sayı: 2, 8",
-        "hours": 198.9
+        "hours": 202.7
       },
       {
         "task": "yenilik|talimat:10.5010/jpb.2018.45.3.217|genel",
@@ -105924,7 +105408,7 @@
         "attempts": 1,
         "error_kind": "quality",
         "last_error": "özette geçmeyen sayı: 2, 4",
-        "hours": 198.9
+        "hours": 202.7
       },
       {
         "task": "cozum|bugday-verim-acigi",
@@ -105933,7 +105417,7 @@
         "attempts": 7,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — nanogpt: geçersiz JSON | deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi",
-        "hours": 198.9
+        "hours": 202.6
       },
       {
         "task": "cozum|narenciye-verim-acigi",
@@ -105942,7 +105426,7 @@
         "attempts": 7,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — nanogpt: geçersiz JSON | deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi",
-        "hours": 198.9
+        "hours": 202.6
       },
       {
         "task": "cozum|soguk-hava-deposu-kayip",
@@ -105951,7 +105435,7 @@
         "attempts": 7,
         "error_kind": "quality",
         "last_error": "yazı denetimden geçmedi: Bölüm türleri şunlardan olmalı ve her biri bir kez geçmeli: neden, cozum, turkiye, uygulama; turkiye bölümünün ilk cümlesi beklenen sonucu söylemeli: \"Yöntemin Türkiye'de ... uygulanması hâlinde ... beklenir.\"; Koşul, beklenti ya da olasılık kipiyle yaz (uygulanması hâlinde,",
-        "hours": 198.8
+        "hours": 202.6
       },
       {
         "task": "cozum|toprak-organik-madde",
@@ -105960,7 +105444,7 @@
         "attempts": 7,
         "error_kind": "time",
         "last_error": "süre doldu; yazı sonraki döngüde sürer",
-        "hours": 197.1
+        "hours": 200.8
       },
       {
         "task": "yenilik|talimat:10.2134/agronj2016.12.0701|genel",
@@ -105969,7 +105453,7 @@
         "attempts": 5,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 195.9
+        "hours": 199.7
       },
       {
         "task": "yenilik|talimat:10.21608/ejarc.2024.339448|genel",
@@ -105978,7 +105462,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 194.2
+        "hours": 197.9
       },
       {
         "task": "yenilik|talimat:10.21608/ejabf.2021.184648|genel",
@@ -105987,7 +105471,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 192.7
+        "hours": 196.5
       },
       {
         "task": "yenilik|talimat:10.1038/s41467-021-21378-y|genel",
@@ -105996,7 +105480,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 192.7
+        "hours": 196.5
       },
       {
         "task": "yenilik|havuz:10.58537/jorangrau.2023.51.4.06|hip-f783975a9545-2",
@@ -106005,7 +105489,7 @@
         "attempts": 2,
         "error_kind": "quality",
         "last_error": "özette geçmeyen sayı: 10",
-        "hours": 192.7
+        "hours": 196.4
       },
       {
         "task": "cozum|bulunan-f496fdf4e0",
@@ -106014,7 +105498,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "bağımsız denetim yapılamadı: RuntimeError: Tüm sağlayıcılar başarısız — nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:49 UTC'ye kadar)",
-        "hours": 190.9
+        "hours": 194.6
       },
       {
         "task": "yenilik|talimat:10.3920/jiff2021.0160|genel",
@@ -106023,7 +105507,7 @@
         "attempts": 4,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/su17219751|genel",
@@ -106032,7 +105516,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/su15010338|genel",
@@ -106041,7 +105525,7 @@
         "attempts": 3,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/nu9050496|genel",
@@ -106050,7 +105534,7 @@
         "attempts": 2,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/foods12102089|genel",
@@ -106059,7 +105543,7 @@
         "attempts": 2,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/fi15120404|genel",
@@ -106068,7 +105552,7 @@
         "attempts": 2,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/app13063845|genel",
@@ -106077,7 +105561,7 @@
         "attempts": 2,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: beklemede (HTTP 402 ödeme; 2026-12-25 10:53 UTC'ye kadar)",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/ani13101599|genel",
@@ -106086,7 +105570,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agronomy15112552|genel",
@@ -106095,7 +105579,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agronomy13051213|genel",
@@ -106104,7 +105588,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agronomy13051225|genel",
@@ -106113,7 +105597,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agronomy12020278|genel",
@@ -106122,7 +105606,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agriculture15060659|genel",
@@ -106131,7 +105615,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3390/agriculture13081636|genel",
@@ -106140,7 +105624,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/frsus.2024.1399528|genel",
@@ -106149,7 +105633,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fpls.2023.1175515|genel",
@@ -106158,7 +105642,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fpls.2024.1459751|genel",
@@ -106167,7 +105651,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fphys.2020.01041|genel",
@@ -106176,7 +105660,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fgene.2023.1129433|genel",
@@ -106185,7 +105669,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fagro.2025.1623738|genel",
@@ -106194,7 +105678,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3382/ps/pew097|genel",
@@ -106203,7 +105687,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.33545/2618060x.2026.v9.i6i.5775|genel",
@@ -106212,7 +105696,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3146/ps19-2.1|genel",
@@ -106221,7 +105705,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.32571/ijct.1847670|genel",
@@ -106230,7 +105714,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.3389/fmicb.2022.975346|genel",
@@ -106239,7 +105723,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.24018/ejfood.2026.8.5.70646|genel",
@@ -106248,7 +105732,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       },
       {
         "task": "yenilik|talimat:10.21608/jssae.2018.36461|genel",
@@ -106257,7 +105741,7 @@
         "attempts": 1,
         "error_kind": "ai",
         "last_error": "Tüm sağlayıcılar başarısız — deepseek: DeepSeek bütçe sınırı: bakiye 1.95 USD, taban 2.0 USD; istek gönderilmedi | nanogpt: Model çağrısı başarısız: HTTP 429 Weekly included input token limit exceeded. Enable \"Use balance after limits\" in your subscription settings at nano-gpt.com/subscription to co",
-        "hours": 189.4
+        "hours": 193.2
       }
     ],
     "this_run": {
@@ -106270,220 +105754,147 @@
     "publish_enabled": false
   },
   "oz_onarim": {
-    "ts": "20270101T055647Z",
+    "ts": "20270101T095032Z",
     "etkin": true,
     "duzey": "Seviye 1+2 (devre kesici + teşhis; otomatik veri silme ve yayın yok)",
-    "incelenen_adim": 57,
-    "basarisiz_adimlar": [],
+    "incelenen_adim": 59,
+    "basarisiz_adimlar": [
+      "cozum_uretici"
+    ],
     "devre_kesik_adimlar": {},
-    "devre_kesik_motorlar": {},
+    "devre_kesik_motorlar": {
+      "google cse": {
+        "eylem": "devre_kesik",
+        "ardisik_hata": 3,
+        "kalan_saniye": 900.0,
+        "neden": "too many requests",
+        "imza": "motor_engeli"
+      }
+    },
     "duzelen_adimlar": [],
     "duzelen_motorlar": [],
-    "teshisler": [],
+    "teshisler": [
+      {
+        "imza": "motor_engeli",
+        "tur": "gecici",
+        "neden": "Arama motoru istek sınırı ya da bot doğrulaması (CAPTCHA/403/429) verdi.",
+        "oneri": "Motoru soğuma süresince atlayın; yedek motorları kullanın."
+      }
+    ],
     "veri_silme": false,
     "publish_enabled": false
   },
   "ogren_uret": {
-    "ts": "20270101T030838Z",
-    "kesif_aday_sayisi": 15,
+    "ts": "20270101T060801Z",
+    "kesif_aday_sayisi": 11,
     "proje_taslak_adaylari": [
       {
-        "key": "kesif:10.64707/revstsna.v45i01.2103|sor-buzagi-kaybi-202701",
-        "title": "Les principaux motifs de saisies d’inspections et pertes économiques chez les ruminants abattus à l’abattoir frigorifique de Ouagadougou de 2018 à 2019",
+        "key": "kesif:10.5187/jast.2500286|sor-sagim-tesisati-sut-kaybi-202701",
+        "title": "CowPainCheck: AI-based facial expression analysis for dairy cow welfare.",
         "subjects": [
-          "cattle",
-          "hayvan_sagligi"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.64707/revstsna.v45i01.2103"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1093/tas/txag143|sor-buzagi-kaybi-202701",
-        "title": "Systematic mapping of threats to U.S. beef production.",
-        "subjects": [
-          "cattle",
-          "hayvan_sagligi"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.1093/tas/txag143",
-          "https://europepmc.org/article/PMC/PMC13677081"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1017/s1466252309990090|sor-buzagi-kaybi-202701",
-        "title": "Overview of the North American beef cattle industry and the incidence of bovine respiratory disease (BRD)",
-        "subjects": [
-          "cattle",
-          "hayvan_sagligi"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.1017/s1466252309990090"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1371/journal.pntd.0014788|sor-buzagi-kaybi-202701",
-        "title": "Occupational brucellosis among livestock farmers in Northeastern Thailand: A cross-sectional study of knowledge, attitudes, and practices from a One Health perspective.",
-        "subjects": [
-          "cattle",
-          "hayvan_sagligi"
-        ],
-        "measured_effects": 2,
-        "sources": [
-          "https://doi.org/10.1371/journal.pntd.0014788",
-          "https://europepmc.org/article/PMC/PMC13712670"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1016/j.rvsc.2025.105955|sor-buzagi-kaybi-202701",
-        "title": "Factors impacting beef cattle producers' perceptions on disease prevention and preparedness in Illinois, USA: The role of farm biosecurity evaluations, veterinary visits, and willingness to invest in disease prevention",
-        "subjects": [
-          "cattle",
-          "hayvan_sagligi"
-        ],
-        "measured_effects": 2,
-        "sources": [
-          "https://doi.org/10.1016/j.rvsc.2025.105955",
-          "https://doi.org/10.2139/ssrn.5345435"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.3390/agriculture15091000|sor-kucukbas-kaba-yem-202701",
-        "title": "Feeding Sodium Hydroxide-Treated Almond Hulls to Assaf Sheep: Effects on Chemical Composition, Nutrient Digestibility, and Zootechnical Performance",
-        "subjects": [
-          "sheep",
-          "yem"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.3390/agriculture15091000",
-          "https://hdl.handle.net/10612/27096",
-          "https://www.mdpi.com/2077-0472/15/9/1000"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.3389/fvets.2026.1786930|sor-kucukbas-kaba-yem-202701",
-        "title": "Date palm by-products, fish waste, and Moringa oleifera as a cost-effective total mixed ration for fattening lambs: trade-offs between economic benefits and growth performance",
-        "subjects": [
-          "sheep",
-          "yem"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.3389/fvets.2026.1786930",
-          "https://www.frontiersin.org/articles/10.3389/fvets.2026.1786930/full"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.5772/intechopen.1012943|sor-kucukbas-kaba-yem-202701",
-        "title": "Azolla Pinnata as a Sustainable Sheep Feed: Nutritional Value, Conservation Methods, and Performance Outcomes",
-        "subjects": [
-          "sheep",
-          "yem"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.5772/intechopen.1012943"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1007/s11250-026-05510-y|sor-kucukbas-kaba-yem-202701",
-        "title": "Unlocking the potential of microalga (Arthrospira platensis) as a sustainable feed supplement for sheep: impacts on rumen dynamics, productive performance, health and product quality.",
-        "subjects": [
-          "sheep",
-          "yem"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.1007/s11250-026-05510-y",
-          "https://europepmc.org/article/PMC/PMC13788074"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1016/j.anifeedsci.2025.116541|sor-kucukbas-kaba-yem-202701",
-        "title": "Use of cucumber waste silage as an alternative forage source for sheep",
-        "subjects": [
-          "sheep",
-          "yem"
-        ],
-        "measured_effects": 2,
-        "sources": [
-          "https://doi.org/10.1016/j.anifeedsci.2025.116541"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1016/j.atech.2025.101589|sor-makine-pahali-bos-duruyor-202701",
-        "title": "Spray deposition and coverage on nursery trees from precision applications of a laser-guided variable-rate spray system",
-        "subjects": [
+          "dairy",
           "teknoloji"
         ],
         "measured_effects": 3,
         "sources": [
-          "https://doi.org/10.1016/j.atech.2025.101589"
+          "https://doi.org/10.5187/jast.2500286",
+          "https://europepmc.org/article/PMC/PMC13678361"
         ],
         "dogrulama": "aday"
       },
       {
-        "key": "kesif:10.3389/fagro.2024.1410829|sor-makine-pahali-bos-duruyor-202701",
-        "title": "Smart connected farms and networked farmers to improve crop production, sustainability and profitability",
+        "key": "kesif:10.1149/ma2024-01523059mtgabs|sor-sagim-tesisati-sut-kaybi-202701",
+        "title": "Precision Agriculture: MXene-Based 3D Biosensors for Early Detection of Subclinical Mastitis in Dairy Cows",
         "subjects": [
-          "teknoloji"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.3389/fagro.2024.1410829",
-          "https://www.frontiersin.org/articles/10.3389/fagro.2024.1410829/full"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.3389/frai.2026.1890862|sor-makine-pahali-bos-duruyor-202701",
-        "title": "Improving farm productivity and profitability through AI diffusion: evidence from Punjab, Pakistan.",
-        "subjects": [
-          "teknoloji"
-        ],
-        "measured_effects": 3,
-        "sources": [
-          "https://doi.org/10.3389/frai.2026.1890862",
-          "https://europepmc.org/article/PMC/PMC13731396"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.1016/j.atech.2026.102546|sor-makine-pahali-bos-duruyor-202701",
-        "title": "Beyond adoption: Understanding data use behavior in digital agriculture",
-        "subjects": [
-          "teknoloji"
-        ],
-        "measured_effects": 2,
-        "sources": [
-          "https://doi.org/10.1016/j.atech.2026.102546"
-        ],
-        "dogrulama": "aday"
-      },
-      {
-        "key": "kesif:10.5281/zenodo.18943417|sor-makine-pahali-bos-duruyor-202701",
-        "title": "Precision Agriculture Techniques in the Rift Valley Irrigation System of Northern Kenya: Farmer Adoption and Economic Benefits",
-        "subjects": [
+          "dairy",
           "teknoloji"
         ],
         "measured_effects": 1,
         "sources": [
-          "https://doi.org/10.5281/zenodo.18943417",
-          "https://doi.org/10.5281/zenodo.18943418"
+          "https://doi.org/10.1149/ma2024-01523059mtgabs",
+          "https://www.semanticscholar.org/paper/7d2139f862b85594d9b8f19c2943aaa34286524d"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.3168/jds.2025-28219|sor-sagim-tesisati-sut-kaybi-202701",
+        "title": "A survey of US dairy farmer perception and adoption of precision dairy technologies.",
+        "subjects": [
+          "dairy",
+          "teknoloji"
+        ],
+        "measured_effects": 1,
+        "sources": [
+          "https://doi.org/10.3168/jds.2025-28219"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.1016/j.agwat.2026.110138|sor-yem-pahali-besi-202701",
+        "title": "Reducing the water footprint of finishing beef cattle through feed selection",
+        "subjects": [
+          "cattle",
+          "yem"
+        ],
+        "measured_effects": 3,
+        "sources": [
+          "https://doi.org/10.1016/j.agwat.2026.110138",
+          "https://doi.org/10.2139/ssrn.5549540"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.1093/tas/txag192|sor-yem-pahali-besi-202701",
+        "title": "&lt;i&gt;Short communication&lt;/i&gt; - Productive performance and feed intake of beef cattle fed essential oils plus 25-hydroxyvitamin D3 or monensin plus virginiamycin in a commercial feedlot: analysis from a commercial feedyard database.",
+        "subjects": [
+          "cattle",
+          "yem"
+        ],
+        "measured_effects": 2,
+        "sources": [
+          "https://doi.org/10.1093/tas/txag192",
+          "https://europepmc.org/article/PMC/PMC13818873"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.56238/err01v10n5-044|sor-yem-pahali-besi-202701",
+        "title": "ESTRATÉGIAS ALIMENTARES PARA A REDUÇÃO DE DISTÚRBIOS METABÓLICOS EM BOVINOS DE CORTE EM CONFINAMENTO",
+        "subjects": [
+          "cattle",
+          "yem"
+        ],
+        "measured_effects": 1,
+        "sources": [
+          "https://doi.org/10.56238/err01v10n5-044"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.3390/ani14152257|sor-yem-pahali-besi-202701",
+        "title": "Effects of Substituting Cassava Pulp with Broken Rice and Cassava Chips in Crossbred Holstein Diets: Rumen Fermentation, Enteric Methane Emission, and Energy Utilization",
+        "subjects": [
+          "cattle",
+          "yem"
+        ],
+        "measured_effects": 1,
+        "sources": [
+          "https://doi.org/10.3390/ani14152257",
+          "https://www.mdpi.com/2076-2615/14/15/2257"
+        ],
+        "dogrulama": "aday"
+      },
+      {
+        "key": "kesif:10.5713/ab.250771|sor-yem-pahali-besi-202701",
+        "title": "Distillers’ grains as alternative feed resources for beef cattle: review",
+        "subjects": [
+          "cattle",
+          "yem"
+        ],
+        "measured_effects": 1,
+        "sources": [
+          "https://doi.org/10.5713/ab.250771",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13064990/"
         ],
         "dogrulama": "aday"
       }
@@ -106546,182 +105957,95 @@
     ]
   },
   "kunye_okuyucu": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "gun": "2027-01-01",
-    "istenen": 5,
-    "yanitlanan": 5,
-    "bakilan": 5,
+    "istenen": 6,
+    "yanitlanan": 6,
+    "bakilan": 6,
     "bulgu": 3,
     "ozet_yok": 0,
-    "bulgu_cikmadi": 2,
+    "bulgu_cikmadi": 3,
     "denetlenen": 0,
     "geri_cekilen": 0,
     "konu_disi": 0,
     "kalan": 383,
-    "yeni_surum": 5,
+    "yeni_surum": 6,
     "hata": [],
     "publish_enabled": false
   },
   "sorun_avcisi": {
-    "ts": "20261231T232002Z",
+    "ts": "20270101T060801Z",
     "haber": 200,
-    "yeni": [
-      {
-        "id": "bulunan-49e473bd3c",
-        "sorun": "Neden market zincirlerine yapılan siber saldırı doğrudan çiftçiyi ve tedarik zincirini vuruyor ve bu kırılganlık nasıl azaltılır?",
-        "konu": "teknoloji",
-        "urun": null,
-        "neden_sorulari": [
-          "Neden gıda dağıtım altyapısında siber güvenlik zorunluluğu getirilmiyor?",
-          "Siber saldırı sonrası tedarik zincirinin ne kadar süreyle çöktüğü ve bu sırada çiftçinin ürününe ne olduğu nasıl güvence altına alınır?",
-          "Neden tarımsal lojistik altyapısı kritik altyapı olarak sınıflandırılmıyor?"
-        ],
-        "cozum_yonleri": [
-          "Gıda dağıtım sistemlerinin kritik altyapı listesine alınması",
-          "Tedarik zincirinde yedekleme ve alternatif dağıtım kanallarının oluşturulması",
-          "Siber güvenlik standardının market ve dağıtım firmalarına zorunlu kılınması"
-        ],
-        "haberler": [
-          {
-            "baslik": "Market zincirine siber saldırı çiftçiyi vurdu",
-            "url": "https://www.bloomberght.com/market-zincirine-siber-saldiri-ciftciyi-vurdu-3798261"
-          },
-          {
-            "baslik": "81 ilde yemek ve market siparişleri aksayabilir. Beş gün sonra başlayabilir",
-            "url": "https://gidatarim.com/81-ilde-yemek-ve-market-siparisleri-aksayabilir-bes-gun-sonra-baslayabilir/"
-          }
-        ],
-        "bulundu": "2027-01-01"
-      },
-      {
-        "id": "bulunan-4a489e9001",
-        "sorun": "Neden tarımsal girdilerde ithalata bağımlılık artarken yerli üretim teşvik edilmiyor ve bu durum dış şoklara karşı kırılganlık yaratıyor?",
-        "konu": "ithalat",
-        "urun": null,
-        "neden_sorulari": [
-          "Neden gübre, yem hammadde ve tohum gibi stratejik girdilerde yerli üretim kapasitesi geliştirilmiyor?",
-          "İthalat kolaylaştırıcı politikalar yerli üreticiyi nasıl dezavantajlı konuma itiyor?",
-          "Enerji, gübre ve yem fiyatlarındaki artışın ithal girdilere bağımlılıkla ilişkisi nasıl yönetiliyor?"
-        ],
-        "cozum_yonleri": [
-          "Stratejik girdi hammaddelerinde yerli üretim yatırımlarının teşvik edilmesi",
-          "İthal girdilere alternatif yerli hammadde araştırma ve geliştirme programlarının desteklenmesi",
-          "Tedarik zinciri çeşitlendirme politikalarının oluşturulması"
-        ],
-        "haberler": [
-          {
-            "baslik": "Çiftçinin üç temel girdisinde alarm! Enerjide yüzde 60, gübrede yüzde 36, yemde yüzde 34 artış",
-            "url": "https://www.tarimdanhaber.com/ciftcinin-uc-temel-girdisinde-alarm-enerjide-yuzde-60-gubrede-yuzde-36-yemde-yuzde-34-artis"
-          },
-          {
-            "baslik": "AB, çiftçiye tarımsal girdilerde ek destek planlıyor",
-            "url": "https://www.bloomberght.com/ab-ciftciye-tarimsal-girdilerde-ek-destek-planliyor-3798217"
-          }
-        ],
-        "bulundu": "2027-01-01"
-      },
-      {
-        "id": "bulunan-be28ccaf88",
-        "sorun": "Neden tarımsal çevre düzenlemeleri uygulanırken kırsal altyapıya yatırım yapılmıyor ve bu durum çiftçiyi yasalara uymaktan alıkoymuyor?",
-        "konu": "politika",
-        "urun": null,
-        "neden_sorulari": [
-          "Neden çevre koruma düzenlemeleri yapılırken kırsal altyapı eksikliği göz ardı ediliyor?",
-          "Vatandaşın içme suyu ve altyapı eksikliği nedeniyle çevre düzenlemesini uygulaması nasıl mümkün oluyor?",
-          "Çevre koruma ile kırsal refah arasında denge nasıl kuruluyor?"
-        ],
-        "cozum_yonleri": [
-          "Çevre düzenlemelerinin altyapı yatırımlarıyla eş zamanlı planlanması",
-          "Kırsal altyapıya öncelik verilmesi",
-          "Çevre düzenlemesi yapan çiftçiye teşvik ve hibe mekanizmasının güçlendirilmesi"
-        ],
-        "haberler": [
-          {
-            "baslik": "Çevre koruma harcamalarının GSYH içindeki payı geriledi",
-            "url": "https://yesilekonomi.com/cevre-koruma-harcamalarinin-gsyh-icindeki-payi-geriledi/"
-          },
-          {
-            "baslik": "Van Gölü'nde su çekildi, mikrobiyalitler gün yüzüne çıktı",
-            "url": "https://www.agrotv.com.tr/van-golunde-su-cekildi-mikrobiyalitler-gun-yuzune-cikti"
-          }
-        ],
-        "bulundu": "2027-01-01"
-      }
-    ],
+    "yeni": [],
     "elenen": [
       {
-        "sorun": "Neden tarım arazilerinde 24 yıldır güncellenmemiş sayım verileri kullanılıyor ve bu eksiklik çiftçinin ekim planlaması ile destek dağıtımını nasıl etkiliyor?",
-        "neden": "sayı içeriyor"
+        "sorun": "Neden tarımsal kredi desteklerinde Hazine garantisi kaldırılıyor ve bu değişim çiftçinin finansmana erişimini nasıl etkiliyor?",
+        "neden": "günlük sınır"
       },
       {
-        "sorun": "Neden market ve restoranlarda hamburger, döner, süt ve peynir için yeni yasaklar konuyor ve bu düzenleme üretici zincirini nasıl etkiliyor?",
+        "sorun": "Neden traktör pazarı bu kadar daralıyor ve mevcut kredi dönemi mekanikleşmeyi nasıl engelliyor?",
         "neden": "iki farklı yayıncı yok"
       },
       {
-        "sorun": "Neden traktör pazarı üç yılda yüzde 70 daralıyor ve bu daralma küçük çiftçinin rekabet gücünü nasıl etkiliyor?",
+        "sorun": "Neden genel tarım sayımı 24 yıl aradan sonra yapılıyor ve bu gecikme politika belirleme verimini nasıl etkiliyor?",
         "neden": "sayı içeriyor"
       },
       {
-        "sorun": "Neden şeker fabrikalarında lojistik ve nakliye altyapısı çöküyor ve bu durum çiftçinin pancarını zamanında teslim edememesine nasıl yol açıyor?",
+        "sorun": "Neden şeker fabrikalarındaki kamyoncu eylemi pancar lojistiğini aksatıyor ve bu aksamada üretici nasıl etkileniyor?",
         "neden": "iki farklı yayıncı yok"
       },
       {
-        "sorun": "Neden tarımsal üretimde yağış rekoru yaşanırken altyapı ve depolama kapasitesi yeterli değil ve bu durum üretim kaybına yol açıyor?",
+        "sorun": "Neden canlı hayvan yerine bağırsak gibi işlenmemiş hayvansal ürün ithalatı açılıyor ve bu durum hayvan sağlığı ile yerli ürünü nasıl tehdit ediyor?",
+        "neden": "iki farklı yayıncı yok"
+      },
+      {
+        "sorun": "Neden şeker fabrikalarında özel fabrikalara pancar ekimi yapılıyor ama bu fabrikalar zarar ediyor ve çiftçi pancarını satamıyor?",
+        "neden": "iki farklı yayıncı yok"
+      },
+      {
+        "sorun": "Neden sebzelerin besin değeri 60 yılda yarı yarıya düşüyor ve bu durum tarım politikasını nasıl etkiliyor?",
         "neden": "sayı içeriyor"
+      },
+      {
+        "sorun": "Neden Polatlı gibi buğday ekim alanlarında toprak işlenecek zaman bulunamıyor ve bu durum ekim takvimini nasıl bozuyor?",
+        "neden": "iki farklı yayıncı yok"
+      },
+      {
+        "sorun": "Neden kar altında kalan ürünler satılamıyor ve kış koşullarında ürün çıkarma altyapısı neden yetersiz?",
+        "neden": "iki farklı yayıncı yok"
+      },
+      {
+        "sorun": "Neden market zincirlerindeki siber saldırı çiftçiye doğrudan yansıyor ve tedarik zincirinin yedekleme mekanizması neden yok?",
+        "neden": "iki farklı yayıncı yok"
       }
     ],
-    "toplam": 40,
+    "toplam": 41,
     "durum": "tamam",
     "publish_enabled": false
   },
   "talep_masasi": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "durum": "tamam",
     "urettiklerimiz": 30,
-    "tespit": "AR-GE alanı 20.324 bilgide yalnızca 5 sonuç ve 16 talep üretmiş; ıslah/genetik, tarımsal mekanizasyon ve hasat sonrası teknoloji gibi alanlar neredeyse hiç işlenmemiş. İklimin tarıma etkisi 6.316 bilgide 3 sonuç, iklimin hayvancılığa etkisi 2.656 bilgide 10 sonuç ile en zayıf ikinci katman; fındık, patates, narenciye gibi ürünlerde kuraklık ve don senaryoları boş. Bu üç alana dağıtılmayan talep, sistemin kendi ürettiği 30 yazı ve 20 yeni fikri kanıtsız bırakıyor; sonuç üretmeden bilgi biriktirmeye devam ediyor.",
+    "tespit": "AR-GE alanı 20 bin bilgiye rağmen yalnızca 4 sonuç çıkarmış; fındık polinizasyonu, narenciye yaşlı ağaç yenileme ve buzağı erken uyarı gibi üç ayrı taleb üç kez sıfır yayınla dönmüş, bu da ya yanlış arama terimi ya da bu konularda Türkiye'de gerçekten boşluk olduğunu gösteriyor. İklimin tarıma ve hayvancılığa etkisi alanları toplam 9 bilgiye karşılık 13 sonuç çıkarmış, bu alanların henüz tarayıcıları derinlemesine çalışmıyor. Finansman alanındaki sorunların çoğu (borç döngüsü, destek zamanlaması, kredi faiz yapısı, sigorta) bulgu sıfırda birikmiş, hiçbirinin çözümü yazılmamış; bu birikimi açac",
     "istenen": [
       {
         "tur": "calistir",
-        "ne": "neden_motoru",
-        "hedef": "neden_motoru",
+        "ne": "kaynak_arama",
+        "hedef": "kaynak_arama",
         "gun": "2027-01-01",
-        "neden": "AR-GE alanı 20.324 bilgide 5 sonuç üretmiş; bu alandaki sorunların çoğu bekliyor veya çözümü yok. Tarımsal ıslah programlarının yavaş ilerlemesi (bulunan-ebb64b682e, bulunan-ccc6c35ddc), verim açığı (bulunan-2ff2e55181) ve AR-GE'nin tarlaya",
+        "neden": "Fındık polinizasyonu, narenciye yaşlı ağaç yenileme ve buzağı erken uyarı talepleri üç kez sıfır yayınla döndü; bu konularda İngilizce terimler yetersiz kalıyor olabilir. Bağlı kaynaklar içindeki HortiDaily, FreshPlaza, Agriland, Top Agrar ",
         "sonuc": "bekliyor",
         "alanlar": [
           "sınıflanmadı"
-        ]
-      },
-      {
-        "tur": "yayin",
-        "ne": "Sıcak stresine maruz kalan buzağılarda erken uyarı sistemleri ve kolostrum yönetimi",
-        "hedef": "hvz-fdf86a79e4fe",
-        "gun": "2027-01-01",
-        "neden": "buzagi-kaybi sorununun bulgusu 47 ve çözümü yazıldı ama yeni_fikirler listesindeki kamera tabanlı duruş izleme ve kolostrum kalitesi testi birleştirme fikri henüz sınanmadı. Sıcak stresine maruz buzağılarda IgG emilimi, geçiş sütü takviyesi",
-        "sonuc": "bekliyor",
-        "alanlar": [
-          "Hayvancılık (süt, et, kanatlı, arı, su ürünleri, hayvan sağlığı)",
-          "İklimin hayvancılığa etkisi"
-        ]
-      },
-      {
-        "tur": "sorun",
-        "ne": "Tarımsal makine paylaşım platformları Türkiye'de neden yaygınlaşmıyor, ortak kullanım modeli hangi koşullarda işliyor?",
-        "hedef": "bulunan-8ed89df006",
-        "gun": "2027-01-01",
-        "neden": "makine-pahali-bos-duruyor sorununun bulgusu 12, çözümü yazıldı ama makine paylaşım platformları yayın talebi 4 yayınla sınırlı kaldı. Tarım ve hayvancılık ekipmanı alanında 4.762 bilgide 13 sonuç var; bu alandaki talep 8 ile en yüksek ikinc",
-        "sonuc": "bekliyor",
-        "alanlar": [
-          "Tarım (bitkisel üretim, su, toprak, bitki sağlığı)",
-          "Tarım ve hayvancılık ekipmanı, makinesi ve yapıları",
-          "Tarım ve hayvancılıkta finansman, pazar, destek ve politika"
         ]
       },
       {
         "tur": "calistir",
-        "ne": "varsayim",
-        "hedef": "varsayim",
+        "ne": "ek_kanallar",
+        "hedef": "ek_kanallar",
         "gun": "2027-01-01",
-        "neden": "İklimin tarıma etkisi alanında 6.316 bilgide yalnızca 3 sonuç var; bu oran diğer alanlarla karşılaştırıldığında sistemin iklim-verim ilişkisini henüz modellemediğini gösteriyor. kuraklık-uyarisi-tarlaya-inmiyor sorununun bulgusu 28, bugday-",
+        "neden": "Finansman alanındaki sorunların (borç döngüsü, destek zamanlaması, kredi faiz yapısı, sigorta) çoğu bulgu sıfırda; bu sorunlar FAO, Dünya Bankası, AB KAP (Ortak Tarım Politikası) ve ABD Tarım Bakanlığı gibi kurumların açık kataloglarında çö",
         "sonuc": "bekliyor",
         "alanlar": [
           "sınıflanmadı"
@@ -106729,70 +106053,91 @@
       },
       {
         "tur": "yayin",
-        "ne": "Tarımsal kuraklık sigortasında parametrik endeks tasarımı ve küçük üretici erişimi",
-        "hedef": "hvz-87a2c8f76670",
+        "ne": "Arıcılıkta varroa akarisit direncinin önlenmesinde rotasyon stratejisi ve biyolojik mücadele yöntemleri",
+        "hedef": "hvz-dbbe984b92bb",
         "gun": "2027-01-01",
-        "neden": "bulunan-9973c19708 sorununun bulgusu 0,Climate sigortası yayın talebi 4 yayınla sınırlı kaldı. tarim sigortasi ve gelir riski sonucu 'koşula bağlı' olarak değerlendirildi. Hava durumu endeks sigortalarında uydu ve yerel sensör verilerini bi",
+        "neden": "Arı kolonisi kaybı ve iklim sonucu zaten koşula bağlı bulunmuş; arıcılıkta varroa direnci kırma stratejileri hem hayvancılık hem bitki sağlığı alanına dokunuyor ve bu konuda henüz hiçbir yayın toplanmamış. İsviçre, ABD ve Yeni Zelanda'da ro",
         "sonuc": "bekliyor",
         "alanlar": [
-          "Tarım (bitkisel üretim, su, toprak, bitki sağlığı)",
-          "Tarım ve hayvancılıkta finansman, pazar, destek ve politika",
-          "İklimin tarıma etkisi"
+          "Hayvancılık (süt, et, kanatlı, arı, su ürünleri, hayvan sağlığı)"
         ]
       },
       {
-        "tur": "birlestir",
-        "ne": "Domates güvesi tuzak zincirini besicilik yan ürünüyle toprak hastalığı baskısını kıran biyokömür düzenine bağlamak",
-        "hedef": "hvz-a7fc4c95e020",
+        "tur": "soru",
+        "ne": "Türkiye'de büyükbaş hayvan ıslah programlarında genomic seçilim için kullanılan SNP çipleri hangi verim özelliklerini kapsıyor, referans popülasyon büyüklüğü ge",
+        "hedef": "sor-bulunan-ebb64b682e-202701-e6d31753a",
         "gun": "2027-01-01",
-        "neden": "Ç23'ün domates güvesine yönelik feromon ve tuzak zinciri bilgisi, Ç29'un biyokömürle toprak hastalığı baskısını kırma çözümünün uygulama zamanlaması ve tarla hijyeniyle aynı sezonda nasıl yürütüleceğini belirler; Ç5'in domates gübresi atığı",
+        "neden": "Bu soru iki kez bekliyor durumundan çıkmadı; arama terimleri çok genel kalmış olabilir. Holstein'da genomic seçilim için referans popülasyon eşik büyüklüğü, düşük yoğunluklu çip kullanımı ve Brezilya-Endonezya gibi gelişen ülkelerde referan",
         "sonuc": "bekliyor",
         "alanlar": [
-          "Tarım (bitkisel üretim, su, toprak, bitki sağlığı)",
-          "Hayvancılık (süt, et, kanatlı, arı, su ürünleri, hayvan sağlığı)"
+          "Hayvancılık (süt, et, kanatlı, arı, su ürünleri, hayvan sağlığı)",
+          "Tarım ve hayvancılık AR-GE'si (ıslah, deneme, yeni yöntem)"
+        ]
+      },
+      {
+        "tur": "yayin",
+        "ne": "Süt sığırcılığında su ve yem entegrasyonlu preciz besleme sistemlerinin verimlilik ve çevre yüküne etkisi",
+        "hedef": "hvz-f055b47e5f8b",
+        "gun": "2027-01-01",
+        "neden": "Süt sığırcılığında yem pahalı ve sıcak stresi sorunları ayrı ayrı çözülmüş ama su-yem entegrasyonlu preciz besleme yaklaşımı henüz taranmadı. Süt sığırlarında su alımı ile yem tüketiminin birlikte izlenmesi, rasyon su içeriğinin termal stre",
+        "sonuc": "bekliyor",
+        "alanlar": [
+          "Hayvancılık (süt, et, kanatlı, arı, su ürünleri, hayvan sağlığı)",
+          "Tarım ve hayvancılık AR-GE'si (ıslah, deneme, yeni yöntem)"
+        ]
+      },
+      {
+        "tur": "coz",
+        "ne": "bulunan-c40cecee40",
+        "hedef": "bulunan-c40cecee40",
+        "gun": "2027-01-01",
+        "neden": "AR-GE'nin tarlaya inmemesi sorununda bulgu 55 ile en yüksek ikinci seviyede ve çözüm yazılmamış. Yayınlanmış araştırma sonuçları ile tarım il müdürlüğü yaygınlaştırma verileri arasında nerede kopukluk olduğu araştırıldı ama henüz çözüm öne ",
+        "sonuc": "bekliyor",
+        "alanlar": [
+          "sınıflanmadı"
         ]
       }
     ],
     "elenen": [
       {
-        "tur": "yayin",
-        "ne": "Büyükbaş ve küçükbaş ıslah programlarında genomic seçilimin verim özellikleri kapsama ve SNP çipi kullanımı",
-        "neden": "Arama iki-altı İngilizce sözcük olmalı, rakam olmamalı"
+        "tur": "sorun",
+        "ne": "Tarımsal destek ödemeleri neden üretim döngüsüyle uyumsuz zamanlarda yapılıyor ve çiftçi neden girdi alım döneminde nakit akışını tamamlayamıyor?",
+        "neden": "bilinen sorun: bulunan-7e41810f32"
       },
       {
         "tur": "sorun",
-        "ne": "Tarımsal hasat sonrası soğuk zincirde meyve ve sebze kalite kaybı hangi aşamada başlıyor ve Türkiye'deki depolama koşulları uluslararası standartların ne kadarı",
-        "neden": "eksik alan"
-      },
-      {
-        "tur": "sorun",
-        "ne": "Kuraklık ve sıcak stresi fındık verimini hangi fizyolojik aşamada düşürüyor, sulama ve gübre yanıtı kurak yılda ne kadar değişiyor?",
-        "neden": "konu ya da ürün listede yok"
+        "ne": "Narenciye bahçelerinde yaşlanan ağaçlar neden yenileme budamasına yanıt vermiyor ve yenileme sonrası verim geri kazanımı ne kadar gecikiyor?",
+        "neden": "bilinen sorun: sut-ureticisi-kazanmiyor"
       },
       {
         "tur": "birlestir",
-        "ne": "Bakla tarlasından çift çıkışı: tane hem kümes rasyonuna, sap hem besicilik yemine, kök ve artık toprağa",
-        "neden": "Arama iki-altı İngilizce sözcük olmalı, rakam olmamalı"
+        "ne": "Besi ahırından çıkan gübreyi biber tarlasının biyokömür tabakasına dönüştürmek",
+        "neden": "bu çıktılar daha önce birleştirildi"
       },
       {
         "tur": "birlestir",
-        "ne": "Kurak merada malç ve dinlendirmeyle toparlanan ot örtüsünün besicilik yem faturasına yansıması",
+        "ne": "Kurak merada malç düzeniyle besleme yan ürününü aynı arazi zincirinde buluşturmak",
+        "neden": "bu çıktılar daha önce birleştirildi"
+      },
+      {
+        "tur": "birlestir",
+        "ne": "Sıcak stresiyle bozulan döl tutma zincirini besleme yan ürünüyle toparlamak",
         "neden": "bu çıktılar daha önce birleştirildi"
       }
     ],
     "onceki": {
-      "okunacak": 16,
-      "çalıştı": 12,
-      "cevap arandı": 8,
+      "çalıştı": 13,
+      "okunacak": 14,
       "bekliyor": 7,
-      "çözüm bekleniyor": 3,
-      "az yayın": 12,
+      "cevap arandı": 6,
+      "çözüm bekleniyor": 4,
+      "az yayın": 14,
       "çözüm yazıldı": 2
     },
     "cozulen_sorun": 44,
-    "sorun": 82,
+    "sorun": 83,
     "publish_enabled": false,
-    "birlesim": 1
+    "birlesim": 0
   },
   "hipotez_motoru": {
     "ts": "20261224T113043Z",
@@ -106961,7 +106306,7 @@
     ]
   },
   "kesif_motoru": {
-    "ts": "20261231T044756Z",
+    "ts": "20270101T060801Z",
     "veri_ozeti": "70e62d7f8664859b",
     "hesaplandi": "2026-12-22",
     "yillar": [
@@ -107026,7 +106371,7 @@
           "Nevşehir",
           "Antalya"
         ],
-        "hafizada": 151
+        "hafizada": 143
       },
       {
         "urun": "buğday",
@@ -107056,7 +106401,7 @@
           "Nevşehir",
           "Kırıkkale"
         ],
-        "hafizada": 981
+        "hafizada": 953
       }
     ],
     "elenen": [],
@@ -107500,18 +106845,18 @@
     ]
   },
   "dongu_hafizasi": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "kaynaklar": [
       "/var/lib/agroengine/research.duckdb",
-      "/var/lib/agroengine/runs/20261231T232002Z/pilot-output/research.duckdb"
+      "/var/lib/agroengine/runs/20270101T030838Z/pilot-output/research.duckdb"
     ],
     "tablolar": {
       "ai_cagri": {
-        "yeni": 14912,
+        "yeni": 14942,
         "tazelenen": 0
       },
       "analysis_queue": {
-        "yeni": 4349,
+        "yeni": 4358,
         "tazelenen": 52
       },
       "bilgi_olcum": {
@@ -107523,7 +106868,7 @@
         "tazelenen": 0
       },
       "bilgi_yargi": {
-        "yeni": 2671,
+        "yeni": 2721,
         "tazelenen": 0
       },
       "cost_doc_progress": {
@@ -107531,7 +106876,7 @@
         "tazelenen": 0
       },
       "defect_log": {
-        "yeni": 115,
+        "yeni": 119,
         "tazelenen": 0
       },
       "erisim_hafizasi": {
@@ -107539,15 +106884,15 @@
         "tazelenen": 0
       },
       "model_usage": {
-        "yeni": 8102,
+        "yeni": 8128,
         "tazelenen": 0
       },
       "motor_olcum": {
-        "yeni": 37,
+        "yeni": 38,
         "tazelenen": 0
       },
       "run_ledger": {
-        "yeni": 98,
+        "yeni": 99,
         "tazelenen": 0
       },
       "source_files": {
@@ -107555,7 +106900,7 @@
         "tazelenen": 4
       },
       "source_yield": {
-        "yeni": 100,
+        "yeni": 103,
         "tazelenen": 0
       }
     },
@@ -107563,11 +106908,11 @@
     "anahtarsiz": [],
     "hatalar": [],
     "bekleyen_paket": {
-      "islenen": 130,
-      "satir": 12430,
-      "kalan": 205,
+      "islenen": 121,
+      "satir": 11877,
+      "kalan": 226,
       "tablolar": {
-        "knowledge_entries": 11951,
+        "knowledge_entries": 11398,
         "source_files": 0,
         "model_usage": 0,
         "source_yield": 0,
@@ -107582,7 +106927,7 @@
     }
   },
   "durum_bekcisi": {
-    "ts": "20270101T030839Z",
+    "ts": "20270101T060802Z",
     "bakilan": 46,
     "kopyalanan": 23,
     "onarilan": [],
@@ -107592,38 +106937,66 @@
     "publish_enabled": false
   },
   "motor_bekcisi": {
-    "ts": "20270101T030838Z",
-    "kosu": "20270101T030838Z",
+    "ts": "20270101T060801Z",
+    "kosu": "20270101T060801Z",
     "denetlenen_kural": 21,
     "denetlenen_adim": 76,
     "bulgular": [
+      {
+        "kimlik": "M-arsiv_azaldi-knowledge_entries",
+        "kural": "arsiv_azaldi",
+        "konu": "knowledge_entries",
+        "oncelik": "P0",
+        "ne": "Hazinede 'knowledge_entries' tablosunun kaydı azaldı.",
+        "kanit": "137107 satırdan 136554 satıra indi",
+        "yapilacak": "Son yedekle karşılaştırılmalı; yazan iş durdurulup kayıp satırlar geri alınmalı.",
+        "onarildi": false,
+        "kusur": null,
+        "ilk": "2027-01-01T06:08",
+        "tekrar": true,
+        "cumle": "Hazinede 'knowledge_entries' tablosunun kaydı azaldı. 137107 satırdan 136554 satıra indi. Daha önce düzelmişti, yeniden oluştu. Yapılacak: Son yedekle karşılaştırılmalı; yazan iş durdurulup kayıp satırlar geri alınmalı."
+      },
       {
         "kimlik": "M-sifir_uretim-science_fulltext",
         "kural": "sifir_uretim",
         "konu": "science_fulltext",
         "oncelik": "P1",
         "ne": "Bilimsel tam metin okuma çalışıyor ama hiçbir şey üretmiyor.",
-        "kanit": "üst üste 19 denemede çıktı 0",
+        "kanit": "üst üste 20 denemede çıktı 0",
         "yapilacak": "Girdi alıp neden sonuç vermediği incelenmeli.",
         "onarildi": false,
         "kusur": null,
         "ilk": "2026-12-30T21:02",
         "tekrar": false,
-        "cumle": "Bilimsel tam metin okuma çalışıyor ama hiçbir şey üretmiyor. Üst üste 19 denemede çıktı 0. Yapılacak: Girdi alıp neden sonuç vermediği incelenmeli."
+        "cumle": "Bilimsel tam metin okuma çalışıyor ama hiçbir şey üretmiyor. Üst üste 20 denemede çıktı 0. Yapılacak: Girdi alıp neden sonuç vermediği incelenmeli."
       },
       {
-        "kimlik": "M-adim_kirilgan-sorun_avcisi",
-        "kural": "adim_kirilgan",
-        "konu": "sorun_avcisi",
+        "kimlik": "M-yavas_adim-dongu",
+        "kural": "yavas_adim",
+        "konu": "dongu",
         "oncelik": "P1",
-        "ne": "Çiftçi sorunu avcısı sık düşüyor.",
-        "kanit": "son 33 denemenin 17 tanesi hatayla bitti",
-        "yapilacak": "Çalışma günlüğündeki hata düzeltilmeli.",
+        "ne": "Döngü çok uzun sürüyor; dört saatte kesilir ve son adımlar çalışmaz.",
+        "kanit": "231 dakika; en ağırları: Yazı masası 78 dk, Çözüm üretici 45 dk, Talep masası 37 dk",
+        "yapilacak": "En ağır adımların iş miktarı azaltılmalı.",
         "onarildi": false,
         "kusur": null,
-        "ilk": "2026-12-30T17:16",
+        "ilk": "2027-01-01T06:08",
         "tekrar": true,
-        "cumle": "Çiftçi sorunu avcısı sık düşüyor. Son 33 denemenin 17 tanesi hatayla bitti. Daha önce düzelmişti, yeniden oluştu. Yapılacak: Çalışma günlüğündeki hata düzeltilmeli."
+        "cumle": "Döngü çok uzun sürüyor; dört saatte kesilir ve son adımlar çalışmaz. 231 dakika; en ağırları: Yazı masası 78 dk, Çözüm üretici 45 dk, Talep masası 37 dk. Daha önce düzelmişti, yeniden oluştu. Yapılacak: En ağır adımların iş miktarı azaltılmalı."
+      },
+      {
+        "kimlik": "M-adim_dustu-cozum_uretici",
+        "kural": "adim_dustu",
+        "konu": "cozum_uretici",
+        "oncelik": "P1",
+        "ne": "Çözüm üretici bu döngüde düştü.",
+        "kanit": "1 deneme, son hata: süre sınırına takıldı",
+        "yapilacak": "Hata düzeltilmeli.",
+        "onarildi": false,
+        "kusur": null,
+        "ilk": "2027-01-01T06:08",
+        "tekrar": true,
+        "cumle": "Çözüm üretici bu döngüde düştü. 1 deneme, son hata: süre sınırına takıldı. Daha önce düzelmişti, yeniden oluştu. Yapılacak: Hata düzeltilmeli."
       },
       {
         "kimlik": "M-adim_uykuda-deneme_masasi",
@@ -107687,13 +107060,13 @@
         "konu": "bekleyen",
         "oncelik": "P2",
         "ne": "Yapay zekâ bekleyen işler birikiyor.",
-        "kanit": "342 analiz 48 saatten uzun süredir yapay zekâ bekliyor (en eskisi 231.5 saat). Sağlayıcı kotalarını ve anahtarları denetleyin.",
+        "kanit": "348 analiz 48 saatten uzun süredir yapay zekâ bekliyor (en eskisi 235.3 saat). Sağlayıcı kotalarını ve anahtarları denetleyin.",
         "yapilacak": "Sağlayıcı anahtarı, bakiye ve günlük sınır denetlenmeli.",
         "onarildi": false,
         "kusur": null,
         "ilk": "2026-12-24T14:36",
         "tekrar": false,
-        "cumle": "Yapay zekâ bekleyen işler birikiyor. 342 analiz 48 saatten uzun süredir yapay zekâ bekliyor (en eskisi 231.5 saat). Sağlayıcı kotalarını ve anahtarları denetleyin.. Yapılacak: Sağlayıcı anahtarı, bakiye ve günlük sınır denetlenmeli."
+        "cumle": "Yapay zekâ bekleyen işler birikiyor. 348 analiz 48 saatten uzun süredir yapay zekâ bekliyor (en eskisi 235.3 saat). Sağlayıcı kotalarını ve anahtarları denetleyin.. Yapılacak: Sağlayıcı anahtarı, bakiye ve günlük sınır denetlenmeli."
       },
       {
         "kimlik": "M-susan_kaynak-kaynaklar",
@@ -107736,55 +107109,41 @@
         "ilk": "2026-12-23T17:37",
         "tekrar": false,
         "cumle": "Yapay zekânın geçemediği işler editör bekliyor. 10 analiz model çıktısı üst üste denetimden geçmediği için editör bekliyor: yenilik|talimat:10.22067/jpp.v31i4.63458|narenciye-don, havuz|hvz-4f843e542dbe, cozum|soguk-hava-deposu-kayip. Yapılacak: Listedeki işlerin girdisi incelenmeli."
-      },
-      {
-        "kimlik": "M-yavas_adim-source_intake",
-        "kural": "yavas_adim",
-        "konu": "source_intake",
-        "oncelik": "P2",
-        "ne": "Haber ve kaynak okuma eskisinden çok daha uzun sürdü.",
-        "kanit": "bu kez 13 dakika, olağan süresi 4 dakika",
-        "yapilacak": "Tekrarlarsa iş miktarı ve ağ yanıtı incelenmeli.",
-        "onarildi": false,
-        "kusur": null,
-        "ilk": "2027-01-01T03:08",
-        "tekrar": true,
-        "cumle": "Haber ve kaynak okuma eskisinden çok daha uzun sürdü. Bu kez 13 dakika, olağan süresi 4 dakika. Daha önce düzelmişti, yeniden oluştu. Yapılacak: Tekrarlarsa iş miktarı ve ağ yanıtı incelenmeli."
       }
     ],
     "duzelen": [
-      "M-sifir_uretim-cozum_uretici",
-      "M-yavas_adim-dongu"
+      "M-adim_kirilgan-sorun_avcisi",
+      "M-yavas_adim-source_intake"
     ],
     "olcum": {
       "uretim": {
         "source_intake": [
           1265,
-          2147
+          1881
         ],
         "science_fulltext": [
           4,
           0
         ],
         "turkey_search": [
-          12,
-          58
+          10,
+          35
+        ],
+        "sorun_avcisi": [
+          200,
+          10
         ],
         "kunye_okuyucu": [
-          5,
-          5
+          6,
+          6
         ],
         "yenilik_takibi": [
           100,
           0
         ],
-        "cozum_uretici": [
-          1,
-          1
-        ],
         "yazi_masasi": [
-          1,
-          0
+          2,
+          1
         ],
         "arastirma_havuzu": [
           0,
@@ -107793,14 +107152,10 @@
         "tob_belge": [
           8,
           8
-        ],
-        "varsayim": [
-          0,
-          0
         ]
       },
       "arsiv": {
-        "knowledge_entries": 137107,
+        "knowledge_entries": 136554,
         "indicator_observations": 2716,
         "open_data_records": 21207,
         "cost_observations": 2565,
@@ -107808,38 +107163,35 @@
         "intake_versions": 33853,
         "turkey_candidates": 2595,
         "world_candidates": 1975,
-        "run_ledger": 252,
-        "defect_log": 197,
-        "model_usage": 19024
+        "run_ledger": 253,
+        "defect_log": 201,
+        "model_usage": 19050
       },
       "sure": {
-        "dongu_hafizasi": 306,
-        "source_intake": 814,
-        "research_memory": 35,
-        "match": 39,
-        "faostat": 112,
-        "science": 108,
-        "knowledge": 73,
-        "talep_masasi": 2354,
-        "kuyruk_kesfi": 141,
-        "ogren_uret": 74,
+        "dongu_hafizasi": 304,
+        "source_intake": 173,
+        "research_memory": 36,
+        "match": 38,
+        "turkey_search": 39,
+        "science": 105,
+        "knowledge": 74,
+        "talep_masasi": 2269,
+        "sorun_avcisi": 894,
+        "ek_kanallar": 330,
+        "kuyruk_kesfi": 102,
+        "ogren_uret": 70,
         "bilgi_bekcisi": 77,
         "arastirma_havuzu": 153,
-        "yenilik_takibi": 37,
-        "cozum_uretici": 1218,
-        "yazi_masasi": 3729,
-        "agtech": 54,
-        "tob_belge": 256,
-        "hazine_duzen": 172,
-        "neden_motoru": 81,
-        "tuik_sdmx": 362,
-        "auto_inventory": 261
-      },
-      "kismi": {
-        "agtech": [
-          0,
-          20
-        ]
+        "yenilik_takibi": 39,
+        "cozum_uretici": 2701,
+        "yazi_masasi": 4715,
+        "acik_veri": 87,
+        "kaynak_arama": 393,
+        "tob_belge": 343,
+        "hazine_duzen": 193,
+        "run_ledger": 32,
+        "tuik_sdmx": 434,
+        "auto_inventory": 309
       }
     },
     "yapay_zeka": {
@@ -107880,7 +107232,7 @@
           "cevapsiz": 34,
           "kabul": 53,
           "ret": 150,
-          "ortalama_sn": 272.7,
+          "ortalama_sn": 273.4,
           "kabul_yuzde": 26,
           "sik_hata": [
             "Aynı bilgi birden çok kez yazılmış; yinelenen cümleyi çıkar",
@@ -107894,19 +107246,19 @@
           }
         },
         "denetim": {
-          "cagri": 1694,
-          "cevapsiz": 357,
+          "cagri": 1692,
+          "cevapsiz": 356,
           "kabul": 0,
           "ret": 0,
-          "ortalama_sn": 42.8,
+          "ortalama_sn": 43.3,
           "kabul_yuzde": null,
           "sik_hata": [],
           "saglayici": {
             "nanogpt_denetci2": 569,
             "nanogpt_denetci": 532,
-            "yok": 357,
+            "yok": 356,
             "nanogpt": 118,
-            "yerel": 118
+            "yerel": 117
           }
         },
         "sorun_avcisi": {
@@ -107914,7 +107266,7 @@
           "cevapsiz": 1,
           "kabul": 9,
           "ret": 13,
-          "ortalama_sn": 930.7,
+          "ortalama_sn": 913.4,
           "kabul_yuzde": 41,
           "sik_hata": [
             "iki farklı yayıncı yok",
@@ -107928,11 +107280,11 @@
           }
         },
         "talep_masasi": {
-          "cagri": 118,
-          "cevapsiz": 19,
+          "cagri": 116,
+          "cevapsiz": 17,
           "kabul": 51,
           "ret": 4,
-          "ortalama_sn": 785.4,
+          "ortalama_sn": 789.8,
           "kabul_yuzde": 93,
           "sik_hata": [
             "bugün istenmiş",
@@ -107942,7 +107294,7 @@
           "saglayici": {
             "yerel": 76,
             "nanogpt": 23,
-            "yok": 19
+            "yok": 17
           }
         },
         "varsayim": {
@@ -107961,10 +107313,10 @@
         "yazi_masasi": {
           "cagri": 1315,
           "cevapsiz": 49,
-          "kabul": 362,
-          "ret": 714,
-          "ortalama_sn": 121.3,
-          "kabul_yuzde": 34,
+          "kabul": 360,
+          "ret": 716,
+          "ortalama_sn": 122.2,
+          "kabul_yuzde": 33,
           "sik_hata": [
             "Kaynaklarda geçmeyen sayı",
             "Bölümdeki sayının kaynağı o bölümde anılmamış",
@@ -108214,8 +107566,8 @@
     "publish_enabled": false
   },
   "ongoru_defteri": {
-    "ts": "20261231T044756Z",
-    "gun": "2026-12-31",
+    "ts": "20270101T060801Z",
+    "gun": "2027-01-01",
     "ongoru": [
       {
         "yil": 2026,
@@ -108355,16 +107707,66 @@
   "deneme_masasi": null,
   "gelecek_motoru": null,
   "kaynak_arama": {
-    "ts": "20261223T220824Z",
-    "date": "2026-12-23",
+    "ts": "20270101T060801Z",
+    "date": "2027-01-01",
     "bakilan": 260,
-    "dogrulanan": 17,
-    "elenen": 243,
+    "dogrulanan": 18,
+    "elenen": 242,
     "elenme_nedenleri": {
-      "çalışan RSS/Atom beslemesi bulunamadı": 179,
+      "çalışan RSS/Atom beslemesi bulunamadı": 178,
       "robots.txt ana sayfayı yasaklıyor": 64
     },
     "adaylar": [
+      {
+        "name": "Agravery",
+        "homepage": "https://agravery.com/",
+        "feed_url": "https://agravery.com/rss",
+        "country": "Ukrayna",
+        "language": "uk",
+        "kind": "media",
+        "items": 20,
+        "latest": "2027-01-01T08:50:00Z"
+      },
+      {
+        "name": "Clarín Rural",
+        "homepage": "https://www.clarin.com/rural/",
+        "feed_url": "https://www.clarin.com/rss/lo-ultimo/",
+        "country": "Arjantin",
+        "language": "es",
+        "kind": "media",
+        "items": 10,
+        "latest": "2027-01-01T08:46:01Z"
+      },
+      {
+        "name": "Bloomberg HT Tarım",
+        "homepage": "https://www.bloomberght.com/tarim",
+        "feed_url": "https://www.bloomberght.com/rss/tum-haberler.xml",
+        "country": "Türkiye",
+        "language": "tr",
+        "kind": "media",
+        "items": 50,
+        "latest": "2027-01-01T08:26:54Z"
+      },
+      {
+        "name": "Down To Earth Agriculture",
+        "homepage": "https://www.downtoearth.org.in/agriculture",
+        "feed_url": "https://www.downtoearth.org.in/stories.rss",
+        "country": "Hindistan",
+        "language": "en",
+        "kind": "research",
+        "items": 7,
+        "latest": "2027-01-01T08:25:24Z"
+      },
+      {
+        "name": "GOV.UK DEFRA",
+        "homepage": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+        "feed_url": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
+        "country": "İngiltere",
+        "language": "en",
+        "kind": "official",
+        "items": 20,
+        "latest": "2027-01-01T00:01:07Z"
+      },
       {
         "name": "Interempresas Agricultura",
         "homepage": "https://www.interempresas.net/Agricola/",
@@ -108372,8 +107774,78 @@
         "country": "İspanya",
         "language": "es",
         "kind": "media",
-        "items": 93,
-        "latest": "2026-12-23T23:00:00Z"
+        "items": 8,
+        "latest": "2026-12-31T23:00:00Z"
+      },
+      {
+        "name": "Western Farm Press",
+        "homepage": "https://www.farmprogress.com/western-farm-press",
+        "feed_url": "https://www.farmprogress.com/rss.xml",
+        "country": "ABD",
+        "language": "en",
+        "kind": "media",
+        "items": 50,
+        "latest": "2026-12-31T20:11:12Z"
+      },
+      {
+        "name": "Tarım Pusulası",
+        "homepage": "https://www.tarimpusulasi.com/",
+        "feed_url": "https://www.tarimpusulasi.com/rss.xml",
+        "country": "Türkiye",
+        "language": "tr",
+        "kind": "media",
+        "items": 50,
+        "latest": "2026-12-31T11:16:00Z"
+      },
+      {
+        "name": "Fransa Tarım Bakanlığı",
+        "homepage": "https://agriculture.gouv.fr",
+        "feed_url": "https://agriculture.gouv.fr/rss.xml",
+        "country": null,
+        "language": "fr",
+        "kind": "official",
+        "items": 30,
+        "latest": "2026-12-31T10:29:57Z"
+      },
+      {
+        "name": "ScienceDaily Agriculture",
+        "homepage": "https://www.sciencedaily.com/news/plants_animals/agriculture_and_food/",
+        "feed_url": "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml",
+        "country": "Dünya",
+        "language": "en",
+        "kind": "research",
+        "items": 60,
+        "latest": "2026-12-30T13:40:21Z"
+      },
+      {
+        "name": "CGIAR News",
+        "homepage": "https://www.cgiar.org/news-events/",
+        "feed_url": "https://www.cgiar.org/rss.xml",
+        "country": "Dünya",
+        "language": "en",
+        "kind": "research",
+        "items": 20,
+        "latest": "2026-12-30T12:00:00Z"
+      },
+      {
+        "name": "AgriTechTomorrow",
+        "homepage": "https://www.agritechtomorrow.com/",
+        "feed_url": "https://agritechtomorrow.com/rss.xml",
+        "country": "Dünya",
+        "language": "en",
+        "kind": "media",
+        "items": 30,
+        "latest": "2026-12-29T23:27:17Z"
+      },
+      {
+        "name": "Japan Agricultural News",
+        "homepage": "https://www.agrinews.co.jp/",
+        "feed_url": "https://www.agrinews.co.jp/feed/distribution/index.xml",
+        "country": "Japonya",
+        "language": "ja",
+        "kind": "research",
+        "items": 268,
+        "latest": "2026-12-26T20:00:00Z"
       },
       {
         "name": "Sheep Central",
@@ -108386,96 +107858,6 @@
         "latest": "2026-12-23T22:34:51Z"
       },
       {
-        "name": "Western Farm Press",
-        "homepage": "https://www.farmprogress.com/western-farm-press",
-        "feed_url": "https://www.farmprogress.com/rss.xml",
-        "country": "ABD",
-        "language": "en",
-        "kind": "media",
-        "items": 50,
-        "latest": "2026-12-23T22:23:17Z"
-      },
-      {
-        "name": "AgriTechTomorrow",
-        "homepage": "https://www.agritechtomorrow.com/",
-        "feed_url": "https://agritechtomorrow.com/rss.xml",
-        "country": "Dünya",
-        "language": "en",
-        "kind": "media",
-        "items": 30,
-        "latest": "2026-12-23T22:20:44Z"
-      },
-      {
-        "name": "Bloomberg HT Tarım",
-        "homepage": "https://www.bloomberght.com/tarim",
-        "feed_url": "https://www.bloomberght.com/rss/tum-haberler.xml",
-        "country": "Türkiye",
-        "language": "tr",
-        "kind": "media",
-        "items": 50,
-        "latest": "2026-12-23T22:04:22Z"
-      },
-      {
-        "name": "Clarín Rural",
-        "homepage": "https://www.clarin.com/rural/",
-        "feed_url": "https://www.clarin.com/rss/lo-ultimo/",
-        "country": "Arjantin",
-        "language": "es",
-        "kind": "media",
-        "items": 10,
-        "latest": "2026-12-23T22:01:56Z"
-      },
-      {
-        "name": "Japan Agricultural News",
-        "homepage": "https://www.agrinews.co.jp/",
-        "feed_url": "https://www.agrinews.co.jp/feed/distribution/index.xml",
-        "country": "Japonya",
-        "language": "ja",
-        "kind": "research",
-        "items": 259,
-        "latest": "2026-12-23T20:00:00Z"
-      },
-      {
-        "name": "Agravery",
-        "homepage": "https://agravery.com/",
-        "feed_url": "https://agravery.com/rss",
-        "country": "Ukrayna",
-        "language": "uk",
-        "kind": "media",
-        "items": 20,
-        "latest": "2026-12-23T17:31:00Z"
-      },
-      {
-        "name": "Fransa Tarım Bakanlığı",
-        "homepage": "https://agriculture.gouv.fr",
-        "feed_url": "https://agriculture.gouv.fr/rss.xml",
-        "country": null,
-        "language": "fr",
-        "kind": "official",
-        "items": 30,
-        "latest": "2026-12-23T15:59:15Z"
-      },
-      {
-        "name": "GOV.UK DEFRA",
-        "homepage": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
-        "feed_url": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
-        "country": "İngiltere",
-        "language": "en",
-        "kind": "official",
-        "items": 20,
-        "latest": "2026-12-23T15:29:22Z"
-      },
-      {
-        "name": "Tarım Pusulası",
-        "homepage": "https://www.tarimpusulasi.com/",
-        "feed_url": "https://www.tarimpusulasi.com/rss.xml",
-        "country": "Türkiye",
-        "language": "tr",
-        "kind": "media",
-        "items": 50,
-        "latest": "2026-12-23T12:50:32Z"
-      },
-      {
         "name": "Top Crop Manager",
         "homepage": "https://www.topcropmanager.com/",
         "feed_url": "https://www.topcropmanager.com/feed/",
@@ -108484,26 +107866,6 @@
         "kind": "media",
         "items": 32,
         "latest": "2026-12-22T19:58:09Z"
-      },
-      {
-        "name": "CGIAR News",
-        "homepage": "https://www.cgiar.org/news-events/",
-        "feed_url": "https://www.cgiar.org/rss.xml",
-        "country": "Dünya",
-        "language": "en",
-        "kind": "research",
-        "items": 20,
-        "latest": "2026-12-22T12:00:00Z"
-      },
-      {
-        "name": "ScienceDaily Agriculture",
-        "homepage": "https://www.sciencedaily.com/news/plants_animals/agriculture_and_food/",
-        "feed_url": "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml",
-        "country": "Dünya",
-        "language": "en",
-        "kind": "research",
-        "items": 60,
-        "latest": "2026-12-21T08:45:11Z"
       },
       {
         "name": "Kosta Rika Fitosanitasyon Servisi (SFE)",
@@ -108539,20 +107901,20 @@
     "publish_enabled": false
   },
   "yazi_masasi": {
-    "ts": "20270101T030838Z",
-    "konu": 1701,
-    "aday": 1,
-    "yazi": 0,
-    "denetimden_gecmedi": 1,
+    "ts": "20270101T060801Z",
+    "konu": 1647,
+    "aday": 2,
+    "yazi": 1,
+    "denetimden_gecmedi": 0,
     "hata": 0,
-    "bekleyen": 1367,
+    "bekleyen": 1316,
     "ayni_yazi": 52,
     "uymayan": 7,
     "derleme": 1,
     "duzeltme_istegi": 0,
     "reddedilen": 4,
     "geriye_dusen": 0,
-    "yamalanan": 1,
+    "yamalanan": 2,
     "deneme_yazisi": 0,
     "senaryo_yazisi": 0,
     "editor_hafizasi": {
@@ -108588,7 +107950,7 @@
     "yeniden_acilan": 0
   },
   "ogrenme_defteri": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "satir": 128,
     "bag": 1787,
     "gecersiz": 0,
@@ -108611,11 +107973,11 @@
     "publish_enabled": false
   },
   "arastirma_havuzu": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "gun": "2027-01-01",
     "yeni_konu": 0,
-    "aranan": 3,
-    "yeni_bulgu": 16,
+    "aranan": 2,
+    "yeni_bulgu": 30,
     "degistirilen_arama": 0,
     "eksik_hazine": [],
     "yeniden_acilan": 0,
@@ -108635,12 +107997,12 @@
     "sonuclar": [],
     "publish_enabled": false,
     "dizin": {
-      "openalex": 3
+      "openalex": 2
     },
     "havuz": {
-      "konu": 755,
+      "konu": 757,
       "durum": {
-        "okunacak": 591,
+        "okunacak": 593,
         "bulunamadı": 20,
         "bitti": 68,
         "az yayın": 76
@@ -108657,20 +108019,20 @@
         "iklim": 42,
         "ekipman": 43,
         "teknoloji": 40,
-        "acik": 292
+        "acik": 294
       },
       "isteyen": {
         "başlangıç": 77,
         "yapay zekâ": 218,
         "önceki sonuç": 142,
-        "talep masası": 201,
+        "talep masası": 203,
         "yeni fikir": 117
       },
       "yapay_zeka": false
     }
   },
   "yenilik_takibi": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "aday": 100,
     "yenilik": 0,
     "yenilik_degil": 0,
@@ -108682,33 +108044,33 @@
     "ornekler": []
   },
   "motor_sayim": {
-    "ts": "20270101T030838Z",
-    "kosu": "20270101T030838Z",
+    "ts": "20270101T060801Z",
+    "kosu": "20270101T060801Z",
     "motorlar": [
       {
         "motor": "turkiye_kaynak",
-        "kosu": 8,
+        "kosu": 9,
         "hata": 0,
-        "atlandi": 1,
+        "atlandi": 0,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "dunya_kaynak",
-        "kosu": 4,
+        "kosu": 6,
         "hata": 0,
-        "atlandi": 2,
+        "atlandi": 0,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108721,20 +108083,20 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "bilimsel",
-        "kosu": 5,
+        "kosu": 6,
         "hata": 0,
-        "atlandi": 2,
+        "atlandi": 1,
         "cikti": 0,
         "cikti_olcum": "olculdu",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108747,20 +108109,20 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "tarim_teknoloji",
-        "kosu": 2,
+        "kosu": 1,
         "hata": 0,
-        "atlandi": 0,
+        "atlandi": 1,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108773,7 +108135,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108786,7 +108148,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108799,7 +108161,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108812,7 +108174,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108825,7 +108187,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108838,7 +108200,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108851,7 +108213,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108864,7 +108226,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108877,7 +108239,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108890,33 +108252,33 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "bu_dongude_adim_yok",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "turkiye_uyarlama",
         "kosu": 8,
-        "hata": 0,
+        "hata": 1,
         "atlandi": 1,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "arge_proje",
         "kosu": 4,
-        "hata": 0,
+        "hata": 1,
         "atlandi": 3,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108929,7 +108291,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108942,7 +108304,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108955,7 +108317,7 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
@@ -108968,20 +108330,20 @@
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       },
       {
         "motor": "gorev_yonetimi",
-        "kosu": 8,
+        "kosu": 9,
         "hata": 0,
-        "atlandi": 2,
+        "atlandi": 1,
         "cikti": "olculemedi",
         "cikti_olcum": "olculemedi",
         "dogrulama": "olculemedi",
         "dogrulama_olcum": "olculemedi",
         "neden": "olculdu",
-        "kosu_id": "20270101T030838Z",
+        "kosu_id": "20270101T060801Z",
         "publish_enabled": false
       }
     ],
@@ -108995,19 +108357,16 @@
     "publish_enabled": false
   },
   "kaynak_nobeti": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "gun": "2027-01-01",
-    "okunan": 246,
-    "atlanan": 815,
-    "haber_veren": 196,
-    "okunamayan": 182,
-    "dinlenen": 22,
-    "bos_onarilan": [
-      "Cezayir Tarım ve Kırsal Kalkınma Bakanlığı",
-      "Down To Earth Agriculture"
-    ],
-    "erken_okunan": 33,
-    "yeni_haber": 148,
+    "okunan": 214,
+    "atlanan": 827,
+    "haber_veren": 169,
+    "okunamayan": 9,
+    "dinlenen": 196,
+    "bos_onarilan": [],
+    "erken_okunan": 19,
+    "yeni_haber": 48,
     "susan": [
       {
         "ad": "AATF",
@@ -109155,37 +108514,42 @@
       }
     ],
     "hic_okunmayan": 213,
-    "tetiklenen": [],
+    "tetiklenen": [
+      {
+        "motor": "sorun_avcisi",
+        "neden": "11 yeni Türkiye haberi geldi"
+      }
+    ],
     "publish_enabled": false
   },
   "olgunluk": {
-    "ts": "20270101T030838Z",
+    "ts": "20270101T060801Z",
     "kararlilik": {
       "hafta": {
-        "dongu": 31,
-        "hatasiz": 17,
-        "yuzde": 54.8
+        "dongu": 29,
+        "hatasiz": 14,
+        "yuzde": 48.3
       },
       "ay": {
         "dongu": 261,
-        "hatasiz": 215,
-        "yuzde": 82.4
+        "hatasiz": 214,
+        "yuzde": 82.0
       },
-      "son_hatadan_beri_saat": 9.9,
-      "en_uzun_ara_saat": 62.8,
+      "son_hatadan_beri_saat": 3.9,
+      "en_uzun_ara_saat": 65.8,
       "dusen_adimlar": {
         "Çiftçi sorunu avcısı": 17,
         "Talep masası": 15,
         "Araştırma görevlerini yürütme": 9,
         "Tarım teknolojisi taraması": 5,
-        "Çözüm üretici": 3,
+        "Çözüm üretici": 4,
         "Hazinenin GitHub'dan tazelenmesi": 2
       }
     },
     "kalite": {
-      "yazi": 261,
-      "notsuz": 124,
-      "notsuz_yuzde": 47.5,
+      "yazi": 262,
+      "notsuz": 125,
+      "notsuz_yuzde": 47.7,
       "sik_notlar": {
         "Denetimde cümle çıkarıldı": 121,
         "Türkiye'deki ruhsat ve güvenlik durumuna bakın": 19,
@@ -109229,15 +108593,15 @@
       "en_uzun_ara_saat": 7.7,
       "denetim": {
         "aday": 12,
-        "gecen": 3,
-        "gecmeyen": 4,
+        "gecen": 4,
+        "gecmeyen": 3,
         "hata": 1,
         "yargica_sorulan": 0
       },
       "veri": {
         "olculen": 6,
         "tutmayan": 0,
-        "bilgi": 24803
+        "bilgi": 24635
       },
       "panel": {
         "okunan": 6,
@@ -109246,15 +108610,15 @@
         "en_cok": 82
       },
       "sorunlar": [
-        "3 döngüde adım düştü: Talep masası, Çiftçi sorunu avcısı.",
+        "3 döngüde adım düştü: Talep masası, Çiftçi sorunu avcısı, Çözüm üretici.",
         "İki döngü arasında 8 saat boşluk var.",
         "Hafıza yargıcı 6 döngüde çalışamadı."
       ]
     },
     "publish_enabled": false,
     "eksikler": [
-      "Kararlılık: son 7 günde döngülerin yüzde 54,8 kadarı hatasız bitti; hedef yüzde 99.",
-      "Yazı kalitesi: son 7 günde yazıların yüzde 47,5 kadarı notsuz; hedef yüzde 80.",
+      "Kararlılık: son 7 günde döngülerin yüzde 48,3 kadarı hatasız bitti; hedef yüzde 99.",
+      "Yazı kalitesi: son 7 günde yazıların yüzde 47,7 kadarı notsuz; hedef yüzde 80.",
       "Yayın: 57 yazı onaylı, 82 yazı onay bekliyor; siteye gönderimi editör yapar."
     ],
     "sonraki_asama": [
@@ -109263,7 +108627,7 @@
   },
   "tuik_sdmx": {
     "status": "ok",
-    "checked_at": "2027-01-01T05:56+00:00",
+    "checked_at": "2027-01-01T09:50+00:00",
     "expected_flows": 25,
     "ok_flows": 25,
     "zero_row_flows": [],
@@ -109271,7 +108635,7 @@
     "errors": [],
     "warnings": [],
     "merged": {
-      "new": 30345,
+      "new": 0,
       "total": 263460,
       "migrated": false
     }
