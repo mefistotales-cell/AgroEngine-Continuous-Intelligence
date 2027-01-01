@@ -70,6 +70,33 @@ jobs:
           PYEOF
           echo "== son 3 döngü: sağlayıcı satırları"
           for d in $(ls -1 $S/runs | tail -3); do echo "-- $d"; grep -a -h -o -E '(nanogpt[^|]{0,200}|yerel model[^"]{0,120}|yerel: [^|]{0,160})' $S/runs/$d/log.txt 2>/dev/null | sort | uniq -c | sort -rn | head -12 | cut -c1-330; grep -a -E '^(FAIL|TIMEOUT|ok) (yenilik_takibi|arastirma_havuzu|bilgi_bekcisi|yazi_masasi|cozum_uretici|talep_masasi|sorun_avcisi)' $S/runs/$d/steps.txt | tr '\n' ';'; echo; done
+          echo "== NanoGPT abonelik kullanımı (salt okunur GET, token harcamaz)"
+          whoami; ls -l /etc/agroengine/ai.env 2>&1
+          K=$( (sudo -n cat /etc/agroengine/ai.env 2>/dev/null || cat /etc/agroengine/ai.env 2>/dev/null) | sed -n 's/^NANOGPT_API_KEY=//p' | head -1)
+          if [ -n "$K" ]; then
+            for u in https://nano-gpt.com/api/subscription/v1/usage https://nano-gpt.com/api/v1/balance; do
+              echo "-- $u"
+              curl -sS -m 30 -o /tmp/ng.json -w 'HTTP %{http_code}\n' -H "Authorization: Bearer $K" "$u" || echo curl_hata
+              head -c 2500 /tmp/ng.json; echo; rm -f /tmp/ng.json
+            done
+            echo "-- model listesi abonelik"
+            curl -sS -m 30 -o /tmp/ng.json -w 'HTTP %{http_code}\n' -H "Authorization: Bearer $K" https://nano-gpt.com/api/subscription/v1/models || echo curl_hata
+            grep -o -E '"(deepseek/deepseek-v4-pro-0813|z-ai/glm-5\\.[34])"' /tmp/ng.json | sort | uniq -c; wc -c < /tmp/ng.json; rm -f /tmp/ng.json
+          else
+            echo "anahtar okunamadı"
+          fi
+          unset K
+          echo "== 31 Aralık sonrası nanogpt kayıtları (paylaşılan db)"
+          $PY - <<'PYEOF' 2>&1
+          import duckdb, shutil, tempfile, os
+          for p in ["/var/lib/agroengine/model-usage.duckdb"]:
+              tmp = tempfile.mktemp(suffix=".duckdb"); shutil.copy(p, tmp)
+              c = duckdb.connect(tmp, read_only=True)
+              for r in c.execute("select ts, provider, model, ok, substr(error,1,200) from model_usage where ts >= '2026-12-31 12:00' order by ts").fetchall(): print(r)
+              print("-- gün/sağlayıcı/sonuç sayıları 28 Aralıktan")
+              for r in c.execute("select cast(ts as date) d, provider, ok, count(*) from model_usage where ts >= '2026-12-28' group by all order by 1,2,3").fetchall(): print(r)
+              c.close(); os.remove(tmp)
+          PYEOF
           echo "== bekletme/kilit dosyaları"
           ls -l --time-style=full-iso $S 2>/dev/null | grep -i -E 'nano|deepseek|model|saglayici|kota|cooldown|beklet' || echo yok
           EOF
