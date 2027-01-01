@@ -137,6 +137,17 @@ def test_vintage_separates_historical():
     assert cd.vintage("belirtilmedi", today) == ("belirsiz", None)
 
 
+@pytest.mark.parametrize("year", [2026, 2027, 2028])
+def test_vintage_year_boundary_keeps_current_and_previous_year(year):
+    """1 Ocak'ta içinde bulunulan yıl ve önceki yıl güncel kalır; iki yıl öncesi tarihsel olur."""
+    from datetime import date
+    jan1 = date(year, 1, 1)
+    assert cd.vintage(str(year), jan1) == ("güncel", year)
+    assert cd.vintage(str(year - 1), jan1) == ("güncel", year - 1)
+    assert cd.vintage(str(year - 2), jan1) == ("tarihsel", year - 2)
+    assert cd.vintage(f"{year - 1}-06", jan1) == ("güncel", year - 1)
+
+
 def test_provinces_rotate_through_all():
     from datetime import date, timedelta
     spec = {"id": "il", "kind": "provinces", "institution": "İl", "region": "il", "host_template": "{slug}.tarimorman.gov.tr",
@@ -208,6 +219,7 @@ def test_known_documents_survive_seed_failure(tmp_path):
 
 
 def test_persist_migrates_old_table(tmp_path):
+    from datetime import datetime, timezone
     duckdb = pytest.importorskip("duckdb")
     archive = tmp_path / "research.duckdb"
     con = duckdb.connect(str(archive))
@@ -217,13 +229,19 @@ def test_persist_migrates_old_table(tmp_path):
     con.execute("INSERT INTO cost_observations VALUES ('https://a/x.pdf','TEPGE','Türkiye','wheat','total_cost','Birim maliyet',"
                 "'2019','5','TL/kg','r','aday','t','t')")
     con.close()
+    # summary_for dönem türünü okuma anında yeniden hesaplar (içinde bulunulan yıl ve önceki yıl güncel).
+    # Sabit 2025, 1 Ocak 2027'de tarihsel olur; güncel dönem bugünün yılından türetilir.
+    today = datetime.now(timezone.utc).date()
+    current = str(today.year)
     report = {"values": [{"source": "https://b/y.pdf", "institution": "TZOB", "region": "Türkiye", "products": ["wheat"], "item": "total_cost",
-                          "label": "kg maliyeti", "period": "2025", "value": "13.25", "unit": "TL/kg", "record": "r", "method": "basın",
-                          "vintage": "güncel", "data_year": 2025}]}
+                          "label": "kg maliyeti", "period": current, "value": "13.25", "unit": "TL/kg", "record": "r", "method": "basın",
+                          "vintage": "güncel", "data_year": today.year}]}
     assert cd.persist(report, archive)["total"] == 2
     rows = cd.summary_for(archive, ["wheat"])
-    assert {(r["period"], r["method"]) for r in rows} == {("2025", "basın"), ("2019", "belirtilmedi")}
+    assert {(r["period"], r["method"]) for r in rows} == {(current, "basın"), ("2019", "belirtilmedi")}
     assert {r["vintage"] for r in rows} == {"güncel", "tarihsel"}
+    assert next(r["vintage"] for r in rows if r["period"] == current) == "güncel"
+    assert next(r["vintage"] for r in rows if r["period"] == "2019") == "tarihsel"
 
 
 def test_product_column_table_from_article():
