@@ -1,15 +1,15 @@
 {
-  "day": "2026-12-27",
+  "day": "2027-01-01",
   "status_counts": {
-    "aday": 37257,
-    "künye": 26791,
-    "doğrulandı": 232,
+    "aday": 39492,
+    "künye": 27523,
+    "doğrulandı": 262,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 29395,
-      "künye": 26791,
+      "aday": 31205,
+      "künye": 27523,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -31,36 +31,36 @@
     "cross_verifications": {
       "aday": 0,
       "künye": 0,
-      "doğrulandı": 230,
+      "doğrulandı": 260,
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2595
+      "aday": 3020
     }
   },
   "metrics": {
-    "scientific_publications": 7217,
-    "technology_records": 1343,
-    "scientific_publications_eksik_kunye": 19517,
+    "scientific_publications": 10081,
+    "technology_records": 1598,
+    "scientific_publications_eksik_kunye": 17381,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 19516,
-        "yıl": 503
+        "atıf": 17380,
+        "yıl": 575
       },
       "technology": {}
     },
     "indicator_countries": 8,
-    "cost_products": 6,
+    "cost_products": 2,
     "cost_provinces": 1,
-    "cost_products_candidate": 6,
+    "cost_products_candidate": 2,
     "cost_products_approved": 0,
-    "cost_products_historical": 0,
+    "cost_products_historical": 4,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
     "comparisons": 388,
     "tuik_series": {
-      "auto": 195874,
+      "auto": 226219,
       "dairy": 1201,
       "input_price_index": 5499,
       "labor_wage": 844,
@@ -151,24 +151,24 @@
       "Şanlıurfa": 6379,
       "Şırnak": 5049
     },
-    "conflicts": 668,
-    "cross_verified": 230,
+    "conflicts": 747,
+    "cross_verified": 260,
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 270,
-    "cycle_success_rate": 72.5,
-    "_cycles": 109,
+    "active_sources": 231,
+    "cycle_success_rate": 45.9,
+    "_cycles": 61,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.23,
-    "duplicate_rate_eski_yontem": 0.16,
+    "duplicate_rate_eski_yontem": 0.15,
     "duplicate_detail": {
-      "satır": 630995,
-      "tekil": 629537,
-      "mükerrer": 1458,
+      "satır": 633822,
+      "tekil": 632358,
+      "mükerrer": 1464,
       "çelişkili_anahtar": 271,
       "çelişkiler": [
         {
@@ -414,11 +414,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 56124,
-          "tekil": 55872,
-          "mükerrer": 252,
+          "satır": 58662,
+          "tekil": 58404,
+          "mükerrer": 258,
           "çelişkili anahtar": 0,
-          "oran": 0.45
+          "oran": 0.44
         },
         "livestock_records": {
           "satır": 18792,
@@ -456,11 +456,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 17142,
-          "tekil": 15943,
+          "satır": 17431,
+          "tekil": 16232,
           "mükerrer": 1199,
           "çelişkili anahtar": 271,
-          "oran": 6.99
+          "oran": 6.88
         }
       }
     },
@@ -468,8 +468,8 @@
     "feed_nutrient_records": 603,
     "feed_items": 28,
     "feed_sources": 5,
-    "verified_records": 247,
-    "a2_independent_verified": 230,
+    "verified_records": 277,
+    "a2_independent_verified": 260,
     "a1_consistent_records": 305119,
     "a1_review": {
       "tutarlılık testinden kaldı": 8,
@@ -631,7 +631,7 @@
       "alıcı ülke gümrükleri": 5.0,
       "AB gümrükleri": 5.0
     },
-    "b_approved_drafts_week": 57,
+    "b_approved_drafts_week": 1,
     "solved_problems": 39,
     "panel_approved_articles": 57
   },
@@ -642,7 +642,7 @@
       "value": 39,
       "target": 42,
       "due": "2027-01-07",
-      "expected_by_now": 27,
+      "expected_by_now": 34,
       "percent_of_target": 92.9,
       "status": "yolunda"
     },
@@ -652,18 +652,18 @@
       "value": 305119,
       "target": 5000,
       "due": "2027-01-07",
-      "expected_by_now": 3226,
+      "expected_by_now": 4032,
       "percent_of_target": 6102.4,
       "status": "yolunda"
     },
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
-      "value": 230,
+      "value": 260,
       "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 194,
-      "percent_of_target": 76.7,
+      "expected_by_now": 242,
+      "percent_of_target": 86.7,
       "status": "yolunda"
     },
     {
@@ -693,49 +693,49 @@
     {
       "id": "b_approved_drafts_week",
       "name": "B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok)",
-      "value": 57,
+      "value": 1,
       "target": 10,
       "due": "2027-01-07",
-      "status": "yolunda"
+      "status": "geride"
     },
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
-      "value": 247,
+      "value": 277,
       "target": 25000,
       "due": "2027-03-07",
-      "expected_by_now": 5556,
-      "percent_of_target": 1.0,
+      "expected_by_now": 6944,
+      "percent_of_target": 1.1,
       "status": "geride"
     },
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 270,
+      "value": 231,
       "target": 150,
       "due": "2027-01-07",
-      "expected_by_now": 97,
-      "percent_of_target": 180.0,
+      "expected_by_now": 121,
+      "percent_of_target": 154.0,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 7217,
+      "value": 10081,
       "target": 1000,
       "due": "2027-03-07",
-      "expected_by_now": 222,
-      "percent_of_target": 721.7,
+      "expected_by_now": 278,
+      "percent_of_target": 1008.1,
       "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 1343,
+      "value": 1598,
       "target": 250,
       "due": "2027-03-07",
-      "expected_by_now": 56,
-      "percent_of_target": 537.2,
+      "expected_by_now": 69,
+      "percent_of_target": 639.2,
       "status": "yolunda"
     },
     {
@@ -744,7 +744,7 @@
       "value": 19335,
       "target": 500,
       "due": "2027-03-07",
-      "expected_by_now": 111,
+      "expected_by_now": 139,
       "percent_of_target": 3867.0,
       "status": "yolunda"
     },
@@ -754,19 +754,19 @@
       "value": 388,
       "target": 100,
       "due": "2027-03-07",
-      "expected_by_now": 22,
+      "expected_by_now": 28,
       "percent_of_target": 388.0,
       "status": "yolunda"
     },
     {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
-      "value": 6,
+      "value": 2,
       "target": 25,
       "due": "2027-03-07",
-      "expected_by_now": 6,
-      "percent_of_target": 24.0,
-      "status": "yolunda"
+      "expected_by_now": 7,
+      "percent_of_target": 8.0,
+      "status": "geride"
     },
     {
       "id": "cost_provinces",
@@ -774,7 +774,7 @@
       "value": 1,
       "target": 81,
       "due": "2027-12-07",
-      "expected_by_now": 4,
+      "expected_by_now": 6,
       "percent_of_target": 1.2,
       "status": "geride"
     },
@@ -784,14 +784,14 @@
       "value": 8,
       "target": 30,
       "due": "2027-03-07",
-      "expected_by_now": 7,
+      "expected_by_now": 8,
       "percent_of_target": 26.7,
-      "status": "yolunda"
+      "status": "geride"
     },
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 72.5,
+      "value": 45.9,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -840,11 +840,11 @@
     }
   ],
   "growth_7d": {
-    "verified_records": 164,
-    "scientific_publications": 6812,
-    "technology_records": 1323,
-    "active_sources": 45,
-    "cost_products": 0
+    "verified_records": 97,
+    "scientific_publications": 5619,
+    "technology_records": 255,
+    "active_sources": -43,
+    "cost_products": -4
   },
   "not_measured": [
     {
@@ -859,7 +859,7 @@
     }
   ],
   "approval_pace": {
-    "bugün": "2026-12-27",
+    "bugün": "2027-01-01",
     "son 7 günde editör onayı (700 tanımı, tekil)": 0,
     "toplam (700 tanımı, tekil, tüm zamanlar)": 15,
     "ayrı satırlar (tüm zamanlar)": {
@@ -867,14 +867,14 @@
       "#170 editör kararları (A1 incelemesi; sayılmaz)": 15
     },
     "veri başlangıcı": "2026-12-06",
-    "verinin kapsadığı gün": 22,
+    "verinin kapsadığı gün": 27,
     "bugün editör onaylı (status_counts)": 15,
     "hedef": 700,
     "hedef tarihi": "2027-01-07",
-    "kalan gün": 11,
-    "gereken haftalık hız": 435.9,
+    "kalan gün": 6,
+    "gereken haftalık hız": 799.2,
     "ölçülen haftalık hız (son 7 gün)": 0,
-    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 435.9; 700 hedefi bu hızla tutmaz"
+    "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 799.2; 700 hedefi bu hızla tutmaz"
   },
   "rule": "Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.",
   "publish_enabled": false
