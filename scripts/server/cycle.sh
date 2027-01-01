@@ -198,6 +198,13 @@ YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 yerel_gerek() { timeout 90 env MODEL_ORDER="$YAZI_SIRASI" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.yerel_model --gerek >>"$RUN/log.txt" 2>&1; }
 KISA_SURE=300 TALEP_SURE=300 KISA_ORTAM=()
 if yerel_gerek; then KISA_SURE=1800 TALEP_SURE=3000 KISA_ORTAM=(MODEL_ORDER=yerel YEREL_MODEL=1); fi
+# Yapay zekâ kotası (1 Ocak 2027): Ücretli sağlayıcılar gerçekten iş almadığında (yerel_gerek) bilgi bekçisi,
+# araştırma havuzu ve yenilik takibi de yerel modele geçer. Önceden yalnız yazı masası, çözüm üretici, talep masası ve sorun avcısı geçiyordu;
+# bu üç adım "Tüm sağlayıcılar başarısız" ile bekliyordu. Yerel model yalnız güvenlik ağıdır; NanoGPT 402 beklemesi artık
+# abonelik kullanım ucuna sorulur (app/model_router.py). Yerel model tek istek alır: yenilik takibi tek işçiyle çalışır. Ücretli sağlayıcı
+# açıkken hiçbir şey değişmez. Yayın yok.
+BEKCI_SURE=600 HAVUZ_SURE=800 YENILIK_SURE=900 YENILIK_ISCI=5
+if [ ${#KISA_ORTAM[@]} -gt 0 ]; then BEKCI_SURE=1800 HAVUZ_SURE=2400 YENILIK_SURE=2400 YENILIK_ISCI=1; fi
 # Talep masası (22 Aralık 2026; her döngüde): yapay zekâ bütün tabloya ve sistemin kendi ürettiklerine bakar, onları birleştirir, eksik olanı motorlardan ister; konu listesi kapalı değildir.
 # Aşağıdaki motorlar bu isteklere göre çalışır. Yayın yok.
 periyot talep_masasi 1 timeout "$TALEP_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
@@ -227,7 +234,7 @@ step kunye_okuyucu timeout 600 "$PY" -m app.kunye_okuyucu "$OUT" --hazine "$OUT/
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
 # Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, yapay zekâsız kaynak karşılaştırması
 # (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
-step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
+step bilgi_bekcisi timeout "$BEKCI_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Hipotez işleri kapalı (24 Aralık 2026, editör kararı: "yeni sürümde çıkaralım … eski düzen yazılar"): gelecek motoru, hipotez motoru, deneme
 # masası ve hipotez keşfi çalışmaz. Kod, kayıtlar ve durum dosyaları silinmez; açmak için HIPOTEZ=1.
@@ -250,7 +257,7 @@ else
 fi
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
-step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
+step arastirma_havuzu timeout "$HAVUZ_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
   --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500 \
   --defter "$STATE/hipotezler.sqlite3"
 # Öğrenme defteri (24 Aralık 2026, editör yönü: "hafıza tazelenmesin, birike birike gitsin"): araştırma havuzunun, varsayım motorunun ve daha önce
@@ -268,8 +275,8 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
 # Yenilik takibi (21 Aralık 2026): hazinedeki araştırmaların özeti OpenAlex'ten alınır; yapay zekâ yenilik kaydı (fayda,
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
-step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600 --isci 5
+step yenilik_takibi timeout "$YENILIK_SURE" env "${KISA_ORTAM[@]}" MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600 --isci "$YENILIK_ISCI"
 # Yazar DeepSeek V4 Pro (NanoGPT paketi), denetçi DeepSeek (editör, 23 Aralık 2026). V4 Pro cevap vermezse DeepSeek yazar, V4 Pro denetler.
 # Yerel modelde sonradan verilen seçenek öncekinin yerine geçer (argparse): az yazı, uzun süre, tek işçi.
 COZUM_YEREL=() YAZI_YEREL=() COZUM_SURE=800 YAZI_SURE=800 YEREL_BAYRAK=
