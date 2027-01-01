@@ -1,0 +1,72 @@
+name: Sunucu parmak izi tanı (geçici, salt okunur)
+# Geçici tanı iş akışı: yalnız ai/grok/sunucu-parmak-izi-tani dalında çalışır, main'e birleştirilmez.
+# Sunucuya yalnız okuma yapar. Hiçbir sır (HOST/PORT/USER/anahtar/FINGERPRINT) yazdırılmaz; IP'ler maskelenir.
+on:
+  push:
+    branches:
+      - 'ai/grok/sunucu-parmak-izi-tani'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tani:
+    if: github.ref == 'refs/heads/ai/grok/sunucu-parmak-izi-tani'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HOST: ${{ secrets.SERVER_HOST }}
+      PORT: ${{ secrets.SERVER_PORT }}
+      USER_NAME: ${{ secrets.SERVER_USER }}
+      FINGERPRINT: ${{ secrets.SERVER_HOST_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Görülen parmak izini yaz (sır yazılmaz)
+        run: |
+          set +x
+          install -m 700 -d ~/.ssh
+          ssh-keyscan -T 15 -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts || true
+          seen=$(ssh-keygen -lf ~/.ssh/known_hosts 2>/dev/null | awk '{print $2}' | head -1 || true)
+          echo "Görülen ed25519 parmak izi: ${seen:-okunamadı}"
+          if [ -z "$FINGERPRINT" ]; then echo "Sır SERVER_HOST_FINGERPRINT: boş"; else echo "Sır SERVER_HOST_FINGERPRINT: dolu"; fi
+          hs=$(printf '%s' "$FINGERPRINT" | sha256sum | cut -c1-16)
+          hg=$(printf '%s' "$seen" | sha256sum | cut -c1-16)
+          echo "Sır sha256 (ilk 16): $hs"
+          echo "Görülen sha256 (ilk 16): $hg"
+          if [ "$hs" = "$hg" ]; then echo "Karşılaştırma: AYNI"; else echo "Karşılaştırma: FARKLI"; fi
+          echo "Sır uzunluğu: ${#FINGERPRINT}; görülen uzunluk: ${#seen}"
+          echo "Sır biçimi SHA256: ile başlıyor mu: $(case "$FINGERPRINT" in SHA256:*) echo evet;; *) echo hayır;; esac)"
+          ssh-keyscan -T 15 -p "$PORT" "$HOST" 2>/dev/null > /tmp/all_hosts || true
+          echo "Sunucunun sunduğu tüm anahtar türleri:"
+          ssh-keygen -lf /tmp/all_hosts 2>/dev/null | awk '{print "  " $2 " " $NF}' || true
+      - name: Salt okunur sunucu bilgisi (taranan anahtara sabitlenmiş)
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set +x
+          python3 scripts/server/normalize_key.py > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          mask() { sed -E 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<IP>/g; s/([0-9a-fA-F]{0,4}:){3,7}[0-9a-fA-F]{0,4}/<IP6>/g'; }
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ConnectTimeout=20 \
+              "$USER_NAME@$HOST" 'bash -s' <<'EOF' 2>&1 | mask || echo "SSH çıkış kodu: $?"
+          echo "== whoami/hostname"; id -un; hostname
+          echo "== uptime"; uptime; echo "boot: $(uptime -s)"
+          echo "== os"; cat /etc/os-release | head -2
+          echo "== host key files"; ls -l --time-style=full-iso /etc/ssh/ssh_host_*_key.pub 2>&1
+          echo "== root dir"; ls -ld --time-style=full-iso / 2>&1
+          echo "== reboots"; last reboot -F 2>/dev/null | head -5 || last reboot | head -5
+          echo "== agro units"; systemctl list-units --all --no-pager --plain 2>/dev/null | grep -i agro || true
+          echo "== timers"; systemctl list-timers --all --no-pager --plain 2>/dev/null | grep -i agro || true
+          echo "== dirs"; ls -ld --time-style=full-iso /opt/agroengine /opt/agroengine/app /var/lib/agroengine /var/lib/agroengine/export /var/lib/agroengine/export/latest.json 2>&1
+          echo "== data newest"; ls -lt --time-style=full-iso /var/lib/agroengine 2>/dev/null | head -8
+          echo "== export mtime"; stat -c '%n %s %y' /var/lib/agroengine/export/latest.json 2>&1
+          echo "== ssh journal (host key / regen)"; journalctl -u ssh -u sshd --since 2026-12-26 --until 2026-12-30 --no-pager 2>/dev/null | grep -iE 'regenerat|keygen|host key' | head -10 || true
+          echo "== apt history openssh"; grep -h -E 'openssh-server' /var/log/apt/history.log 2>/dev/null | head -5 || true
+          grep -h -B2 -A4 'openssh-server' /var/log/apt/history.log 2>/dev/null | grep -E 'Start-Date|Upgrade:|Install:' | tail -8 || true
+          echo "== dpkg openssh"; dpkg -l openssh-server 2>/dev/null | tail -1
+          echo "== sshd reinstall traces"; ls -l --time-style=full-iso /var/log/installer 2>/dev/null | head -3; stat -c '%n %w %y' /etc/machine-id 2>/dev/null
+          echo "== memory"; free -g | head -2
+          EOF
+          rm -f ~/.ssh/id_deploy
