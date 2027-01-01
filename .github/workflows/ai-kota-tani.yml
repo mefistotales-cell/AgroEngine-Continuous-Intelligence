@@ -1,5 +1,5 @@
 name: Yapay zekâ kotası tanı (geçici, salt okunur)
-# Geçici tanı: yalnız ai/grok/ai-kota-tani dalında çalışır, main'e birleştirilmez. Sunucuda yalnız okur.
+# Geçici tanı: yalnız ai/grok/ai-kota-tani dalında çalışır, main'e birleştirilmez. Sunucuda yalnız okur. Sağlayıcıya istek göndermez.
 on:
   push:
     branches:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Salt okunur kota tanısı 2
+      - name: Salt okunur NanoGPT tanısı
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
@@ -37,42 +37,40 @@ jobs:
               -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" 'bash -s' <<'EOF' 2>&1 | mask || echo "SSH çıkış kodu: $?"
           S=/var/lib/agroengine
           PY=/opt/agroengine/venv/bin/python
-          echo "== ilk NanoGPT haftalık sınır / 402"
-          grep -a -h -o -E '.{0,0}' /dev/null
-          for d in $(ls -1 $S/runs | tail -40); do n=$(grep -a -c 'Weekly included' $S/runs/$d/log.txt 2>/dev/null); m=$(grep -a -c 'HTTP 402' $S/runs/$d/log.txt 2>/dev/null); y=$(grep -a -c 'yerel model: ücretli' $S/runs/$d/log.txt 2>/dev/null); echo "$d weekly429=$n http402=$m yerel=$y"; done
-          echo "== yerel model kayıtları (model_usage)"
+          date -u
+          echo "== döngüler (son 5)"
+          ls -1 $S/runs | tail -5
+          echo "== kod sürümü"
+          git -C /opt/agroengine/app log -1 --format='%h %ci %s' 2>/dev/null || cat /opt/agroengine/app/VERSION 2>/dev/null
+          echo "== kullanım db dosyaları"
+          ls -l --time-style=full-iso $S/model-usage.duckdb 2>&1
+          L=$(ls -1 $S/runs | tail -1)
+          ls -l --time-style=full-iso $S/runs/$L/pilot-output/research.duckdb 2>&1
           $PY - <<'PYEOF' 2>&1
-          import duckdb, shutil, tempfile
-          tmp = tempfile.mktemp(suffix=".duckdb"); shutil.copy("/var/lib/agroengine/model-usage.duckdb", tmp)
-          c = duckdb.connect(tmp, read_only=True)
-          for r in c.execute("select day, provider, ok, count(*) from model_usage where provider in ('yerel','nanogpt_denetci','nanogpt_denetci2','claude') group by all order by 1,2,3").fetchall(): print(r)
-          print("-- nanogpt hata ilk/son")
-          for r in c.execute("select substr(error,1,120), min(ts), max(ts), count(*) from model_usage where provider like 'nanogpt%' and not ok group by 1 order by 2").fetchall(): print(r)
+          import duckdb, shutil, tempfile, glob, os
+          runs = sorted(glob.glob("/var/lib/agroengine/runs/*"))
+          paths = ["/var/lib/agroengine/model-usage.duckdb"] + [r + "/pilot-output/research.duckdb" for r in runs[-3:]]
+          for p in paths:
+              print("#####", p, os.path.exists(p))
+              if not os.path.exists(p): continue
+              tmp = tempfile.mktemp(suffix=".duckdb"); shutil.copy(p, tmp)
+              try:
+                  c = duckdb.connect(tmp, read_only=True)
+                  print("aralık:", c.execute("select min(ts), max(ts), count(*) from model_usage").fetchall())
+                  print("-- nanogpt* son 40 kayıt")
+                  for r in c.execute("select ts, provider, model, ok, substr(error,1,230) from model_usage where provider like 'nanogpt%' order by ts desc limit 40").fetchall(): print(r)
+                  print("-- deepseek son 5")
+                  for r in c.execute("select ts, provider, ok, substr(error,1,120) from model_usage where provider='deepseek' order by ts desc limit 5").fetchall(): print(r)
+                  print("-- yerel kayıtları")
+                  for r in c.execute("select provider, ok, count(*), min(ts), max(ts) from model_usage where provider='yerel' group by all").fetchall(): print(r)
+                  c.close()
+              except Exception as e:
+                  print("hata", type(e).__name__, str(e)[:200])
+              os.remove(tmp)
           PYEOF
-          echo "== son döngü adımları"
-          L=$(ls -1 $S/runs | tail -1); echo $L
-          cat $S/runs/$L/steps.txt 2>/dev/null | cut -c1-200 | head -60
-          echo "== başarısız adımların hata satırları (son 3 döngü)"
-          for d in $(ls -1 $S/runs | tail -3); do echo "-- $d"; for st in $(grep -a -E '^(FAIL|TIMEOUT)' $S/runs/$d/steps.txt 2>/dev/null | awk '{print $2}'); do echo "  [$st]"; grep -a -E "(Error|Exception|başarısız|Timeout|timed out)" $S/runs/$d/log.txt 2>/dev/null | grep -a -i "$st" | tail -2 | cut -c1-300; done; grep -a -E 'sorun_avcisi|cozum_uretici|talep_masasi' $S/runs/$d/log.txt | grep -a -i -E 'error|hata|başarısız|timeout' | tail -4 | cut -c1-300; done
-          echo "== çıktı dosyaları"
-          ls -l --time-style=+%m-%d_%H:%M $S/runs/$L/pilot-output 2>/dev/null | awk '{print $5, $6, $7}' | head -60
-          echo "== export latest.json özet"
-          $PY - <<'PYEOF' 2>&1
-          import json, gzip, os
-          p = "/var/lib/agroengine/export/latest.json"
-          d = json.load(open(p))
-          print("exported_at", d.get("exported_at"))
-          for k in ["yazi_masasi", "cozum_uretici", "hipotez_motoru", "arastirma_havuzu", "bilgi_bekcisi", "talep_masasi", "sorun_avcisi", "yenilik_takibi", "analysis_queue", "ai_drafts", "motor_bekcisi"]:
-              v = d.get(k)
-              if not isinstance(v, dict): print(k, type(v).__name__); continue
-              small = {kk: vv for kk, vv in v.items() if not isinstance(vv, (list, dict))}
-              print("--", k, json.dumps(small, ensure_ascii=False)[:700])
-              for kk in ("yargic", "counts", "asama"):
-                  if kk in v: print("    ", kk, json.dumps(v[kk], ensure_ascii=False)[:400])
-              for kk in ("hatalar",):
-                  if isinstance(v.get(kk), list) and v[kk]: print("     hatalar:", json.dumps(v[kk][:2], ensure_ascii=False)[:500])
-              if isinstance(v.get("bulgular"), list):
-                  for b in v["bulgular"][:6]: print("     bulgu:", json.dumps(b, ensure_ascii=False)[:300])
-          PYEOF
+          echo "== son 3 döngü: sağlayıcı satırları"
+          for d in $(ls -1 $S/runs | tail -3); do echo "-- $d"; grep -a -h -o -E '(nanogpt[^|]{0,200}|yerel model[^"]{0,120}|yerel: [^|]{0,160})' $S/runs/$d/log.txt 2>/dev/null | sort | uniq -c | sort -rn | head -12 | cut -c1-330; grep -a -E '^(FAIL|TIMEOUT|ok) (yenilik_takibi|arastirma_havuzu|bilgi_bekcisi|yazi_masasi|cozum_uretici|talep_masasi|sorun_avcisi)' $S/runs/$d/steps.txt | tr '\n' ';'; echo; done
+          echo "== bekletme/kilit dosyaları"
+          ls -l --time-style=full-iso $S 2>/dev/null | grep -i -E 'nano|deepseek|model|saglayici|kota|cooldown|beklet' || echo yok
           EOF
           rm -f ~/.ssh/id_deploy
