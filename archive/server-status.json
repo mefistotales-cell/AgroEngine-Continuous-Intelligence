@@ -21,26 +21,47 @@
     "degraded"
   ],
   "github_schedule": {
-    "status": "ok",
-    "stale": [],
+    "status": "gecikme",
+    "stale": [
+      "Server sync",
+      "Health check"
+    ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2027-01-01T08:45:15Z",
-        "age_h": 0.9,
+        "age_h": 3.9,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2027-01-01T08:27:31Z",
-        "age_h": 1.2,
+        "last": "2027-01-01T10:09:12Z",
+        "age_h": 2.5,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2027-01-01T08:46:49Z",
-        "age_h": 0.9,
+        "last": "2027-01-01T10:16:01Z",
+        "age_h": 2.4,
         "limit_h": 2
       }
     },
-    "checked_at": "20270101T094204Z"
+    "checked_at": "20270101T124139Z",
+    "oz_onarim": {
+      "Server sync": {
+        "eylem": "tetikle",
+        "ardisik_hata": 0,
+        "neden": "geçici gecikme; yeniden tetiklenir",
+        "son": null
+      },
+      "Health check": {
+        "eylem": "tetikle",
+        "ardisik_hata": 0,
+        "neden": "geçici gecikme; yeniden tetiklenir",
+        "son": null
+      }
+    },
+    "kicked": [
+      "Server sync",
+      "Health check"
+    ]
   },
   "search_engines": {
     "bing": {
@@ -60,16 +81,16 @@
       }
     }
   },
-  "synced_at": "20270101T100441Z",
+  "synced_at": "20270101T124236Z",
   "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20270101T100441Z",
+    "uretildi": "20270101T124236Z",
     "kaynaklar": {},
     "ilke": "sunucu",
     "sunucuda": 0
   },
   "sunucu_adaylari": {
-    "uretildi": "20270101T100441Z",
+    "uretildi": "20270101T124236Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-extends-enforcement-deadline-hemp-be-tested-dea-registered-laboratories-3",
@@ -84659,22 +84680,23 @@
     "new_by_publisher": {}
   },
   "sistem_denetci": {
-    "okundu": "2027-01-01T09:42:08Z",
-    "uretildi_utc": "2027-01-01T09:11:42Z",
+    "okundu": "2027-01-01T12:41:48Z",
+    "uretildi_utc": "2027-01-01T12:11:18Z",
     "genel_durum": "kritik",
     "kontroller": {
       "cycle": {
         "durum": "uyari",
-        "ozet": "Döngü durumu uyari; son statü=ok, başarısız adım=0.",
+        "ozet": "Döngü durumu uyari; son statü=degraded, başarısız adım=1.",
         "bulgular": [
-          "cycle.sh son çalışması 21784 sn önce (tazelik eşiği 21600 sn aşıldı)."
+          "cycle.sh son çalışması 21797 sn önce (tazelik eşiği 21600 sn aşıldı).",
+          "Son döngü durumu 'degraded'; başarısız adımlar (1): cozum_uretici."
         ]
       },
       "server_sync": {
         "durum": "kritik",
-        "ozet": "Senkronizasyon durumu kritik; paket yaşı=11054 sn, takılan outbox=323.",
+        "ozet": "Senkronizasyon durumu kritik; paket yaşı=7684 sn, takılan outbox=238.",
         "bulgular": [
-          "outbox klasöründe 323 paket 86400 sn sınırını aşmış bekliyor."
+          "outbox klasöründe 238 paket 86400 sn sınırını aşmış bekliyor."
         ]
       },
       "kaynak_cekimi": {
@@ -84689,7 +84711,7 @@
       },
       "disk_ve_veri": {
         "durum": "saglikli",
-        "ozet": "Disk ve veri klasörü sağlıklı (doluluk %36.21, boş 157494.9 MB).",
+        "ozet": "Disk ve veri klasörü sağlıklı (doluluk %36.21, boş 157483.9 MB).",
         "bulgular": []
       },
       "yayin_kilidi": {
