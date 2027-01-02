@@ -35,13 +35,13 @@
    }
   },
   "research": {
-   "guncelleme": "2027-01-02T14:52:22Z",
+   "guncelleme": "2027-01-02T20:22:18Z",
    "tablolar": {
     "analysis_queue": {
-     "bayt": 81849,
+     "bayt": 81861,
      "ddl": "CREATE TABLE analysis_queue(task_id VARCHAR PRIMARY KEY, kind VARCHAR, subject VARCHAR, input_key VARCHAR, status VARCHAR, attempts INTEGER, quality_failures INTEGER, created_at TIMESTAMP, updated_at TIMESTAMP, last_error VARCHAR, error_kind VARCHAR, result JSON);",
      "dosya": "research/analysis_queue.parquet",
-     "ozet": "b24e100cfc3a6c878960fa180875044906a57c98bdb9f3d8dbb6fd1f4cca2200",
+     "ozet": "2338d9f1995b80db1c13cff7667970b86dfcc2d200c9924a55aa684fe3efe668",
      "satir": 401
     },
     "audit_results": {
@@ -164,11 +164,11 @@
      "satir": 16340
     },
     "knowledge_entries": {
-     "bayt": 14365593,
+     "bayt": 14408763,
      "ddl": "CREATE TABLE knowledge_entries(kind VARCHAR, \"key\" VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE, PRIMARY KEY(kind, \"key\", digest));",
      "dosya": "research/knowledge_entries.parquet",
-     "ozet": "f2ae38df2ce554f56b67aae4960e8b5cc56d04fc4074d6b8753e23568cf2f70c",
-     "satir": 107816
+     "ozet": "f7de369174d38db5fe16fd599d1f21d9b2acdbfcbae97b34c24715ff8caaacd3",
+     "satir": 108405
     },
     "livestock_identity": {
      "bayt": 604513,
@@ -192,11 +192,11 @@
      "satir": 30460
     },
     "model_usage": {
-     "bayt": 60410,
+     "bayt": 60430,
      "ddl": "CREATE TABLE model_usage(ts TIMESTAMP, \"day\" DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, \"error\" VARCHAR, PRIMARY KEY(ts, provider));",
      "dosya": "research/model_usage.parquet",
-     "ozet": "e923ae6f51819bfffe1dbeaafbbacf68b6a98ffd9ba55645121a1c246a5d8fc6",
-     "satir": 13128
+     "ozet": "c9f6e29495d13df62470054e0d8fdb486a8ce2a0a607dd2f78c8a45763da63e9",
+     "satir": 13131
     },
     "motor_olcum": {
      "bayt": 10152,
@@ -220,11 +220,11 @@
      "satir": 1199
     },
     "run_ledger": {
-     "bayt": 67285,
+     "bayt": 67411,
      "ddl": "CREATE TABLE run_ledger(run_id VARCHAR, ts TIMESTAMP, summary JSON, failed_sources JSON, PRIMARY KEY(run_id));",
      "dosya": "research/run_ledger.parquet",
-     "ozet": "29f4d34fdcb92cdc3cff50e5f8f01e8588b62956b0776088a6b5df8bea4af6cf",
-     "satir": 159
+     "ozet": "bc56c27252132b382a9e2b74e6bf7341bdfaba361794e7aab78bd0628b32b10c",
+     "satir": 160
     },
     "search_engine_runs": {
      "bayt": 5031,
